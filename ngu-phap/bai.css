@@ -132,6 +132,11 @@ body.hide-py .sn .p,body.hide-vi .sn .v{visibility:hidden;height:0;overflow:hidd
 .btn2{border:0;background:var(--sc);color:var(--tren);font:inherit;font-weight:700;font-size:14px;padding:7px 14px;border-radius:999px;cursor:pointer}
 .btn2.ghost{background:var(--ground2);color:var(--ink)}
 .ans{margin-top:8px;background:var(--mint-s);border-radius:12px;padding:8px 12px}
+/* làm rồi mới xem được đáp án; máy đã mở khoá của cô (np-xem-ngay) thì xem ngay */
+body:not(.np-xem-ngay) .qz:not(.da-lam):not(.nv-done) [data-act="show"]{display:none}
+body:not(.np-xem-ngay) .qz:not(.da-lam):not(.nv-done) .acts::after{content:"Làm xong mới xem được đáp án";align-self:center;font-size:13px;color:var(--muted)}
+.tl-mo{box-sizing:border-box;display:block;width:100%;margin-top:10px;font:inherit;font-family:var(--kh);font-size:20px;line-height:1.5;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);outline:none;resize:vertical}
+.tl-mo:focus{border-color:var(--sc)}
 .ans .z{font-family:var(--kh);font-size:21px;color:var(--mint)}
 .bad-s{font-family:var(--kh);font-size:22px;color:var(--coral)}
 
@@ -210,7 +215,7 @@ body.present .pnav{display:flex}
 @media print{
   @page{size:A4;margin:14mm 14mm 16mm}
   body{padding:0!important;background:#fff!important}
-  .np-tools,.pn,header.top,footer,.acts,.spk,.typ{display:none!important}.sec{box-shadow:none;break-inside:avoid}
+  .np-tools,.pn,header.top,footer,.acts,.spk,.typ,.tl-mo{display:none!important}.sec{box-shadow:none;break-inside:avoid}
   /* học sinh / máy chưa mở chế độ giáo viên: không in nội dung */
   body.np-in:not(.gv)>*{display:none!important}
   body.np-in:not(.gv)::before{content:"Bản in chỉ dành cho giáo viên · 吕老师汉语盒 lyulaoshi.com";display:block;font:600 16px/1.5 "Be Vietnam Pro",sans-serif;padding:30mm 0;text-align:center}

@@ -119,6 +119,7 @@ function lcsMark(u,a){ // đánh dấu chữ của học sinh không có trong �
   return {h,score:D[0][0]/Math.max(m,1)};}
 function checkTyped(qd,it){
   const inp=qd.querySelector('.tin'), fb=qd.querySelector('.typ + .fb'), raw=inp.value.trim(); fb.hidden=false;
+  if(/[\u3400-\u9fff]/.test(raw))qd.classList.add('da-lam');   // đã gõ câu trả lời → được xem đáp án
   if(!raw){fb.className="fb no";fb.innerHTML="Em gõ câu trả lời vào ô trước nhé.";return}
   if(!/[\u3400-\u9fff]/.test(raw)){fb.className="fb no";fb.innerHTML="<b>Chưa có chữ Hán.</b> Em bật bộ gõ tiếng Trung (pinyin) rồi gõ lại — nếu đang để Telex thì máy sẽ ra chữ Việt.";return}
   const u=norm(raw), acc=accepted(it.a);
@@ -149,6 +150,7 @@ document.addEventListener('click',e=>{
     if(act==="check"){const strip=s=>s.replace(/[，。？！、,.?!\s]/g,'');
       const got=strip([...line.children].map(x=>x.textContent).join('')), ok=[it.a].concat(it.alt||[]).some(a=>strip(a)===got);
       fb.hidden=false; fb.className="fb "+(ok?"ok":"no");
+      if(ok||!pool.querySelector('.chip:not(.used)'))qd.classList.add('da-lam');   // xếp hết thẻ rồi kiểm tra → được xem đáp án
       fb.innerHTML=ok?"<b><svg class=\"lli\" aria-hidden=\"true\"><use href=\"/chung/ic.svg?v=9dad2f0a#tick\"/></svg> Chính xác!</b>":(pool.querySelector('.chip:not(.used)')?"<b>Chưa xong</b> — còn thẻ chưa dùng.":"<b><svg class=\"lli\" aria-hidden=\"true\"><use href=\"/chung/ic.svg?v=9dad2f0a#sai\"/></svg> Chưa đúng.</b> Bấm vào thẻ ở dòng trên để đưa về, rồi xếp lại."); return;}
   }
   if(act==="type"){checkTyped(qd,it);return;}
@@ -160,6 +162,16 @@ function tog(id,cls){const b=document.getElementById(id);let on=true;try{on=loca
   const set=()=>{document.body.classList.toggle(cls,!on);b.setAttribute('aria-pressed',on)};set();
   b.addEventListener('click',()=>{on=!on;set();try{localStorage.setItem('np-'+cls,on?"1":"0")}catch(e){}});}
 tog('pyBtn','hide-py'); tog('viBtn','hide-vi');
+
+// ---------- Làm bài rồi mới xem được đáp án (cô yêu cầu 30/11/2026) ----------
+(function(){
+  // câu mở không có ô gõ: viết câu trả lời rồi mới hiện nút "Xem đáp án"
+  document.querySelectorAll('#np .qz[data-type="show"]').forEach(qd=>{if(qd.querySelector('.tin'))return;
+    const t=document.createElement('textarea');t.className='tl-mo';t.rows=2;t.placeholder='Viết câu trả lời của em…';t.setAttribute('aria-label','Câu trả lời của em');qd.querySelector('.acts').before(t);
+    t.addEventListener('input',()=>{if(t.value.trim().length>=2)qd.classList.add('da-lam')})});
+  // máy đã mở khoá của cô: xem đáp án ngay để dạy trên lớp (đang làm nhiệm vụ thì vẫn phải làm trước)
+  if(window.NV&&!NV.dangLam)NV.laCo.then(co=>{if(co)document.body.classList.add('np-xem-ngay')});
+})();
 
 // ---------- Cấp HSK của từng phần (bài dùng chung) ----------
 (function(){
@@ -200,8 +212,7 @@ tog('pyBtn','hide-py'); tog('viBtn','hide-vi');
   const qzs=[...document.querySelectorAll('#np .qz')], lay=qd=>{const [gi,ii]=qd.id.slice(1).split('-').map(Number);return L.practice[gi].items[ii]};
   const items=qzs.map(qd=>{const [gi,ii]=qd.id.slice(1).split('-').map(Number),it=lay(qd);
     return {id:qd.id,el:qd,label:`${L.practice[gi].t.split('.')[0]}${ii+1}: ${it.q||it.vi||it.a}`}});
-  qzs.forEach(qd=>{ if(qd.dataset.type!=="show"||qd.querySelector('.tin'))return;   // câu mở: viết câu trả lời rồi mới xem đáp án
-    const t=document.createElement('textarea');t.className='nv-tl';t.rows=2;t.placeholder='Viết câu trả lời của em…';t.setAttribute('aria-label','Câu trả lời của em');qd.querySelector('.acts').before(t);
+  qzs.forEach(qd=>{const t=qd.querySelector('.tl-mo');if(!t)return;   // câu mở: ghi lại câu học viên viết
     t.addEventListener('input',()=>{const v=t.value.trim();if(v.length>=2){qd.classList.add('nv-tried');NV.ghi(qd.id,{xong:true,dung:null,tl:v})}});});
   function xet(qd,e){const it=lay(qd),type=qd.dataset.type,fb=qd.querySelector('.fb'),act=e.target.closest('[data-act]')?.dataset.act;
     if(type==="choice"){const b=e.target.closest('.opt');if(!b)return;const k=+b.dataset.k,ok=k===it.a;NV.ghi(qd.id,{xong:ok,dung:ok,tl:ok?undefined:it.o[k]});return}

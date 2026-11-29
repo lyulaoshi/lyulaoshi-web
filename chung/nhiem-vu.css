@@ -52,5 +52,6 @@ body.nv-on .np-tools{bottom:calc(var(--nv-cao,76px) + 10px)}
 .nv-done{box-shadow:-4px 0 0 var(--nv-xong)}
 .nv-tl{box-sizing:border-box;display:block;width:100%;margin:10px 0 4px;border:1.5px solid var(--nv-vien);background:var(--nv-nen);color:var(--nv-chu);border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;resize:vertical}
 .ansrow[data-bao]::after{content:attr(data-bao);font:700 13px/1.4 "Be Vietnam Pro",system-ui,sans-serif;color:#C2404A;margin-left:10px}
+.nv-bao{display:block;flex-basis:100%;font:700 13px/1.4 "Be Vietnam Pro",system-ui,sans-serif;color:#C2404A;text-align:right;margin-top:4px}
 /* bài ngữ pháp: chỉ xem được đáp án sau khi đã làm */
 body.nv-on .qz:not(.nv-tried):not(.nv-done) [data-act="show"]{display:none}

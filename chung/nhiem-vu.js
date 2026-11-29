@@ -153,6 +153,14 @@ function khungSlide(){
         const it=them(t,s,'viet');cua=[it];t.addEventListener('input',()=>{const v=t.value.trim();if(v.length>=2){ghi(it.id,{xong:true,dung:null,tl:v})}});it.o=t}
       btn.addEventListener('click',e=>{if(cua.some(it=>!daLam(it.id))){e.stopImmediatePropagation();e.preventDefault();row.dataset.bao='Làm xong phần này rồi mới xem đáp án nhé.';setTimeout(()=>delete row.dataset.bao,2500)}},true)});
   });
+  // nút xem đáp án ngoài khung câu hỏi (nghe – viết từ, nghe – viết bài khoá, gợi ý): gõ chữ Hán rồi mới mở được
+  const CHAN=[['#dShow',b=>[b.closest('.dbox')&&b.closest('.dbox').querySelector('.dinp')],'Gõ câu trả lời trước rồi mới xem đáp án nhé.'],
+    ['.bks,.bkh1',b=>[b.closest('.bkr')&&b.closest('.bkr').querySelector('.bki')],'Gõ câu này trước rồi mới xem được nhé.'],
+    ['#bkShow',()=>[...deck.querySelectorAll('.bki')],'Gõ hết các câu rồi mới xem tất cả đáp án nhé.']];
+  document.addEventListener('click',e=>{for(const [chon,o,loi] of CHAN){const b=e.target.closest&&e.target.closest(chon);if(!b)continue;
+    const ds=o(b).filter(Boolean);if(ds.length&&ds.every(i=>/[\u3400-\u9fff]/.test(i.value)))return;
+    e.stopImmediatePropagation();e.preventDefault();const cu=b.parentNode.querySelector(':scope > .nv-bao');if(cu)cu.remove();
+    const s=document.createElement('span');s.className='nv-bao';s.setAttribute('role','status');s.textContent=loi;b.parentNode.appendChild(s);setTimeout(()=>s.remove(),3000);return}},true);
   bat({title:tenBai,sections:slides.map(s=>({el:s,name:ten(s)})),items});
   items.forEach(it=>{if(it.o&&S&&S.it[it.id])it.o.value=S.it[it.id].t||''});
 }
