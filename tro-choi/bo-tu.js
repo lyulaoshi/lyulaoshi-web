@@ -13,7 +13,10 @@
   else if(t==='tu'){const ws=(a||'').split(',');  // bộ tuỳ chọn, ví dụ từ trò Đoán từ
     w=ws.map(x=>[x,py(x)]).filter(x=>x[1]);name='Từ vừa gặp · '+ws[0];back='tu/'+a}
   else if(t==='cot'){try{const d=JSON.parse(decodeURIComponent(escape(atob((a||'').replace(/-/g,'+').replace(/_/g,'/'))))),ng={};
-    w=(d.w||[]).map(x=>{const z=String(x[0]||'').trim(),p=String(x[1]||'').trim()||py(z)||'';if(z&&x[2])ng[z]=String(x[2]);return[z,p]}).filter(x=>x[0]&&x[1]);
+    const STT=/^[（(]?\d{1,3}[)）]?[.．、]?$|^[①-⑳⑴-⒛]$/,HAN=/[\u3400-\u9fff]/;
+    // link tạo trước 29/11 có thể lẫn số thứ tự: cột số đứng trước thì dồn lại, "1. 老师" thì bỏ số
+    const sach=x=>STT.test(String(x[0]||'').trim())&&HAN.test(x[1]||'')?[x[1],x[2]]:[String(x[0]||'').replace(/^\s*\d{1,3}\s*[.．、)）]\s*(?=[\u3400-\u9fff])/,''),x[1],x[2]];
+    w=(d.w||[]).map(sach).filter(x=>!STT.test(String(x[0]||'').trim())).map(x=>{const z=String(x[0]||'').trim(),p=String(x[1]||'').trim()||py(z)||'';if(z&&x[2])ng[z]=String(x[2]);return[z,p]}).filter(x=>x[0]&&x[1]);
     window.BO_NGHIA=ng;name='Bộ từ của cô · '+(d.n||'không tên')}catch(e){w=null}}
   if(!w||w.length<4)return;
   const all=HSK;window.HSK_FULL=all;window.HSK={};Object.keys(all).forEach(k=>HSK[k]=k==='1'?w:[]);

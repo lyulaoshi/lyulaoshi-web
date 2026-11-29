@@ -17,7 +17,7 @@ window.TULOP=(function(){
   const sets=()=>{try{return JSON.parse(raw('cot-sets'))||[]}catch(e){return[]}},saveSets=v=>{try{rawSet('cot-sets',JSON.stringify(v))}catch(e){}};
   function lookup(z){const H=window.HSK_FULL||window.HSK||{},N=window.NGHIA||{};for(const l in H){const f=H[l].find(([v])=>v===z);if(f)return{p:f[1],vi:N[z+'|'+f[1]]||N[z]||''}}return null}
   function parse(text){const ok=[],thieu=[],seen=new Set();
-    text.split('\n').map(x=>x.trim()).filter(Boolean).forEach(line=>{const [z,p,vi]=line.split(/\s*[|\t｜]\s*/).map(x=>(x||'').trim());if(!z||seen.has(z))return;seen.add(z);
+    text.split('\n').map(x=>x.trim()).filter(Boolean).forEach(line=>{const [z,p,vi]=TACH_TU(line);if(!z||seen.has(z))return;seen.add(z);
       const L=lookup(z),pp=p||(L&&L.p)||'';if(!pp){thieu.push(z);return}ok.push([z,pp,vi||(L&&L.vi)||''])});return{ok,thieu}}
   const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
   const play=(n,text)=>{const {ok}=parse(text);location.href='./?bo='+encodeURIComponent('cot:'+enc({n,w:ok}))};

@@ -98,6 +98,7 @@
 <script src="../../tro-choi/hsk-words.js"></script>
 <script src="../../tu-vung/nghia-hsk1.js"></script>
 <script src="../../tro-choi/giao-bai.js?v=3"></script>
+<script src="../../tro-choi/tach-tu.js?v=2"></script>
 <script src="../gv.js?v=12"></script>
 <script src="../gv-tu.js?v=9"></script>
 <script>
@@ -109,7 +110,7 @@ const GOC=/lyulaoshi\.com$/.test(location.hostname)?location.origin:'https://lyu
 let tu=[],tenBo='',tenTuDat=!!o.ten;
 /* ---------- 1. Bộ từ ---------- */
 function tra(z){const H=window.HSK||{},N=window.NGHIA||{};for(const l in H){const f=H[l].find(([v])=>v===z);if(f)return{p:f[1],vi:N[z+'|'+f[1]]||N[z]||''}}return null}
-function tachTu(chu){const ok=[],thieu=[],co=new Set();chu.split('\n').map(x=>x.trim()).filter(Boolean).forEach(d=>{const [z,p,vi]=d.split(/\s*[|\t｜]\s*/).map(x=>(x||'').trim());if(!z||co.has(z))return;co.add(z);
+function tachTu(chu){const ok=[],thieu=[],co=new Set();chu.split('\n').map(x=>x.trim()).filter(Boolean).forEach(d=>{const [z,p,vi]=TACH_TU(d);if(!z||co.has(z))return;co.add(z);
   const L=tra(z),pp=p||(L&&L.p)||'';if(!pp){thieu.push(z);return}ok.push({z,p:pp,vi:vi||(L&&L.vi)||''})});return{ok,thieu}}
 let tuBai=[],tenBai='';
 function capNhat(){if(o.nguon==='nhap'){const r=tachTu(o.tuT);tu=r.ok;tenBo='Bộ từ '+tu.length+' từ';

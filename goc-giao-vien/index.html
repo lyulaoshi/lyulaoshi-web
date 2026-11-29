@@ -145,6 +145,7 @@ main .lh-art{width:min(250px,100%)}
 <script src="../tro-choi/vuot-ai/co-de.js"></script>
 <script src="../tro-choi/hsk-words.js"></script>
 <script src="../tu-vung/nghia-hsk1.js"></script>
+<script src="../tro-choi/tach-tu.js?v=2"></script>
 <script src="gv.js?v=12"></script>
 <script src="cong-cu.js?v=2319a33a"></script>
 <script>
@@ -286,7 +287,7 @@ $('pkDung').onclick=()=>{const c=cur();if(!c||!c.l)return;
 const H=window.HSK||{},NG=window.NGHIA||{};
 function lookup(z){for(const l in H){const f=H[l].find(([v])=>v===z);if(f)return{p:f[1],vi:NG[z+'|'+f[1]]||NG[z]||''}}return null}
 function parse(text){const ok=[],thieu=[],seen=new Set();
-  text.split('\n').map(x=>x.trim()).filter(Boolean).forEach(line=>{const [z,p,vi]=line.split(/\s*[|\t｜]\s*/).map(x=>(x||'').trim());if(!z||seen.has(z))return;seen.add(z);
+  text.split('\n').map(x=>x.trim()).filter(Boolean).forEach(line=>{const [z,p,vi]=TACH_TU(line);if(!z||seen.has(z))return;seen.add(z);
     const L=lookup(z),pp=p||(L&&L.p)||'';if(!pp){thieu.push(z);return}ok.push([z,pp,vi||(L&&L.vi)||''])});return{ok,thieu}}
 const sets=()=>{const v=store.get('cot-sets');return Array.isArray(v)?v:[]};
 let si=-1;

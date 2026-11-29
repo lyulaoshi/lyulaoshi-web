@@ -283,12 +283,13 @@ function parseCustom(txt,srcs){   // dòng "汉字 | pinyin | nghĩa", hoặc ch
   if(!e)a.push({p,m:m||''});else if(!e.m&&m)e.m=m})));
  const words=[],skipped=[],unknown=[],ambig=[];let filled=0;
  (txt||'').split(/\r?\n/).forEach((l,i)=>{l=l.trim();if(!l||l.startsWith('#'))return;
-  if(!/[|\t]/.test(l)){   // chỉ chữ Hán (có thể nhiều từ một dòng, cách nhau bằng dấu cách hoặc phẩy)
-   l.split(/[\s,，、;；]+/).filter(Boolean).forEach(h=>{if(!CJK.test(h)){skipped.push('Dòng '+(i+1)+': '+h);return}
+  if(!/[|\t]/.test(l)&&!/[a-zà-ỹ]/.test(l)){   // chỉ chữ Hán (có thể nhiều từ một dòng, cách nhau bằng dấu cách hoặc phẩy); có pinyin/nghĩa thì tách bằng TACH_TU
+   l.replace(/(^|\s)\d{1,3}\s*[.．、)）:：]/g,'$1').split(/[\s,，、;；]+/).filter(h=>h&&!/^[（(]?\d{1,3}[)）]?[.．]?$|^[①-⑳⑴-⒛]$/.test(h)).forEach(h=>{h=h.replace(/^[（(]\d{1,3}[)）]|^[①-⑳⑴-⒛]/,'');if(!CJK.test(h)){skipped.push('Dòng '+(i+1)+': '+h);return}
     const f=idx.get(h);if(!f){unknown.push(h);return}
     if(f.length>1){ambig.push(h+' ('+f.map(x=>x.p).join(' / ')+')');return}
     words.push([h,f[0].p,f[0].m]);filled++});return}
-  const p=l.split(/\||\t/).map(x=>x.trim());
+  const p=TACH_TU(l);if(!p.length)return;
+  if(!p[1]){const f=idx.get(p[0]);if(f&&f.length===1)p[1]=f[0].p}
   if(p.length<2||!p[0]||!p[1]||!CJK.test(p[0])){skipped.push('Dòng '+(i+1)+': '+l);return}
   let m=p.slice(2).join(' | ');if(!m){const f=(idx.get(p[0])||[]).find(x=>norm(x.p)===norm(p[1]));if(f&&f.m){m=f.m;filled++}}
   words.push([p[0],p[1],m])});
@@ -588,6 +589,7 @@ paintSeg();
  renderSources();outputs();syncMode();requestAnimationFrame(frame);
 })();
 </script>
+<script src="../tach-tu.js?v=2"></script>
 <script src="../tien-do.js?v=1"></script>
 <script src="/chung/ve-gv.js?v=34d802de" defer></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>
