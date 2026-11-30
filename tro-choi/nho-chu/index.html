@@ -307,12 +307,15 @@ function choose(o,btn){
   if(phase!=='pick')return;
   const ok=ORDERED(mode)?o===target[found.length]:target.includes(o);
   if(ok){
-    btn.disabled=true;btn.classList.add('ok');AM.play('ok');total++;
+    clearTimeout(btn._no);btn.classList.remove('no');btn.disabled=true;btn.classList.add('ok');AM.play('ok');total++;
     const i=found.length;found.push(o);
     const s=$('row').children[i];s.className='cd got';if(ORDERED(mode)&&$('row').children[i+1]&&$('row').children[i+1].classList.contains('blank'))$('row').children[i+1].classList.add('cur');s.innerHTML=o+(py(o)?'<small>'+py(o)+'</small>':'');
     if(found.length===k)roundDone();
   }else{
-    roundErr++;if(mode==='rush')timeLeft=Math.max(0,timeLeft-5);else lives--;streak=0;btn.disabled=true;btn.classList.add('no');AM.play('hurt');
+    const later=ORDERED(mode)&&target.includes(o);   // chữ có trong hàng nhưng chưa tới lượt: nháy rồi cho bấm lại
+    if(later&&btn.classList.contains('no'))return;   // bấm đúp không mất thêm mạng
+    roundErr++;if(mode==='rush')timeLeft=Math.max(0,timeLeft-5);else lives--;streak=0;btn.classList.add('no');AM.play('hurt');
+    if(later)btn._no=setTimeout(()=>btn.classList.remove('no'),900);else btn.disabled=true;
     target.forEach(c=>{if(!found.includes(c))missed.set(c,1)});
     $('fb').innerHTML='<span class="bad">'+(target.includes(o)&&ORDERED(mode)?(mode==='order'?'Đúng chữ nhưng sai thứ tự! ':'Chữ này thuộc chỗ khác! '):VUI.sai(0)+' ')+(mode==='rush'?'−5 giây':lives>0?VUI.mang(lives,''):'')+'</span>';
     hud();if(mode==='rush'){if(timeLeft<=0)end()}else if(lives<=0)failRound();
@@ -321,7 +324,7 @@ function choose(o,btn){
 function failRound(){
   phase='over';const rest=target.filter(c=>!found.includes(c));
   rest.forEach((c,j)=>slot(found.length+j,c,'miss'));
-  document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(target.includes(b.textContent)&&!b.classList.contains('ok'))b.classList.add('ok')});
+  document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(target.includes(b.textContent)){clearTimeout(b._no);b.classList.remove('no');b.classList.add('ok')}});
   hud();$('fb').innerHTML+='<button class="btn pri" type="button" id="goOn">Xem kết quả →</button>';$('goOn').onclick=end;$('goOn').focus();
 }
 function slot(i,c,cls){const s=$('row').children[i];s.className='cd '+cls;s.innerHTML=c+(py(c)?'<small>'+py(c)+'</small>':'')}
