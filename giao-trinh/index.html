@@ -135,15 +135,16 @@ p{margin:0}
 .uh span{font-size:13.5px;color:var(--muted)}
 .uh .btn{margin-left:auto;padding:6px 12px;font-size:13px}
 
-.lr{display:grid;grid-template-columns:26px 54px minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:14px 18px;scroll-margin-top:130px;transition:background-color .15s}
+.lr{display:grid;grid-template-columns:26px 64px minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:14px 18px;scroll-margin-top:130px;transition:background-color .15s}
 .lr.sel{background:color-mix(in srgb,var(--c) 7%,var(--card))}
 .lr.flash{background:color-mix(in srgb,var(--c) 16%,var(--card))}
-.lr .num{text-align:center;line-height:1}
-.lr .num small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.lr .num b{font-family:var(--kai);font-weight:400;font-size:34px;color:var(--c)}
+/* số bài (ô màu đặc) + tên bài làm nổi, 01/12/2026 */
+.lr .num{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:68px;border-radius:16px;background:var(--c);color:var(--on-c);line-height:1}
+.lr .num small{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.lr .num b{font-family:var(--vi);font-weight:800;font-size:30px;font-variant-numeric:tabular-nums}
 .lr .tx{min-width:0;display:grid;gap:3px}
-.lr h3{font-family:var(--kai);font-weight:400;font-size:21px;line-height:1.3}
-.lr .vi{font-size:14px;color:var(--muted)}
+.lr h3{font-family:var(--kai);font-weight:400;font-size:27px;line-height:1.3;color:var(--ink);-webkit-text-stroke:.55px currentColor;text-wrap:pretty}
+.lr .vi{font-size:15px;font-weight:600;color:var(--muted)}
 .gp{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px}
 .gp a,.gp span{font-size:12.5px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--ground2);color:var(--ink);text-decoration:none;border:1.5px solid transparent}
 .gp a:hover{border-color:var(--c)}
@@ -158,7 +159,8 @@ p{margin:0}
 .ac .s i{font-style:normal;font-family:var(--hz);color:var(--c)}
 .lr.off{opacity:.5}
 .lr.off .soon{grid-column:4;font-size:12.5px;font-weight:700;color:var(--muted);justify-self:end}
-.lr.off h3{font-size:18px}
+.lr.off h3{font-size:21px}
+.lr.off .num{background:var(--cs);color:var(--c)}
 
 .pk{display:grid;place-items:center;width:34px;height:34px;margin:-4px;cursor:pointer}
 .pk input{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:0;cursor:pointer;border-radius:50%;
@@ -178,15 +180,22 @@ a.rvr:hover{background-color:color-mix(in srgb,var(--c) 12%,transparent)}
 .more{padding:14px 18px;text-align:center;color:var(--muted);font-size:14px;letter-spacing:.2em}
 .empty{margin-top:14px;padding:22px;text-align:center;color:var(--muted);background:var(--ground2);border-radius:16px}
 
+/* màn vừa: 5 nút xuống hàng dưới tên bài, không bóp cột tên (ở 800px cột tên từng chỉ còn 36px) */
+@media (max-width:1100px){
+  .lr{grid-template-columns:26px 64px minmax(0,1fr)}
+  .lr .ac{grid-column:3;justify-content:flex-start;margin-top:6px}
+  .lr.off .soon{grid-column:3;justify-self:start}}
+
 @media (max-width:640px){
   .pn-h{padding:18px 16px}.pn-h .wm{font-size:110px;right:10px}
   .tb{flex-wrap:nowrap}.tb .search{flex:1 1 0;min-width:0}
   .facts{gap:6px}.facts li{padding:3px 9px;font-size:12.5px}.facts b{font-size:15px}
-  .lr{grid-template-columns:26px 40px minmax(0,1fr);gap:6px 10px;align-items:start;padding:14px 14px}
-  .lr .num{padding-top:3px}.lr .pk{margin-top:0}
-  .lr .num b{font-size:27px}
+  .lr{grid-template-columns:26px 50px minmax(0,1fr);gap:6px 10px;align-items:start;padding:14px 14px}
+  .lr .num{height:56px;margin-top:2px;border-radius:13px}.lr .pk{margin-top:13px}
+  .lr .num small{font-size:9.5px}.lr .num b{font-size:24px}
+  .lr h3{font-size:23px}
   .lr .ac{grid-column:1/-1;justify-content:flex-start}
-  .lr.off .soon{grid-column:1/-1;justify-self:start;margin-left:70px}
+  .lr.off .soon{grid-column:1/-1;justify-self:start;margin-left:96px}
   .uh,.rvr{padding-inline:14px}}
 
 /* ===== thanh ôn gộp ===== */
@@ -282,7 +291,10 @@ const cn=n=>n<10?CN[n]:n<20?"十"+(n%10?CN[n%10]:""):CN[Math.floor(n/10)]+"十"+
 const nums=B=>Object.keys(B.ls).map(Number).sort((a,b)=>a-b);
 const book=()=>BOOKS.find(x=>x.id===cur);
 const SEL={},selOf=B=>SEL[B.id]||(SEL[B.id]=new Set());   // ôn gộp: nhớ riêng từng cuốn
-let cur=store.get("gt-book"),q="",UN=[];
+// link thẳng tới một cuốn: giao-trinh/#<id> (thẻ giáo trình ở trang chủ dùng link này, 01/12/2026)
+const hashBook=()=>{const h=location.hash.slice(1);return BOOKS.some(B=>B.id===h)?h:""};
+let cur=hashBook()||store.get("gt-book"),q="",UN=[];
+if(hashBook())store.set("gt-book",cur);
 if(!BOOKS.some(B=>B.id===cur))cur=(BOOKS[0]||{}).id;
 function last(){const r=store.get("gt-last");if(!r)return null;const [b,n]=r.split("|"),B=BOOKS.find(x=>x.id===b);return B&&B.ls[n]?{b,n:+n,B}:null}
 
@@ -319,6 +331,7 @@ function covers(){
 function centerCover(){const c=$("#ke"),b=c.querySelector('[aria-pressed="true"]');if(b&&c.scrollWidth>c.clientWidth)c.scrollLeft=b.offsetLeft-(c.clientWidth-b.offsetWidth)/2}
 function choose(id,scroll){
   cur=id;q="";store.set("gt-book",cur);
+  if(location.hash.slice(1)!==cur)history.replaceState(history.state,"","#"+cur);
   $("#ke").querySelectorAll(".cv").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===cur));
   panel();bar();
   if(scroll)$("#pn").scrollIntoView({behavior:reduce()?"auto":"smooth",block:"start"});
@@ -420,6 +433,12 @@ function resume(){
 function fit(){const el=$("#ke"),n=BOOKS.length,mx=Math.max(1,Math.min(8,Math.floor((el.clientWidth+24)/248)));el.style.setProperty("--cols",Math.ceil(n/Math.ceil(n/mx)))}
 fit();new ResizeObserver(fit).observe($("#ke"));
 covers();panel();bar();resume();
+addEventListener("hashchange",()=>{const h=hashBook();if(h&&h!==cur)choose(h,true)});
+// vào bằng link có #<id> thì cuộn luôn tới danh sách bài; tải lại hoặc bấm Back thì để trình duyệt giữ chỗ đang xem
+if(hashBook()&&((performance.getEntriesByType("navigation")[0]||{}).type||"navigate")==="navigate"){
+  const toi=()=>$("#pn").scrollIntoView({behavior:"instant",block:"start"});
+  addEventListener("load",()=>{toi();centerCover()});
+}
 (function(){const n=(id,v)=>{const e=document.querySelector('#'+id+' b');if(e)e.textContent=v};
  n('stGt',BOOKS.length);n('stWeb',BOOKS.reduce((t,B)=>t+nums(B).length,0));
  n('stHp',BOOKS.reduce((t,B)=>t+(B.total?B.total-(B.from||1)+1:nums(B).length),0));n('stOn',BOOKS.reduce((t,B)=>t+(B.on||[]).length,0));})();
