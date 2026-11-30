@@ -888,7 +888,7 @@ const add=(sec,title,html,id)=>SL.push({sec,title,html,id});
 const readList=(arr)=>`<div class="say-list">${arr.map((r,i)=>`<button class="rd"><span class="zh hzt">${i+1}. ${r[0]}</span><span class="py">${r[1]}</span></button>`).join("")}</div>`;
 
 // SEG: [start_s, end_s] cho từng câu D1/D2
-const SEG={k1:[[5.52,7.98],[9.3,18.42],[19.68,22.42],[23.42,26.74],[27.98,28.46],[28.82,30.82]],k2:[[6.76,8.94],[9.46,10.88],[11.86,13.44],[14.26,15.74],[16.12,18.26],[19.34,22.08],[22.9,24.42]]};
+const SEG={k1:[[1.7,4.55],[5.52,7.98],[9.3,18.42],[19.68,26.74],[27.98,30.84],[32.06,33.9]],k2:[[1.88,6.3],[6.76,10.88],[11.86,13.46],[14.26,18.26],[19.34,22.08],[22.9,24.42],[25.48,30.68]]};
 
 /* ---- Bìa ---- */
 add("开篇 Mở đầu","封面 Trang bìa",`<div class="cover" style="grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)">
@@ -1731,7 +1731,7 @@ function fit(){b.style.left='';const r=b.getBoundingClientRect();let x=14;
  b.style.left=x+'px'}
 addEventListener('load',fit);addEventListener('resize',fit);setTimeout(fit,1500)})();</script>
 <!-- Nhiệm vụ học tập, do tools/build_site.py gắn khi ghép -->
-<link rel="stylesheet" href="/chung/ic.css?v=0fb5dc3e"><link rel="stylesheet" href="/chung/nhiem-vu.css?v=f356a612"><script src="/chung/nhiem-vu.js?v=60b2e809"></script>
+<link rel="stylesheet" href="/chung/ic.css?v=0fb5dc3e"><link rel="stylesheet" href="/chung/nhiem-vu.css?v=f458a786"><script src="/chung/nhiem-vu.js?v=ac979479"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>
 <!-- Thống kê lượt xem GoatCounter, do tools/build_site.py gắn khi ghép -->
 <script>window.goatcounter={path:function(){return location.pathname}}</script><script data-goatcounter="https://lyulaoshi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script>addEventListener('load',function(){try{if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone)||sessionStorage.getItem('gcApp'))return;sessionStorage.setItem('gcApp','1');var n=0,t=setInterval(function(){if(window.goatcounter&&goatcounter.count){clearInterval(t);goatcounter.count({path:'mo-bang-app',title:'Mở bằng app',event:true})}else if(++n>20)clearInterval(t)},500)}catch(e){}})</script>

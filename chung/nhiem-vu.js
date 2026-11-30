@@ -128,12 +128,27 @@ function bat(cfg){
   return true;
 }
 
+// ---------- NGHE VIẾT: từ và câu có âm thanh của bài giáo trình đang mở ----------
+// Đọc thẳng dữ liệu của bài (AUD, VAUD, SEG, W1, W2, D1, D2 khai báo bằng const nên gọi theo tên, không qua window)
+const SAI_MOC=[];   // đường dẫn bài có mốc cắt câu (SEG) lệch âm thanh, tạm không cho giao câu (TTTC Bài 7 đã sửa 30/11/2026)
+function nguonNghe(){
+  if(!document.getElementById('dict'))return null;
+  const khoaCau=SAI_MOC.some(x=>location.pathname.includes(x));
+  const lay=f=>{try{return f()}catch(e){return undefined}};
+  const A=lay(()=>AUD)||{},V=lay(()=>VAUD)||{},G=lay(()=>SEG)||{};
+  const gon=h=>String(h==null?'':h).replace(/<sup[^>]*>.*?<\/sup>/g,'').replace(/<[^>]+>/g,'').trim();
+  const tu=[],cau=[],da=new Set();
+  [lay(()=>W1),lay(()=>W2)].forEach(W=>(W||[]).forEach(x=>{if(V[x.w]&&V[x.w]!=='tts'&&!da.has(x.w)){da.add(x.w);tu.push({a:x.w,py:x.py,vi:gon(x.vi),src:V[x.w]})}}));
+  if(!khoaCau)[[lay(()=>D1),'k1'],[lay(()=>D2),'k2']].forEach(([D,k])=>(D||[]).filter(r=>r[0]!=='__stage').forEach((r,i)=>{const seg=(G[k]||[])[i];if(A[k]&&seg)cau.push({a:gon(r[2]),py:gon(r[3]),vi:gon(r[4]),src:A[k],seg})}));
+  return tu.length||cau.length?{tu,cau,khoaCau}:null}
+
 // ---------- BÀI GIÁO TRÌNH KHUNG SLIDE (shared/kit) ----------
 function khungSlide(){
   const deck=document.getElementById('deck');if(!deck)return;
   const slides=[...deck.querySelectorAll(':scope > section.slide')];if(!slides.length)return;
   const tenBai=document.title.split(/\s[–|]\s/)[0].trim();
   if(!NHIEM)return;
+  if(NHIEM.v==='nghe'){const s=document.createElement('script');s.src='/chung/nhiem-vu-nghe.js?v=8aaf94ff';document.head.append(s);return}   // giao riêng phần nghe viết
   const cuon=document.getElementById('mScroll');if(cuon&&cuon.getAttribute('aria-pressed')!=='true')cuon.click();   // nhiệm vụ: đọc kiểu cuộn
   const ten=s=>{const h=s.querySelector('h1,h2');return (h?h.textContent:'').trim().slice(0,40)||'Trang '+(slides.indexOf(s)+1)};
   const items=[];let n=0;
@@ -165,5 +180,5 @@ function khungSlide(){
   items.forEach(it=>{if(it.o&&S&&S.it[it.id])it.o.value=S.it[it.id].t||''});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',khungSlide);else setTimeout(khungSlide,0);
-return {dangLam:!!NHIEM,laCo,bat,ghi,daLam:id=>!!S&&daLam(id),chep,loiRieng,_:{hop,esc,ic,ngay,iso,b64,un64,bam}};
+return {dangLam:!!NHIEM,laCo,bat,ghi,daLam:id=>!!S&&daLam(id),chep,loiRieng,_:{hop,esc,ic,ngay,iso,b64,un64,bam,mau,nguonNghe,nhiem:()=>NHIEM}};
 })();

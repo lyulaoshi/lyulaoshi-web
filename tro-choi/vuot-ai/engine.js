@@ -155,7 +155,7 @@ function tiles(st){
 // ---- chặng 2: quái hỏi, mình đáp
 function hoi(st){
   const it=st.item,good=it.ok[Math.random()*it.ok.length|0];
-  const opts=shuffle([[good,'',1],...it.bad.map(b=>[b[0],b[1],0])]);
+  const opts=shuffle([[good,'',1],...shuffle(it.bad.slice()).slice(0,2).map(b=>[b[0],b[1],0])]);
   $('qbox').innerHTML='<p class="prompt">Quái hỏi, chọn câu đáp phù hợp:</p><div class="speech"><span class="who">'+it.who+'</span><p class="qzh" lang="zh">'+it.q+'</p>'+sayBtn(it.q)+'</div>'
    +'<div class="opts" id="opts" lang="zh">'+opts.map((o,i)=>'<button type="button" class="opt" data-i="'+i+'"><span class="kn">'+(i+1)+'</span>'+o[0]+'</button>').join('')+'</div>';
   const pick=(i,to)=>{if(S.busy)return;lock();const o=i<0?null:opts[i];
@@ -168,7 +168,7 @@ function hoi(st){
 
 // ---- chặng 3: quái nuốt mất một từ
 function dien(st){
-  const it=st.item,o=shuffle(it.o.map((t,i)=>({t,ok:i===it.ok})));
+  const it=st.item,all=it.o.map((t,i)=>({t,ok:i===it.ok})),o=shuffle(all.filter(x=>x.ok).concat(shuffle(all.filter(x=>!x.ok)).slice(0,2)));   // mỗi lượt 3 lựa chọn (đề có thể soạn 4 để trò cả lớp khỏi mượn đáp án)
   $('qbox').innerHTML='<p class="prompt">Quái nuốt mất một từ! Bắn đúng từ vào chỗ trống:</p><p class="qzh" lang="zh">'+it.s.replace('_','<span class="blank" id="bl">&nbsp;&nbsp;</span>')+'</p>'
    +'<div class="opts row" id="opts" lang="zh">'+o.map((x,i)=>'<button type="button" class="opt" data-i="'+i+'"><span class="kn">'+(i+1)+'</span>'+x.t+'</button>').join('')+'</div>';
   const pick=(i,to)=>{if(S.busy)return;lock();const x=i<0?null:o[i];
