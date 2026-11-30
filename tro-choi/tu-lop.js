@@ -20,7 +20,7 @@ window.TULOP=(function(){
     text.split('\n').map(x=>x.trim()).filter(Boolean).forEach(line=>{const [z,p,vi]=TACH_TU(line);if(!z||seen.has(z))return;seen.add(z);
       const L=lookup(z),pp=p||(L&&L.p)||'';if(!pp){thieu.push(z);return}ok.push([z,pp,vi||(L&&L.vi)||''])});return{ok,thieu}}
   const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-  const play=(n,text)=>{const {ok}=parse(text);location.href='./?bo='+encodeURIComponent('cot:'+enc({n,w:ok}))};
+  const play=(n,text)=>{const {ok}=parse(text);NEN_BO('cot:'+enc({n,w:ok})).then(bo=>location.href='./?bo='+encodeURIComponent(bo))};
   function cotBox(host){const box=document.createElement('div');box.className='tp-cot';host.append(box);
     const paint=()=>{box.innerHTML='';const row=document.createElement('div');row.className='tp-row';
       const nb=document.createElement('button');nb.type='button';nb.className='tp-new';nb.textContent='+ Bộ từ của cô';nb.onclick=()=>edit(null);row.append(nb);

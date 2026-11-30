@@ -322,7 +322,8 @@ a.game:hover .cv::before{animation:turn 8s linear infinite}
   const list=document.createElement('section');list.className='games';list.setAttribute('aria-label','Danh sách trò chơi');
 
   bar.hidden=false;bar.innerHTML='<span><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=9dad2f0a#the-bai></use></svg> Bộ từ đang chọn: <b lang="zh"></b><span class="bo-vi"></span> ('+n+' từ)</span><a href="../tu-vung/#'+back+'">← Về thẻ từ</a><a href="./">Bỏ chọn, chơi theo HSK</a>';
-  {const k=name.indexOf(' · ');bar.querySelector('b').textContent=k<0?name:name.slice(0,k);bar.querySelector('.bo-vi').textContent=k<0?'':' ·'+name.slice(k+2)}  // chữ Hán dùng phông KuaiLe, phần tiếng Việt dùng phông thường (KuaiLe không có chữ có dấu)
+  /* chỉ chữ Hán dùng phông KuaiLe; tên tiếng Việt ("Bộ từ của cô · …") nằm trọn trong .bo-vi */
+  {const k=name.indexOf(' · '),dau=k<0?name:name.slice(0,k),han=/[\u3400-\u9fff]/.test(dau),z=bar.querySelector('b');if(han)z.textContent=dau;else z.remove();bar.querySelector('.bo-vi').textContent=han?(k<0?'':' ·'+name.slice(k+2)):name}
   const VAF=['vuot-ai/','xep-cau/','tra-loi/','dien-cho/','dich-cau/','tim-loi/','non-ky-dieu/','dua-cung-de/'],CHUF=['nho-chu/','viet-chu/','ghep-bo/','bay-chu/','do-chu/'],loai=new URLSearchParams(location.search).get('loai');   // nút ở 课本盒: loai=tu chỉ trò với từ · loai=chu chỉ trò với chữ Hán · loai=cau chỉ trò với câu
   const games=[...document.querySelectorAll('a.game')].filter(g=>{const h=g.getAttribute('href');return loai==='cau'?VAF.includes(h):loai==='chu'?CHUF.includes(h):loai==='tu'?!VAF.includes(h)&&!CHUF.includes(h):true}),yes=games.filter(g=>OK.includes(g.getAttribute('href'))),no=loai==='cau'?[]:games.filter(g=>!yes.includes(g));
   yes.forEach(g=>{g.href=g.getAttribute('href')+'?bo='+encodeURIComponent(id);g.querySelector('.tag').textContent='Chơi với bộ từ này'});

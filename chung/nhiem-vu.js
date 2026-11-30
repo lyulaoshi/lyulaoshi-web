@@ -140,7 +140,11 @@ function nguonNghe(){
   const tu=[],cau=[],da=new Set();
   [lay(()=>W1),lay(()=>W2)].forEach(W=>(W||[]).forEach(x=>{if(V[x.w]&&V[x.w]!=='tts'&&!da.has(x.w)){da.add(x.w);tu.push({a:x.w,py:x.py,vi:gon(x.vi),src:V[x.w]})}}));
   if(!khoaCau)[[lay(()=>D1),'k1'],[lay(()=>D2),'k2']].forEach(([D,k])=>(D||[]).filter(r=>r[0]!=='__stage').forEach((r,i)=>{const seg=(G[k]||[])[i];if(A[k]&&seg)cau.push({a:gon(r[2]),py:gon(r[3]),vi:gon(r[4]),src:A[k],seg})}));
-  return tu.length||cau.length?{tu,cau,khoaCau}:null}
+  /* câu để DỊCH Việt – Trung: chỉ cần chữ Hán + nghĩa; có âm thanh đúng mốc thì cho nghe sau khi trả lời */
+  const dich=[];
+  [[lay(()=>D1),'k1'],[lay(()=>D2),'k2']].forEach(([D,k])=>(D||[]).filter(r=>r[0]!=='__stage').forEach((r,i)=>{const a=gon(r[2]),vi=gon(r[4]),seg=(G[k]||[])[i],co=!khoaCau&&A[k]&&seg;
+    if(/[\u3400-\u9fff]/.test(a)&&vi)dich.push({a,py:gon(r[3]),vi,nguoi:/[\u3400-\u9fff]/.test(r[0]||'')&&!/[第段节]/.test(r[0])?gon(r[0]):'',src:co?A[k]:'',seg:co?seg:null})}));
+  return tu.length||cau.length||dich.length?{tu,cau,dich,khoaCau}:null}
 
 // ---------- BÀI GIÁO TRÌNH KHUNG SLIDE (shared/kit) ----------
 function khungSlide(){
@@ -148,7 +152,7 @@ function khungSlide(){
   const slides=[...deck.querySelectorAll(':scope > section.slide')];if(!slides.length)return;
   const tenBai=document.title.split(/\s[–|]\s/)[0].trim();
   if(!NHIEM)return;
-  if(NHIEM.v==='nghe'){const s=document.createElement('script');s.src='/chung/nhiem-vu-nghe.js?v=8aaf94ff';document.head.append(s);return}   // giao riêng phần nghe viết
+  if(NHIEM.v==='nghe'||NHIEM.v==='dich'){const s=document.createElement('script');s.src='/chung/nhiem-vu-nghe.js?v=33c88c27';document.head.append(s);return}   // giao riêng nghe viết / dịch Việt – Trung
   const cuon=document.getElementById('mScroll');if(cuon&&cuon.getAttribute('aria-pressed')!=='true')cuon.click();   // nhiệm vụ: đọc kiểu cuộn
   const ten=s=>{const h=s.querySelector('h1,h2');return (h?h.textContent:'').trim().slice(0,40)||'Trang '+(slides.indexOf(s)+1)};
   const items=[];let n=0;

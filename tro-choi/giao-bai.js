@@ -38,7 +38,8 @@ const ma4=s=>('000'+(bam(s+'|lyulaoshi')%1679616).toString(36)).slice(-4);
 /* mã bài giao: cùng game + bộ từ + tên bài thì cùng mã */
 const maBai=(game,bo,ten)=>('00000'+bam(game+'|'+bo+'|'+ten).toString(36)).slice(-6);
 /* them = {kho, ky} cho trò có độ khó; link cũ chỉ có tên bài */
-const link=(goc,game,bo,ten,them)=>goc+'/tro-choi/'+game+'/?bo='+encodeURIComponent(bo)+'&giao='+b64(them?(them.ky?[ten,them.kho,them.ky]:[ten,them.kho]):[ten]);
+/* giao đứng TRƯỚC bo: link bị cắt đuôi thì trò chơi vẫn biết đây là bài giao và báo lỗi, không lặng lẽ cho chơi HSK 1 */
+const link=(goc,game,bo,ten,them)=>goc+'/tro-choi/'+game+'/?giao='+b64(them?(them.ky?[ten,them.kho,them.ky]:[ten,them.kho]):[ten])+'&bo='+encodeURIComponent(bo);
 const KHO=['Vừa sức','Thử thách','Siêu khó'];
 /* chỗ nhớ thành tích tốt nhất trên máy của một bài giao: trang Giao bài đọc lại để gửi kèm link. Khoá "cot-…" không bị bo-tu.js đổi tên */
 const khoaKy=(game,bo,kho)=>'cot-ky:'+game+':'+bam(bo+'|'+kho).toString(36);

@@ -233,9 +233,11 @@ main.full{max-width:none}
 <script src="../../tu-vung/bai-data.js"></script>
 <script src="../../tu-vung/chu-de.js"></script>
 <script src="../../tu-vung/nghia-hsk1.js"></script>
-<script src="../bo-tu.js?v=6"></script>
+<script src="../bo-tu.js?v=9"></script>
 <script src="../tach-tu.js?v=2"></script>
-<script src="../tu-lop.js?v=6"></script>
+<script src="../tu-lop.js?v=7"></script>
+<script>/* link bộ từ dạng dài (mở từ Góc giáo viên, link cũ) → đổi sang dạng nén trước khi tạo phòng, để link + mã QR gửi lớp ngắn */
+{const q=new URLSearchParams(location.search),b=q.get('bo')||'';if(b.startsWith('cot:')&&!q.has('p'))NEN_BO(b).then(z=>{if(z!==b){q.set('bo',z);location.replace('?'+q)}})}</script>
 <script src="../tts.js?v=2"></script>
 <script src="../vuot-ai/am.js"></script>
 <script src="../qr-anh.js"></script>

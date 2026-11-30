@@ -67,7 +67,7 @@ body.nvn-on:has(.nv-nen.cong){background:var(--nv-nen)}
 .nvn *{box-sizing:border-box}
 .nvn-khung{display:flex;flex-direction:column;gap:14px;max-width:520px;min-height:100%;margin:0 auto;padding:16px 20px calc(20px + env(safe-area-inset-bottom))}
 .nvn h1{margin:0;font:800 15.5px/1.35 "Be Vietnam Pro",system-ui,sans-serif;color:var(--chu);letter-spacing:0}
-.nvn h1 span{font-family:"LXGW WenKai","STKaiti","KaiTi",serif;font-weight:400;color:var(--nhan)}
+.nvn h1 span{white-space:nowrap;font-family:"LXGW WenKai","STKaiti","KaiTi",serif;font-weight:400;color:var(--nhan)}
 .nvn h2{margin:6px 0 0;font:800 15px/1.3 "Be Vietnam Pro",system-ui,sans-serif;color:var(--chu)}
 .nvn p{margin:0;color:inherit;font-size:inherit}
 .nvn .lli{width:1.2em;height:1.2em}
@@ -180,8 +180,69 @@ body.nvn-on:has(.nv-nen.cong){background:var(--nv-nen)}
 .gd-bento .nvn-lop{padding:11px 14px;background:#FFF0C7;color:#7A5600}
 .gd-bento .nvn-luat{gap:6px;padding:13px 16px;text-align:left;list-style:disc;padding-left:34px}
 .gd-bento .nvn-ten-nhap{margin-top:0;padding:10px 14px 12px}.gd-bento .nvn-ten-nhap input{border-bottom:3px solid var(--nhan)}
+/* --- Dịch Việt – Trung (.v-dich): thẻ câu tiếng Việt thay cho nút nghe; chấm xong mới nghe được câu trong bài --- */
+.nvn-de{width:100%;text-align:center}.nvn-de small{display:block;font-size:12.5px;font-weight:700;color:var(--mo)}
+.nvn .nvn-de p{font-size:21px;font-weight:800;line-height:1.45;margin:4px 0}.nvn-de span{font-size:13px;font-weight:700;color:var(--nhan)}
+.nvn.v-dich.da-cham .nvn-de,.nvn.v-dich:not(.da-cham) .nvn-nghe,.nvn.v-dich .nvn-cham,.nvn.v-dich.khong-am .nvn-nghe{display:none}
+.gd-don.v-dich:not(.da-cham) .nvn-de{margin-top:auto}
+.gd-bento .nvn-de{padding:18px 16px;border-radius:22px;background:#5F4BC8;color:#fff}.gd-bento .nvn-de small{color:#DAD3FF}.gd-bento .nvn-de span{color:#FFC94D}
+.gd-bento.v-dich .nvn-phu{grid-template-columns:1fr}.gd-bento.v-dich .nvn-dung{padding:12px;border-radius:20px}
+.v-dich .nvn-o::placeholder{line-height:2.2}
 @media (max-width:400px){.gd-don .nvn-khung{padding-left:16px;padding-right:16px}.gd-bento .nvn-nghe{min-height:108px;padding:12px 14px;gap:12px}.gd-bento .nvn-tron{width:62px;height:62px;font-size:26px}}
 @media (max-height:700px){.nvn-chao{gap:8px}.gd-don .nvn-chao .nvn-tron{width:76px;height:76px;font-size:32px}.gd-bento .nvn-chao{padding:12px 14px}.gd-bento .nvn-chao .nvn-tron{width:58px;height:58px;font-size:28px}}
 @media (max-height:700px){.nvn-khung{gap:10px}.gd-don .nvn-tron{width:88px;height:88px;font-size:32px}.gd-bento .nvn-nghe{min-height:96px}.gd-bento .nvn-giua{gap:8px}}
 @media (prefers-reduced-motion:reduce){.nvn-nghe *{animation:none!important}}
+
+/* --- MÁY TÍNH (01/12/2026, cô hỏi "học sinh làm bằng máy tính thì sao"): khung rộng, canh giữa, nút không dính đáy; bento xếp 2 cột --- */
+.nvn-luat .nvn-may{display:none}
+@media (hover:hover) and (pointer:fine){.nvn-luat .nvn-may{display:list-item}}
+@media (min-width:900px) and (min-height:560px){
+.nvn{display:flex;flex-direction:column;padding:24px}
+.nvn-khung{flex:none;width:100%;min-height:0;margin:auto}
+.nvn h1{font-size:19px}.nvn .nvn-bai,.nvn .nvn-em{font-size:14px}.nvn-logo{width:46px}
+.nvn .nvn-nut{margin-top:6px;max-width:380px;align-self:center}
+.nvn-so b{font-size:20px}.nvn-so small{font-size:13px}
+.nvn .nvn-de p{font-size:28px}.nvn-o{font-size:40px}.nvn-o.cau{font-size:30px;text-align:center}
+
+.nvn.gd-don{background:var(--nhan-s)}
+.gd-don .nvn-khung{max-width:780px;gap:18px;padding:26px 48px 30px;border-radius:28px;background:var(--the);box-shadow:0 18px 50px rgba(40,60,110,.14)}
+.gd-don .nvn-giua{gap:16px}
+.gd-don:not(.da-cham) .nvn-nghe,.gd-don.v-dich:not(.da-cham) .nvn-de,.gd-don.da-cham .nvn-kq{margin-top:8px}
+.gd-don .nvn-chao,.gd-don .nvn-ten-nhap{margin-top:4px}.gd-don .nvn-ten-nhap{width:100%;max-width:440px;align-self:center}
+.gd-don.bat-dau .nvn-nut{margin-top:6px}
+
+.gd-bento .nvn-khung{max-width:980px;gap:14px;padding:0}
+.gd-bento .nvn-giua{gap:14px}
+.gd-bento .nvn-thanh{padding:12px 14px}
+/* đang làm: trái là nghe / câu tiếng Việt, phải là ô gõ */
+.gd-bento:not(.da-cham):not(.bat-dau):not(.het) .nvn-giua{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+.gd-bento:not(.da-cham) .nvn-nghe,.gd-bento:not(.da-cham) .nvn-de{grid-column:1;grid-row:1;min-height:190px}
+.gd-bento .nvn-de{display:flex;flex-direction:column;justify-content:center}
+.gd-bento:not(.da-cham) .nvn-phu{grid-column:1;grid-row:2}
+.gd-bento:not(.da-cham) .nvn-nhap{grid-column:2;grid-row:1 / span 2;display:flex;flex-direction:column;justify-content:center;padding:18px 22px}
+.gd-bento:not(.da-cham) .nvn-bao{grid-column:1/-1;grid-row:3}
+.gd-bento:not(.da-cham):not(.bat-dau):not(.het) .nvn-nut{grid-column:1/-1;grid-row:4;justify-self:center;width:380px}
+/* đã chấm */
+.gd-bento.da-cham .nvn-kq{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gd-bento.da-cham .nvn-kq>*{grid-column:1/-1}
+.gd-bento.da-cham .nvn-kq.sai>.nvn-nghia{grid-column:1}.gd-bento.da-cham .nvn-kq.sai>.nvn-viet{grid-column:2;display:grid;place-content:center}
+.gd-bento.da-cham .nvn-nghe{width:380px;align-self:center}
+/* màn bắt đầu */
+.gd-bento.bat-dau .nvn-khung{display:grid;grid-template-columns:1fr 1fr;max-width:920px}
+.gd-bento.bat-dau .nvn-khung>.nvn-dau,.gd-bento.bat-dau .nvn-khung>.nvn-bao,.gd-bento.bat-dau .nvn-khung>.nvn-nut{grid-column:1/-1}
+.gd-bento.bat-dau .nvn-chao{grid-column:1;grid-row:2 / span 2}
+.gd-bento.bat-dau .nvn-khung:has(.nvn-lop) .nvn-chao{grid-row:2}
+.gd-bento.bat-dau .nvn-lop{grid-column:1;grid-row:3;align-self:stretch;display:grid;place-content:center}
+.gd-bento.bat-dau .nvn-luat{grid-column:2;grid-row:2;align-content:center}
+.gd-bento.bat-dau .nvn-ten-nhap{grid-column:2;grid-row:3}
+.gd-bento.bat-dau .nvn-nut{justify-self:center;width:380px}
+/* kết quả: trái điểm + các ô, phải gửi mã; dưới là phần ôn 3 cột */
+.gd-bento.het .nvn-khung{display:grid;grid-template-columns:1fr 1fr;align-content:start}
+.gd-bento.het .nvn-khung>*{grid-column:1/-1}
+.gd-bento.het .nvn-khung>.nvn-diem{grid-column:1;grid-row:2;display:flex;flex-direction:column;justify-content:center}
+.gd-bento.het .nvn-khung>.nvn-thanh{grid-column:1;grid-row:3}
+.gd-bento.het .nvn-khung>.nvn-thanh+.nvn-goi{grid-column:1;grid-row:4}
+.gd-bento.het .nvn-khung>.nvn-gui{grid-column:2;grid-row:2 / span 3;justify-content:center}
+.gd-bento.het .nvn-on-lai{grid-template-columns:repeat(3,1fr)}
+}
 

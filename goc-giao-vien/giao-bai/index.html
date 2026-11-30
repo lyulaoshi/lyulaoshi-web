@@ -53,7 +53,7 @@
   <a class="back" href="../"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#tg-trai"></use></svg>Góc giáo viên</a>
   <h1>Giao bài về nhà<span lang="zh">回家玩</span></h1>
   <p>Chọn bộ từ, chọn một game, gửi link. Học viên chơi hết ván thì gửi mã lại, thầy cô dán vào trang Thu bài để xếp hạng.</p>
-  <a class="btn gh" href="/chung/bai-nop.html?v=0f18197d" style="justify-self:start"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#thu"></use></svg>Thu bài, xếp hạng</a>
+  <a class="btn gh" href="/chung/bai-nop.html?v=41c69146" style="justify-self:start"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#thu"></use></svg>Thu bài, xếp hạng</a>
 </section>
 <div id="vTao">
   <section class="khoi pn">
@@ -108,8 +108,9 @@
 <script src="../../tu-vung/nghia-hsk4.js"></script>
 <script src="../../tu-vung/nghia-hsk5.js"></script>
 <script src="../../tu-vung/nghia-hsk6.js"></script>
-<script src="../../tro-choi/giao-bai.js?v=4"></script>
+<script src="../../tro-choi/giao-bai.js?v=5"></script>
 <script src="../../tro-choi/tach-tu.js?v=2"></script>
+<script src="../../tro-choi/bo-tu.js?v=9"></script>
 <script src="../gv.js?v=12"></script>
 <script src="../gv-tu.js?v=9"></script>
 <script>
@@ -176,11 +177,14 @@ function boHienTai(){
   return 'cot:'+enc({n:tenTen(),w:tu.map(x=>[x.z,x.p,x.vi])})}
 const tenTen=()=>o.ten.trim()||(o.nguon==='bai'?tenBo:'Ôn từ vựng');
 let hien=null,qrTai=null;
+const NEN=new Map();   // bộ từ tự nhập: link dùng bản nén (bo-tu.js), nén xong thì vẽ lại
 function ve(){veGame();const du=!!(tu.length&&G[o.game]&&tinhTrang(o.game).du);
   if(!tenTuDat)$('tTen').value=tenTen();
   $('gui').hidden=!du;$('chuaGui').hidden=du;
   if(!du){$('tuy').hidden=true;$('chuaGui').textContent=tu.length?'Chọn một game dùng được với bộ từ này.':'Chưa có từ nào. Chọn bài hoặc nhập bộ từ ở bước 1.';hien=null;return}
-  const g=G[o.game],c=g.cau&&baiDangChon(),bo=c?'bai:'+c.sach+':'+c.bai:boHienTai(),ten=tenTen(),them=tuyChon(g,bo),lk=B.link(GOC,o.game,bo,ten,them);
+  const g=G[o.game],c=g.cau&&baiDangChon();let bo=c?'bai:'+c.sach+':'+c.bai:boHienTai();
+  if(bo.startsWith('cot:')){const goc=bo;if(!NEN.has(goc)){hien=null;NEN_BO(goc).then(z=>{NEN.set(goc,z);ve()});return}bo=NEN.get(goc)}
+  const ten=tenTen(),them=tuyChon(g,bo),lk=B.link(GOC,o.game,bo,ten,them);
   hien={id:B.maBai(o.game,bo,ten),game:o.game,ten,bo,so:g.cau?0:tinhTrang(o.game).so,link:lk};
   $('lk').value=lk;$('aThu').href=B.link(location.origin,o.game,bo,ten,them);
   $('tin').textContent=ten+'\nGame: '+g.t+' '+g.z+' · '+(g.cau?'câu của bài':hien.so+(g.loc==='bo'?' chữ':' từ'))+(them?' · '+B.KHO[them.kho]:'')+(them&&them.ky?'\nThầy cô '+g.ky(them.ky)+'. Ai phá được kỷ lục này?':'')+'\nCác em bấm link, gõ họ tên rồi chơi hết một ván. Chơi xong bấm "Chép để gửi" và dán mã vào nhóm'+(o.han.trim()?' trước '+o.han.trim():'')+'.\n'+lk;
@@ -199,7 +203,7 @@ $('tTen').oninput=e=>{o.ten=e.target.value;tenTuDat=!!o.ten.trim();luu();ve()};
 $('tHan').value=o.han;$('tHan').oninput=e=>{o.han=e.target.value;luu();ve()};
 if(o.ten)$('tTen').value=o.ten;
 /* link cũ …/giao-bai/#ket-qua: chuyển sang trang Thu bài */
-if(location.hash==='#ket-qua')location.replace('/chung/bai-nop.html?v=0f18197d');
+if(location.hash==='#ket-qua')location.replace('/chung/bai-nop.html?v=41c69146');
 /* quay về sau khi chơi thử: đọc lại kỷ lục vừa lập */
 addEventListener('pageshow',e=>{if(e.persisted)ve()});
 GVT.nguon($('nguon'),(list,t)=>{tuBai=list;tenBai=t;capNhat()});
