@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mật thất chữ Hán 密室逃脱 – Trò chơi 吕老师汉语盒</title>
+<meta name="description" content="Trò chơi Mật thất chữ Hán: mở 5 ổ khoá trước khi hết giờ bằng nghĩa từ, ghép pinyin, thanh điệu, xếp chữ và gõ pinyin. Theo cấp HSK 1–6 hoặc bộ từ của bài.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=ZCOOL+KuaiLe&display=swap">
+<link rel="stylesheet" href="../game.css?v=4">
+<script>try{const t=localStorage.getItem('cb-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../thu-thach.css?v=1">
+<style>
+.dau{display:flex;gap:18px;align-items:center;justify-content:space-between}.dau svg{width:130px;height:auto;flex:none}
+@media (max-width:560px){.dau svg{display:none}}
+</style>
+<link rel="stylesheet" href="/chung/dau-trang.css?v=8f80d16d">
+<script src="/chung/ban-day-du.js?v=ad69273e"></script>
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" href="/img/favicon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="吕老师汉语盒"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<link rel="canonical" href="https://lyulaoshi.com/tro-choi/mat-that/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="吕老师汉语盒 · Lyu Laoshi Chinese Box"><meta property="og:locale" content="vi_VN"><meta property="og:title" content="Mật thất chữ Hán 密室逃脱 – Trò chơi 吕老师汉语盒"><meta property="og:description" content="Trò chơi Mật thất chữ Hán: mở 5 ổ khoá trước khi hết giờ bằng nghĩa từ, ghép pinyin, thanh điệu, xếp chữ và gõ pinyin. Theo cấp HSK 1–6 hoặc bộ từ của bài."><meta property="og:url" content="https://lyulaoshi.com/tro-choi/mat-that/"><meta property="og:image" content="https://lyulaoshi.com/img/og-chia-se.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand lld" href="../../" aria-label="Về trang chủ Lyu Laoshi Chinese Box"><span class="lld-logo logo" aria-hidden="true"><span class="lld-hop"><i class="lld-than"></i><i class="lld-nap"></i><i class="lld-bb"></i></span></span><span class="lld-ten"><span class="lld-zh" lang="zh">吕老师<span>汉语盒</span></span><span class="lld-en"><em>Lyu Laoshi</em> Chinese Box</span></span></a>
+  <nav class="crumb"><a href="../../" class="hide-s">Trang chủ</a><a href="../">游戏盒 Trò chơi</a><button class="themebtn" id="themeBtn" type="button" aria-label="Chuyển giao diện sáng / tối"></button></nav>
+</div></header>
+
+<main class="wrap">
+  <section class="screen" id="setup">
+    <div class="dau">
+      <div>
+        <div class="eyebrow">密室逃脱</div>
+        <h1>Mật thất chữ Hán</h1>
+        <p class="lead">Em bị khoá trong thư phòng! Cửa có 5 ổ khoá, đồng hồ đang đếm ngược. Phải nhớ nghĩa, thanh điệu, mặt chữ và pinyin mới thoát được.</p>
+      </div>
+      <svg viewBox="0 0 150 176" aria-hidden="true"><rect width="150" height="176" rx="20" fill="#1C1512"/><g fill="none" stroke="#FFD36B" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M22 164V62a53 50 0 0 1 106 0v102z" fill="#4A2F1B"/><path d="M75 14v150M39 86h21M90 86h21"/><circle cx="75" cy="108" r="21" fill="#1C1512"/><path d="M75 108v10M12 164h126"/></g><circle cx="75" cy="103" r="6" fill="#FFD36B"/></svg>
+    </div>
+    <div class="panel">
+      <h2>1. Chọn cấp HSK <span class="muted">(chọn được nhiều cấp)</span></h2>
+      <div class="chips" id="lvChips"></div>
+      <h2>2. Độ khó</h2>
+      <div class="chips" id="khoChips"></div>
+      <p class="muted" id="khoNote" style="margin:0"></p>
+      <ul class="how">
+        <li>5 ổ khoá, 5 kỹ năng: <b>hiểu nghĩa</b>, <b>ghép chữ với pinyin</b>, <b>chọn thanh điệu</b>, <b>xếp chữ Hán</b>, <b>gõ pinyin</b>.</li>
+        <li>Sai một lần <b>bị trừ 10 giây</b>. Đúng liền 4 lần <b>được cộng 8 giây</b>. Câu sai sẽ quay lại.</li>
+        <li><b>Đèn pin</b> bỏ bớt 2 đáp án sai ở ổ nghĩa và ổ thanh điệu. Số lần dùng có hạn.</li>
+        <li>Từ em sai trong ván sẽ trở lại ở <b>ổ khoá cuối</b>.</li>
+      </ul>
+      <div class="acts"><button class="btn hot" id="startBtn" type="button">Bắt đầu thoát <svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#phat"></use></svg></button><span class="muted" id="bestSetup"></span></div>
+    </div>
+  </section>
+
+  <section id="play" hidden>
+    <div class="khung">
+      <div class="thanh"><button type="button" id="soundBtn" aria-label="Bật / tắt âm thanh"></button><button type="button" id="quitBtn" aria-label="Thoát ván"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#sai"></use></svg></button></div>
+      <div class="mh k-mat" id="san"></div>
+    </div>
+  </section>
+
+  <section id="over" hidden><div class="mh k-mat" id="kq"></div></section>
+</main>
+
+<footer class="wrap">Từ vựng và pinyin theo đề cương thi HSK mới 《HSK考试大纲》(汉考国际, 2025) · © 吕老师汉语盒 · Lyu Laoshi Chinese Box</footer>
+
+<script src="../hsk-words.js"></script>
+<script src="../../tu-vung/bai-data.js"></script>
+<script src="../../tu-vung/chu-de.js"></script>
+<script src="../../tu-vung/nghia-hsk1.js"></script>
+<script src="../../tu-vung/nghia-hsk2-3.js"></script>
+<script src="../../tu-vung/nghia-hsk4.js"></script>
+<script src="../../tu-vung/nghia-hsk5.js"></script>
+<script src="../../tu-vung/nghia-hsk6.js"></script>
+<script src="../bo-tu.js?v=6"></script>
+<script src="../giao-bai.js?v=4"></script>
+<script src="../tts.js?v=2"></script>
+<script src="../vuot-ai/am.js"></script>
+<script src="../thu-thach.js?v=1"></script>
+<script>
+(function(){
+const CUA=[['Ổ khoá nghĩa','Hiểu nghĩa'],['Bàn ghép đôi','Ghép chữ với pinyin'],['Cửa thanh điệu','Chọn đúng thanh'],['Hộp chữ vỡ','Xếp lại chữ Hán'],['Mật mã cuối','Tự gõ pinyin']];
+const GIO=[300,210,150],DEN=[4,3,1];
+TT.mo({id:'mat-that',lop:'mat',
+  khoTa:['5 phút · 4 đèn pin','3 phút 30 · 3 đèn pin','2 phút 30 · 1 đèn pin'],
+  kyChu:v=>'còn dư '+TT.mmss(v-1000),
+  choi(A){const {tu,kho,san,tron,IC,esc,mmss}=A,tong=GIO[kho];
+    let het=Date.now()+tong*1000,cua=0,chuoi=0,den=DEN[kho],soSai=0,hang=tron(tu);
+    /* rút n từ chưa dùng; loc là ưu tiên, hết từ hợp thì bỏ ưu tiên */
+    const lay=(n,loc)=>{const a=[];for(let lan=0;a.length<n&&lan<4;){const i=hang.findIndex(x=>!a.includes(x)&&(!loc||loc(x)));if(i>=0)a.push(hang.splice(i,1)[0]);else{hang=tron(tu);if(++lan>1)loc=null}}return a};
+    san.innerHTML='<div class="tren"><span class="pill" id="mGio"></span><span class="pill" id="mChuoi"></span><button class="pill" type="button" id="mDen"></button></div><div class="khoa" id="mKhoa"></div><p class="ten-cua" id="mTen"></p><div class="giua" id="vung"></div>';
+    const q$=s=>san.querySelector(s),vung=q$('#vung');
+    const coDen=()=>(cua===0||cua===2)&&den>0;
+    let giayCu=-1;
+    function ve(){const con=Math.max(0,(het-Date.now())/1000),g=q$('#mGio'),s=Math.ceil(con);
+      if(s!==giayCu){giayCu=s;g.innerHTML=IC('dong-ho')+mmss(s);g.classList.toggle('gap',s<=30);if(s<=10&&s>0)A.am('tick')}
+      if(con<=0)A.het({v:cua,x:soSai,thang:false,hang:'C',tieu:'Hết giờ!',dong:'Em mở được '+cua+' / 5 ổ khoá, đang kẹt ở '+CUA[cua][0].toLowerCase()+'.'})}
+    function veThanh(){const c=q$('#mChuoi');c.innerHTML=IC('lua')+'×'+chuoi;c.setAttribute('aria-label','Đúng liền '+chuoi+' lần');const d=q$('#mDen');d.innerHTML=IC('den')+'Đèn '+den;d.setAttribute('aria-label','Đèn pin, còn '+den+' lần');d.disabled=!coDen()}
+    function cham(ok,q){if(ok){chuoi++;if(chuoi%4===0){het+=8000;A.noi('+8 giây');A.am('coin')}else A.am('ok',chuoi)}
+      else{chuoi=0;soSai++;A.ghiSai(q);het-=10000;A.rung();A.noi('−10 giây',1);A.am('no')}veThanh();ve()}
+    q$('#mDen').onclick=()=>{if(!coDen())return;const sai=[...vung.querySelectorAll('.da .o:not(.an):not(:disabled)')].filter(b=>!b.dataset.ok);
+      if(sai.length<3)return;tron(sai).slice(0,2).forEach(b=>b.classList.add('an'));den--;veThanh();A.am('choose')};
+    function moCua(){
+      q$('#mKhoa').innerHTML=CUA.map((_,k)=>'<i class="'+(k<cua?'mo':k===cua?'nay':'')+'" aria-label="Ổ khoá '+(k+1)+(k<cua?' đã mở':'')+'">'+(k<cua?IC('tick'):k+1)+'</i>').join('');
+      if(cua>=5){const con=Math.max(1,Math.round((het-Date.now())/1000)),r=con/tong;
+        A.het({v:1000+con,x:soSai,thang:true,hang:r>.4?'S':r>.18?'A':'B',tieu:'Thoát rồi!',dong:'Còn dư '+mmss(con)+', sai '+soSai+' lần.'});return}
+      q$('#mTen').textContent='Cửa '+(cua+1)+': '+CUA[cua][0]+' · '+CUA[cua][1];veThanh();
+      if(cua===1)return ghepDoi();
+      let ds;
+      if(cua===4){ds=tron([...A.sai.values()]).slice(0,3);ds=ds.concat(lay(3-ds.length,x=>!ds.includes(x)))}
+      else ds=cua===3?lay(3,x=>[...x.z].length>1):lay(4);
+      const hoi=[A.hoi.nghia,null,A.hoi.thanh,A.hoi.xep,A.hoi.go][cua];let k=0;
+      const cau=()=>{if(k>=ds.length){cua++;A.am('clear');moCua();return}
+        const q=ds[k];hoi(vung,q,tu,ok=>{cham(ok,q);if(ok){k++;A.doc(q.z)}else ds.push(ds.splice(k,1)[0]);A.sau(ok?800:1900,cau)});
+        vung.insertAdjacentHTML('afterbegin','<span class="pill">Chốt '+(k+1)+' / '+ds.length+'</span>')};
+      cau()}
+    function ghepDoi(){const ds=[],khoaP=x=>x.p.toLowerCase().replace(/[\s'’]/g,'');
+      for(const x of lay(Math.min(tu.length,12)))if(ds.length<6&&!ds.some(y=>khoaP(y)===khoaP(x)))ds.push(x);
+      const the=tron(ds.flatMap(x=>[{q:x,k:khoaP(x),t:x.z,z:true},{q:x,k:khoaP(x),t:x.p,z:false}]));let chon=null,con=ds.length;
+      vung.innerHTML='<p>Bấm một chữ Hán và pinyin của nó</p><div class="luoi">'+the.map((c,i)=>'<button type="button" class="o'+(c.z?' z':'')+'" lang="'+(c.z?'zh':'zh-Latn')+'" data-i="'+i+'">'+esc(c.t)+'</button>').join('')+'</div>';
+      vung.querySelectorAll('.luoi .o').forEach(b=>b.onclick=()=>{const c=the[+b.dataset.i];b.classList.remove('sai');
+        if(!chon){chon=[b,c];b.classList.add('chon');return}
+        const [a,ca]=chon;chon=null;a.classList.remove('chon');if(a===b)return;
+        if(ca.k===c.k&&ca.z!==c.z){[a,b].forEach(x=>{x.disabled=true;x.classList.add('dung')});A.sau(450,()=>[a,b].forEach(x=>x.classList.add('an')));cham(true);A.doc((c.z?c:ca).t);if(--con===0)A.sau(800,()=>{cua++;A.am('clear');moCua()})}
+        else{[a,b].forEach(x=>x.classList.add('sai'));A.sau(600,()=>[a,b].forEach(x=>x.classList.remove('sai')));cham(false,(ca.z?ca:c).q)}})}
+    A.am('appear');moCua();ve();A.moi(200,ve)}
+});
+})();
+</script>
+<script src="../tien-do.js?v=1"></script>
+<script src="/chung/ve-gv.js?v=34d802de" defer></script>
+<script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>
+<!-- Thống kê lượt xem GoatCounter, do tools/build_site.py gắn khi ghép -->
+<script>window.goatcounter={path:function(){return location.pathname}}</script><script data-goatcounter="https://lyulaoshi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script>addEventListener('load',function(){try{if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone)||sessionStorage.getItem('gcApp'))return;sessionStorage.setItem('gcApp','1');var n=0,t=setInterval(function(){if(window.goatcounter&&goatcounter.count){clearInterval(t);goatcounter.count({path:'mo-bang-app',title:'Mở bằng app',event:true})}else if(++n>20)clearInterval(t)},500)}catch(e){}})</script>
+</body>
+</html>

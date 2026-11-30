@@ -1,6 +1,6 @@
 // Giao bài về nhà (26/11/2026): thầy cô tạo link ở góc giáo viên, học viên chơi một game rồi gửi MÃ NỘP BÀI.
 // File này dùng ở 2 nơi:
-//  1) 6 game chơi một mình: nạp sẵn, chỉ BẬT khi link có ?giao=… (chơi bình thường không đổi gì).
+//  1) 18 game chơi một mình: nạp sẵn, chỉ BẬT khi link có ?giao=… (chơi bình thường không đổi gì).
 //     Game gọi GIAOBAI.xong(kết quả chính, số phụ) khi chơi hết một ván.
 //  2) goc-giao-vien/giao-bai/ (lấy GAME, tạo link) và chung/bai-nop.html (trang Thu bài: đọc mã bằng doc).
 // Web tĩnh, không máy chủ: mã có chữ số kiểm tra để phát hiện gõ sai / sửa tay, không chống được người rành kỹ thuật.
@@ -17,6 +17,11 @@ const GAME={
   'ran-san-chu':{t:'Rắn săn chữ',z:'贪吃蛇',m:'Ăn đúng chữ theo thứ tự để ghép thành từ',it:6,loc:'tu23',kq:(v,x)=>v+' điểm · ăn '+x+' từ'},
   'bay-chu':{t:'Bẫy chữ giống nhau',z:'找不同',m:'Chọn đúng chữ giữa những chữ na ná',it:4,loc:'nana',kq:(v,x)=>v+' điểm · đúng '+x+' câu'},
   'ghep-bo':{t:'Ghép bộ thủ',z:'部首',m:'Ghép các bộ phận thành chữ',it:4,loc:'bo',kq:(v,x)=>v+' điểm · đúng '+x+' câu'},
+  /* 2 trò thử thách (30/11/2026): thầy cô chọn độ khó, gửi kèm thành tích của mình để lớp phá (v ≥ 1000 = thắng) */
+  'mat-that':{t:'Mật thất chữ Hán',z:'密室逃脱',m:'Mở 5 ổ khoá trước khi hết giờ: nghĩa, thanh điệu, xếp chữ, gõ pinyin',it:6,loc:'vi',coKho:true,
+    kq:(v,x)=>(v>=1000?'Thoát, còn dư '+phut(v-1000):'Mở được '+v+'/5 ổ khoá')+' · sai '+x,ky:v=>'còn dư '+phut(v-1000)},
+  'dau-trum':{t:'Đấu trùm Quái Chữ',z:'大战字怪',m:'Tự chọn chiêu đánh trùm: chọn nghĩa, xếp chữ, gõ pinyin',it:6,loc:'vi',coKho:true,
+    kq:(v,x)=>(v>=1000?'Hạ trùm, còn '+(v-1000)+' máu':'Chưa hạ được, đánh mất '+v+'% máu trùm')+' · '+x+' lượt',ky:v=>'thắng còn '+(v-1000)+' máu'},
   /* ôn mẫu câu theo bài (đề của Vượt ải); cau = chặng cần có trong bài */
   'vuot-ai':{t:'Vượt ải',z:'闯关',m:'Đủ các chặng ôn câu của bài, đánh quái',cau:['sap','hoi','dien','dich']},
   'xep-cau':{t:'Xếp câu',z:'连词成句',m:'Xếp mảnh thành câu đúng trật tự',cau:['sap']},
@@ -32,7 +37,11 @@ function bam(s){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);
 const ma4=s=>('000'+(bam(s+'|lyulaoshi')%1679616).toString(36)).slice(-4);
 /* mã bài giao: cùng game + bộ từ + tên bài thì cùng mã */
 const maBai=(game,bo,ten)=>('00000'+bam(game+'|'+bo+'|'+ten).toString(36)).slice(-6);
-const link=(goc,game,bo,ten)=>goc+'/tro-choi/'+game+'/?bo='+encodeURIComponent(bo)+'&giao='+b64([ten]);
+/* them = {kho, ky} cho trò có độ khó; link cũ chỉ có tên bài */
+const link=(goc,game,bo,ten,them)=>goc+'/tro-choi/'+game+'/?bo='+encodeURIComponent(bo)+'&giao='+b64(them?(them.ky?[ten,them.kho,them.ky]:[ten,them.kho]):[ten]);
+const KHO=['Vừa sức','Thử thách','Siêu khó'];
+/* chỗ nhớ thành tích tốt nhất trên máy của một bài giao: trang Giao bài đọc lại để gửi kèm link. Khoá "cot-…" không bị bo-tu.js đổi tên */
+const khoaKy=(game,bo,kho)=>'cot-ky:'+game+':'+bam(bo+'|'+kho).toString(36);
 /* mã mang theo trò (g) và tên bài (bai) để máy nào đọc cũng xếp hạng đúng */
 const maHoa=(aid,ten,v,x,giay,luot,g,bai)=>{const p=b64([aid,ten,v,x,giay,luot,g,bai]);return'LL1.'+p+'.'+ma4(p)};
 /* lọc mọi mã trong một đoạn chữ (dán cả đoạn chat) → {ds:[…], hong:số mã sai} */
@@ -41,13 +50,15 @@ function doc(chu){const ds=[];let hong=0;
     try{if(ma4(p)!==k)throw 0;const [aid,ten,v,x,giay,luot,g,bai]=un64(p);ds.push({aid:String(aid),ten:String(ten),v:+v,x:+x,giay:+giay,luot:+luot,g:GAME.hasOwnProperty(g)?g:'',bai:String(bai||'')})}catch(e){hong++}});
   return{ds,hong}}
 const phut=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
-const ra={GAME,maBai,link,maHoa,doc,phut,b64,xong:function(){}};
+const ra={GAME,KHO,maBai,link,khoaKy,maHoa,doc,phut,b64,tuyChon:null,xong:function(){}};
 
 /* ---------- Phần chạy trong game khi mở bằng link giao bài ---------- */
 const u=new URLSearchParams(location.search),g=(location.pathname.match(/tro-choi\/([^/]+)\//)||[])[1];
-let bai=null;try{if(u.get('giao')&&GAME[g])bai=String(un64(u.get('giao'))[0]||'').slice(0,60)||'Bài giao'}catch(e){}
+let bai=null,goi=[];try{if(u.get('giao')&&GAME[g]){goi=un64(u.get('giao'));bai=String(goi[0]||'').slice(0,60)||'Bài giao'}}catch(e){}
 if(!bai)return ra;
-const aid=maBai(g,u.get('bo')||'',bai),KT='cot-hs-ten';   // khoá "cot-…" không bị bo-tu.js đổi tên theo bộ từ
+if(GAME[g].coKho)ra.tuyChon={kho:KHO[goi[1]]?+goi[1]:1,ky:+goi[2]>=1000?Math.round(+goi[2]):0};
+/* khác độ khó là bài khác, không xếp chung bảng */
+const aid=maBai(g,u.get('bo')||'',ra.tuyChon?bai+'|'+ra.tuyChon.kho:bai),KT='cot-hs-ten';   // khoá "cot-…" không bị bo-tu.js đổi tên theo bộ từ
 const lay=k=>{try{return localStorage.getItem(k)||''}catch(e){return''}},ghi=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e};
 const IC=n=>'<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#'+n+'"></use></svg>';
@@ -57,7 +68,7 @@ document.head.append(st);
 const manDau=()=>document.getElementById('setup')||document.getElementById('map');
 function the(){const setup=manDau();if(!setup||hopThe)return;
   hopThe=el('div','gb-the','<b></b><label>Họ tên của em<input type="text" maxlength="40" autocomplete="name" placeholder="Ví dụ: Nguyễn Minh Anh"></label><small>Chơi hết một ván để nhận mã nộp bài. Thoát giữa chừng thì không tính. Chơi lại được nhiều lần.</small>');
-  hopThe.querySelector('b').textContent='Bài giao: '+bai;o=hopThe.querySelector('input');o.value=lay(KT);o.oninput=()=>{ghi(KT,o.value.trim());o.classList.remove('thieu')};
+  hopThe.querySelector('b').textContent='Bài giao: '+bai+(ra.tuyChon?' · '+KHO[ra.tuyChon.kho]:'');o=hopThe.querySelector('input');o.value=lay(KT);o.oninput=()=>{ghi(KT,o.value.trim());o.classList.remove('thieu')};
   setup.prepend(hopThe)}
 /* chưa gõ tên thì chưa cho bắt đầu; ghi giờ bắt đầu ván; biết khi nào bấm Thoát */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b)return;

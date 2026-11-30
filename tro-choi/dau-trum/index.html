@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Đấu trùm Quái Chữ 大战字怪 – Trò chơi 吕老师汉语盒</title>
+<meta name="description" content="Trò chơi Đấu trùm Quái Chữ: tự chọn chiêu để đánh trùm, chọn nghĩa, xếp chữ Hán hoặc gõ pinyin. Theo cấp HSK 1–6 hoặc bộ từ của bài.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=ZCOOL+KuaiLe&display=swap">
+<link rel="stylesheet" href="../game.css?v=4">
+<script>try{const t=localStorage.getItem('cb-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../thu-thach.css?v=1">
+<style>
+.dau{display:flex;gap:18px;align-items:center;justify-content:space-between}.dau>svg{width:150px;height:auto;flex:none;padding:12px;border-radius:20px;background:linear-gradient(#150F2E,#35174A 55%,#5B1E3A)}
+@media (max-width:560px){.dau>svg{display:none}}
+</style>
+<link rel="stylesheet" href="/chung/dau-trang.css?v=8f80d16d">
+<script src="/chung/ban-day-du.js?v=ad69273e"></script>
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" href="/img/favicon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="吕老师汉语盒"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<link rel="canonical" href="https://lyulaoshi.com/tro-choi/dau-trum/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="吕老师汉语盒 · Lyu Laoshi Chinese Box"><meta property="og:locale" content="vi_VN"><meta property="og:title" content="Đấu trùm Quái Chữ 大战字怪 – Trò chơi 吕老师汉语盒"><meta property="og:description" content="Trò chơi Đấu trùm Quái Chữ: tự chọn chiêu để đánh trùm, chọn nghĩa, xếp chữ Hán hoặc gõ pinyin. Theo cấp HSK 1–6 hoặc bộ từ của bài."><meta property="og:url" content="https://lyulaoshi.com/tro-choi/dau-trum/"><meta property="og:image" content="https://lyulaoshi.com/img/og-chia-se.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand lld" href="../../" aria-label="Về trang chủ Lyu Laoshi Chinese Box"><span class="lld-logo logo" aria-hidden="true"><span class="lld-hop"><i class="lld-than"></i><i class="lld-nap"></i><i class="lld-bb"></i></span></span><span class="lld-ten"><span class="lld-zh" lang="zh">吕老师<span>汉语盒</span></span><span class="lld-en"><em>Lyu Laoshi</em> Chinese Box</span></span></a>
+  <nav class="crumb"><a href="../../" class="hide-s">Trang chủ</a><a href="../">游戏盒 Trò chơi</a><button class="themebtn" id="themeBtn" type="button" aria-label="Chuyển giao diện sáng / tối"></button></nav>
+</div></header>
+
+<main class="wrap">
+  <section class="screen" id="setup">
+    <div class="dau">
+      <div>
+        <div class="eyebrow">大战字怪</div>
+        <h1>Đấu trùm Quái Chữ</h1>
+        <p class="lead">Quái Chữ nuốt mất từ vựng của em rồi! Mỗi lượt em tự chọn chiêu: chiêu càng khó đánh càng đau, nhưng trượt thì bị nó đánh lại càng nặng.</p>
+      </div>
+      <svg viewBox="0 0 150 128" aria-hidden="true" id="quaiMau"><path d="M75 12C38 12 18 38 20 70c2 22-10 28-8 42 10 6 18-6 26-2s10 12 20 10 10-10 17-10 8 8 18 10 14-6 21-10 18 8 25 2c3-16-9-20-7-42 2-32-20-58-57-58z" fill="#23122F" stroke="#E86FA6" stroke-width="4"/><path d="M42 24 30 4l28 12M108 24l12-20-28 12" fill="#E86FA6"/><ellipse cx="55" cy="58" rx="13" ry="15" fill="#fff"/><ellipse cx="96" cy="58" rx="13" ry="15" fill="#fff"/><circle cx="58" cy="62" r="6" fill="#111"/><circle cx="93" cy="62" r="6" fill="#111"/><path d="M40 42l26 8M111 42l-26 8" stroke="#E86FA6" stroke-width="5" stroke-linecap="round"/><path d="M52 88q23 18 47 0l-8-3-8 9-8-8-8 8-8-9z" fill="#fff"/></svg>
+    </div>
+    <div class="panel">
+      <h2>1. Chọn cấp HSK <span class="muted">(chọn được nhiều cấp)</span></h2>
+      <div class="chips" id="lvChips"></div>
+      <h2>2. Độ khó</h2>
+      <div class="chips" id="khoChips"></div>
+      <p class="muted" id="khoNote" style="margin:0"></p>
+      <ul class="how">
+        <li>3 chiêu: <b>Đánh thường</b> (chọn nghĩa), <b>Đánh mạnh</b> (xếp chữ Hán), <b>Tuyệt chiêu</b> (gõ pinyin). Mỗi chiêu có giờ riêng.</li>
+        <li>Đúng liên tiếp thì <b>sát thương nhân lên</b>. Đúng liền 3 lần được <b>một khiên</b> đỡ đòn.</li>
+        <li>Trùm còn nửa máu thì <b>nổi giận</b>: giờ ngắn lại, đòn đau hơn.</li>
+        <li>Từ em đánh trượt bị trùm giữ lại và <b>lôi ra hỏi tiếp</b>.</li>
+      </ul>
+      <div class="acts"><button class="btn hot" id="startBtn" type="button">Vào trận <svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#phat"></use></svg></button><span class="muted" id="bestSetup"></span></div>
+    </div>
+  </section>
+
+  <section id="play" hidden>
+    <div class="khung">
+      <div class="thanh"><button type="button" id="soundBtn" aria-label="Bật / tắt âm thanh"></button><button type="button" id="quitBtn" aria-label="Thoát trận"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#sai"></use></svg></button></div>
+      <div class="mh k-trum" id="san"></div>
+    </div>
+  </section>
+
+  <section id="over" hidden><div class="mh k-trum" id="kq"></div></section>
+</main>
+
+<footer class="wrap">Từ vựng và pinyin theo đề cương thi HSK mới 《HSK考试大纲》(汉考国际, 2025) · © 吕老师汉语盒 · Lyu Laoshi Chinese Box</footer>
+
+<script src="../hsk-words.js"></script>
+<script src="../../tu-vung/bai-data.js"></script>
+<script src="../../tu-vung/chu-de.js"></script>
+<script src="../../tu-vung/nghia-hsk1.js"></script>
+<script src="../../tu-vung/nghia-hsk2-3.js"></script>
+<script src="../../tu-vung/nghia-hsk4.js"></script>
+<script src="../../tu-vung/nghia-hsk5.js"></script>
+<script src="../../tu-vung/nghia-hsk6.js"></script>
+<script src="../bo-tu.js?v=6"></script>
+<script src="../giao-bai.js?v=4"></script>
+<script src="../tts.js?v=2"></script>
+<script src="../vuot-ai/am.js"></script>
+<script src="../thu-thach.js?v=1"></script>
+<script>
+(function(){
+const MAU=[100,140,190],HE_GIO=[1.35,1,.75];
+TT.mo({id:'dau-trum',lop:'trum',
+  khoTa:['Trùm 100 máu, giờ thong thả','Trùm 140 máu','Trùm 190 máu, giờ gấp, đòn đau'],
+  kyChu:v=>'thắng còn '+(v-1000)+' máu',
+  choi(A){const {tu,kho,san,tron,IC}=A,day=MAU[kho];
+    const CHIEU=[{t:'Đánh thường',m:'Chọn đúng nghĩa',s:10,tre:10,g:9,ic:'kiem',c:'#2563A8',f:A.hoi.nghia},
+      {t:'Đánh mạnh',m:'Xếp lại chữ Hán',s:22,tre:18,g:15,ic:'lua',c:'#B4531A',f:A.hoi.xep,loc:x=>[...x.z].length>1},
+      {t:'Tuyệt chiêu',m:'Tự gõ pinyin',s:38,tre:26,g:18,ic:'nhanh',c:'#8B2FA8',f:A.hoi.go}];
+    let trum=day,ta=100,chuoi=0,khien=0,luot=0,gian=false,hang=tron(tu),dh=0;
+    const giu=new Map();   // từ đánh trượt, trùm giữ lại
+    const lay=loc=>{for(let lan=0;;){const i=hang.findIndex(x=>!loc||loc(x));if(i>=0)return hang.splice(i,1)[0];hang=tron(tu);if(++lan>1)loc=null}};
+    san.innerHTML='<div class="mau-hp dau"><span>Trùm</span><span class="hp"><i id="hpT"></i></span><span id="soT"></span></div><div class="mau-hp"><span>Em</span><span class="hp ta"><i id="hpE"></i></span><span id="soE"></span></div><div class="tren"><span class="pill" id="tCombo"></span><span class="pill" id="tKhien"></span></div><div class="o-quai"></div><div class="giua tren-cung" id="vung"></div>';
+    const q$=s=>san.querySelector(s),vung=q$('#vung');
+    const quai=document.getElementById('quaiMau').cloneNode(true);quai.removeAttribute('id');quai.setAttribute('class','quai');q$('.o-quai').append(quai);
+    const he=()=>chuoi>=4?1.6:chuoi>=2?1.3:1;
+    const giayCua=c=>Math.round(c.g*HE_GIO[kho]*(gian?.75:1)),dau=c=>Math.round(c.s*he()),don=c=>Math.round(c.tre*(gian?1.3:1)*(kho===2?1.2:1));
+    function ve(){q$('#hpT').style.width=Math.max(0,trum/day*100)+'%';q$('#hpE').style.width=Math.max(0,ta)+'%';q$('#soT').textContent=Math.max(0,trum);q$('#soE').textContent=Math.max(0,ta);
+      q$('#tCombo').innerHTML=IC('lua')+'Liên tiếp '+chuoi+(chuoi>=2?' · ×'+he().toFixed(1):'');q$('#tKhien').innerHTML=IC('khien')+'Khiên '+khien}
+    function chonChieu(){ve();
+      if(ta<=0)return A.het({v:Math.min(99,Math.round((day-trum)/day*100)),x:luot,thang:false,hang:'C',tieu:'Em gục rồi!',dong:'Trùm còn '+Math.max(0,trum)+' máu sau '+luot+' lượt. Chọn chiêu vừa sức hơn nhé.'});
+      if(trum<=0)return A.het({v:1000+Math.max(0,ta),x:luot,thang:true,hang:ta>60?'S':ta>30?'A':'B',tieu:'Hạ được trùm!',dong:'Còn '+ta+' máu sau '+luot+' lượt.'});
+      if(!gian&&trum<=day/2){gian=true;quai.classList.add('cong');A.noi('Trùm nổi giận!',1);A.am('appear')}
+      san.classList.remove('dang-hoi');
+      vung.innerHTML='<p><b>Chọn chiêu</b>'+(gian?' · trùm đang giận':'')+'</p><div class="chieu">'+CHIEU.map((c,i)=>'<button type="button" data-i="'+i+'" style="--c:'+c.c+'">'+IC(c.ic)+'<span><b>'+c.t+'</b><small>'+c.m+' · '+giayCua(c)+' giây</small></span><em>'+dau(c)+'<span>trượt −'+don(c)+'</span></em></button>').join('')+'</div>';
+      vung.querySelectorAll('.chieu button').forEach(b=>b.onclick=()=>danh(CHIEU[+b.dataset.i]))}
+    function danh(c){luot++;A.am('choose');
+      /* cứ 3 lượt trùm lôi một từ đang giữ ra hỏi lại */
+      const q=giu.size&&luot%3===0?tron([...giu.values()])[0]:lay(c.loc);
+      const tong=giayCua(c),het=Date.now()+tong*1000;let xong=false;
+      const tra=ok=>{if(xong)return;xong=true;A.tat(dh);
+        if(ok){const d=dau(c);trum-=d;chuoi++;giu.delete(q.z);A.noi('−'+d);A.am('hit');quai.classList.add('dau');A.sau(350,()=>quai.classList.remove('dau'));if(chuoi%3===0){khien++;A.noi('Được khiên');A.sau(200,()=>A.am('coin'))}}
+        else{chuoi=0;A.ghiSai(q);giu.set(q.z,q);if(khien){khien--;A.noi('Khiên đỡ đòn');A.am('no')}else{const d=don(c);ta-=d;A.rung();A.noi('−'+d,1);A.am('hurt')}}
+        ve();A.doc(q.z);A.sau(ok?1000:2000,chonChieu)};
+      san.classList.add('dang-hoi');
+      const lo=c.f(vung,q,tu,tra);vung.insertAdjacentHTML('afterbegin','<div class="gio" role="timer" aria-label="Thời gian còn lại"><i></i></div>');
+      dh=A.moi(100,()=>{const con=(het-Date.now())/1000,e=vung.querySelector('.gio i');if(e){e.style.width=Math.max(0,con/tong*100)+'%';e.classList.toggle('low',con<4)}
+        if(con<=0&&!xong){lo();A.noi('Hết giờ',1);tra(false)}})}
+    A.am('appear');chonChieu()}
+});
+})();
+</script>
+<script src="../tien-do.js?v=1"></script>
+<script src="/chung/ve-gv.js?v=34d802de" defer></script>
+<script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>
+<!-- Thống kê lượt xem GoatCounter, do tools/build_site.py gắn khi ghép -->
+<script>window.goatcounter={path:function(){return location.pathname}}</script><script data-goatcounter="https://lyulaoshi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script>addEventListener('load',function(){try{if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone)||sessionStorage.getItem('gcApp'))return;sessionStorage.setItem('gcApp','1');var n=0,t=setInterval(function(){if(window.goatcounter&&goatcounter.count){clearInterval(t);goatcounter.count({path:'mo-bang-app',title:'Mở bằng app',event:true})}else if(++n>20)clearInterval(t)},500)}catch(e){}})</script>
+</body>
+</html>
