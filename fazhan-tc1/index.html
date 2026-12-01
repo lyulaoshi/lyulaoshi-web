@@ -319,6 +319,20 @@ body{margin:0}
  b.addEventListener('click',()=>{r.dataset.theme=cur()==='dark'?'light':'dark';try{localStorage.setItem('cb-theme',r.dataset.theme)}catch(e){}paint()});
  try{const t=localStorage.getItem('cb-theme');if(t)r.dataset.theme=t;paint()}catch(e){}})();
 </script>
+<script>
+/* Nút "Giao bài" trên thẻ bài (01/12/2026): chỉ hiện trên máy đã mở khoá bản đầy đủ Góc giáo viên,
+   mở trang Góc giáo viên › Giao bài tập bài giảng đã chọn sẵn bài này. */
+(function(){/* chỉ máy đã mở khoá bản đầy đủ của Góc giáo viên (khoá 'll-khoa' do /chung/khoa.js lưu) */let gv=false;['localStorage','sessionStorage'].forEach(n=>{try{const v=JSON.parse(window[n].getItem('ll-khoa'));if(v&&v.k)gv=true}catch(e){}});if(!gv)return;
+ const SACH='fazhan-tc1',st=document.createElement('style');
+ st.textContent='.gv-giao{display:inline-flex;align-items:center;gap:6px;margin-left:auto;margin-right:12px;padding:4px 12px;border-radius:999px;border:1.5px solid var(--c);background:var(--card,#fff);color:var(--c);font-size:13px;font-weight:800;cursor:pointer}.gv-giao:hover{background:var(--c);color:#fff}';
+ document.head.appendChild(st);
+ document.querySelectorAll('a.card[href^="bai-"]').forEach(a=>{const n=(a.getAttribute('href').match(/bai-(\d+)/)||[])[1],go=a.querySelector('.go');if(!n||!go)return;
+  const b=document.createElement('span');b.className='gv-giao';b.setAttribute('role','link');b.tabIndex=0;b.title='Giao bài tập của bài này cho học viên (chỉ giáo viên thấy)';b.textContent='Giao bài';
+  const mo=e=>{e.preventDefault();e.stopPropagation();window.open('/goc-giao-vien/giao-bai-giang/?sach='+SACH+'&bai='+n,'_blank','noopener')};
+  b.addEventListener('click',mo);b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')mo(e)});
+  go.insertBefore(b,go.lastElementChild)});
+})();
+</script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>
 <!-- Thống kê lượt xem GoatCounter, do tools/build_site.py gắn khi ghép -->
 <script>window.goatcounter={path:function(){return location.pathname}}</script><script data-goatcounter="https://lyulaoshi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script>addEventListener('load',function(){try{if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone)||sessionStorage.getItem('gcApp'))return;sessionStorage.setItem('gcApp','1');var n=0,t=setInterval(function(){if(window.goatcounter&&goatcounter.count){clearInterval(t);goatcounter.count({path:'mo-bang-app',title:'Mở bằng app',event:true})}else if(++n>20)clearInterval(t)},500)}catch(e){}})</script>

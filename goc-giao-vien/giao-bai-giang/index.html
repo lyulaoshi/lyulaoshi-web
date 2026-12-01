@@ -70,7 +70,7 @@
     <div style="min-width:0">
       <div class="lnk"><input type="text" id="lk" readonly aria-label="Link bài giao"><button class="btn tl" type="button" id="bLk"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#chep"></use></svg>Chép link</button></div>
       <div class="tin" id="tin"></div>
-      <div class="row"><button class="btn tl" type="button" id="bTin"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#chep"></use></svg>Chép tin nhắn</button><button class="btn gh" type="button" id="bGui" hidden><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#gui"></use></svg>Gửi qua Zalo…</button><a class="btn gh" id="aThu" href="#" target="_blank" rel="noopener">Làm thử như học viên</a></div>
+      <div class="row"><button class="btn tl" type="button" id="bTin"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#chep"></use></svg>Chép tin nhắn</button><button class="btn gh" type="button" id="bGui" hidden><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#gui"></use></svg>Gửi qua Zalo…</button><a class="btn gh" id="aThu" href="#">Làm thử như học viên</a></div>
     </div>
     <div class="qr" id="qr">Đang tạo mã QR…</div>
   </div>
@@ -89,6 +89,8 @@ const GOC=/lyulaoshi\.com$/.test(location.hostname)?location.origin:'https://lyu
 const SACH=(window.GT_SACH||[]).filter(s=>/^fazhan-/.test(s.id));
 const o=Object.assign({sach:SACH[0]&&SACH[0].id,bai:'',ten:'',han:''},store.get('gv-giao-bg')||{});
 const luu=()=>store.set('gv-giao-bg',o);
+/* mở từ nút "Giao bài" ở mục lục giáo trình / trong bài giảng: ?sach=fazhan-sc2&bai=8 */
+{const q=new URLSearchParams(location.search);if(SACH.some(s=>s.id===q.get('sach'))){o.sach=q.get('sach');o.bai=q.get('bai')||''}}
 let pg=null,chon=new Set(),tenTuDat=!!o.ten,hien=null,qrTai=null,cho=null;
 const baiCo=id=>{const s=SACH.find(x=>x.id===id),co=(window.GT_CO||{})[id];return (co&&co.length?co:Object.keys((s&&s.t)||{})).map(Number).sort((a,b)=>a-b)};
 $('sS').innerHTML=SACH.map(s=>'<option value="'+s.id+'">'+s.vi+' · '+s.zh+'</option>').join('');
@@ -119,6 +121,8 @@ function ve(){const ks=pg?pg.secs.filter(s=>chon.has(s.k)):[],so=ks.reduce((a,s)
   hien={lk};$('lk').value=lk;$('aThu').href=B.linkBG(location.origin,pg.duong,ten,phan);
   $('tin').textContent=ten+'\nBài tập trong bài giảng: '+ks.map(s=>s.n.split(' · ')[0]).join(', ')+' · '+so+' câu'+'\nCác em bấm link, gõ họ tên, làm các phần có viền "Được giao" (bấm "Xem đáp án" để chấm). Làm xong bấm "Nộp bài", chép mã và dán vào nhóm'+(o.han.trim()?' trước '+o.han.trim():'')+'.\n'+lk;
   veQR(lk)}
+/* làm thử: mở ngay trong thẻ này và ghi lại lối về để bài giảng hiện nút "Về trang Giao bài" (giao-bai.js) */
+['click','auxclick'].forEach(k=>$('aThu').addEventListener(k,()=>{try{sessionStorage.setItem('cot-gb-thu',JSON.stringify({giao:new URL($('aThu').href).searchParams.get('giao'),ve:location.pathname+location.search}))}catch(e){}}));
 function veQR(lk){const el=$('qr');if(lk.length>1800){el.textContent='Link dài nên không làm mã QR được. Thầy cô gửi link.';return}
   qrTai=qrTai||new Promise((ok,loi)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js';s.onload=ok;s.onerror=()=>{qrTai=null;loi()};document.head.append(s)});
   qrTai.then(()=>{if(!hien||hien.lk!==lk)return;const q=qrcode(0,'L');q.addData(lk);q.make();const n=q.getModuleCount();let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+='M'+c+' '+r+'h1v1h-1z';
