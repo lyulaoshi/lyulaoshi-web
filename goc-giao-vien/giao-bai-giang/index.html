@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Giao bài tập bài giảng 发展汉语 · Góc giáo viên – 吕老师汉语盒</title>
+<meta name="description" content="Giao các phần bài tập trong bài giảng Phát triển Hán ngữ (发展汉语) cho học viên: chọn bài, chọn phần, gửi link; học viên làm xong gửi mã, thầy cô xem kết quả ở trang Thu bài.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=ZCOOL+KuaiLe&display=swap">
+<link rel="stylesheet" href="../../tro-choi/game.css?v=4">
+<script>try{const t=localStorage.getItem('cb-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../gv.css?v=30">
+<style>
+/* Giao bài tập bài giảng 发展汉语 (01/12/2026): bài giảng tự đếm số câu từng phần (src/progress.js bên Fazhan, gửi qua postMessage),
+   link dùng chung mã nộp bài LL1 và trang Thu bài với Giao bài về nhà (tro-choi/giao-bai.js, mục 'bai-giang'). */
+.khoi{margin-top:14px}.khoi h2{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:18px;font-weight:800}
+.khoi h2 i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font-style:normal;font-size:15px}
+.khoi label.o{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--muted)}
+.chon{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end}
+.chon select{font:inherit;font-size:16px;padding:9px 12px;border-radius:12px;border:2px solid var(--line);background:var(--ground);color:var(--ink);min-width:min(320px,100%)}
+.phan{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.phan label{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-size:14.5px;line-height:1.35}
+.phan label:has(input:checked){border-color:var(--teal);background:color-mix(in srgb,var(--teal) 10%,var(--card))}
+.phan input{width:18px;height:18px;flex:none}.phan small{margin-left:auto;font-weight:800;color:var(--muted);white-space:nowrap}
+.tong{margin:10px 0 0;font-weight:800}
+.gui{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:18px;align-items:start}
+.lnk{display:flex;gap:8px}.lnk input{flex:1;font-size:13.5px}
+.tin{margin:10px 0;padding:12px 15px;border-radius:16px 16px 16px 4px;background:var(--sky-s);font-size:14.5px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.qr{width:190px;height:190px;padding:10px;border-radius:16px;background:#fff;display:grid;place-items:center;font-size:13px;color:#555;text-align:center}
+.qr svg{width:100%;height:100%}
+.dang{color:var(--muted);font-size:14px}
+@media (max-width:700px){.gui{grid-template-columns:minmax(0,1fr)}.qr{justify-self:center}}
+</style>
+<link rel="stylesheet" href="/chung/dau-trang.css?v=8f80d16d">
+<script src="/chung/ban-day-du.js?v=ad69273e"></script>
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" href="/img/favicon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="吕老师汉语盒"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<link rel="canonical" href="https://lyulaoshi.com/goc-giao-vien/giao-bai-giang/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="吕老师汉语盒 · Lyu Laoshi Chinese Box"><meta property="og:locale" content="vi_VN"><meta property="og:title" content="Giao bài tập bài giảng 发展汉语 · Góc giáo viên – 吕老师汉语盒"><meta property="og:description" content="Giao các phần bài tập trong bài giảng Phát triển Hán ngữ (发展汉语) cho học viên: chọn bài, chọn phần, gửi link; học viên làm xong gửi mã, thầy cô xem kết quả ở trang Thu bài."><meta property="og:url" content="https://lyulaoshi.com/goc-giao-vien/giao-bai-giang/"><meta property="og:image" content="https://lyulaoshi.com/img/og-chia-se.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand lld" href="../../" aria-label="Về trang chủ Lyu Laoshi Chinese Box"><span class="lld-logo logo" aria-hidden="true"><span class="lld-hop"><i class="lld-than"></i><i class="lld-nap"></i><i class="lld-bb"></i></span></span><span class="lld-ten"><span class="lld-zh" lang="zh">吕老师<span>汉语盒</span></span><span class="lld-en"><em>Lyu Laoshi</em> Chinese Box</span></span></a>
+  <nav class="crumb"><a href="../" class="hide-s">Góc giáo viên</a><button class="themebtn" id="themeBtn" type="button" aria-label="Chuyển giao diện sáng / tối"></button></nav>
+</div></header>
+<main class="wrap">
+<section class="ph">
+  <a class="back" href="../"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#tg-trai"></use></svg>Góc giáo viên</a>
+  <h1>Giao bài tập bài giảng<span lang="zh">课后练习</span></h1>
+  <p>Chọn bài 发展汉语, chọn các phần bài tập, gửi link. Học viên gõ họ tên, làm bài trong bài giảng, bấm Nộp bài rồi gửi mã lại; thầy cô dán mã vào trang Thu bài để xem kết quả.</p>
+  <a class="btn gh" href="/chung/bai-nop.html?v=e913ea2d" style="justify-self:start"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#thu"></use></svg>Thu bài, xem kết quả</a>
+</section>
+<section class="khoi pn">
+  <h2><i>1</i>Chọn bài</h2>
+  <div class="chon"><label class="o">Giáo trình<select id="sS"></select></label><label class="o">Bài<select id="sB"></select></label></div>
+</section>
+<section class="khoi pn">
+  <h2><i>2</i>Chọn phần bài tập</h2>
+  <p class="dang" id="dang">Đang đọc bài giảng…</p>
+  <div class="phan" id="phan" role="group" aria-label="Các phần bài tập"></div>
+  <div class="row" style="margin-top:10px"><button class="btn gh" type="button" id="bTat">Chọn tất cả</button><button class="btn gh" type="button" id="bBo">Bỏ chọn</button></div>
+  <p class="tong" id="tong" aria-live="polite"></p>
+</section>
+<section class="khoi pn">
+  <h2><i>3</i>Gửi cho lớp</h2>
+  <div class="row" style="margin-bottom:12px"><label class="o" style="flex:2 1 260px">Tên bài giao<input type="text" id="tTen" maxlength="60"></label><label class="o" style="flex:1 1 180px">Hạn nộp (không bắt buộc)<input type="text" id="tHan" maxlength="40" placeholder="Ví dụ: tối thứ Sáu"></label></div>
+  <p class="note" id="chuaGui" hidden>Chọn ít nhất một phần bài tập ở bước 2.</p>
+  <div class="gui" id="gui" hidden>
+    <div style="min-width:0">
+      <div class="lnk"><input type="text" id="lk" readonly aria-label="Link bài giao"><button class="btn tl" type="button" id="bLk"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#chep"></use></svg>Chép link</button></div>
+      <div class="tin" id="tin"></div>
+      <div class="row"><button class="btn tl" type="button" id="bTin"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#chep"></use></svg>Chép tin nhắn</button><button class="btn gh" type="button" id="bGui" hidden><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#gui"></use></svg>Gửi qua Zalo…</button><a class="btn gh" id="aThu" href="#" target="_blank" rel="noopener">Làm thử như học viên</a></div>
+    </div>
+    <div class="qr" id="qr">Đang tạo mã QR…</div>
+  </div>
+</section>
+<iframe id="ifr" title="Đọc bài giảng" aria-hidden="true" tabindex="-1" style="position:fixed;left:-4000px;top:0;width:1200px;height:800px;border:0;visibility:hidden"></iframe>
+</main>
+<footer class="wrap">© 吕老师汉语盒 · Lyu Laoshi Chinese Box</footer>
+<script src="../../giao-trinh/sach.js"></script>
+<script src="../../giao-trinh/bai-co.js"></script>
+<script src="../../tro-choi/giao-bai.js?v=7"></script>
+<script src="../gv.js?v=12"></script>
+<script>
+(function(){
+const {$,store,toast}=GV,B=GIAOBAI;
+const GOC=/lyulaoshi\.com$/.test(location.hostname)?location.origin:'https://lyulaoshi.com';
+const SACH=(window.GT_SACH||[]).filter(s=>/^fazhan-/.test(s.id));
+const o=Object.assign({sach:SACH[0]&&SACH[0].id,bai:'',ten:'',han:''},store.get('gv-giao-bg')||{});
+const luu=()=>store.set('gv-giao-bg',o);
+let pg=null,chon=new Set(),tenTuDat=!!o.ten,hien=null,qrTai=null,cho=null;
+const baiCo=id=>{const s=SACH.find(x=>x.id===id),co=(window.GT_CO||{})[id];return (co&&co.length?co:Object.keys((s&&s.t)||{})).map(Number).sort((a,b)=>a-b)};
+$('sS').innerHTML=SACH.map(s=>'<option value="'+s.id+'">'+s.vi+' · '+s.zh+'</option>').join('');
+function veBai(){const s=SACH.find(x=>x.id===o.sach)||SACH[0];if(!s)return;o.sach=s.id;$('sS').value=s.id;
+  const ds=baiCo(s.id);if(!ds.includes(+o.bai))o.bai=String(ds[ds.length-1]||1);
+  $('sB').innerHTML=ds.map(n=>'<option value="'+n+'">Bài '+n+(s.t&&s.t[n]?' · '+s.t[n][0]+' · '+s.t[n][1]:'')+'</option>').join('');$('sB').value=o.bai;docBai()}
+$('sS').onchange=e=>{o.sach=e.target.value;o.bai='';luu();veBai()};
+$('sB').onchange=e=>{o.bai=e.target.value;luu();docBai()};
+/* đọc danh sách phần + số câu: mở bài giảng trong khung ẩn, bài giảng tự gửi window.PG lên */
+function docBai(){pg=null;chon=new Set();$('phan').innerHTML='';$('dang').hidden=false;$('dang').textContent='Đang đọc bài giảng…';ve();
+  clearTimeout(cho);cho=setTimeout(()=>{if(!pg)$('dang').textContent='Bài này chưa có chức năng giao bài (bài giảng cũ, chưa cập nhật). Thầy cô chọn bài khác.'},20000);
+  $('ifr').src='/'+o.sach+'/bai-'+o.bai+'/?pgdoc=1'}
+addEventListener('message',e=>{const d=e.data&&e.data.pg;if(!d||e.source!==$('ifr').contentWindow)return;
+  if(d.duong!==o.sach+'/bai-'+o.bai)return;pg=d;clearTimeout(cho);$('dang').hidden=true;$('ifr').src='about:blank';
+  const nho=(store.get('gv-giao-bg-phan')||{})[d.duong];chon=new Set((nho||[]).filter(k=>d.secs.some(s=>s.k===k)));
+  $('phan').innerHTML=d.secs.map(s=>'<label><input type="checkbox" value="'+s.k+'"'+(chon.has(s.k)?' checked':'')+'><span>'+GV.esc(s.n)+'</span><small>'+s.cnt+' câu</small></label>').join('');
+  ve()});
+$('phan').onchange=e=>{const c=e.target;if(c.type!=='checkbox')return;c.checked?chon.add(c.value):chon.delete(c.value);nhoPhan();ve()};
+$('bTat').onclick=()=>{if(!pg)return;pg.secs.forEach(s=>chon.add(s.k));$('phan').querySelectorAll('input').forEach(c=>c.checked=true);nhoPhan();ve()};
+$('bBo').onclick=()=>{chon.clear();$('phan').querySelectorAll('input').forEach(c=>c.checked=false);nhoPhan();ve()};
+function nhoPhan(){if(!pg)return;const m=store.get('gv-giao-bg-phan')||{};m[pg.duong]=[...chon];store.set('gv-giao-bg-phan',m)}
+const tenTen=()=>o.ten.trim()||(pg?pg.ten+' · Bài tập':'');
+function ve(){const ks=pg?pg.secs.filter(s=>chon.has(s.k)):[],so=ks.reduce((a,s)=>a+s.cnt,0);
+  $('tong').textContent=pg?(ks.length?'Đã chọn '+ks.length+' phần · '+so+' câu cần làm':'Chưa chọn phần nào'):'';
+  if(!tenTuDat)$('tTen').value=tenTen();
+  const du=!!(pg&&ks.length);$('gui').hidden=!du;$('chuaGui').hidden=du||!pg;if(!du){hien=null;return}
+  const phan=ks.map(s=>s.k).join(','),ten=tenTen(),lk=B.linkBG(GOC,pg.duong,ten,phan);
+  hien={lk};$('lk').value=lk;$('aThu').href=B.linkBG(location.origin,pg.duong,ten,phan);
+  $('tin').textContent=ten+'\nBài tập trong bài giảng: '+ks.map(s=>s.n.split(' · ')[0]).join(', ')+' · '+so+' câu'+'\nCác em bấm link, gõ họ tên, làm các phần có viền "Được giao" (bấm "Xem đáp án" để chấm). Làm xong bấm "Nộp bài", chép mã và dán vào nhóm'+(o.han.trim()?' trước '+o.han.trim():'')+'.\n'+lk;
+  veQR(lk)}
+function veQR(lk){const el=$('qr');if(lk.length>1800){el.textContent='Link dài nên không làm mã QR được. Thầy cô gửi link.';return}
+  qrTai=qrTai||new Promise((ok,loi)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js';s.onload=ok;s.onerror=()=>{qrTai=null;loi()};document.head.append(s)});
+  qrTai.then(()=>{if(!hien||hien.lk!==lk)return;const q=qrcode(0,'L');q.addData(lk);q.make();const n=q.getModuleCount();let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+='M'+c+' '+r+'h1v1h-1z';
+    el.innerHTML='<svg viewBox="-1 -1 '+(n+2)+' '+(n+2)+'" role="img" aria-label="Mã QR mở bài giao" shape-rendering="crispEdges"><path d="'+d+'" fill="#111"/></svg>'}).catch(()=>el.textContent='Không tạo được mã QR. Thầy cô gửi link.')}
+async function chep(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}a.remove();return ok}}
+[['bLk',()=>hien.lk],['bTin',()=>$('tin').textContent]].forEach(([id,lay])=>{const b=$(id),goc=b.innerHTML;let h=0;
+  b.onclick=async()=>{if(!hien)return;const ok=await chep(lay());clearTimeout(h);if(ok){b.innerHTML=GV.IC('tick')+'Đã chép';b.classList.add('xong')}
+    toast(ok?'Đã chép. Dán vào nhóm lớp.':'Chưa chép được. Thầy cô bôi đen rồi chép.');h=setTimeout(()=>{b.innerHTML=goc;b.classList.remove('xong')},2200)}});
+if(navigator.share){$('bGui').hidden=false;$('bGui').onclick=()=>{if(hien)navigator.share({text:$('tin').textContent}).catch(()=>{})}}
+$('tTen').value=o.ten;$('tTen').oninput=e=>{o.ten=e.target.value;tenTuDat=!!o.ten.trim();luu();ve()};
+$('tHan').value=o.han;$('tHan').oninput=e=>{o.han=e.target.value;luu();ve()};
+if(!SACH.length){$('dang').textContent='Chưa có bài giảng 发展汉语 nào.';return}
+veBai();
+})();
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>
+<!-- Thống kê lượt xem GoatCounter, do tools/build_site.py gắn khi ghép -->
+<script>window.goatcounter={path:function(){return location.pathname}}</script><script data-goatcounter="https://lyulaoshi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script>addEventListener('load',function(){try{if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone)||sessionStorage.getItem('gcApp'))return;sessionStorage.setItem('gcApp','1');var n=0,t=setInterval(function(){if(window.goatcounter&&goatcounter.count){clearInterval(t);goatcounter.count({path:'mo-bang-app',title:'Mở bằng app',event:true})}else if(++n>20)clearInterval(t)},500)}catch(e){}})</script>
+</body>
+</html>
