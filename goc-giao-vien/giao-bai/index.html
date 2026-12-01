@@ -53,7 +53,7 @@
   <a class="back" href="../"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#tg-trai"></use></svg>Góc giáo viên</a>
   <h1>Giao bài về nhà<span lang="zh">回家玩</span></h1>
   <p>Chọn bộ từ, chọn một game, gửi link. Học viên chơi hết ván thì gửi mã lại, thầy cô dán vào trang Thu bài để xếp hạng.</p>
-  <a class="btn gh" href="/chung/bai-nop.html?v=41c69146" style="justify-self:start"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#thu"></use></svg>Thu bài, xếp hạng</a>
+  <a class="btn gh" href="/chung/bai-nop.html?v=03078603" style="justify-self:start"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#thu"></use></svg>Thu bài, xếp hạng</a>
 </section>
 <div id="vTao">
   <section class="khoi pn">
@@ -108,7 +108,7 @@
 <script src="../../tu-vung/nghia-hsk4.js"></script>
 <script src="../../tu-vung/nghia-hsk5.js"></script>
 <script src="../../tu-vung/nghia-hsk6.js"></script>
-<script src="../../tro-choi/giao-bai.js?v=5"></script>
+<script src="../../tro-choi/giao-bai.js?v=6"></script>
 <script src="../../tro-choi/tach-tu.js?v=2"></script>
 <script src="../../tro-choi/bo-tu.js?v=9"></script>
 <script src="../gv.js?v=12"></script>
@@ -203,7 +203,10 @@ $('tTen').oninput=e=>{o.ten=e.target.value;tenTuDat=!!o.ten.trim();luu();ve()};
 $('tHan').value=o.han;$('tHan').oninput=e=>{o.han=e.target.value;luu();ve()};
 if(o.ten)$('tTen').value=o.ten;
 /* link cũ …/giao-bai/#ket-qua: chuyển sang trang Thu bài */
-if(location.hash==='#ket-qua')location.replace('/chung/bai-nop.html?v=41c69146');
+if(location.hash==='#ket-qua')location.replace('/chung/bai-nop.html?v=03078603');
+/* chơi thử: ghi lại lối về để game hiện nút "Về trang Giao bài" (giao-bai.js) */
+['click','auxclick'].forEach(k=>$('aThu').addEventListener(k,()=>{try{sessionStorage.setItem('cot-gb-thu',JSON.stringify({giao:new URL($('aThu').href).searchParams.get('giao'),ve:location.pathname+location.search+'#gui'}))}catch(e){}}));
+if(location.hash==='#gui')setTimeout(()=>{if(!$('gui').hidden)$('gui').scrollIntoView({block:'start'})},600);
 /* quay về sau khi chơi thử: đọc lại kỷ lục vừa lập */
 addEventListener('pageshow',e=>{if(e.persisted)ve()});
 GVT.nguon($('nguon'),(list,t)=>{tuBai=list;tenBai=t;capNhat()});

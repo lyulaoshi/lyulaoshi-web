@@ -66,10 +66,17 @@ const IC=n=>'<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad
 let t0=0,bo=false,o=null,nutMo=null,hopThe=null;
 const st=el('style');st.textContent='.gb-the{margin:12px 0;padding:14px 16px;border-radius:18px;background:var(--card);color:var(--ink);border:3px solid var(--teal,#16949E);display:grid;gap:8px;text-align:left}.gb-the b{font-size:17px}.gb-the label{display:grid;gap:4px;font-size:13.5px;font-weight:700;color:var(--muted)}.gb-the input{font:inherit;font-size:16px;padding:9px 12px;border-radius:12px;border:2px solid var(--line);background:var(--ground);color:var(--ink)}.gb-the input.thieu{border-color:var(--coral)}.gb-the small{color:var(--muted);font-size:13px}.bo-tu a{display:none}.gb-d{width:min(420px,calc(100vw - 24px));max-height:calc(100vh - 24px);border:0;border-radius:24px;padding:20px;background:var(--card);color:var(--ink);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.4)}.gb-d::backdrop{background:rgba(20,20,35,.6)}.gb-d h2{margin:0 0 4px;font-size:20px}.gb-d p{margin:6px 0;font-size:14.5px;color:var(--muted)}.gb-d .ma{margin:10px 0;padding:10px;border-radius:12px;border:3px dashed var(--ink);font:700 13.5px/1.5 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;user-select:all}.gb-d .hang{display:grid;gap:8px}.gb-n{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:12px 18px;font:inherit;font-weight:800;cursor:pointer;background:var(--ground2);color:var(--ink)}.gb-n.chinh{background:var(--teal,#16949E);color:#fff}.gb-mo{position:fixed;z-index:40;right:14px;bottom:14px;box-shadow:0 8px 24px rgba(0,0,0,.3)}';
 document.head.append(st);
+/* thầy cô bấm "Chơi thử như học viên" ở trang Giao bài (nó ghi khoá cot-gb-thu trong thẻ đang mở) → có nút quay về.
+   Học viên mở link được gửi thì không có khoá này nên không thấy nút. */
+let thu=null;try{const t=JSON.parse(sessionStorage.getItem('cot-gb-thu'));if(t&&t.giao===u.get('giao')){thu=t;if(!t.n){t.n=history.length;sessionStorage.setItem('cot-gb-thu',JSON.stringify(t))}}}catch(e){}
+function nutVe(cls){const b=el('button','gb-n '+(cls||''),IC('truoc')+'Về trang Giao bài');b.type='button';
+  /* chưa đi đâu thêm thì lùi lại (giữ nguyên các lựa chọn đang dở), còn lại thì mở lại trang */
+  b.onclick=()=>{if(history.length===thu.n&&document.referrer.includes('/giao-bai'))history.back();else location.assign(thu.ve)};return b}
 const manDau=()=>document.getElementById('setup')||document.getElementById('map');
 function the(){const setup=manDau();if(!setup||hopThe)return;
   hopThe=el('div','gb-the','<b></b><label>Họ tên của em<input type="text" maxlength="40" autocomplete="name" placeholder="Ví dụ: Nguyễn Minh Anh"></label><small>Chơi hết một ván để nhận mã nộp bài. Thoát giữa chừng thì không tính. Chơi lại được nhiều lần.</small>');
   hopThe.querySelector('b').textContent='Bài giao: '+bai+(ra.tuyChon?' · '+KHO[ra.tuyChon.kho]:'');o=hopThe.querySelector('input');o.value=lay(KT);o.oninput=()=>{ghi(KT,o.value.trim());o.classList.remove('thieu')};
+  if(thu)hopThe.append(nutVe());
   setup.prepend(hopThe)}
 /* chưa gõ tên thì chưa cho bắt đầu; ghi giờ bắt đầu ván; biết khi nào bấm Thoát */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b)return;
@@ -81,6 +88,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 function hien(ma,tom){
   const d=el('dialog','gb-d','<h2>Nộp bài</h2><p></p><p></p><div class="ma"></div><div class="hang"><button type="button" class="gb-n chinh" data-a="chep">'+IC('chep')+'Chép để gửi thầy cô</button>'
     +(navigator.share?'<button type="button" class="gb-n" data-a="gui">'+IC('gui')+'Gửi qua Zalo, Messenger…</button>':'')+'<button type="button" class="gb-n" data-a="dong">Đóng</button></div><p aria-live="polite" data-tb></p>');
+  if(thu){const h=d.querySelector('.hang');h.querySelector('.chinh').classList.remove('chinh');h.prepend(nutVe('chinh'))}
   const [p1,p2]=d.querySelectorAll('p');p1.textContent=bai;p2.textContent=tom;d.querySelector('.ma').textContent=ma;
   const tin=(lay(KT)||'Em')+' nộp bài "'+bai+'" ('+GAME[g].t+'): '+tom+'\n'+ma;
   d.onclick=async e=>{const a=(e.target.closest('[data-a]')||{}).dataset;if(!a)return;
