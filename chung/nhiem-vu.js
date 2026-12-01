@@ -152,7 +152,7 @@ function khungSlide(){
   const slides=[...deck.querySelectorAll(':scope > section.slide')];if(!slides.length)return;
   const tenBai=document.title.split(/\s[–|]\s/)[0].trim();
   if(!NHIEM)return;
-  if(NHIEM.v==='nghe'||NHIEM.v==='dich'){const s=document.createElement('script');s.src='/chung/nhiem-vu-nghe.js?v=33c88c27';document.head.append(s);return}   // giao riêng nghe viết / dịch Việt – Trung
+  if(NHIEM.v==='nghe'||NHIEM.v==='dich'){const s=document.createElement('script');s.src='/chung/nhiem-vu-nghe.js?v=42802046';document.head.append(s);return}   // giao riêng nghe viết / dịch Việt – Trung
   const cuon=document.getElementById('mScroll');if(cuon&&cuon.getAttribute('aria-pressed')!=='true')cuon.click();   // nhiệm vụ: đọc kiểu cuộn
   const ten=s=>{const h=s.querySelector('h1,h2');return (h?h.textContent:'').trim().slice(0,40)||'Trang '+(slides.indexOf(s)+1)};
   const items=[];let n=0;
