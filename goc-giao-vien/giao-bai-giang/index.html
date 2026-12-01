@@ -96,7 +96,7 @@ const o=Object.assign({sach:SACH[0]&&SACH[0].id,bai:'',ten:'',han:''},store.get(
 const luu=()=>store.set('gv-giao-bg',o);
 /* mở từ nút "Giao bài" ở mục lục giáo trình / trong bài giảng: ?sach=fazhan-sc2&bai=8 → lối về đầu trang đổi thành nút "Về mục lục" */
 {const q=new URLSearchParams(location.search),s=SACH.find(x=>x.id===q.get('sach'));if(s){o.sach=s.id;o.bai=q.get('bai')||'';
-  const a=document.querySelector('.ph .back');a.className='btn tl ve-ml';a.href='/'+s.id+'/';a.innerHTML=GV.IC('truoc')+'Về mục lục '+GV.esc(s.vi.replace('Phát triển Hán ngữ ',''))}}
+  const a=document.querySelector('.ph .back');a.className='btn tl ve-ml';a.href='/giao-trinh/#'+s.id;a.innerHTML=GV.IC('truoc')+'Về mục lục '+GV.esc(s.vi.replace('Phát triển Hán ngữ ',''))}}
 let pg=null,chon=new Set(),tenTuDat=!!o.ten,hien=null,qrTai=null,cho=null;
 const baiCo=id=>{const s=SACH.find(x=>x.id===id),co=(window.GT_CO||{})[id];return (co&&co.length?co:Object.keys((s&&s.t)||{})).map(Number).sort((a,b)=>a-b)};
 $('sS').innerHTML=SACH.map(s=>'<option value="'+s.id+'">'+s.vi+' · '+s.zh+'</option>').join('');
