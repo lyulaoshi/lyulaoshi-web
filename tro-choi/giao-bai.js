@@ -1,4 +1,4 @@
-// Giao bài về nhà (26/11/2026): thầy cô tạo link ở góc giáo viên, học viên chơi một game rồi gửi MÃ NỘP BÀI.
+// Giao trò chơi, tên cũ "Giao bài về nhà" (26/11/2026): thầy cô tạo link ở góc giáo viên, học viên chơi một game rồi gửi MÃ NỘP BÀI.
 // File này dùng ở 2 nơi:
 //  1) 18 game chơi một mình: nạp sẵn, chỉ BẬT khi link có ?giao=… (chơi bình thường không đổi gì).
 //     Game gọi GIAOBAI.xong(kết quả chính, số phụ) khi chơi hết một ván.
@@ -77,7 +77,7 @@ document.head.append(st);
 /* thầy cô bấm "Chơi thử như học viên" ở trang Giao bài (nó ghi khoá cot-gb-thu trong thẻ đang mở) → có nút quay về.
    Học viên mở link được gửi thì không có khoá này nên không thấy nút. */
 let thu=null;try{const t=JSON.parse(sessionStorage.getItem('cot-gb-thu'));if(t&&t.giao===u.get('giao')){thu=t;if(!t.n){t.n=history.length;sessionStorage.setItem('cot-gb-thu',JSON.stringify(t))}}}catch(e){}
-function nutVe(cls){const b=el('button','gb-n '+(cls||''),IC('truoc')+'Về trang Giao bài');b.type='button';
+function nutVe(cls){const b=el('button','gb-n '+(cls||''),IC('truoc')+(/giao-bai-giang/.test(thu.ve)?'Về trang giao bài':'Về trang Giao trò chơi'));b.type='button';
   /* chưa đi đâu thêm thì lùi lại (giữ nguyên các lựa chọn đang dở), còn lại thì mở lại trang */
   b.onclick=()=>{if(history.length===thu.n&&document.referrer.includes('/giao-bai'))history.back();else location.assign(thu.ve)};return b}
 const manDau=()=>document.getElementById('setup')||document.getElementById('map');

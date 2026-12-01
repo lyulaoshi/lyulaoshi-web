@@ -5509,6 +5509,8 @@ const css=`.pg-cnt{display:inline-block;margin-left:10px;padding:2px 12px;border
 #pg-pan table,.pg-tab{width:100%;border-collapse:collapse}
 #pg-pan td,.pg-tab td,.pg-tab th{padding:4px 6px;border-bottom:1px solid var(--line,#e5e7ef);text-align:left}
 #pg-pan td:last-child,.pg-tab td:last-child,.pg-tab th:last-child{text-align:right;white-space:nowrap}
+#pg-pan tr[data-go]{cursor:pointer}#pg-pan tr[data-go]:hover td{background:var(--surface2,#f3f4f8)}#pg-pan tr[data-go] td:first-child{color:var(--c,#E0525E);text-decoration:underline;text-underline-offset:3px}
+.pg-di{display:flex;flex-wrap:wrap;gap:6px}.pg-di .pg-btn{margin:0;padding:5px 12px;font-size:13px}
 .pg-tab tr.on td{color:var(--c,#E0525E);font-weight:700}
 .pg-giaobox label{display:inline-flex;align-items:center;gap:6px;margin:4px 12px 4px 0;font-size:16px;cursor:pointer}
 .pg-giaobox input[type=checkbox]{width:18px;height:18px}
@@ -5576,6 +5578,10 @@ function init(){
  chip.innerHTML='<span class="txt" role="button" tabindex="0" title="Bấm để xem số câu từng phần"></span><span class="bar"><i></i></span><button type="button" class="pg-nop" hidden>Nộp bài</button>';
  if(coGiao)chip.classList.add("giao");document.body.appendChild(chip);
  const pan=document.createElement("div");pan.id="pg-pan";pan.hidden=true;document.body.appendChild(pan);
+ // nhảy tới phần: slide đầu tiên còn câu chưa làm đúng (làm hết thì về slide đầu phần)
+ const denSi=k=>{const sc=secs.get(k);if(!sc)return -1;return sc.slides.find(si=>items.some(it=>it.si===si&&!done.has(it.id)))??sc.slides[0];};
+ const den=k=>{const si=denSi(k);if(si<0)return;pan.hidden=true;if(typeof go==="function")go(si,false);else S[si].scrollIntoView({block:"start"});
+  setTimeout(()=>{if(Math.abs(S[si].getBoundingClientRect().top)>150&&!S[si].classList.contains("on"))S[si].scrollIntoView({block:"start"});},450);};  // nhảy thẳng (cuộn mượt hay dừng giữa chừng khi nhảy xa)
  const dem=()=>{const tot=items.filter(inG);return {tot:tot.length,d:tot.filter(it=>done.has(it.id)).length};};
  const render=()=>{
   const {tot,d}=dem();
@@ -5583,22 +5589,27 @@ function init(){
   chip.querySelector(".bar i").style.width=(tot?d/tot*100:0)+"%";
   document.querySelectorAll(".pg-cnt").forEach(b=>{const si=+b.dataset.si;const its=items.filter(it=>it.si===si);const dd=its.filter(it=>done.has(it.id)).length;
    b.textContent=(dd?dd+" / ":"")+its.length+" câu";b.classList.toggle("ok",dd===its.length);});
-  pan.innerHTML=`<b>${coGiao?"Phần thầy cô giao":"Số câu có đáp án"}</b><table>${order.filter(sc=>!G.size||G.has(sc.k)).map(sc=>{const its=items.filter(it=>it.sec===sc.k);return `<tr><td>${sc.n}</td><td>${its.filter(it=>done.has(it.id)).length} / ${its.length}</td></tr>`;}).join("")}</table>
+  pan.innerHTML=`<b>${coGiao?"Phần thầy cô giao":"Số câu có đáp án"}</b><div style="font-size:13px;color:var(--muted,#6b7084)">Bấm tên phần để đến chỗ cần làm.</div><table>${order.filter(sc=>!G.size||G.has(sc.k)).map(sc=>{const its=items.filter(it=>it.sec===sc.k);return `<tr data-go="${sc.k}" title="Bấm để đến phần này"><td>${sc.n}</td><td>${its.filter(it=>done.has(it.id)).length} / ${its.length}</td></tr>`;}).join("")}</table>
    <p style="margin:8px 0 0;font-size:13px;color:var(--muted,#6b7084)">Câu được tính khi bấm “Xem đáp án” / kiểm tra và làm đúng. Tiến độ lưu trên máy này.</p>
    <button class="pg-btn alt" data-act="reset">Làm lại từ đầu</button>`;
  };
  const scan=()=>{let ch=false;items.forEach(it=>{if(!done.has(it.id)&&ok(it)){done.add(it.id);ch=true;}});if(ch){save();render();}};
  let tmr=null;new MutationObserver(()=>{clearTimeout(tmr);tmr=setTimeout(scan,120);}).observe(document.body,{subtree:true,attributes:true,attributeFilter:["class"]});
+ // bấm chỗ khác hoặc phím Esc thì bảng số câu đóng lại (cô yêu cầu 01/12); bắt ở pha capture vì vài khối trong bài chặn sự kiện
+ document.addEventListener("click",e=>{if(!pan.hidden&&!pan.contains(e.target)&&!chip.contains(e.target))pan.hidden=true;},true);
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")pan.hidden=true;});
  const txt=chip.querySelector(".txt");txt.addEventListener("click",()=>{pan.hidden=!pan.hidden;});txt.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pan.hidden=!pan.hidden;}});
- pan.addEventListener("click",e=>{if(e.target.dataset.act==="reset"&&confirm("Xoá tiến độ đã lưu của bài này trên máy?")){done.clear();save();render();}});
+ pan.addEventListener("click",e=>{const tr=e.target.closest("[data-go]");if(tr){den(tr.dataset.go);return;}if(e.target.dataset.act==="reset"&&confirm("Xoá tiến độ đã lưu của bài này trên máy?")){done.clear();save();render();}});
  // ---- nộp bài: chỉ khi mở bằng link giao bài trên web (dùng chung mã LL1 và trang Thu bài của Góc giáo viên) ----
  if(qs.get("giao")&&/^https?:/.test(location.protocol)){
   const sc=document.createElement("script");sc.src="/tro-choi/giao-bai.js?v=7";
   sc.onload=()=>{const B=window.GIAOBAI;if(!B||!B.hs)return;const hs=B.hs;
    const nop=chip.querySelector(".pg-nop");nop.hidden=false;
    const ban=document.createElement("div");ban.id="pg-ban";
-   ban.innerHTML='<b></b><label>Họ tên của em <input type="text" maxlength="40" autocomplete="name" placeholder="Ví dụ: Nguyễn Minh Anh"></label><small>Làm các phần có viền “Được giao”, bấm “Xem đáp án” để chấm. Làm xong bấm <b>Nộp bài</b> ở góc dưới để nhận mã gửi thầy cô.</small><button type="button" class="pg-btn alt" data-x>Ẩn</button>';
+   ban.innerHTML='<b></b><label>Họ tên của em <input type="text" maxlength="40" autocomplete="name" placeholder="Ví dụ: Nguyễn Minh Anh"></label><div class="pg-di"></div><small>Gõ tên rồi bấm tên phần để đến bài (xem lại danh sách: bấm thanh tiến độ ở góc dưới). Làm các phần có viền “Được giao”, bấm “Xem đáp án” để chấm. Làm xong bấm <b>Nộp bài</b> ở góc dưới để nhận mã gửi thầy cô.</small><button type="button" class="pg-btn alt" data-x>Ẩn</button>';
    ban.querySelector("b").textContent="Bài giao: "+hs.bai+" · "+dem().tot+" câu";
+   ban.querySelector(".pg-di").innerHTML=order.filter(sc=>!G.size||G.has(sc.k)).map(sc=>`<button type="button" class="pg-btn alt" data-go="${sc.k}">${/^\d+$/.test(sc.k)?"Bài tập "+sc.n.split("、")[0]:sc.n.split(" · ")[0]} (${sc.cnt})</button>`).join("");
+   ban.querySelector(".pg-di").onclick=e=>{const b=e.target.closest("[data-go]");if(b){ban.hidden=true;den(b.dataset.go);}};
    const ip=ban.querySelector("input");ip.value=hs.ten();ip.oninput=()=>{hs.ghiTen(ip.value);ip.classList.remove("thieu");};
    ban.querySelector("[data-x]").onclick=()=>{ban.hidden=true;};
    document.body.appendChild(ban);
@@ -5615,8 +5626,8 @@ function init(){
  const sum=S.find(s=>/小结/.test((s.querySelector(".lab")||{}).textContent||""));
  if(sum&&laGV&&!qs.get("giao")){const inner=sum.querySelector(".inner")||sum;const bye=inner.querySelector(".sect.bye");
   const box=document.createElement("div");
-  const trangGB="../../goc-giao-vien/giao-bai-giang/"+(bk.length===2?"?sach="+bk[0]+"&bai="+soBai:"");
-  box.innerHTML=`<div class="box pg-giaobox"><span class="stag">Chỉ bản đầy đủ của cô</span><h3>Giao bài · tạo link cho học viên</h3><p class="tip">Chọn phần cần làm, bấm “Tạo link” rồi gửi cho học viên. Học viên gõ họ tên, làm xong bấm <b>Nộp bài</b> và gửi mã; thầy cô dán mã vào trang <a href="../../chung/bai-nop.html?v=e913ea2d" target="_blank" rel="noopener">Thu bài</a> để xem kết quả.</p>
+  const trangGB="https://lyulaoshi.com/goc-giao-vien/giao-bai-giang/"+(bk.length===2?"?sach="+bk[0]+"&bai="+soBai:"");
+  box.innerHTML=`<div class="box pg-giaobox"><span class="stag">Chỉ bản đầy đủ của cô</span><h3>Giao bài · tạo link cho học viên</h3><p class="tip">Chọn phần cần làm, bấm “Tạo link” rồi gửi cho học viên. Học viên gõ họ tên, làm xong bấm <b>Nộp bài</b> và gửi mã; thầy cô dán mã vào trang <a href="https://lyulaoshi.com/chung/bai-nop.html?v=e913ea2d" target="_blank" rel="noopener">Thu bài</a> để xem kết quả.</p>
    <div>${order.map(sc=>`<label><input type="checkbox" value="${sc.k}"> ${sc.n.split(" · ")[0]} <small>(${sc.cnt})</small></label>`).join("")}</div>
    <p class="pg-sel" style="margin:6px 0 0;font-weight:700"></p>
    <button class="pg-btn" data-act="mk">Tạo link</button><button class="pg-btn alt" data-act="all">Chọn tất cả</button><a class="pg-btn alt" href="${trangGB}" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Mở trang Giao bài (tin nhắn Zalo, mã QR)</a>
@@ -6192,6 +6203,10 @@ function fit(){b.style.left='';const r=b.getBoundingClientRect();let x=14;
   for(let p=e;p&&p!==document.body;p=p.parentElement){const c=getComputedStyle(p).position;if(c==='fixed'||c==='sticky'){const q=p.getBoundingClientRect();if(q.width<innerWidth*.6)x=Math.max(x,q.right+14);break}}});
  b.style.left=x+'px'}
 addEventListener('load',fit);addEventListener('resize',fit);setTimeout(fit,1500)})();</script>
+<!-- Thanh tiến độ sang phải, do tools/build_site.py gắn khi ghép -->
+<style>#pg-chip,#pg-pan{left:auto!important;right:14px!important}#pg-pan{width:min(360px,calc(100vw - 28px))}
+body:has(#pg-chip) .nv-giao.nv-noi{bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+@media (max-width:600px){#pg-chip{max-width:calc(100vw - 76px)!important}body:has(#pg-chip) .lls-ve.mo{padding-right:3px}body:has(#pg-chip) .lls-ve.mo span{max-width:0;opacity:0;margin-left:0}}</style>
 <!-- Nhiệm vụ học tập, do tools/build_site.py gắn khi ghép -->
 <link rel="stylesheet" href="/chung/ic.css?v=0fb5dc3e"><link rel="stylesheet" href="/chung/nhiem-vu.css?v=452368f1"><script src="/chung/nhiem-vu.js?v=da7394f6"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>

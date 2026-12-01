@@ -183,7 +183,7 @@ const CONG=[
   const dungBo=url=>{const w=tu().filter(x=>x.chon&&x.p).map(x=>[x.z,x.p,x.vi]);if(w.length<4){toast('Chọn ít nhất 4 từ');return}const n=('Từ mới: '+bai().ten).slice(0,40);
     const s=store.get('cot-sets')||[],i=s.findIndex(x=>x.n===n),v={n,t:w.map(a=>a.join(' | ')).join('\n')};if(i>=0)s[i]=v;else s.push(v);store.set('cot-sets',s);
     store.set('gv-dung',{k:'cot',n,ten:'Bộ từ: '+n+' · '+w.length+' từ',bo:'cot:'+enc({n,w}),nw:w.length,cau:false,sach:''});toast('Đã đặt làm bộ từ đang dùng ('+w.length+' từ)');if(url)setTimeout(()=>location.href=url,500)};
-  nutTao('tick','Dùng làm bộ từ đang dùng',()=>dungBo(),'tl');nutTao('the-bai','Mở Thẻ chớp',()=>dungBo('../the-chop/'));nutTao('gui','Giao bài về nhà',()=>dungBo('../giao-bai/'))}},
+  nutTao('tick','Dùng làm bộ từ đang dùng',()=>dungBo(),'tl');nutTao('the-bai','Mở Thẻ chớp',()=>dungBo('../the-chop/'));nutTao('gui','Giao trò chơi',()=>dungBo('../giao-bai/'))}},
 
 {k:'chieu',g:'trong',o:1,z:'课文展示',t:'Chiếu bài',m:'Chữ to, pinyin',ic:'tv',c:'sky',nghe:true,ve(){gat('Pinyin','py');gat('Bản dịch','dich');chonGiong();
   $('bai').innerHTML=dong.map((x,i)=>dongHtml(x,i,esc(x.z),phu(x))).join('');

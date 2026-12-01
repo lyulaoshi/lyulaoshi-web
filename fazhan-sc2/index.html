@@ -346,7 +346,7 @@ body{margin:0}
  document.head.appendChild(st);
  document.querySelectorAll('a.card[href^="bai-"]').forEach(a=>{const n=(a.getAttribute('href').match(/bai-(\d+)/)||[])[1],go=a.querySelector('.go');if(!n||!go)return;
   const b=document.createElement('span');b.className='gv-giao';b.setAttribute('role','link');b.tabIndex=0;b.title='Giao bài tập của bài này cho học viên (chỉ giáo viên thấy)';b.textContent='Giao bài';
-  const mo=e=>{e.preventDefault();e.stopPropagation();window.open('/goc-giao-vien/giao-bai-giang/?sach='+SACH+'&bai='+n,'_blank','noopener')};
+  const mo=e=>{e.preventDefault();e.stopPropagation();location.assign('/goc-giao-vien/giao-bai-giang/?sach='+SACH+'&bai='+n)};
   b.addEventListener('click',mo);b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')mo(e)});
   go.insertBefore(b,go.lastElementChild)});
 })();
