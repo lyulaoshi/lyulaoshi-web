@@ -1,14 +1,14 @@
 // Service worker của lyulaoshi.com — để web "cài" được như ứng dụng trên điện thoại (09/11/2026).
 // CỐ Ý KHÔNG lưu bài vào máy: luôn lấy bản mới nhất trên mạng, nên cô sửa bài là học viên thấy ngay.
+// Từ ll-3: mỗi lần mở trang đều hỏi lại máy chủ (cache: 'no-cache') — GitHub Pages cho trình duyệt giữ trang 10 phút, app vì thế hiện bản cũ.
 // Chỉ khi mất mạng mới hiện trang báo nhẹ nhàng (không lưu audio/bài nặng vào điện thoại học viên).
 // Đổi file này thì tăng số phiên bản để máy học viên nhận bản mới.
-const PHIEN_BAN = 'll-2';   // ll-2 (22/11/2026): bật tải trước (navigation preload)
+const PHIEN_BAN = 'll-3';   // ll-3 (01/12/2026): luôn hỏi bản mới; tắt tải trước (navigation preload dùng bộ nhớ tạm nên trả trang cũ)
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil((async () => {
   for (const k of await caches.keys()) await caches.delete(k);   // dọn bộ nhớ cũ nếu có
-  // tải trước: trình duyệt gửi yêu cầu trang ngay lúc bấm link, không chờ service worker khởi động xong -> chuyển trang nhanh hơn
-  if (self.registration.navigationPreload) await self.registration.navigationPreload.enable();
+  if (self.registration.navigationPreload) await self.registration.navigationPreload.disable();   // máy đã bật từ bản ll-2
   await self.clients.claim();
 })()));
 
@@ -26,7 +26,7 @@ p{margin:0 0 18px;max-width:320px}button{font:inherit;font-weight:700;border:0;b
 self.addEventListener('fetch', e => {
   if (e.request.mode !== 'navigate') return;          // ảnh, audio, script… để trình duyệt tự tải như bình thường
   e.respondWith((async () => {
-    try { return (await e.preloadResponse) || await fetch(e.request); }
+    try { return await fetch(e.request, { cache: 'no-cache' }); }   // trang không đổi thì máy chủ chỉ trả 304, vẫn nhanh
     catch (_) { return new Response(MAT_MANG, { headers: { 'Content-Type': 'text/html; charset=utf-8' } }); }
   })());
 });
