@@ -157,6 +157,8 @@ p{margin:0}
 .ac .s{background:var(--ground2);color:var(--ink)}
 .ac .s:hover{background:var(--cs)}
 .ac .s i{font-style:normal;font-family:var(--hz);color:var(--c)}
+.ac .gv{background:var(--card,#fff);color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c)}
+.ac .gv:hover{background:var(--c);color:#fff}.ac .gv:hover i{color:#fff}
 .lr.off{opacity:.5}
 .lr.off .soon{grid-column:4;font-size:12.5px;font-weight:700;color:var(--muted);justify-self:end}
 .lr.off h3{font-size:21px}
@@ -368,6 +370,8 @@ function panel(){
   };
   list(B);
 }
+/* Nút "Giao bài" (01/12/2026): chỉ bài 发展汉语 (bài giảng có chức năng giao bài) và chỉ máy đã mở khoá bản đầy đủ Góc giáo viên ('ll-khoa' do /chung/khoa.js lưu) */
+const GV=(()=>{let v=false;['localStorage','sessionStorage'].forEach(k=>{try{const o=JSON.parse(window[k].getItem('ll-khoa'));if(o&&o.k)v=true}catch(e){}});return v})();
 function row(B,n){
   const {zh,vi}=title(B,n),has=B.ls[n],w=wc(B,n),g=B.gram[n]||[],S=selOf(B);
   if(!has)return `<div class="lr off" id="${B.id}-${n}" data-n="${n}"><span></span><div class="num"><small>Bài</small><b>${n}</b></div><div class="tx"><h3>${esc(zh)}</h3>${vi?`<p class="vi">${esc(vi)}</p>`:""}</div><span class="soon">sắp mở</span></div>`;
@@ -376,7 +380,7 @@ function row(B,n){
     ${w?`<label class="pk" title="Chọn để ôn gộp"><input type="checkbox" data-n="${n}" aria-label="Chọn Bài ${n} để ôn gộp"${S.has(n)?" checked":""}></label>`:"<span></span>"}
     <div class="num"><small>Bài</small><b>${n}</b></div>
     <div class="tx"><h3>${esc(zh)}</h3>${vi?`<p class="vi">${esc(vi)}</p>`:""}${chips?`<div class="gp">${chips}</div>`:""}</div>
-    <div class="ac"><a class="go" data-r="${B.id}|${n}" href="${SITE}${B.id}/bai-${n}/">Học bài →</a>${w?`<a class="s" href="${SITE}tu-vung/#${B.id}/bai-${n}"><i>词</i>Thẻ từ</a><a class="s" href="${SITE}tro-choi/?bo=bai:${B.id}:bai-${n}&loai=tu"><i>玩</i>Chơi từ</a><a class="s" href="${SITE}tro-choi/?bo=bai:${B.id}:bai-${n}&loai=chu"><i>字</i>Chơi Hán tự</a>`:""}${(window.VA_CO&&VA_CO[B.id]||[]).includes(n)?`<a class="s" href="${SITE}tro-choi/?bo=bai:${B.id}:bai-${n}&loai=cau"><i>句</i>Chơi câu</a>`:""}</div>
+    <div class="ac"><a class="go" data-r="${B.id}|${n}" href="${SITE}${B.id}/bai-${n}/">Học bài →</a>${w?`<a class="s" href="${SITE}tu-vung/#${B.id}/bai-${n}"><i>词</i>Thẻ từ</a><a class="s" href="${SITE}tro-choi/?bo=bai:${B.id}:bai-${n}&loai=tu"><i>玩</i>Chơi từ</a><a class="s" href="${SITE}tro-choi/?bo=bai:${B.id}:bai-${n}&loai=chu"><i>字</i>Chơi Hán tự</a>`:""}${(window.VA_CO&&VA_CO[B.id]||[]).includes(n)?`<a class="s" href="${SITE}tro-choi/?bo=bai:${B.id}:bai-${n}&loai=cau"><i>句</i>Chơi câu</a>`:""}${GV&&/^fazhan-/.test(B.id)?`<a class="s gv" href="${SITE}goc-giao-vien/giao-bai-giang/?sach=${B.id}&bai=${n}" target="_blank" rel="noopener" title="Giao bài tập của bài này cho học viên (chỉ giáo viên thấy)"><i>布</i>Giao bài</a>`:""}</div>
   </article>`;
 }
 // bài ôn tập: có thư mục trên web thì mở trang ôn; chưa có thì mở 词汇盒 ôn gộp từ các bài trong đợt
