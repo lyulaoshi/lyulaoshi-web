@@ -339,8 +339,30 @@
   /* sừng kiểu 5 vẽ lọt khe giữa bong bóng 哈喽 và 2 bong bóng nhỏ (非常好 / 打开书) nên nằm lớp trên, không bị che */
   var SUNG5='<path class="CLS" d="M470 672C462 630 452 600 440 560c-6-20-10-36-12-54M456 618c22-18 38-34 44-58M444 574c14-14 24-28 26-46M436 548c-12-8-22-18-26-30"/>'+
             '<path class="CLS" d="M1112 694c8-44 22-78 38-118c8-20 16-40 20-64M1124 640c-24-18-38-36-44-62M1140 600c-20-16-30-34-32-56M1158 560c18-8 32-20 38-36"/>';
-  if(mua.ten==="giang-sinh")VE[5]={tuyet:18,nho:VE[3].nho,
-    tren:VE[4].tren+'<g class="ml-nap">'+TAI+SUNG5.replace(/CLS/g,"ml-sung-v")+SUNG5.replace(/CLS/g,"ml-sung")+'</g>'+VE[3].tren};   /* tai + sừng nằm trên lớp tuyết nắp */
+  /* mũ ông già Noel đội lệch (01/12/2026): dùng cho cả logo lớn và logo nhỏ đầu trang */
+  function muNoel(x,y,k){
+    return '<g transform="translate('+x+' '+y+') rotate(-24) scale('+k+')">'+
+      '<path class="ml-do" d="M-135-6C-130-80-160-120-215-80C-205-215-40-275 55-215C110-178 135-100 140-6Z"/>'+
+      '<path class="ml-mu-sang" d="M-60-150C-20-190 30-190 60-165"/>'+
+      '<circle class="ml-vien" cx="-222" cy="-62" r="52"/>'+
+      '<path class="ml-vien" d="M-126-34H130a42 42 0 0 1 0 84H-126a42 42 0 0 1 0-84Z"/></g>';
+  }
+  /* tuyết đọng kiểu 5 — bám đúng mép bong bóng (từ mép mũ trở đi) và mép nắp; sinh bằng script, vẽ lại 01/12/2026 cho tự nhiên */
+  var TN_BB='<path class="ml-tn" d="M692 127C696 123 708 111 718 104C728 98 741 90 752 89C763 87 776 94 786 93C796 92 805 85 814 84C823 83 832 81 842 84C852 87 864 99 874 102C884 105 893 101 902 104C911 108 921 115 930 120C939 125 946 131 954 135C962 139 971 138 980 142C989 147 997 157 1006 163C1015 169 1024 173 1032 179C1040 186 1052 199 1056 203L1056 211C1052 209 1040 202 1032 199C1024 196 1015 198 1006 194C997 190 989 179 980 175C971 172 962 172 954 173C946 174 939 184 930 182C921 181 911 170 902 163C893 157 884 148 874 145C864 142 852 142 842 144C832 147 823 158 814 160C805 162 796 157 786 154C776 151 763 144 752 143C741 141 728 147 718 147C708 148 696 144 692 143Z"/><path class="ml-tn-bong" d="M692 143C696 141 708 134 718 131C728 129 741 125 752 127C763 128 776 135 786 138C796 141 805 146 814 144C823 142 832 131 842 128C852 126 864 126 874 129C884 132 893 141 902 147C911 154 921 165 930 166C939 168 946 158 954 157C962 156 971 156 980 159C989 163 997 173 1006 178C1015 183 1024 183 1032 188C1040 194 1052 207 1056 211L1056 211C1052 209 1040 200 1032 196C1024 193 1015 195 1006 191C997 187 989 176 980 172C971 169 962 169 954 170C946 171 939 181 930 179C921 178 911 167 902 160C893 154 884 145 874 142C864 139 852 139 842 141C832 144 823 155 814 157C805 159 796 154 786 151C776 148 763 141 752 140C741 138 728 144 718 144C708 145 696 143 692 143Z"/><path class="ml-tn-nep" d="M748 112Q770 99 792 112M850 114Q867 104 884 121"/>',
+      TN_NAP='<path class="ml-tn-bang" d="M460 683C466 697 467 715 471 723C475 713 474 695 480 683ZM491 680C494 688 495 698 498 702C500 697 499 687 503 680ZM774 701C781 721 782 747 787 759C792 744 790 718 798 701ZM991 715C998 740 1000 771 1005 785C1010 768 1009 736 1017 715ZM1023 707C1027 718 1028 732 1031 739C1034 731 1032 716 1037 707ZM1173 718C1178 733 1179 753 1183 762C1186 751 1185 731 1191 718Z"/><path class="ml-tn" d="M348 656C353 652 364 639 376 634C388 629 405 626 420 627C435 627 453 634 466 637C479 640 486 641 498 643C510 646 525 650 540 651C555 653 574 654 590 653C606 652 619 649 636 646C653 642 673 632 690 631C707 629 722 635 738 639C754 643 772 654 786 656C800 657 808 653 822 650C836 647 854 642 870 640C886 637 903 634 918 637C933 640 948 652 962 656C976 661 991 664 1004 665C1017 666 1028 662 1042 661C1056 659 1074 656 1090 656C1106 657 1123 661 1138 664C1153 666 1166 671 1180 672C1194 672 1210 664 1224 666C1238 667 1252 671 1264 680C1276 688 1288 706 1296 714C1304 722 1308 726 1310 728L1310 730C1308 731 1304 737 1296 736C1288 736 1276 731 1264 728C1252 724 1238 713 1224 714C1210 714 1194 732 1180 732C1166 732 1153 720 1138 715C1123 710 1106 702 1090 701C1074 701 1056 707 1042 712C1028 717 1017 734 1004 731C991 728 976 699 962 693C948 688 933 697 918 696C903 695 886 687 870 687C854 687 836 691 822 696C808 701 800 719 786 717C772 714 754 687 738 681C722 676 707 682 690 684C673 685 653 691 636 690C619 689 606 679 590 677C574 674 555 672 540 674C525 676 510 684 498 688C486 692 479 699 466 697C453 696 435 683 420 679C405 674 388 674 376 670C364 667 353 660 348 658Z"/><path class="ml-tn-bong" d="M348 658C353 658 364 652 376 653C388 653 405 657 420 661C435 665 453 678 466 679C479 681 486 673 498 670C510 667 525 663 540 662C555 661 574 663 590 664C606 666 619 672 636 672C653 672 673 667 690 666C707 664 722 658 738 663C754 669 772 696 786 699C800 701 808 683 822 678C836 673 854 669 870 669C886 669 903 677 918 678C933 679 948 670 962 676C976 681 991 710 1004 713C1017 716 1028 699 1042 694C1056 689 1074 683 1090 683C1106 684 1123 692 1138 697C1153 702 1166 714 1180 714C1194 714 1210 696 1224 696C1238 695 1252 705 1264 710C1276 714 1288 721 1296 724C1304 728 1308 729 1310 730L1310 730C1308 731 1304 734 1296 733C1288 732 1276 728 1264 724C1252 721 1238 710 1224 711C1210 711 1194 729 1180 729C1166 729 1153 717 1138 712C1123 707 1106 699 1090 698C1074 698 1056 704 1042 709C1028 714 1017 731 1004 728C991 725 976 696 962 690C948 685 933 694 918 693C903 692 886 684 870 684C854 684 836 688 822 693C808 698 800 716 786 714C772 711 754 684 738 678C722 673 707 679 690 681C673 682 653 688 636 687C619 686 606 676 590 674C574 671 555 669 540 671C525 673 510 681 498 685C486 689 479 696 466 694C453 693 435 680 420 676C405 671 388 670 376 667C364 664 353 660 348 658Z"/><path class="ml-tn-nep" d="M398 642Q422 632 446 648M678 649Q704 638 730 655M884 656Q913 646 942 662M1074 674Q1100 664 1126 681"/>';
+  if(mua.ten==="giang-sinh"){
+    var CAP=capTuyet(778,362,380,230);
+    VE[5]={tuyet:18,
+      tren:VE[4].tren.replace(CAP,"").replace(/<g class="ml-nap">.*?<\/g>/,'<g class="ml-nap">'+TN_NAP+'</g>')+'<g class="ml-nap">'+TAI+SUNG5.replace(/CLS/g,"ml-sung-v")+SUNG5.replace(/CLS/g,"ml-sung")+'</g>'+VE[3].tren,   /* tai + sừng nằm trên lớp tuyết nắp */
+      bb:TN_BB+muNoel(551,144,1),   /* mũ Noel + tuyết chỉ đọng phần bong bóng không bị mũ che (cô yêu cầu 01/12); nhấp nhô cùng bong bóng */
+      /* logo nhỏ đầu trang: mũ Noel + mặt mũi, không sừng, không nơ — cô chốt 01/12/2026. Khung = .lld-hop 1135 x 1248, than = trên thân hộp, bb = đi theo bong bóng */
+      q:{than:'<ellipse class="ml-qma" cx="268" cy="1010" rx="60" ry="32"/><ellipse class="ml-qma" cx="922" cy="1010" rx="60" ry="32"/>'+
+           '<ellipse class="ml-qmat" cx="385" cy="928" rx="46" ry="58"/><ellipse class="ml-qmat" cx="805" cy="928" rx="46" ry="58"/>'+
+           '<circle class="ml-qsang" cx="402" cy="906" r="18"/><circle class="ml-qsang" cx="822" cy="906" r="18"/>'+
+           '<circle class="ml-qmui" cx="595" cy="962" r="74"/><ellipse class="ml-qsang" cx="568" cy="936" rx="24" ry="16" transform="rotate(-35 568 936)"/>'+
+           '<path class="ml-qmieng" d="M530 1062q65 46 130 0"/>',
+         bb:muNoel(405,108,.96)}};
+  }
   /* Tết Dương lịch kiểu 5 — cô chọn 23/11: kiểu 1 (nón tiệc, băng rôn, kim tuyến, giấy màu) + bóng bay số của kiểu 3;
      pháo hoa lùi xuống lớp dưới làm nền trời, nhường chỗ cho bóng bay (4 bong bóng chữ nhỏ tạm ẩn như kiểu 3) */
   if(mua.ten==="nam-moi")VE[5]={tuyet:22,giay:1,an_pop:1,nho:NON_NHO,
@@ -360,8 +382,13 @@
     '.ml-non{fill:#4f8ff0}.ml-cham{fill:#fff;stroke:none}.ml-vien-vang{fill:none;stroke:#f6c945;stroke-width:9}.ml-vang2{fill:#f6c945;stroke:#9a6a10}'+
     '.ml-sung-v{fill:none;stroke:#5a3418;stroke-width:16}.ml-sung{fill:none;stroke:#b9804a;stroke-width:9}'+
     '.ml-do{fill:#e0464b}.ml-vien,.ml-tuyet{fill:#fff}.ml-bt{fill:none;stroke:#bcd3ec}.ml-daybay{fill:none;stroke:#c9ced8}.ml-bongtron{fill:#e0464b}.ml-nut{fill:#8b3538;stroke:none}';
+  /* mùa dùng VE.q (logo nhỏ vẽ theo khung hộp): ảnh logo-hallo-128 ứng với khung (-106,-50) cỡ 1346; biểu tượng lấy khung (-113,-110) cỡ 1360 cho đủ mũ */
+  var Q_ANH="-106 -50 1346 1346",Q_ICON="-113 -110 1360 1360";
+  var Q_CSS='path,circle{stroke:#8b3538;stroke-width:34;stroke-linejoin:round;stroke-linecap:round}.ml-do{fill:#e0464b}.ml-vien{fill:#fff}.ml-mu-sang{fill:none;stroke:#ff8f8f}'+
+    '.ml-qmat{fill:#3a2420}.ml-qsang{fill:#fff;stroke:none}.ml-qma{fill:#ef8f97}.ml-qmui{fill:#e0343c}.ml-qmieng{fill:none;stroke:#5a2a26}';
   function doiIcon(){
-    if(!FAV||!VE.nho)return;
+    if(VE.q)FAV={logo:[.33,2.8,63.3],phu:[0,0,64,0]};
+    if(!FAV||!(VE.q||VE.nho))return;
     var K=2,c=document.createElement("canvas");c.width=c.height=64*K;var g=c.getContext("2d"),logo=new Image(),phu=new Image(),xong=0;
     function ve(){
       if(++xong<2)return;
@@ -371,8 +398,8 @@
       try{var u=c.toDataURL("image/png");document.querySelectorAll('link[rel="icon"]').forEach(function(l){l.href=u;l.type="image/png"})}catch(e){}
     }
     logo.onload=phu.onload=ve;
-    logo.src="/img/logo-hallo-128.png";
-    phu.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><style>'+FAV_CSS+'</style>'+VE.nho+'</svg>');
+    logo.src="/img/logo-hallo-128"+(VE.q?"-khong-vach":"")+".png";
+    phu.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="'+(VE.q?Q_ICON:"0 0 100 100")+'"><style>'+(VE.q?Q_CSS:FAV_CSS)+'</style>'+(VE.q?VE.q.than+VE.q.bb:VE.nho)+'</svg>');
   }
 
   var NS="http://www.w3.org/2000/svg";
@@ -388,15 +415,27 @@
       /* lớp giữa: trên nắp hộp, dưới bong bóng 哈喽 + 4 bong bóng nhỏ */
       var lid=art.querySelector(".lid");if(VE.giua&&lid)lid.parentNode.insertBefore(svg("0 0 1508 1298","ml-art",VE.giua),lid.nextSibling);
       art.appendChild(svg("0 0 1508 1298","ml-art",VE.tren));
+      var bb=art.querySelector(".pop.hallo");if(VE.q&&bb)bb.src="/img/logo-bubble-khong-vach.png";   /* mũ đội đúng chỗ 3 vạch xanh */
+      if(VE.bb)art.appendChild(svg("0 0 1508 1298","ml-art ml-mu",VE.bb));
       var roi=document.createElement("span");roi.className="ml-roi"+(VE.giay?" ml-giaymau":"");roi.setAttribute("aria-hidden","true");
       for(var k=0;k<VE.tuyet;k++){var b=document.createElement("i"),r=function(a,z){return a+((k*7919+a*31)%97)/97*(z-a)};b.style.cssText="--x:"+(k*(98/VE.tuyet)+1).toFixed(1)+"%;--s:"+r(5,11).toFixed(1)+"px;--t:"+r(7,13).toFixed(1)+"s;--dl:"+(-k*1.3).toFixed(1)+"s;--dx:"+r(-18,18).toFixed(0)+"px;--c:"+["#e0464b","#f6c945","#4f8ff0","#3cbf74","#9b6ce0"][k%5];roi.appendChild(b)}
       art.appendChild(roi);
     }
     document.querySelectorAll("img.logo,.brand .lld-logo").forEach(function(im){
-      if(im.parentNode.querySelector(".ml-nho"))return;
+      var hop=VE.q&&im.querySelector(".lld-hop");
+      if(hop){
+        if(hop.querySelector(".ml-q"))return;
+        var lop=function(ten){var s=svg("0 0 1135 1248","",VE.q[ten]);s.setAttribute("class","ml-q ml-q-"+ten);return s};
+        hop.insertBefore(lop("than"),hop.querySelector(".lld-nap"));   /* mặt nằm dưới nắp */
+        hop.appendChild(lop("bb"));
+        return;
+      }
+      if(im.parentNode.querySelector(".ml-nho,.ml-q"))return;
       var vo=document.createElement("span");vo.className="ml-vo";
       im.parentNode.insertBefore(vo,im);vo.appendChild(im);
-      vo.appendChild(svg("0 0 100 100","ml-nho",VE.nho));
+      if(VE.q&&im.tagName==="IMG")im.src="/img/logo-hallo-128-khong-vach.png";
+      if(VE.q){var s=svg(Q_ANH,"",VE.q.than+VE.q.bb);s.setAttribute("class","ml-q");vo.appendChild(s)}
+      else vo.appendChild(svg("0 0 100 100","ml-nho",VE.nho));
     });
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",gan);else gan();

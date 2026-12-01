@@ -38,6 +38,25 @@
 .ml-vo{position:relative;display:inline-block;flex:none;line-height:0}
 .ml-nho{inset:auto;left:-14%;top:-30%;width:62%;height:62%;transform:rotate(-18deg)}
 
+/* mũ Noel + logo nhỏ đầu trang: hộp có mặt, đội mũ (cô chốt 01/12/2026) */
+.ml-mu-sang{fill:none;stroke:#ff8f8f!important}
+.ml-art .ml-mu-sang{stroke-width:20!important}
+.ml-q{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.ml-q path,.ml-q circle{stroke:#8b3538;stroke-width:26;stroke-linejoin:round;stroke-linecap:round}
+.ml-q .ml-mu-sang{stroke-width:22}
+.ml-q .ml-qmat{fill:#3a2420}.ml-q .ml-qsang{fill:#fff;stroke:none}.ml-q .ml-qma{fill:#ef8f97}.ml-q .ml-qmui{fill:#e0343c}.ml-q .ml-qmieng{fill:none;stroke:#5a2a26}
+.mua-giang-sinh.ml-k5 .brand.lld .lld-bb{background-image:url("/img/logo-bubble-khong-vach.png")!important}
+/* rê chuột: mũ đi theo bong bóng (cùng số với dau-trang.css) */
+.ml-q-bb{transition:translate .35s cubic-bezier(.3,1.7,.5,1)}
+@media (hover:hover){.brand.lld:hover .ml-q-bb{translate:0 -3px}}
+@media (prefers-reduced-motion:reduce){.ml-q-bb{transition:none}}
+
+/* tuyết đọng tự nhiên (kiểu 5): viền xanh xám mảnh thay viền đỏ đậm, bóng nhạt ở mép dưới */
+.ml-lop .ml-tn{fill:#fff;stroke:#a7bfdc;stroke-width:6}
+.ml-lop .ml-tn-bong{fill:#dbe9f9;stroke:none}
+.ml-lop .ml-tn-nep{fill:none;stroke:#cfe0f5;stroke-width:7}
+.ml-lop .ml-tn-bang{fill:#eaf4ff;stroke:#a7bfdc;stroke-width:5}
+
 /* Kiểu 2 — đèn nháy + vòng hoa */
 .ml-la1{fill:#3c9f63;stroke:#1f5e3b!important;stroke-width:6!important}
 .ml-la2{fill:#5cc282;stroke:#1f5e3b!important;stroke-width:6!important}
@@ -77,7 +96,7 @@
 .ml-vang2{fill:#f6c945;stroke:#9a6a10!important;stroke-width:8!important}
 .ml-ranh{fill:none;stroke:#9a6a10!important;stroke-width:7!important}
 /* sừng nhỏ: chân sừng chạm đỉnh bong bóng 哈喽 của logo nhỏ, ngọn không vượt mép trên thanh đầu trang */
-.mua-giang-sinh.ml-k3 .ml-nho,.mua-giang-sinh.ml-k5 .ml-nho{left:20%;top:-24%;width:60%;height:60%;transform:none}
+.mua-giang-sinh.ml-k3 .ml-nho{left:20%;top:-24%;width:60%;height:60%;transform:none}
 .mua-giang-sinh .ml-nho .ml-sung-v{stroke-width:11!important}.mua-giang-sinh .ml-nho .ml-sung{stroke-width:6!important}
 
 /* Kiểu 4 — người tuyết */
