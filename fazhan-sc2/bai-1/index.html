@@ -4025,7 +4025,7 @@ function init(){
  if(sum&&laGV&&!qs.get("giao")){const inner=sum.querySelector(".inner")||sum;const bye=inner.querySelector(".sect.bye");
   const box=document.createElement("div");
   const trangGB="https://lyulaoshi.com/goc-giao-vien/giao-bai-giang/"+(bk.length===2?"?sach="+bk[0]+"&bai="+soBai:"");
-  box.innerHTML=`<div class="box pg-giaobox"><span class="stag">Chỉ bản đầy đủ của cô</span><h3>Giao bài · tạo link cho học viên</h3><p class="tip">Chọn phần cần làm, bấm “Tạo link” rồi gửi cho học viên. Học viên gõ họ tên, làm xong bấm <b>Nộp bài</b> và gửi mã; thầy cô dán mã vào trang <a href="https://lyulaoshi.com/chung/bai-nop.html?v=e913ea2d" target="_blank" rel="noopener">Thu bài</a> để xem kết quả.</p>
+  box.innerHTML=`<div class="box pg-giaobox"><span class="stag">Chỉ bản đầy đủ của cô</span><h3>Giao bài · tạo link cho học viên</h3><p class="tip">Chọn phần cần làm, bấm “Tạo link” rồi gửi cho học viên. Học viên gõ họ tên, làm xong bấm <b>Nộp bài</b> và gửi mã; thầy cô dán mã vào trang <a href="https://lyulaoshi.com/chung/bai-nop.html?v=12781d18" target="_blank" rel="noopener">Thu bài</a> để xem kết quả.</p>
    <div>${order.map(sc=>`<label><input type="checkbox" value="${sc.k}"> ${sc.n.split(" · ")[0]} <small>(${sc.cnt})</small></label>`).join("")}</div>
    <p class="pg-sel" style="margin:6px 0 0;font-weight:700"></p>
    <button class="pg-btn" data-act="mk">Tạo link</button><button class="pg-btn alt" data-act="all">Chọn tất cả</button><a class="pg-btn alt" href="${trangGB}" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Mở trang Giao bài (tin nhắn Zalo, mã QR)</a>

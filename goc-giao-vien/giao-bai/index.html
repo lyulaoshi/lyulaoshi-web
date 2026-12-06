@@ -37,6 +37,8 @@
 </style>
 <link rel="stylesheet" href="/chung/dau-trang.css?v=8f80d16d">
 <script src="/chung/ban-day-du.js?v=ad69273e"></script>
+<link rel="stylesheet" href="/chung/mua-le.css?v=88b659ae">
+<script src="/chung/mua-le.js?v=759db7ce" defer></script>
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" href="/img/favicon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="吕老师汉语盒"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -54,7 +56,7 @@
   <a class="back" href="../"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#tg-trai"></use></svg>Góc giáo viên</a>
   <h1>Giao trò chơi<span lang="zh">回家玩</span></h1>
   <p>Chọn bộ từ, chọn một game, gửi link. Học viên chơi hết ván thì gửi mã lại, thầy cô dán vào trang Thu bài để xếp hạng.</p>
-  <a class="btn gh" href="/chung/bai-nop.html?v=e913ea2d" style="justify-self:start"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#thu"></use></svg>Thu bài, xếp hạng</a>
+  <a class="btn gh" href="/chung/bai-nop.html?v=12781d18" style="justify-self:start"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#thu"></use></svg>Thu bài, xếp hạng</a>
   <a class="lk-kia" href="../giao-bai-giang/">Cần giao bài trong giáo trình? Sang <b>Giao bài giáo trình</b></a>
 </section>
 <div id="vTao">
@@ -205,7 +207,7 @@ $('tTen').oninput=e=>{o.ten=e.target.value;tenTuDat=!!o.ten.trim();luu();ve()};
 $('tHan').value=o.han;$('tHan').oninput=e=>{o.han=e.target.value;luu();ve()};
 if(o.ten)$('tTen').value=o.ten;
 /* link cũ …/giao-bai/#ket-qua: chuyển sang trang Thu bài */
-if(location.hash==='#ket-qua')location.replace('/chung/bai-nop.html?v=e913ea2d');
+if(location.hash==='#ket-qua')location.replace('/chung/bai-nop.html?v=12781d18');
 /* chơi thử: ghi lại lối về để game hiện nút "Về trang Giao trò chơi" (giao-bai.js) */
 ['click','auxclick'].forEach(k=>$('aThu').addEventListener(k,()=>{try{sessionStorage.setItem('cot-gb-thu',JSON.stringify({giao:new URL($('aThu').href).searchParams.get('giao'),ve:location.pathname+location.search+'#gui'}))}catch(e){}}));
 if(location.hash==='#gui')setTimeout(()=>{if(!$('gui').hidden)$('gui').scrollIntoView({block:'start'})},600);
