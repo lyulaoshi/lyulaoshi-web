@@ -349,6 +349,11 @@ function dungCanh(g,logo,anh){   // đầu: thẻ tên bài + hai người; gi�
     g.fillStyle='#8A7C90';g.font='400 21px '+KAI;g.fillText('© 吕老师汉语盒 · lyulaoshi.com',R/2,DUOI+70);
   };
 }
+// đồng hồ âm thanh có chạy không: máy chặn tiếng thì currentTime đứng yên và video kẹt ở 0%
+async function chayTieng(ctx){
+  try{await Promise.race([ctx.resume(),new Promise(ok=>setTimeout(ok,1500))])}catch(e){}
+  const a=ctx.currentTime;await new Promise(ok=>setTimeout(ok,350));return ctx.state==='running'&&ctx.currentTime>a;
+}
 async function moPhim(){
   if(PHIM||REC||!FILE||!MOC)return;
   const kieu=kieuPhim(),tb=man.querySelector('.nvg-tb');
@@ -359,12 +364,13 @@ async function moPhim(){
   m.innerHTML=`<p class="nvg-phim-tb" role="status">Đang chuẩn bị…</p><div class="nvg-phim-xem"><canvas width="${R}" height="${C}"></canvas></div><div class="nvg-phim-nut"><button type="button" class="nv-btn" data-dong>Huỷ</button></div>`;
   man.appendChild(m);
   const P=PHIM={dung:null},noi=m.querySelector('.nvg-phim-tb'),nut=m.querySelector('.nvg-phim-nut');
-  const dong=()=>{if(P.dung)P.dung(false);PHIM=null;m.remove()};
+  const tat=()=>{if(ctx.state!=='closed')ctx.close().catch(()=>{})};
+  const dong=()=>{if(P.dung)P.dung(false);else tat();PHIM=null;m.remove()};
   m.addEventListener('click',e=>{if(e.target.closest('[data-dong]'))dong();else if(e.target.closest('[data-gv]'))guiPhim(noi);else if(e.target.closest('[data-tp]'))taiPhim(noi)});
   const xong=()=>{const v=document.createElement('video');v.controls=true;v.playsInline=true;v.src=URL.createObjectURL(VIDEO);m.querySelector('.nvg-phim-xem').replaceChildren(v);
     noi.textContent=VIDEO.type.includes('webm')?'Video đã xong (loại webm). Nếu Zalo không phát được, em gửi thêm file âm thanh.':'Video đã xong. Em xem lại rồi gửi.';
     nut.innerHTML=`<button type="button" class="nv-btn" data-dong>Đóng</button><button type="button" class="nv-btn" data-tp>${ic('tai-ve')} Tải video</button><button type="button" class="nv-btn chinh" data-gv>${ic('gui')} Gửi video</button>`};
-  if(VIDEO){ctx.close();xong();return}
+  if(VIDEO){tat();xong();return}
   try{
     const cv=m.querySelector('canvas'),g=cv.getContext('2d');
     const tai=u=>new Promise(ok=>{const a=new Image();a.onload=()=>ok(a);a.onerror=()=>ok(null);a.src=u});
@@ -374,24 +380,36 @@ async function moPhim(){
     for(const x of Object.keys(TEN).sort()){let a=hopLe(chon[x])?chon[x]:'';if(!a){const n=[0,2,1,3].find(n=>!Object.values(chon).includes('h'+n));a=chon[x]='h'+n}anh[x]=await tai(nguonAv(a))}
     try{await Promise.all([document.fonts.load('42px "LyuKai"',CAU.map(c=>c.hz).join('')),document.fonts.load('600 24px "Be Vietnam Pro"'),document.fonts.load('42px "ZCOOL KuaiLe"',TEN_BAI+Object.values(TEN).join(''))])}catch(e){}
     const ab=await FILE.arrayBuffer(),am=await new Promise((ok,loi)=>{const p=ctx.decodeAudioData(ab,ok,loi);if(p&&p.then)p.then(ok,loi)});
-    if(PHIM!==P){ctx.close();return}
+    if(PHIM!==P){tat();return}
+    // đồng hồ chưa chạy thì xin một lần bấm nữa (điện thoại chỉ mở tiếng ngay trong lúc bấm)
+    if(!await chayTieng(ctx)){
+      if(PHIM!==P)return;
+      noi.textContent='Máy cần em bấm thêm một lần để bắt đầu quay.';
+      await new Promise(ok=>{const b=document.createElement('button');b.type='button';b.className='nv-btn chinh';b.textContent='Bắt đầu quay';
+        b.onclick=()=>{ctx.resume().catch(()=>{});b.remove();ok()};nut.appendChild(b)});
+      if(PHIM!==P)return;
+      if(!await chayTieng(ctx)){noi.textContent=`Máy này chưa phát được tiếng để quay video (mã ${ctx.state}). Em đóng trang, mở lại link rồi thử, hoặc gửi file âm thanh nhé.`;tat();return}
+    }
+    if(PHIM!==P){tat();return}
     const ve1=dungCanh(g,logo,anh);ve1(0);
     const ra=ctx.createMediaStreamDestination(),nguon=ctx.createBufferSource();nguon.buffer=am;nguon.connect(ra);nguon.connect(ctx.destination);
     const luong=new MediaStream([...cv.captureStream(30).getVideoTracks(),...ra.stream.getAudioTracks()]);
     const r=new MediaRecorder(luong,{mimeType:kieu,videoBitsPerSecond:900000,audioBitsPerSecond:96000}),manh=[];
-    let nhip=0,giu=false,t0=0,khoa=null;
+    let nhip=0,giu=false,t0=0,khoa=null,truoc=-1,moi=0;
     const an=()=>{if(document.hidden){P.dung(false);noi.textContent='Màn hình bị tắt giữa chừng nên video chưa xong. Em đóng rồi bấm Tạo video lại nhé.'}};
     P.dung=lay=>{if(!r)return;giu=lay;clearInterval(nhip);document.removeEventListener('visibilitychange',an);try{nguon.stop()}catch(e){}if(r.state!=='inactive')r.stop();P.dung=null};
     r.ondataavailable=e=>{if(e.data&&e.data.size)manh.push(e.data)};
-    r.onstop=()=>{luong.getTracks().forEach(t=>t.stop());ctx.close();if(khoa)khoa.release().catch(()=>{});
+    r.onstop=()=>{luong.getTracks().forEach(t=>t.stop());tat();if(khoa)khoa.release().catch(()=>{});
       if(!giu||PHIM!==P)return;
       const loai=(r.mimeType||kieu).split(';')[0],blob=new Blob(manh,{type:loai});
       if(blob.size<5000){noi.textContent='Chưa tạo được video. Em gửi file âm thanh như bình thường nhé.';return}
       VIDEO=new File([blob],FILE.name.replace(/\.wav$/,loai.includes('mp4')?'.mp4':'.webm'),{type:loai});xong()};
     if(navigator.wakeLock)navigator.wakeLock.request('screen').then(k=>khoa=k).catch(()=>{});
     document.addEventListener('visibilitychange',an);
-    r.start(1000);t0=ctx.currentTime;nguon.start();
-    nhip=setInterval(()=>{const t=ctx.currentTime-t0;ve1(t);noi.textContent=`Đang tạo video ${Math.min(99,Math.floor(t/am.duration*100))}% · giữ màn hình mở`;if(t>=am.duration+.3)P.dung(true)},33);
+    r.start(1000);t0=ctx.currentTime;moi=Date.now();nguon.start();
+    nhip=setInterval(()=>{const t=ctx.currentTime-t0;
+      if(t!==truoc){truoc=t;moi=Date.now()}else if(Date.now()-moi>5000){const ma=ctx.state;P.dung(false);noi.textContent=`Tiếng bị ngắt giữa chừng (mã ${ma}) nên video chưa xong. Em đóng rồi bấm Tạo video lại nhé.`;return}
+      ve1(t);noi.textContent=`Đang tạo video ${Math.min(99,Math.floor(t/am.duration*100))}% · giữ màn hình mở`;if(t>=am.duration+.3)P.dung(true)},33);
   }catch(e){if(P.dung)P.dung(false);noi.textContent='Chưa tạo được video. Em gửi file âm thanh như bình thường nhé.'}
 }
 function taiPhim(noi){const a=document.createElement('a');a.href=URL.createObjectURL(VIDEO);a.download=VIDEO.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
