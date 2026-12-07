@@ -813,16 +813,7 @@ span.n,.line .ai,.dbar .chip.on,.seg button.on,.seg button[aria-pressed="true"]{
     <div class="snl" id="snL"><a href="#khoi-dong"><i>01</i><b>开场</b><small>Khởi động</small></a><a href="#ke1"><i>02</i><b>课文一</b><small>Bài khoá 1</small></a><a href="#ke2"><i>03</i><b>课文二</b><small>Bài khoá 2</small></a><a href="#mau"><i>04</i><b>句型</b><small>Mẫu câu</small></a><a href="#chieu"><i>05</i><b>招牌句</b><small>Câu tủ</small></a><a href="#chuc"><i>06</i><b>功能</b><small>Chức năng</small></a><a href="#tonghop"><i>07</i><b>综合</b><small>Tổng hợp</small></a><a href="#tinhhuong"><i>08</i><b>情景</b><small>Tình huống</small></a><a href="#lop"><i>09</i><b>课堂</b><small>Trên lớp</small></a><a href="#ghichu"><i>10</i><b>笔记</b><small>Ghi chú</small></a>
   </div><span class="snp" id="snP" aria-hidden="true"></span>
   </div>
-  <div class="tools" role="group" aria-label="Hiển thị">
-    <div class="tts" role="group" aria-label="Hiện hay ẩn">
-      <button class="tt tp" type="button" data-t="py" aria-pressed="true"><span class="ti"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#thanh-dieu"></use></svg></span><span class="tl">Pinyin</span><span class="ts"></span></button>
-      <button class="tt tv" type="button" data-t="vi" aria-pressed="true"><span class="ti"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#hoi-thoai"></use></svg></span><span class="tl">Tiếng Việt</span><span class="ts"></span></button>
-    </div>
-    <div class="spd"><span class="spl">Tốc độ đọc</span>
-      <div class="seg rs" role="group" aria-label="Tốc độ đọc"><button type="button" data-v=".7">Chậm</button><button type="button" data-v=".9">Vừa</button><button type="button" data-v="1.05">Nhanh</button><button type="button" data-v="1.3">Rất nhanh</button></div>
-      <select id="rate" class="sel" aria-label="Tốc độ đọc" hidden><option value=".7">Chậm</option><option value=".9" selected>Vừa</option><option value="1.05">Nhanh</option><option value="1.3">Rất nhanh</option></select>
-    </div>
-  </div>
+  <select id="rate" class="sel" aria-label="Tốc độ đọc" hidden><option value=".7">Chậm</option><option value=".9" selected>Vừa</option><option value="1.05">Nhanh</option><option value="1.3">Rất nhanh</option></select>
 
   <section class="blk c-butter" id="khoi-dong">
     <h2 class="lab"><span class="zh">开场</span><span class="vn">Khởi động</span></h2>
@@ -984,13 +975,9 @@ tb.onclick=()=>{const n=themeNow()==='dark'?'light':'dark';document.documentElem
 
 /* ---- bật / tắt pinyin, tiếng Việt, tốc độ ---- */
 ['py','vi'].forEach(k=>{
-  // nút trên mỗi bài hội thoại chỉ tác động bài đó; nút đầu trang đổi cả bài (trừ 生词)
-  const all=$$('.tt[data-t="'+k+'"]'),mini=all.filter(b=>b.closest('.tmini')),top=all.filter(b=>!b.closest('.tmini'));
-  const rieng=(b,o)=>{b.setAttribute('aria-pressed',o);let d=b.closest('.tmini').nextElementSibling;while(d&&!d.classList.contains('dlg'))d=d.nextElementSibling;if(d)d.classList.toggle('no-'+k,!o)};
-  const chung=o=>{document.body.classList.toggle('no-'+k,!o);top.forEach(x=>x.setAttribute('aria-pressed',o));mini.forEach(b=>rieng(b,o));LS.set('kk1-'+k,o?'1':'0')};
-  chung(LS.get('kk1-'+k,'1')==='1');
-  top.forEach(b=>b.onclick=()=>chung(b.getAttribute('aria-pressed')!=='true'));
-  mini.forEach(b=>b.onclick=()=>rieng(b,b.getAttribute('aria-pressed')!=='true'));
+  // nút trên mỗi bài hội thoại chỉ tác động bài đó (không còn thanh chung đầu trang)
+  $$('.tmini .tt[data-t="'+k+'"]').forEach(b=>b.onclick=()=>{const o=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',o);
+    let d=b.closest('.tmini').nextElementSibling;while(d&&!d.classList.contains('dlg'))d=d.nextElementSibling;if(d)d.classList.toggle('no-'+k,!o)});
 });
 let RATE=parseFloat(LS.get('kk1-rate','.9'))||.9;const rs=$('#rate');rs.value=String(RATE);if(rs.value!==String(RATE)){rs.value='.9';RATE=.9}
 rs.onchange=()=>{RATE=parseFloat(rs.value);LS.set('kk1-rate',rs.value)};
