@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="/chung/ic.css?v=0fb5dc3e">
 <link rel="stylesheet" href="/chung/hero.css?v=f1ff4577">
 <link rel="stylesheet" href="/chung/chu-viet.css?v=69d18d68">
-<link rel="stylesheet" href="/chung/nhiem-vu.css?v=3c94d4a4">
+<link rel="stylesheet" href="/chung/nhiem-vu.css?v=c042c15f">
 <script>try{const t=localStorage.getItem('cb-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 @font-face{font-family:"LyuKai";font-display:swap;src:url(kai.woff?v=1806ed56) format("woff")}
@@ -1306,7 +1306,7 @@ if(NVON)$('#dock').hidden=true;
 upd();
 if(NVON&&window.NV._.nhiem().v==='noi'){   // giao bài nói: đóng vai bài khoá
   window.NVNOI={say:(t,sex)=>{stopAll();return say(t,sex)},stop:stopAll,co:t=>!!KSEG[khoa(t)]};
-  const s=document.createElement('script');s.src='/chung/nhiem-vu-noi.js?v=c1aa216d';document.head.append(s);
+  const s=document.createElement('script');s.src='/chung/nhiem-vu-noi.js?v=6596dabc';document.head.append(s);
 }else if(NVON&&REG.length){
   const secs=$$('.blk').map(el=>({el,name:($('.lab .zh',el)||{}).textContent||'Phần'}));
   NV.bat({title:document.title.split(/\s[–|]\s/)[0].trim(),sections:secs,items:REG.map(r=>({id:r.id,el:r.el,label:r.label}))});
