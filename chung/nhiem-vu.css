@@ -442,3 +442,6 @@ html.nv-xemthu .nvg{top:calc(54px + env(safe-area-inset-top))}
 .nvg-anh input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
 .nvg-anh:focus-within{outline:2px solid var(--nv);outline-offset:2px}
 .nvg-anh.co>*:not(input){visibility:hidden}
+/* đọc đoạn văn: mọi câu một cột, rộng hết khung */
+.nvg.doc .nvg-ds li[data-i]{align-self:stretch;align-items:stretch;width:auto;max-width:none}
+.nvg.doc .nvg-bb{width:100%}
