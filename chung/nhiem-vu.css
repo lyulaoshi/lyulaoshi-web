@@ -374,3 +374,57 @@ body.nvn-on:has(.nv-nen.cong){background:var(--nv-nen)}
 .gd-bang.het .nvn-on-lai{grid-template-columns:repeat(2,1fr);align-items:start}
 }
 
+
+/* ---------- Bài nói: đóng vai bài khoá (chung/nhiem-vu-noi.js) ---------- */
+body.nvg-on{overflow:hidden}
+.nvg{letter-spacing:normal;position:fixed;inset:0;z-index:900;display:flex;flex-direction:column;background:var(--nv-s);color:var(--nv-chu);font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:15px;line-height:1.5}
+.nvg p{margin:0}
+.nvg-dau{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:2px 14px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:var(--nv-nen);border-bottom:1px solid var(--nv-vien);text-align:center}
+.nvg-dau>b{color:var(--nv)}
+.nvg-dau span{color:var(--nv-mo);font-size:13.5px}
+.nvg-ds{flex:1;min-height:0;overflow-y:auto;list-style:none;margin:0;padding:14px max(12px,calc(50% - 360px)) 24px;display:flex;flex-direction:column;gap:12px}
+.nvg-ds li{display:flex;flex-direction:column;align-items:flex-start;gap:3px;max-width:88%}
+.nvg-ds li.em{align-self:flex-end;align-items:flex-end;width:88%}
+.nvg-ai{font-size:12.5px;font-weight:700;color:var(--nv-mo);padding:0 6px}
+.nvg-bb{background:var(--nv-nen);border:1.5px solid var(--nv-vien);border-radius:18px;padding:10px 14px;max-width:100%;box-sizing:border-box}
+.nvg-ds li.em .nvg-bb{border-color:var(--nv);width:100%}
+.nvg-ds li.xong .nvg-bb{border-color:var(--nv-xong);box-shadow:inset 4px 0 0 var(--nv-xong)}
+.nvg-hz{font:400 21px/1.55 "LyuKai","LXGW WenKai","STKaiti","KaiTi",serif}
+.nvg-py,.nvg-vi{display:none!important;font-size:14px;color:var(--nv-mo)}
+.nvg li.hien .nvg-py,.nvg li.hien .nvg-vi{display:block!important}
+.nvg-nut{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.nvg-nut button{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:6px 12px;border:1.5px solid var(--nv-vien);border-radius:999px;background:var(--nv-nen);color:var(--nv-chu);font:600 13px/1.2 "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer}
+.nvg-nut button[aria-pressed="true"]{background:var(--nv-s);border-color:var(--nv)}
+.nvg-nut button.nvg-ghi{background:var(--nv);border-color:var(--nv);color:#fff}
+.nvg-nut button.nvg-ghi.dang{background:#C93B3B;border-color:#C93B3B;animation:nvg-nhay 1s ease-in-out infinite}
+@keyframes nvg-nhay{50%{opacity:.7}}
+@media (prefers-reduced-motion:reduce){.nvg-nut button.nvg-ghi.dang{animation:none}}
+.nvg audio{display:block;width:100%;height:40px;margin-top:8px}
+.nvg-chan{background:var(--nv-nen);border-top:1px solid var(--nv-vien);padding:0 0 env(safe-area-inset-bottom)}
+.nvg-thanh{height:5px;background:var(--nv-vien)}
+.nvg-thanh i{display:block;height:100%;width:0;background:var(--nv-xong);transition:width .3s}
+.nvg-hang{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px 12px;max-width:720px;margin:0 auto;padding:10px 12px}
+.nvg-tb{order:-1;flex:1 0 100%;font-size:13px;color:var(--nv-mo)}
+.nvg-tb:empty{display:none}
+.nvg-hang>span:first-child{margin-right:auto}
+.nvg-chan [data-gui]:not(.san){opacity:.55}
+.nvg-chan [hidden]{display:none}
+html.nv-xemthu .nvg{top:calc(54px + env(safe-area-inset-top))}
+/* theo cặp */
+.nvg-chon{position:relative;overflow:hidden}
+.nvg-chon input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+.nvg-chon:focus-within{outline:2px solid var(--nv);outline-offset:2px}
+.nv-chon button:disabled{opacity:.4;cursor:default}
+.nvg-giong{display:block;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--nv)}
+.nvg-giong+audio{margin-top:4px}
+.nvg-lai{border:0;background:none;padding:4px 6px;font:700 12.5px/1.3 "Be Vietnam Pro",system-ui,sans-serif;color:var(--nv);text-decoration:underline;cursor:pointer}
+/* hướng dẫn học viên */
+.nvg-ai-lam{margin:12px 0 0!important;font-weight:800;color:var(--nv)!important}
+.nvg-suco{margin:8px 0;font-size:14px}
+.nvg-suco summary,.nvg-hd summary{cursor:pointer;font-weight:700;color:var(--nv)}
+.nvg-ds li.nvg-hd{align-self:stretch;align-items:stretch;max-width:none;flex:none;background:var(--nv-nen);border:1.5px dashed var(--nv);border-radius:16px;padding:10px 14px}
+.nvg-hd summary{display:flex;align-items:center;gap:8px}
+.nvg-ds .nvg-hd .nv-ds{margin:8px 0 4px;padding-left:20px}
+.nvg-ds .nvg-hd .nv-ds li,.nvg-ds .nvg-hd .nvg-suco li{display:list-item;max-width:none;width:auto;margin:4px 0}
+.nvg-ds .nvg-hd ol.nv-ds li{list-style:decimal}
+.nvg-ds .nvg-hd ul.nv-ds li{list-style:disc}
