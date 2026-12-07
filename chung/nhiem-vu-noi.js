@@ -2,6 +2,9 @@
 // Học viên ghi âm từng câu của vai mình, máy ghép thành MỘT file âm thanh mang tên học viên để gửi thầy cô.
 // THEO CẶP (p:1, mỗi bạn một máy): bạn thứ nhất ghi vai của mình, gửi file cho bạn cùng cặp; bạn thứ hai nạp file đó
 // (nghe được giọng bạn theo từng câu), ghi vai còn lại, máy ghép thành một đoạn đối thoại đủ hai giọng.
+// NHÓM BA (08/12/2026): đoạn ba vai cũng p:1. File chuyền bạn 1 -> bạn 2 -> bạn 3, mỗi chặng mang giọng của mọi bạn trước;
+// meta.ds liệt kê từng bạn (vai, tên, hình). Chỉ bạn ghi cuối làm video nộp thầy cô.
+// HAI BẠN BA VAI (08/12/2026): p:2. Vai nhiều câu nhất là một phần, hai vai còn lại gộp thành phần kia; S.vai, meta.v là mã PHẦN.
 // Mốc từng câu nằm trong khối 'llnv' cuối file WAV, nên file phải được chuyển nguyên vẹn (gửi dạng tệp).
 // Web tĩnh, không máy chủ: âm thanh chỉ nằm trên máy học viên cho tới khi em tự gửi đi.
 // ĐỌC ĐOẠN VĂN (07/12/2026): đoạn trong trang mang class "dlg doan" -> một mình đọc cả đoạn, không chọn vai; video là trang đọc.
@@ -19,6 +22,7 @@ const TEN={};CAU.forEach(c=>TEN[c.who]=DOC?'đoạn văn':c.ten);
 const KEY='nv:'+NV.i+':'+location.pathname;
 const coGhi=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder&&(window.AudioContext||window.webkitAudioContext));
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(S&&S.ban){S.truoc=[S.ban];delete S.ban}   // bản lưu từ trước khi có nhóm ba
 const luu=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const AM={};          // số thứ tự câu -> Blob đã ghi
 let REC=null,FILE=null,man=null,giuaGhep=0,MOC=null,VIDEO=null,PHIM=null;   // PHIM: màn tạo video đang mở
@@ -30,6 +34,20 @@ async function lay(){try{const d=await kho(),s=d.transaction('am').objectStore('
   await Promise.all(CAU.map((c,i)=>new Promise(ok=>{const q=s.get(KEY+'#'+i);q.onsuccess=()=>{if(q.result)AM[i]=q.result;ok()};q.onerror=()=>ok()})))}catch(e){}}
 
 const CAP=!!NV.p&&!DOC,HZ=16000;
+const NHANVAT=Object.keys(TEN).sort();
+const GOP=CAP&&NV.p===2&&NHANVAT.length>2;   // hai bạn chia ba vai
+const soCauVai=v=>CAU.filter(c=>c.who===v).length;
+const CHINH=NHANVAT.reduce((a,b)=>soCauVai(b)>soCauVai(a)?b:a,NHANVAT[0]);
+const phanVai=v=>!GOP||v===CHINH?v:NHANVAT.find(x=>x!==CHINH);   // vai trong bài -> phần một học viên nhận
+const PHAN=[...new Set(NHANVAT.map(phanVai))].sort(),TENP={};
+PHAN.forEach(p=>TENP[p]=NHANVAT.filter(v=>phanVai(v)===p).map(v=>TEN[v]).join(' + '));
+const SOVAI=PHAN.length,BA=CAP&&SOVAI>2;
+const truoc=()=>S&&S.truoc||[];                        // các bạn đã ghi trước, lấy từ file nhận được
+const nguoiCua=v=>truoc().find(p=>p.vai===phanVai(v));
+const chuaDu=()=>CAP&&truoc().length<SOVAI-1;          // sau em còn bạn phải ghi
+const tenNhom=()=>[...truoc().map(p=>p.ten),S.ten];
+const noiTen=ds=>ds.length<2?ds[0]||'':ds.slice(0,-1).join(', ')+' và '+ds[ds.length-1];
+const banSau=()=>!BA?'bạn cùng cặp':truoc().length?'bạn ghi cuối':'bạn thứ hai';
 function wav(mau16,meta){   // mau16: Int16Array mono 16 kHz
   const them=meta?new TextEncoder().encode(JSON.stringify(meta)):null,le=them?them.length%2:0,n=mau16.length*2;
   const buf=new ArrayBuffer(44+n+(them?8+them.length+le:0)),w=new DataView(buf),viet=(p,t)=>{for(let k=0;k<t.length;k++)w.setUint8(p+k,t.charCodeAt(k))};
@@ -39,7 +57,7 @@ function wav(mau16,meta){   // mau16: Int16Array mono 16 kHz
   if(them){viet(44+n,'llnv');w.setUint32(48+n,them.length,true);new Uint8Array(buf,52+n).set(them)}
   return buf;
 }
-// file của bạn -> {ten, vai, am:{số câu: Blob}}; ném lỗi bằng câu nói cho học viên
+// file của bạn -> {nguoi:[{ten,vai,av}], am:{số câu: Blob}}; ném lỗi bằng câu nói cho học viên
 async function docFileBan(f){
   const LA='File này không phải file ghi âm bài nói, hoặc đã bị đổi khi chuyển. Em nhờ bạn gửi lại dạng tệp nhé.';
   let meta=null,data=null;
@@ -52,17 +70,21 @@ async function docFileBan(f){
   }catch(e){throw LA}
   if(!meta||!data||!Array.isArray(meta.c))throw LA;
   if(meta.b!==location.pathname||meta.d!==NV.d)throw 'File này là của bài khác. Em kiểm tra lại với bạn nhé.';
-  if(meta.ghep)throw 'File này đã ghép đủ hai bạn rồi, chỉ cần gửi cho thầy cô.';
-  const am={};meta.c.forEach(([i,a,b])=>{if(CAU[i]&&CAU[i].who===meta.v&&b>a)am[i]=new Blob([wav(data.subarray(a,b))],{type:'audio/wav'})});
-  if(!TEN[meta.v]||CAU.some((c,i)=>c.who===meta.v&&!am[i]))throw 'File của bạn chưa đủ câu. Em nhờ bạn gửi lại nhé.';
-  return {ten:String(meta.n||'bạn cùng cặp').slice(0,40),vai:meta.v,am,av:hopLe(meta.av)?meta.av:''};
+  if(meta.ghep)throw `File này đã ghép đủ ${BA?'ba':'hai'} bạn rồi, chỉ cần gửi cho thầy cô.`;
+  const ds=Array.isArray(meta.ds)?meta.ds:[{v:meta.v,n:meta.n,av:meta.av}];
+  const nguoi=ds.map(p=>({ten:String(p&&p.n||'bạn cùng nhóm').slice(0,40),vai:p&&p.v,av:p&&hopLe(p.av)?p.av:''}));
+  const vai=new Set(nguoi.map(p=>p.vai));
+  if(!nguoi.length||vai.size!==nguoi.length||vai.size>=SOVAI||nguoi.some(p=>!Object.prototype.hasOwnProperty.call(TENP,p.vai)))throw LA;
+  const am={};meta.c.forEach(([i,a,b])=>{if(CAU[i]&&vai.has(phanVai(CAU[i].who))&&b>a)am[i]=new Blob([wav(data.subarray(a,b))],{type:'audio/wav'})});
+  if(CAU.some((c,i)=>vai.has(phanVai(c.who))&&!am[i]))throw 'File của bạn chưa đủ câu. Em nhờ bạn gửi lại nhé.';
+  return {nguoi,am};
 }
 
-const cuaEm=()=>CAU.map((c,i)=>i).filter(i=>CAU[i].who===S.vai);
-const duBan=()=>!S.ban||CAU.every((c,i)=>c.who!==S.ban.vai||AM[i]);
+const cuaEm=()=>CAU.map((c,i)=>i).filter(i=>phanVai(CAU[i].who)===S.vai);
+const duBan=()=>CAU.every((c,i)=>!nguoiCua(c.who)||AM[i]);
 const daGhi=()=>cuaEm().filter(i=>AM[i]);
 
-// ----- hình đại diện cho video (chỉ bài theo cặp): 8 hình tự vẽ ('h0'..'h7') hoặc ảnh của học viên (JPEG 192px, nằm trong máy và trong file) -----
+// ----- hình đại diện cho video: 8 hình tự vẽ ('h0'..'h7') hoặc ảnh của học viên (JPEG 192px, nằm trong máy và trong file) -----
 const mat=(x1,x2,y,r)=>`<circle cx="${x1}" cy="${y}" r="${r||4}" fill="#2E2226"/><circle cx="${x2}" cy="${y}" r="${r||4}" fill="#2E2226"/>`;
 const cuoi=(y,m)=>`<path d="M43 ${y}q7 7 14 0" fill="none" stroke="${m||'#2E2226'}" stroke-width="3" stroke-linecap="round"/>`;
 const ma=(y)=>`<g fill="#F58C9A" opacity=".55"><circle cx="30" cy="${y}" r="5.5"/><circle cx="70" cy="${y}" r="5.5"/></g>`;
@@ -95,6 +117,13 @@ const SAU=['Mở Zalo, <b>lưu tệp bạn gửi về máy</b> (bấm giữ vào
   'Mở link bài nói, bấm <b>Chọn file của bạn</b> và chọn tệp vừa lưu. Máy tự giao em vai còn lại.',
   'Gõ họ tên, chọn hình đại diện, bấm <b>Bắt đầu</b>. Nghe giọng bạn ở từng câu rồi ghi câu đáp của em.',
   NOP1+' Video có giọng của cả hai bạn.',NOP2];
+const NHAT=[TRUOC[0],MOT[0],MOT[1],'Ghi đủ các câu, bấm <b>Gửi cho bạn thứ hai</b>, chọn Zalo rồi chọn bạn. Đừng đổi tên hay chỉnh sửa tệp.'];
+const HAI=[SAU[0],'Mở link bài nói, bấm <b>Chọn file của bạn</b> và chọn tệp vừa lưu. Chọn một trong hai vai còn lại.',
+  'Gõ họ tên, chọn hình đại diện, bấm <b>Bắt đầu</b>. Nghe giọng bạn rồi ghi các câu của em.',
+  'Ghi đủ các câu, bấm <b>Gửi cho bạn ghi cuối</b>, chọn Zalo rồi chọn bạn. Tệp này có giọng của cả hai bạn.'];
+const CUOI=[SAU[0],'Mở link bài nói, bấm <b>Chọn file của bạn</b> và chọn tệp <b>bạn thứ hai</b> gửi. Máy tự giao em vai còn lại.',
+  'Gõ họ tên, chọn hình đại diện, bấm <b>Bắt đầu</b>. Nghe giọng hai bạn rồi ghi các câu của em.',
+  NOP1+' Video có giọng của cả ba bạn.',NOP2];
 const SUCO=()=>`<details class="nvg-suco"><summary>Gặp trục trặc?</summary><ul class="nv-ds">
   <li><b>Không ghi âm được:</b> mở link bằng Safari (iPhone) hoặc Chrome (Android), không mở ngay trong Zalo, và cho phép dùng micro.</li>
   <li><b>Bấm Gửi mà không thấy Zalo:</b> bấm <b>Tải video</b> (hoặc <b>Tải file</b>), rồi mở Zalo gửi tệp đó.</li>
@@ -102,22 +131,24 @@ const SUCO=()=>`<details class="nvg-suco"><summary>Gặp trục trặc?</summary
   ${CAP?'<li><b>Máy báo file không đọc được:</b> nhờ bạn gửi lại, gửi dạng tệp, rồi lưu lại về máy.</li>':''}
   <li><b>Lỡ thoát ra:</b> mở lại link bằng đúng trình duyệt đã ghi, bản ghi thường vẫn còn.</li></ul></details>`;
 const DOCMOT=['Bấm <b>Ghi âm</b> ở từng câu, đọc xong bấm <b>Dừng ghi</b>. Lần đầu máy hỏi dùng micro thì chọn <b>Cho phép</b>.',MOT[1],NOP1,NOP2];
-const huongDan=()=>DOC?ol(['Gõ họ tên, chọn hình đại diện, bấm <b>Bắt đầu</b>.',...DOCMOT]):CAP?`<p class="nvg-ai-lam">Bạn ghi trước</p>${ol(TRUOC)}<p class="nvg-ai-lam">Bạn ghi sau</p>${ol(SAU)}`:ol(['Gõ họ tên'+(NV.r?'':', chọn vai')+', chọn hình đại diện, bấm <b>Bắt đầu</b>.',...MOT]);
+const huongDan=()=>DOC?ol(['Gõ họ tên, chọn hình đại diện, bấm <b>Bắt đầu</b>.',...DOCMOT]):BA?`<p class="nvg-ai-lam">Bạn ghi thứ nhất</p>${ol(NHAT)}<p class="nvg-ai-lam">Bạn ghi thứ hai</p>${ol(HAI)}<p class="nvg-ai-lam">Bạn ghi cuối</p>${ol(CUOI)}`:CAP?`<p class="nvg-ai-lam">Bạn ghi trước</p>${ol(TRUOC)}<p class="nvg-ai-lam">Bạn ghi sau</p>${ol(SAU)}`:ol(['Gõ họ tên'+(NV.r?'':', chọn vai')+', chọn hình đại diện, bấm <b>Bắt đầu</b>.',...MOT]);
 // trong màn làm bài: chỉ các bước của đúng người đang làm
-const buocCuaEm=()=>DOC?DOCMOT:!CAP?MOT:S.ban?['Bấm nút phát dưới chữ <b>Giọng của '+esc(S.ban.ten)+'</b> để nghe bạn nói.',MOT[0],MOT[1],SAU[3],SAU[4]]:TRUOC.slice(1);
-const nopVideo=()=>!(CAP&&!S.ban)&&!!kieuPhim();   // người nộp bài cho thầy cô thì gửi video (máy không quay được mới gửi file tiếng)
+const buocCuaEm=()=>{if(DOC)return DOCMOT;if(!CAP)return MOT;if(!truoc().length)return (BA?NHAT:TRUOC).slice(1);
+  const nghe='Bấm nút phát dưới chữ '+truoc().map(p=>'<b>Giọng của '+esc(p.ten)+'</b>').join(', ')+' để nghe bạn nói.';
+  return [nghe,MOT[0],MOT[1],...(chuaDu()?[HAI[3]]:(BA?CUOI:SAU).slice(3))]};
+const nopVideo=()=>!chuaDu()&&!!kieuPhim();   // người nộp bài cho thầy cô thì gửi video (máy không quay được mới gửi file tiếng)
 
 // ----- cổng vào: họ tên (và vai nếu thầy cô để em tự chọn) -----
 function cong(){
-  const vai=Object.keys(TEN).sort(),chon=DOC?'A':!CAP&&NV.r&&TEN[NV.r]?NV.r:'';
-  const soCau=v=>CAU.filter(c=>c.who===v).length;
-  const h=hop(`<div class="nv-xong">${ic('mic')}</div><h2>${DOC?'Bài nói: đọc đoạn văn <span>朗读</span>':`Bài nói: đóng vai${CAP?' theo cặp':''} <span>角色扮演</span>`}</h2><p class="nv-bai">${esc(TEN_BAI)} · Bài khoá ${so}</p>
+  const vai=PHAN,chon=DOC?'A':!CAP&&NV.r&&TEN[NV.r]?NV.r:'';
+  const soCau=v=>CAU.filter(c=>phanVai(c.who)===v).length;
+  const h=hop(`<div class="nv-xong">${ic('mic')}</div><h2>${DOC?'Bài nói: đọc đoạn văn <span>朗读</span>':`Bài nói: đóng vai${BA?' nhóm ba':CAP?' theo cặp':''} <span>角色扮演</span>`}</h2><p class="nv-bai">${esc(TEN_BAI)} · Bài khoá ${so}</p>
     ${NV.l||NV.h?`<p>${NV.l?`<b>${esc(NV.l)}</b>`:''}${NV.l&&NV.h?' · ':''}${NV.h?`Hạn nộp <b>${ngay(NV.h)}</b>`:''}</p>`:''}
     ${huongDan()}${SUCO()}
     ${coGhi?'':'<p role="alert"><b>Trình duyệt này không ghi âm được.</b> Em chép link rồi mở bằng Safari (iPhone) hoặc Chrome (Android) nhé.</p>'}
     ${/Zalo|FBAN|FBAV|Instagram/i.test(navigator.userAgent)&&coGhi?'<p class="nv-nho">Em đang mở trong ứng dụng. Nếu không ghi âm được, hãy mở link bằng Safari hoặc Chrome.</p>':''}
-    ${CAP?`<span class="nv-lb">Bạn cùng cặp đã gửi file cho em?</span><label class="nv-btn nvg-chon">${ic('tai-ve')} <span>Chọn file của bạn</span><input type="file" accept=".wav,audio/wav,audio/x-wav" data-file></label><p class="nv-nho" data-ban>Chưa có file thì em là người ghi trước: chọn vai bên dưới.</p>`:''}
-    ${DOC?'':chon?`<p>Em đóng vai <b>${esc(TEN[chon])}</b> (${soCau(chon)} câu).</p>`:`<span class="nv-lb" data-lbvai>Em chọn vai</span><div class="nv-chon" role="group" aria-label="Chọn vai">${vai.map(v=>`<button type="button" data-vai="${v}" aria-pressed="false">${esc(TEN[v])} · ${soCau(v)} câu</button>`).join('')}</div>`}
+    ${CAP?`<span class="nv-lb">${BA?'Bạn cùng nhóm':'Bạn cùng cặp'} đã gửi file cho em?</span><label class="nv-btn nvg-chon">${ic('tai-ve')} <span>Chọn file của bạn</span><input type="file" accept=".wav,audio/wav,audio/x-wav" data-file></label><p class="nv-nho" data-ban>Chưa có file thì em là người ghi trước: chọn vai bên dưới.</p>`:''}
+    ${DOC?'':chon?`<p>Em đóng vai <b>${esc(TENP[chon])}</b> (${soCau(chon)} câu).</p>`:`<span class="nv-lb" data-lbvai>Em chọn vai</span><div class="nv-chon" role="group" aria-label="Chọn vai">${vai.map(v=>`<button type="button" data-vai="${v}" aria-pressed="false">${esc(TENP[v])} · ${soCau(v)} câu</button>`).join('')}</div>`}
     <label class="nv-lb" for="nvTen">Họ và tên của em</label><input id="nvTen" class="nv-in" maxlength="40" autocomplete="name" placeholder="Nguyễn Văn A">
     <span class="nv-lb">Hình đại diện của em <small>(hiện trong video, không chọn cũng được)</small></span><div class="nvg-av" role="group" aria-label="Chọn hình đại diện">${HINH.map((x,n)=>`<button type="button" data-av="h${n}" aria-pressed="false" aria-label="${x[0]}" title="${x[0]}"><img src="${svgHinh(n)}" alt=""></button>`).join('')}<label class="nvg-anh" title="Tải ảnh của em">${ic('tai-ve')}<span>Ảnh của em</span><input type="file" accept="image/*" data-anh aria-label="Tải ảnh của em"></label></div>
     <div class="nv-nut"><button type="button" class="nv-btn chinh" data-bd>Bắt đầu</button><button type="button" class="nv-btn" data-link>${ic('link')} Chép link</button></div>
@@ -129,17 +160,21 @@ function cong(){
   if(anh)anh.addEventListener('change',async()=>{const f=anh.files[0];if(!f)return;
     try{chonHinh(await catTron(f));bao('')}catch(e){bao('Chưa dùng được ảnh này. Em chọn ảnh khác hoặc một hình vẽ nhé.')}anh.value=''});
   const chonVai=x=>{v=x;h.querySelectorAll('[data-vai]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.vai===x))};
+  const daCo=x=>!!ban&&ban.nguoi.some(p=>p.vai===x);
   const file=h.querySelector('[data-file]');
   if(file)file.addEventListener('change',async()=>{const f=file.files[0];if(!f)return;const p=h.querySelector('[data-ban]');
-    try{ban=await docFileBan(f);bao('');const con=vai.find(x=>x!==ban.vai);chonVai(con);
-      p.innerHTML=`Đã nhận file của <b>${esc(ban.ten)}</b> (vai ${esc(TEN[ban.vai])}). Em đóng vai <b>${esc(TEN[con])}</b>.`}
+    try{ban=await docFileBan(f);bao('');const con=vai.filter(x=>!daCo(x));if(con.length===1)chonVai(con[0]);else if(!con.includes(v))chonVai('');
+      const co=ban.nguoi.map(x=>`<b>${esc(x.ten)}</b> (vai ${esc(TENP[x.vai])})`).join(' và ');
+      p.innerHTML=!BA?`Đã nhận file của ${co}. Em đóng vai <b>${esc(TENP[con[0]])}</b>.`
+        :con.length>1?`File có giọng của ${co}. Em là <b>bạn thứ hai</b>: chọn một trong hai vai còn lại, ghi xong gửi tiếp cho bạn ghi cuối.`
+        :`File có giọng của ${co}. Em là <b>bạn ghi cuối</b>, đóng vai <b>${esc(TENP[con[0]])}</b>, ghi xong làm video nộp thầy cô.`}
     catch(e){ban=null;bao(typeof e==='string'?e:'Chưa đọc được file này.')}
-    h.querySelectorAll('[data-vai]').forEach(b=>b.disabled=!!ban&&b.dataset.vai===ban.vai);file.value=''});
+    h.querySelectorAll('[data-vai]').forEach(b=>b.disabled=daCo(b.dataset.vai));file.value=''});
   const vao=()=>{const t=h.querySelector('#nvTen').value.trim().replace(/\s+/g,' ');
     if(!v){bao('Em chọn một vai trước nhé.');return}
     if(t.length<2){bao('Em gõ họ tên (ít nhất 2 chữ cái) rồi bấm Bắt đầu nhé.');h.querySelector('#nvTen').focus();return}
     S={ten:t,vai:v};if(hinh)S.av=hinh;
-    if(ban){S.ban={ten:ban.ten,vai:ban.vai,av:ban.av};Object.keys(ban.am).forEach(i=>{AM[i]=ban.am[i];cat(i,ban.am[i])})}
+    if(ban){S.truoc=ban.nguoi;Object.keys(ban.am).forEach(i=>{AM[i]=ban.am[i];cat(i,ban.am[i])})}
     luu();h.remove();chay()};
   h.addEventListener('click',e=>{const b=e.target.closest('[data-vai]');
     if(b){chonVai(b.dataset.vai);return}
@@ -153,14 +188,14 @@ function cong(){
 function chay(){
   mau();new MutationObserver(mau).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   man=document.createElement('div');man.className=DOC?'nvg doc':'nvg';
-  const NHAN=CAP&&!S.ban?'Gửi cho bạn cùng cặp':'Gửi cho thầy cô';
+  const NHAN=chuaDu()?'Gửi cho '+banSau():'Gửi cho thầy cô';
   const moSan=!daGhi().length;
-  man.innerHTML=`<header class="nvg-dau"><b>${esc(TEN_BAI)} · Bài khoá ${so}</b><span>${esc(S.ten)}${DOC?' · đọc đoạn văn':` · vai <b>${esc(TEN[S.vai])}</b>`}${S.ban?` · cùng <b>${esc(S.ban.ten)}</b>`:''}${NV.h?' · hạn '+ngay(NV.h):''}</span><button type="button" class="nvg-lai" data-lai>${CAP?'Đổi vai, làm lại':'Làm lại từ đầu'}</button></header>
-    <ol class="nvg-ds"><li class="nvg-hd"><details${moSan?' open':''}><summary>${ic('hoi-thoai')} Cách làm</summary>${ol(buocCuaEm())}${SUCO()}</details></li>${CAU.map((c,i)=>{const em=c.who===S.vai,am=B.co(c.say);
+  man.innerHTML=`<header class="nvg-dau"><b>${esc(TEN_BAI)} · Bài khoá ${so}</b><span>${esc(S.ten)}${DOC?' · đọc đoạn văn':` · vai <b>${esc(TENP[S.vai])}</b>`}${truoc().length?` · cùng <b>${esc(noiTen(truoc().map(p=>p.ten)))}</b>`:''}${NV.h?' · hạn '+ngay(NV.h):''}</span><button type="button" class="nvg-lai" data-lai>${CAP?'Đổi vai, làm lại':'Làm lại từ đầu'}</button></header>
+    <ol class="nvg-ds"><li class="nvg-hd"><details${moSan?' open':''}><summary>${ic('hoi-thoai')} Cách làm</summary>${ol(buocCuaEm())}${SUCO()}</details></li>${CAU.map((c,i)=>{const em=phanVai(c.who)===S.vai,am=B.co(c.say);
       return `<li class="${em?'em':'ban'}" data-i="${i}"><span class="nvg-ai">${DOC?'Câu '+(i+1):esc(c.ten)+(em?' (em)':'')}</span><div class="nvg-bb">
         <p class="nvg-hz" lang="zh-CN">${esc(c.hz)}</p><p class="nvg-py">${esc(c.py)}</p><p class="nvg-vi">${esc(c.vi)}</p>
         <div class="nvg-nut">${em?`<button type="button" class="nvg-ghi" data-ghi>${ic('mic')}<span>Ghi âm</span></button>`:''}
-        ${am?`<button type="button" data-nghe>${ic('loa')}<span>${em?'Nghe mẫu':S.ban?'Băng gốc':'Nghe'}</span></button>`:''}
+        ${am?`<button type="button" data-nghe>${ic('loa')}<span>${em?'Nghe mẫu':nguoiCua(c.who)?'Băng gốc':'Nghe'}</span></button>`:''}
         <button type="button" data-goiy aria-pressed="false">${ic('mat')}<span>Pinyin, nghĩa</span></button></div></div></li>`}).join('')}</ol>
     <footer class="nvg-chan"><div class="nvg-thanh"><i></i></div><div class="nvg-hang"><span>Đã ghi <b class="nvg-so"></b> câu</span><span class="nvg-tb" role="status"></span>
       <button type="button" class="nv-btn" data-tai hidden>${ic('tai-ve')} Tải file</button><button type="button" class="nv-btn chinh" data-gui>${ic(nopVideo()?'phat':'gui')} ${nopVideo()?'Tạo video để gửi':NHAN}</button></div></footer>`;
@@ -176,7 +211,7 @@ function chay(){
   });
   man.addEventListener('play',e=>{B.stop();man.querySelectorAll('audio').forEach(a=>{if(a!==e.target)a.pause()})},true);
   lay().then(()=>{daGhi().forEach(gan);
-    if(S.ban){CAU.forEach((c,i)=>{if(c.who===S.ban.vai&&AM[i])ganBan(i)});
+    if(truoc().length){CAU.forEach((c,i)=>{if(nguoiCua(c.who)&&AM[i])ganBan(i)});
       if(!duBan())man.querySelector('.nvg-tb').textContent='Máy không còn giữ file của bạn. Em bấm "Đổi vai, làm lại" rồi chọn lại file.'}
     ve()});
 }
@@ -185,7 +220,7 @@ async function lamLai(b){
   if(!b.dataset.chac){b.dataset.chac=1;b.textContent='Bấm lần nữa để xoá bản ghi';setTimeout(()=>{delete b.dataset.chac;b.textContent=CAP?'Đổi vai, làm lại':'Làm lại từ đầu'},4000);return}
   await Promise.all(CAU.map((c,i)=>cat(i,null)));try{localStorage.removeItem(KEY)}catch(e){}location.reload()}
 function ganBan(i){const li=man.querySelector(`li[data-i="${i}"]`);if(li.querySelector('audio'))return;
-  const p=document.createElement('span');p.className='nvg-giong';p.textContent='Giọng của '+S.ban.ten;
+  const p=document.createElement('span');p.className='nvg-giong';p.textContent='Giọng của '+nguoiCua(CAU[i].who).ten;
   const a=document.createElement('audio');a.controls=true;a.preload='metadata';a.src=URL.createObjectURL(AM[i]);li.querySelector('.nvg-bb').append(p,a)}
 function dungHet(){B.stop();man.querySelectorAll('audio').forEach(a=>a.pause())}
 function gan(i){const li=man.querySelector(`li[data-i="${i}"]`);let a=li.querySelector('audio');
@@ -216,12 +251,12 @@ async function ghiAm(i){
   r.start();REC={i,r};b.classList.add('dang');b.querySelector('span').textContent='Dừng ghi';
 }
 
-// ----- ghép các câu (có bạn cùng cặp thì đủ hai vai, đúng thứ tự hội thoại) thành một file WAV 16 kHz, cách nhau 0,7 giây -----
+// ----- ghép các câu (đã có bạn ghi trước thì gồm cả giọng các bạn, đúng thứ tự hội thoại) thành một file WAV 16 kHz, cách nhau 0,7 giây -----
 async function ghep(){
   const luot=++giuaGhep,tb=man.querySelector('.nvg-tb');tb.textContent='Đang ghép file…';
   try{
     const AC=window.AudioContext||window.webkitAudioContext,OC=window.OfflineAudioContext||window.webkitOfflineAudioContext,ctx=new AC();
-    const ds=S.ban?CAU.map((c,i)=>i):cuaEm(),buf=[];
+    const ds=CAU.map((c,i)=>i).filter(i=>phanVai(CAU[i].who)===S.vai||nguoiCua(CAU[i].who)),buf=[];
     for(const i of ds){const ab=await AM[i].arrayBuffer();buf.push(await new Promise((ok,loi)=>{const p=ctx.decodeAudioData(ab,ok,loi);if(p&&p.then)p.then(ok,loi)}))}
     if(ctx.close)ctx.close();
     const NGHI=.7,dai=buf.reduce((s,b)=>s+b.duration+NGHI,0),o=new OC(1,Math.ceil(dai*HZ),HZ),moc=[];
@@ -231,16 +266,17 @@ async function ghep(){
     const d=ra.getChannelData(0),m=new Int16Array(d.length);
     for(let k=0;k<d.length;k++){const x=Math.max(-1,Math.min(1,d[k]));m[k]=x<0?x*32768:x*32767}
     const sach=s=>s.replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim();
-    const ai=S.ban?`${S.ban.ten} + ${S.ten}`:CAP?`GUI BAN - ${S.ten}`:S.ten;
-    const ten=sach(`${ai} - ${NV.l?NV.l+' - ':''}Bai khoa ${so}${S.ban||DOC?'':' - vai '+TEN[S.vai]}`)+'.wav';
-    FILE=new File([wav(m,{b:location.pathname,d:NV.d,v:S.vai,n:S.ten,ghep:S.ban?1:0,av:S.av,c:moc})],ten,{type:'audio/wav'});
+    const ai=(chuaDu()?'GUI BAN - ':'')+tenNhom().join(' + ');
+    const ten=sach(`${ai} - ${NV.l?NV.l+' - ':''}Bai khoa ${so}${truoc().length||DOC?'':' - vai '+TENP[S.vai]}`)+'.wav';
+    const nhom=truoc().length?[...truoc(),{ten:S.ten,vai:S.vai,av:S.av}].map(p=>({v:p.vai,n:p.ten,av:p.av})):undefined;
+    FILE=new File([wav(m,{b:location.pathname,d:NV.d,v:S.vai,n:S.ten,ghep:CAP&&!chuaDu()?1:0,av:S.av,ds:nhom,c:moc})],ten,{type:'audio/wav'});
     MOC=moc;VIDEO=null;tb.textContent=nopVideo()?`Đã ghi đủ. Tạo video mất khoảng ${dai<60?Math.ceil(dai)+' giây':String(Math.ceil(dai/30)/2).replace('.',',')+' phút'}, em giữ màn hình mở.`:`File đã sẵn sàng (${Math.round(dai)} giây)`;nutFile(true);
   }catch(e){if(luot===giuaGhep){tb.textContent='Chưa ghép được file. Em bấm Gửi để thử lại.';FILE=null}}
 }
 let LOIPHIM=false;   // quay video không được thì mở lại đường nộp file tiếng
 function nutFile(co){man.querySelector('[data-tai]').hidden=!co||nopVideo()&&!LOIPHIM}
 function taiVe(){if(!FILE)return;const a=document.createElement('a');a.href=URL.createObjectURL(FILE);a.download=FILE.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-  man.querySelector('.nvg-tb').textContent=CAP&&!S.ban?'Đã tải. Em mở Zalo, gửi tệp này cho bạn cùng cặp.':'Đã tải. Em mở Zalo, gửi file này cho thầy cô.'}
+  man.querySelector('.nvg-tb').textContent=chuaDu()?`Đã tải. Em mở Zalo, gửi tệp này cho ${banSau()}.`:'Đã tải. Em mở Zalo, gửi file này cho thầy cô.'}
 function dem(){if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'nop-bai-noi',event:true})}
 // chia sẻ phải gọi ngay trong lúc bấm, nên file được ghép sẵn từ trước
 function gui(){
@@ -254,15 +290,15 @@ function gui(){
 }
 function guiAm(){
   dungHet();
-  const tre=NV.h&&iso(new Date())>NV.h,goi={files:[FILE],title:FILE.name,text:CAP&&!S.ban?`${S.ten} đã ghi vai ${TEN[S.vai]}. Bạn lưu tệp này, mở link bài nói, chọn tệp rồi ghi vai còn lại.`
-    :`${S.ban?S.ban.ten+' và '+S.ten:S.ten} nộp bài nói: ${TEN_BAI} · Bài khoá ${so}${S.ban||DOC?'':' · vai '+TEN[S.vai]}${tre?' (trễ hạn)':''}`};
+  const tre=NV.h&&iso(new Date())>NV.h,goi={files:[FILE],title:FILE.name,text:chuaDu()?`${noiTen(tenNhom())} đã ghi vai ${noiTen([...truoc().map(p=>p.vai),S.vai].map(v=>TENP[v]))}. Bạn lưu tệp này, mở link bài nói, chọn tệp rồi ghi ${BA&&!truoc().length?'một trong hai vai còn lại':'vai còn lại'}.`
+    :`${noiTen(tenNhom())} nộp bài nói: ${TEN_BAI} · Bài khoá ${so}${truoc().length||DOC?'':' · vai '+TENP[S.vai]}${tre?' (trễ hạn)':''}`};
   if(navigator.canShare&&navigator.canShare({files:[FILE]})&&navigator.share){
-    navigator.share(goi).then(()=>{dem();man.querySelector('.nvg-tb').textContent=`Đã chuyển file đi. Em kiểm tra trong Zalo xem ${CAP&&!S.ban?'bạn':'thầy cô'} nhận được chưa nhé.`})
+    navigator.share(goi).then(()=>{dem();man.querySelector('.nvg-tb').textContent=`Đã chuyển file đi. Em kiểm tra trong Zalo xem ${chuaDu()?'bạn':'thầy cô'} nhận được chưa nhé.`})
       .catch(e=>{if(e&&e.name!=='AbortError')taiVe()});
   }else{dem();taiVe()}
 }
 
-// ----- video lời thoại chạy theo giọng (chỉ khi đã đủ hai bạn): vẽ lên canvas, quay cùng tiếng đã ghép, ngay trên máy -----
+// ----- video lời thoại chạy theo giọng (theo cặp, nhóm thì chỉ khi đã đủ người): vẽ lên canvas, quay cùng tiếng đã ghép, ngay trên máy -----
 // Quay theo thời gian thực: dài bằng bài đọc, màn hình phải mở. mp4 nếu máy quay được, không thì webm.
 const KIEU_PHIM=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
 const R=720,C=1280,KAI='"KhViet","LyuKai","STKaiti","KaiTi","Kaiti SC",serif',SANS='"Be Vietnam Pro",system-ui,sans-serif';
@@ -349,9 +385,10 @@ function dungTrang(g,logo,anh){
     chanPhim(g,t,DAI,DUOI);
   };
 }
-function dungCanh(g,logo,anh){   // đầu: thẻ tên bài + hai người; giữa: khung chat, tin mới hiện ở dưới cùng; chân: tiến độ
-  const vai=Object.keys(TEN).sort(),nguoi=v=>v===S.vai?S.ten:S.ban?S.ban.ten:'';
-  const MAU={trai:['#F4707C','#D94856','224,84,95'],phai:['#55A3EE','#3274C9','59,135,214']},mauVai=t=>MAU[t?'trai':'phai'];
+function dungCanh(g,logo,anh){   // đầu: thẻ tên bài + hai hoặc ba người; giữa: khung chat, tin mới hiện ở dưới cùng; chân: tiến độ
+  const vai=Object.keys(TEN).sort(),nguoi=v=>phanVai(v)===S.vai?S.ten:nguoiCua(v)?nguoiCua(v).ten:'';
+  // theo thứ tự vai: [viền, chữ tên, màu quầng, nền bong bóng bên trái]; vai thứ hai nằm bên phải, vai thứ ba bên trái màu xanh lá
+  const MAU=[['#F4707C','#D94856','224,84,95','#FFFFFF'],['#55A3EE','#3274C9','59,135,214',''],['#4DB27C','#2C8657','47,150,98','#E6F6EC']],mauVai=v=>MAU[vai.indexOf(v)]||MAU[0];
   const doc=(y1,y2,c1,c2)=>{const d=g.createLinearGradient(0,y1,0,y2);d.addColorStop(0,c1);d.addColorStop(1,c2);return d};
   const bongMo=(mau,mo,y)=>{g.shadowColor=mau;g.shadowBlur=mo;g.shadowOffsetY=y};
   const het=()=>{g.shadowColor='transparent';g.shadowBlur=0;g.shadowOffsetY=0};
@@ -360,10 +397,10 @@ function dungCanh(g,logo,anh){   // đầu: thẻ tên bài + hai người; gi�
   const o=CAU.map((c,i)=>{const im=!coTieng[i],[a,b]=coTieng[i]||[moc+2400,moc+2400];moc=Math.max(moc,b);const rong=548;
     g.font='400 42px '+KAI;const hz=ngat(g,c.hz,rong-52,true),w1=Math.max(...hz.map(t=>g.measureText(t).width));
     const w=Math.min(rong,Math.max(w1,96)+52),h=hz.length*58+30,   // cô chốt: video không ghi pinyin
-      o={a:a/HZ,b:b/HZ,im,who:c.who,trai:c.who===vai[0],nhan:nguoi(c.who),hz,w,h,y};
+      o={a:a/HZ,b:b/HZ,im,who:c.who,trai:vai.indexOf(c.who)!==1,nhan:nguoi(c.who),hz,w,h,y};
     y+=34+h+24;return o});
   const TREN=372,DUOI=C-104,CAO=DUOI-TREN-16,DAI=MOC[MOC.length-1][2]/HZ;let cuon=0;
-  const hinh=(m,day,vien)=>veAv(g,anh[m.who],m.trai?56:R-56,day-33,66,mauVai(m.trai)[0],vien);
+  const hinh=(m,day,vien)=>veAv(g,anh[m.who],m.trai?56:R-56,day-33,66,mauVai(m.who)[0],vien);
   return function(t){
     nenPhim(g);
     // khung chat
@@ -373,36 +410,38 @@ function dungCanh(g,logo,anh){   // đầu: thẻ tên bài + hai người; gi�
     cuon+=(Math.max(0,cuoiKhung-CAO)-cuon)*.2;
     const goc=TREN+14-cuon;
     g.save();g.beginPath();g.rect(0,TREN-12,R,DUOI-TREN+12);g.clip();g.textBaseline='top';
-    for(let n=0;n<=k;n++){const m=o[n],y=goc+m.y,x=m.trai?104:R-104-m.w,day=y+34+m.h,dang=n===k&&!m.im&&t<=m.b+.2,mau=mauVai(m.trai);
+    for(let n=0;n<=k;n++){const m=o[n],y=goc+m.y,x=m.trai?104:R-104-m.w,day=y+34+m.h,dang=n===k&&!m.im&&t<=m.b+.2,mau=mauVai(m.who);
       if(day<TREN-40)continue;
       const lon=Math.min(1,Math.max(0,(t-(m.a-.12))/.18)),co=.7+.3*lon;
       hinh(m,day,dang?5:3);
       g.fillStyle=mau[1];g.font='700 20px '+SANS;g.textAlign=m.trai?'left':'right';g.fillText(m.nhan,m.trai?x+12:x+m.w-12,y+4);
       g.save();const tx=m.trai?x:x+m.w;g.translate(tx,day);g.scale(co,co);g.translate(-tx,-day);g.globalAlpha=lon;
       bongMo(dang?`rgba(${mau[2]},.5)`:'rgba(70,50,90,.12)',dang?30:14,dang?8:4);
-      g.fillStyle=m.trai?'#FFFFFF':doc(y+34,day,'#55A3EE','#3274C9');bong(g,x,y+34,m.w,m.h,m.trai);het();
-      if(dang&&m.trai){g.lineWidth=3;g.lineJoin='round';g.strokeStyle=mau[0];g.stroke()}   // viền theo đúng đường vừa tô
+      g.fillStyle=m.trai?mau[3]:doc(y+34,day,'#E6F2FF','#D3E7FD');bong(g,x,y+34,m.w,m.h,m.trai);het();
+      if(dang){g.lineWidth=3;g.lineJoin='round';g.strokeStyle=mau[0];g.stroke()}   // viền theo đúng đường vừa tô
       g.textAlign='left';let d=y+48;
-      g.fillStyle=m.trai?'#2B2430':'#FFFFFF';g.font='400 42px '+KAI;m.hz.forEach(s=>{g.fillText(s,x+26,d);d+=58});
+      g.fillStyle='#2B2430';g.font='400 42px '+KAI;m.hz.forEach(s=>{g.fillText(s,x+26,d);d+=58});
       g.restore();
     }
     if(go){const y=goc+sau.y,x=sau.trai?104:R-104-124,day=y+34+66;
-      hinh(sau,day,3);bongMo('rgba(70,50,90,.12)',14,4);g.fillStyle=sau.trai?'#FFFFFF':'#4A95E3';bong(g,x,y+34,124,66,sau.trai);het();
-      for(let n=0;n<3;n++){g.fillStyle=sau.trai?'#B6A9BC':'#FFFFFF';g.beginPath();g.arc(x+36+n*26,y+67-6*Math.max(0,Math.sin(t*10-n*1.1)),7,0,7);g.fill()}}
+      hinh(sau,day,3);bongMo('rgba(70,50,90,.12)',14,4);g.fillStyle=sau.trai?mauVai(sau.who)[3]:'#DCECFE';bong(g,x,y+34,124,66,sau.trai);het();
+      for(let n=0;n<3;n++){g.fillStyle=sau.trai?'#B6A9BC':'#7FAEE6';g.beginPath();g.arc(x+36+n*26,y+67-6*Math.max(0,Math.sin(t*10-n*1.1)),7,0,7);g.fill()}}
     g.restore();
     if(cuon>1){g.fillStyle=doc(TREN-18,TREN+34,'rgba(250,235,241,1)','rgba(250,235,241,0)');g.fillRect(0,TREN-18,R,52)}   // tin cũ mờ dần khi chui lên
     theDau(g);
     const noi=k>=0&&!o[k].im&&t<=o[k].b+.2?o[k].who:'';   // ai đang đọc thì hình to hơn, có quầng sáng
-    vai.slice(0,2).forEach((v,n)=>{const x=n?R-170:170,dang=v===noi,mau=mauVai(!n);
+    // ba vai: người bên phải khung chat cũng đứng bên phải ở thẻ đầu
+    const ba=vai.length>2;
+    (ba?[vai[0],vai[2],vai[1]]:vai.slice(0,2)).forEach((v,n)=>{const x=ba?130+n*230:n?R-170:170,dang=v===noi,mau=mauVai(v);
       if(dang){const p=(t*1.2)%1;g.fillStyle=`rgba(${mau[2]},.16)`;g.beginPath();g.arc(x,194,70,0,7);g.fill();
         g.strokeStyle=`rgba(${mau[2]},${.5*(1-p)})`;g.lineWidth=3;g.beginPath();g.arc(x,194,66+14*p,0,7);g.stroke()}
       veAv(g,anh[v],x,194,dang?116:104,mau[0],dang?7:5);
       g.font='400 28px "ZCOOL KuaiLe",'+KAI;const w=g.measureText(TEN[v]).width+40;
       g.fillStyle=doc(252,294,mau[0],mau[1]);khung(g,x-w/2,252,w,40,20);g.fill();g.fillStyle='#FFFFFF';g.fillText(TEN[v],x,273);
-      g.fillStyle='#2B2430';g.font='700 22px '+SANS;g.fillText(nguoi(v),x,322,290)});
-    if(logo)g.drawImage(logo,R/2-46,138,92,92);
-    for(let n=0;n<9;n++){const cao=noi?8+28*Math.abs(Math.sin(t*9+n*1.7))*(1-Math.abs(n-4)/6):6;   // sóng âm
-      g.fillStyle=noi?mauVai(noi===vai[0])[0]:'#DCD3E4';khung(g,R/2-52+n*12,262-cao/2,7,cao,Math.min(3.5,cao/2));g.fill()}
+      g.fillStyle='#2B2430';g.font='700 22px '+SANS;g.fillText(nguoi(v),x,322,ba?214:290)});
+    if(logo)ba?g.drawImage(logo,36,34,56,56):g.drawImage(logo,R/2-46,138,92,92);
+    for(let n=0;n<9&&!ba;n++){const cao=noi?8+28*Math.abs(Math.sin(t*9+n*1.7))*(1-Math.abs(n-4)/6):6;   // sóng âm
+      g.fillStyle=noi?mauVai(noi)[0]:'#DCD3E4';khung(g,R/2-52+n*12,262-cao/2,7,cao,Math.min(3.5,cao/2));g.fill()}
     chanPhim(g,t,DAI,DUOI);
   };
 }
@@ -435,8 +474,8 @@ async function moPhim(){
     const tai=u=>new Promise(ok=>{const a=new Image();a.onload=()=>ok(a);a.onerror=()=>ok(null);a.src=u});
     const logo=await tai('/img/logo-hallo-128.png');
     // ai không chọn hình thì được một hình mặc định, khác hình của bạn
-    const chon={[S.vai]:S.av,...(S.ban?{[S.ban.vai]:S.ban.av}:{})},anh={};
-    for(const x of Object.keys(TEN).sort()){let a=hopLe(chon[x])?chon[x]:'';if(!a){const n=[0,2,1,3].find(n=>!Object.values(chon).includes('h'+n));a=chon[x]='h'+n}anh[x]=await tai(nguonAv(a))}
+    const chon={[S.vai]:S.av},anh={};truoc().forEach(p=>chon[p.vai]=p.av);
+    for(const x of NHANVAT){const p=phanVai(x);let a=hopLe(chon[p])?chon[p]:'';if(!a){const n=[0,2,1,3].find(n=>!Object.values(chon).includes('h'+n));a=chon[p]='h'+n}anh[x]=await tai(nguonAv(a))}
     try{await Promise.all([document.fonts.load('42px "LyuKai"',CAU.map(c=>c.hz).join('')),document.fonts.load('600 24px "Be Vietnam Pro"'),document.fonts.load('42px "ZCOOL KuaiLe"',TEN_BAI+Object.values(TEN).join(''))])}catch(e){}
     const ab=await FILE.arrayBuffer(),am=await new Promise((ok,loi)=>{const p=ctx.decodeAudioData(ab,ok,loi);if(p&&p.then)p.then(ok,loi)});
     if(PHIM!==P){tat();return}
@@ -454,7 +493,7 @@ async function moPhim(){
     const ra=ctx.createMediaStreamDestination(),nguon=ctx.createBufferSource();nguon.buffer=am;nguon.connect(ra);nguon.connect(ctx.destination);
     const luong=new MediaStream([...cv.captureStream(30).getVideoTracks(),...ra.stream.getAudioTracks()]);
     const r=new MediaRecorder(luong,{mimeType:kieu,videoBitsPerSecond:900000,audioBitsPerSecond:96000}),manh=[];
-    let nhip=0,giu=false,t0=0,khoa=null,truoc=-1,moi=0;
+    let nhip=0,giu=false,t0=0,khoa=null,tCu=-1,moi=0;
     const an=()=>{if(document.hidden){P.dung(false);hong('Màn hình bị tắt giữa chừng nên video chưa xong. Em đóng rồi bấm Tạo video lại nhé.')}};
     P.dung=lay=>{if(!r)return;giu=lay;clearInterval(nhip);document.removeEventListener('visibilitychange',an);try{nguon.stop()}catch(e){}if(r.state!=='inactive')r.stop();P.dung=null};
     r.ondataavailable=e=>{if(e.data&&e.data.size)manh.push(e.data)};
@@ -467,18 +506,18 @@ async function moPhim(){
     document.addEventListener('visibilitychange',an);
     r.start(1000);t0=ctx.currentTime;moi=Date.now();nguon.start();
     nhip=setInterval(()=>{const t=ctx.currentTime-t0;
-      if(t!==truoc){truoc=t;moi=Date.now()}else if(Date.now()-moi>5000){const ma=ctx.state;P.dung(false);hong(`Tiếng bị ngắt giữa chừng (mã ${ma}) nên video chưa xong. Em đóng rồi bấm Tạo video lại nhé.`);return}
+      if(t!==tCu){tCu=t;moi=Date.now()}else if(Date.now()-moi>5000){const ma=ctx.state;P.dung(false);hong(`Tiếng bị ngắt giữa chừng (mã ${ma}) nên video chưa xong. Em đóng rồi bấm Tạo video lại nhé.`);return}
       ve1(t);noi.textContent=`Đang tạo video ${Math.min(99,Math.floor(t/am.duration*100))}% · giữ màn hình mở`;if(t>=am.duration+.3)P.dung(true)},33);
   }catch(e){if(P.dung)P.dung(false);hong('Chưa tạo được video. Em đóng rồi thử lại, hoặc gửi file âm thanh nhé.')}
 }
 function taiPhim(noi){const a=document.createElement('a');a.href=URL.createObjectURL(VIDEO);a.download=VIDEO.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
   if(noi)noi.textContent='Đã tải. Em mở Zalo, gửi video này cho thầy cô.'}
 function guiPhim(noi){
-  const goi={files:[VIDEO],title:VIDEO.name,text:`${S.ban?S.ban.ten+' và ':''}${S.ten} nộp video bài đọc: ${TEN_BAI} · Bài khoá ${so}${S.ban||DOC?'':' · vai '+TEN[S.vai]}${NV.h&&iso(new Date())>NV.h?' (trễ hạn)':''}`};
+  const goi={files:[VIDEO],title:VIDEO.name,text:`${noiTen(tenNhom())} nộp video bài đọc: ${TEN_BAI} · Bài khoá ${so}${truoc().length||DOC?'':' · vai '+TENP[S.vai]}${NV.h&&iso(new Date())>NV.h?' (trễ hạn)':''}`};
   if(navigator.canShare&&navigator.canShare({files:[VIDEO]})&&navigator.share)
     navigator.share(goi).then(()=>{dem();noi.textContent='Đã chuyển video đi. Em kiểm tra trong Zalo xem thầy cô nhận được chưa nhé.'}).catch(e=>{if(e&&e.name!=='AbortError')taiPhim(noi)});
   else{dem();taiPhim(noi)}
 }
 
-if(S&&S.ten&&TEN[S.vai]&&(CAP||!NV.r||NV.r===S.vai))chay();else{S=null;cong()}
+if(S&&S.ten&&TENP[S.vai]&&(CAP||!NV.r||NV.r===S.vai))chay();else{S=null;cong()}
 })();
