@@ -146,12 +146,18 @@ function nguonNghe(){
     if(/[\u3400-\u9fff]/.test(a)&&vi)dich.push({a,py:gon(r[3]),vi,nguoi:/[\u3400-\u9fff]/.test(r[0]||'')&&!/[第段节]/.test(r[0])?gon(r[0]):'',src:co?A[k]:'',seg:co?seg:null})}));
   return tu.length||cau.length||dich.length?{tu,cau,dich,khoaCau}:null}
 
+// ---------- NGỮ ÂM & TỪ MỚI: bài có âm đọc theo thanh (1:…) và bảng ghép âm (p:…) mới giao được (汉语教程) ----------
+function nguonAm(){let k=[];try{k=Object.keys(VAUD)}catch(e){}
+  const p=k.filter(x=>x.startsWith('p:')).map(x=>x.slice(2));if(!p.length||!k.some(x=>x.startsWith('1:')))return null;
+  return {cap:p.some(s=>s.endsWith('n')&&p.includes(s+'g'))?'-n / -ng':'b/p · d/t · g/k'}}
+
 // ---------- BÀI GIÁO TRÌNH KHUNG SLIDE (shared/kit) ----------
 function khungSlide(){
   const deck=document.getElementById('deck');if(!deck)return;
   const slides=[...deck.querySelectorAll(':scope > section.slide')];if(!slides.length)return;
   const tenBai=document.title.split(/\s[–|]\s/)[0].trim();
   if(!NHIEM)return;
+  if(NHIEM.v==='am'){const s=document.createElement('script');s.src='/chung/nhiem-vu-am.js?v=9edef5d7';document.head.append(s);return}   // giao riêng ngữ âm & từ mới
   if(NHIEM.v==='nghe'||NHIEM.v==='dich'){const s=document.createElement('script');s.src='/chung/nhiem-vu-nghe.js?v=42802046';document.head.append(s);return}   // giao riêng nghe viết / dịch Việt – Trung
   const cuon=document.getElementById('mScroll');if(cuon&&cuon.getAttribute('aria-pressed')!=='true')cuon.click();   // nhiệm vụ: đọc kiểu cuộn
   const ten=s=>{const h=s.querySelector('h1,h2');return (h?h.textContent:'').trim().slice(0,40)||'Trang '+(slides.indexOf(s)+1)};
@@ -184,5 +190,5 @@ function khungSlide(){
   items.forEach(it=>{if(it.o&&S&&S.it[it.id])it.o.value=S.it[it.id].t||''});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',khungSlide);else setTimeout(khungSlide,0);
-return {dangLam:!!NHIEM,laCo,bat,ghi,daLam:id=>!!S&&daLam(id),chep,loiRieng,_:{hop,esc,ic,ngay,iso,b64,un64,bam,mau,nguonNghe,nhiem:()=>NHIEM}};
+return {dangLam:!!NHIEM,laCo,bat,ghi,daLam:id=>!!S&&daLam(id),chep,loiRieng,_:{hop,esc,ic,ngay,iso,b64,un64,bam,mau,nguonNghe,nguonAm,nhiem:()=>NHIEM}};
 })();
