@@ -652,6 +652,24 @@ footer{text-align:center;border:0}
 <style id="na-rong">@media (min-width:1200px){.na-top,.layout{max-width:1440px}header.na-bia{max-width:1408px}main .consonantBody{grid-template-columns:minmax(0,1fr) minmax(0,440px)}#thanh-mau,#thanh-dieu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px}#thanh-mau>*,#thanh-dieu>*{grid-column:1/-1}#thanh-mau>#consonantCards~.card,#thanh-dieu>#toneCardsVivid~.card{grid-column:auto}}</style>
 <style id="na-viet">main .exChip>span,main .flowBox>span,main .flowBox.viet{font-family:"Be Vietnam Pro",system-ui,sans-serif!important}</style>
 <style id="na-bo-nut">.lls-ve{display:none!important}</style>
+<style id="na-the">
+@media (min-width:1200px){
+main :is(#consonantCards,#vowelCards,#thanh-mau)>.consonantCard{display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:auto 1fr;column-gap:32px;row-gap:16px;align-items:start;padding:22px 22px 22px 28px}
+main :is(#consonantCards,#vowelCards,#thanh-mau)>.consonantCard>.consonantHead{grid-column:1;grid-row:1;margin:2px 0 0;gap:16px}
+main :is(#consonantCards,#vowelCards,#thanh-mau)>.consonantCard>.consonantHead .letter{width:68px;height:68px;min-width:68px;border-radius:20px;font-size:40px}
+main :is(#consonantCards,#vowelCards,#thanh-mau)>.consonantCard>.consonantHead .bigLetter{min-width:68px;height:68px;border-radius:20px;font-size:30px}
+main :is(#consonantCards,#vowelCards,#thanh-mau)>.consonantCard>.consonantHead h3{font-size:25px;line-height:1.35}
+main :is(#consonantCards,#vowelCards,#thanh-mau)>.consonantCard>.consonantHead .tag{font-size:16px;padding:4px 14px}
+main :is(#consonantCards,#vowelCards,#thanh-mau)>.consonantCard>.consonantBody{display:contents}
+main :is(#consonantCards,#vowelCards,#thanh-mau)>.consonantCard>.consonantBody>:not(:last-child){grid-column:1;grid-row:2;min-width:0}
+main :is(#consonantCards,#vowelCards,#thanh-mau)>.consonantCard>.consonantBody>:last-child{grid-column:2;grid-row:1/span 2;align-self:center;width:100%;margin:0}
+main :is(#consonantCards,#vowelCards,#thanh-mau)>.consonantCard>.consonantBody>:not(:last-child) p{font-size:20.5px;line-height:1.65}
+main :is(#consonantCards,#vowelCards,#thanh-mau)>.consonantCard .exChip{font-size:22px;padding:10px 26px}
+main :is(#consonantCards,#vowelCards,#thanh-mau)>.consonantCard .vocabChip .hz{font-size:28px}
+main :is(#consonantCards,#vowelCards,#thanh-mau)>.consonantCard .vocabChip .py{font-size:20px}
+main :is(#consonantCards,#vowelCards,#thanh-mau)>.consonantCard .vocabChip .mn{font-size:15.5px}
+}
+</style>
 <!-- Nới vùng bấm trên màn cảm ứng, do tools/build_site.py gắn khi ghép -->
 <style>@media (pointer:coarse){button.sbToggle{min-width:34px;min-height:34px;margin-top:-6px;margin-bottom:-6px}a.sbChild{min-height:30px;align-items:center}.sbChildren:not(.collapsed)>a.sbChild{display:flex}}</style>
 <link rel="stylesheet" href="/chung/dau-trang.css?v=8f80d16d">
