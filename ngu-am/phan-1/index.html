@@ -436,7 +436,7 @@
 <script>try{var t=localStorage.getItem("cb-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=ZCOOL+KuaiLe&display=swap">
 <link rel="stylesheet" href="/chung/chu-viet.css?v=69d18d68">
-<link rel="stylesheet" href="/chung/pinyin-viet.css?v=263d34e3">
+<link rel="stylesheet" href="/chung/pinyin-viet.css?v=6121ab48">
 <style id="na-dongbo">
 :root{--coral:#E0545F;--coral-deep:#C93B47;--lavender:#9D8FE6;--mint:#8FDCC0;--butter:#FBDD8A;--sky:#A9D4F5;--bg:#F7F5FB;--card:#FFFFFF;--ink:#2B2E45;--muted:#6B6E86;--line:#E3DFEE;--ground:#F7F5FB;--ground2:#EFEBF7;--pc:#E0545F;--ps:#FDE6E7;--nffe3e9:#FFE3E9;--ne3fbf3:#E3FBF3;--nfff0f5:#FFF0F5;--nfbf3fa:#FBF3FA;--nffeff3:#FFEFF3;--nffd3de:#FFD3DE;--nffe1e8:#FFE1E8;--nffb8c6:#FFB8C6;--nf1eeff:#F1EEFF;--nd9d1ff:#D9D1FF;--neafbf6:#EAFBF6;--nbff0e1:#BFF0E1;--nfff8e3:#FFF8E3;--nffe7a8:#FFE7A8;--neaf6ff:#EAF6FF;--nbfe3ff:#BFE3FF;--cff4e6e:#FF4E6E;--c1c8a5f:#1C8A5F;--nfff0da:#FFF0DA;--nefe7f3:#EFE7F3;--c3f3a52:#3F3A52;--ne9f9f7:#E9F9F7;--c1c5b4a:#1C5B4A;--c6b4e00:#6B4E00;--c5b4fb8:#5B4FB8}
 :root[data-theme="dark"]{color-scheme:dark;--coral:#E0545F;--coral-deep:#F08088;--bg:#1B1C27;--card:#262839;--ink:#ECEBF5;--muted:#A9AAC0;--line:#34364A;--ground:#1B1C27;--ground2:#232534;--ps:#40262D;--nffe3e9:color-mix(in srgb,#FFE3E9 13%,#262839);--ne3fbf3:color-mix(in srgb,#E3FBF3 13%,#262839);--nfff0f5:color-mix(in srgb,#FFF0F5 13%,#262839);--nfbf3fa:color-mix(in srgb,#FBF3FA 13%,#262839);--nffeff3:color-mix(in srgb,#FFEFF3 13%,#262839);--nffd3de:color-mix(in srgb,#FFD3DE 13%,#262839);--nffe1e8:color-mix(in srgb,#FFE1E8 13%,#262839);--nffb8c6:color-mix(in srgb,#FFB8C6 13%,#262839);--nf1eeff:color-mix(in srgb,#F1EEFF 13%,#262839);--nd9d1ff:color-mix(in srgb,#D9D1FF 13%,#262839);--neafbf6:color-mix(in srgb,#EAFBF6 13%,#262839);--nbff0e1:color-mix(in srgb,#BFF0E1 13%,#262839);--nfff8e3:color-mix(in srgb,#FFF8E3 13%,#262839);--nffe7a8:color-mix(in srgb,#FFE7A8 13%,#262839);--neaf6ff:color-mix(in srgb,#EAF6FF 13%,#262839);--nbfe3ff:color-mix(in srgb,#BFE3FF 13%,#262839);--cff4e6e:color-mix(in srgb,#FF4E6E 40%,#fff);--c1c8a5f:color-mix(in srgb,#1C8A5F 40%,#fff);--nfff0da:color-mix(in srgb,#FFF0DA 13%,#262839);--nefe7f3:color-mix(in srgb,#EFE7F3 13%,#262839);--c3f3a52:color-mix(in srgb,#3F3A52 40%,#fff);--ne9f9f7:color-mix(in srgb,#E9F9F7 13%,#262839);--c1c5b4a:color-mix(in srgb,#1C5B4A 40%,#fff);--c6b4e00:color-mix(in srgb,#6B4E00 40%,#fff);--c5b4fb8:color-mix(in srgb,#5B4FB8 40%,#fff)}
@@ -594,6 +594,11 @@ footer{text-align:center;border:0}
   .globalToolbar,.pageZoomBar{display:none!important}
 }
 </style>
+<style id="na-nut">main .miniPlayBtn.playing{animation:naSong 1.4s ease-out infinite}main .miniPlayBtn.playing::before{width:16px;height:16px;border:0;margin:0;box-shadow:none;background:#fff;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='2.5' y='1.5' width='4' height='13' rx='2'/%3E%3Crect x='9.5' y='1.5' width='4' height='13' rx='2'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='2.5' y='1.5' width='4' height='13' rx='2'/%3E%3Crect x='9.5' y='1.5' width='4' height='13' rx='2'/%3E%3C/svg%3E") center/contain no-repeat}@keyframes naSong{0%{box-shadow:0 0 0 0 var(--pc)}70%,100%{box-shadow:0 0 0 8px transparent}}@media (prefers-reduced-motion:reduce){main .miniPlayBtn.playing{animation:none}}</style>
+<style id="na-nut-ve">main .miniPlayBtn:hover,main .miniPlay:hover{transform:none;box-shadow:none}main .audioPlayBtn:hover{transform:none}</style>
+<style id="na-rong">@media (min-width:1200px){.na-top,.layout{max-width:1440px}header.na-bia{max-width:1408px}main .consonantBody{grid-template-columns:minmax(0,1fr) minmax(0,440px)}#thanh-mau,#thanh-dieu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px}#thanh-mau>*,#thanh-dieu>*{grid-column:1/-1}#thanh-mau>#consonantCards~.card,#thanh-dieu>#toneCardsVivid~.card{grid-column:auto}}</style>
+<style id="na-viet">main .exChip>span,main .flowBox>span,main .flowBox.viet{font-family:"Be Vietnam Pro",system-ui,sans-serif!important}</style>
+<style id="na-bo-nut">.lls-ve{display:none!important}</style>
 <!-- Nới vùng bấm trên màn cảm ứng, do tools/build_site.py gắn khi ghép -->
 <style>@media (pointer:coarse){button.sbToggle{min-width:34px;min-height:34px;margin-top:-6px;margin-bottom:-6px}a.sbChild{min-height:30px;align-items:center}.sbChildren:not(.collapsed)>a.sbChild{display:flex}}</style>
 <link rel="stylesheet" href="/chung/dau-trang.css?v=8f80d16d">
@@ -746,7 +751,7 @@ footer{text-align:center;border:0}
         <h3>Không phải cặp nào cũng ghép được</h3>
         <div class="arrowFlow">
           <div class="flowBox">d</div><div class="flowArrow">+</div><div class="flowBox">o</div>
-          <div class="flowArrow">✗</div><div class="flowBox" style="color:#FF6B85;">không tồn tại "do"</div>
+          <div class="flowArrow">✗</div><div class="flowBox viet" style="color:#FF6B85;">không tồn tại "do"</div>
         </div>
       </div>
 
@@ -1114,7 +1119,7 @@ function toneAudioHTML(n, color){
   return `<div class="toneAudioBox">
     <div class="lbl"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=9dad2f0a#loa></use></svg> Nghe mẫu Thanh ${n}</div>
     <div class="audioPlayer">
-      <button class="audioPlayBtn" style="background:${color};" data-tone="${n}" aria-label="Phát âm thanh ${n}">▶</button>
+      <button class="audioPlayBtn" style="background:${color};" data-tone="${n}" aria-label="Phát âm thanh ${n}">${'<svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 2.6c0-.8.9-1.3 1.6-.9l7.4 5.4c.5.4.5 1.2 0 1.6l-7.4 5.4c-.7.4-1.6 0-1.6-.9z"/></svg>'}</button>
       <div class="audioWave" style="color:${color};" data-tone-wave="${n}">
         <span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
       </div>
@@ -1176,13 +1181,13 @@ function wireToneAudioButtons(){
       document.querySelectorAll("audio[data-tone-audio]").forEach(other=>{
         if(other!==audio){ other.pause(); other.currentTime = 0; }
       });
-      document.querySelectorAll(".audioPlayBtn").forEach(b=>{ if(b!==btn) b.textContent = "▶"; });
+      document.querySelectorAll(".audioPlayBtn").forEach(b=>{ if(b!==btn) b.innerHTML = '<svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 2.6c0-.8.9-1.3 1.6-.9l7.4 5.4c.5.4.5 1.2 0 1.6l-7.4 5.4c-.7.4-1.6 0-1.6-.9z"/></svg>'; });
       document.querySelectorAll(".audioWave").forEach(w=>{ if(w!==wave) w.classList.remove("playing"); });
-      if(audio.paused){ audio.play(); btn.textContent = "⏸"; wave.classList.add("playing"); }
-      else { audio.pause(); btn.textContent = "▶"; wave.classList.remove("playing"); }
+      if(audio.paused){ audio.play(); btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="2.5" y="1.5" width="4" height="13" rx="2"/><rect x="9.5" y="1.5" width="4" height="13" rx="2"/></svg>'; wave.classList.add("playing"); }
+      else { audio.pause(); btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 2.6c0-.8.9-1.3 1.6-.9l7.4 5.4c.5.4.5 1.2 0 1.6l-7.4 5.4c-.7.4-1.6 0-1.6-.9z"/></svg>'; wave.classList.remove("playing"); }
     });
     audio.addEventListener("timeupdate", ()=>{ if(timeEl) timeEl.textContent = fmt(audio.currentTime); });
-    audio.addEventListener("ended", ()=>{ btn.textContent = "▶"; wave.classList.remove("playing"); if(timeEl) timeEl.textContent = "0:00"; });
+    audio.addEventListener("ended", ()=>{ btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 2.6c0-.8.9-1.3 1.6-.9l7.4 5.4c.5.4.5 1.2 0 1.6l-7.4 5.4c-.7.4-1.6 0-1.6-.9z"/></svg>'; wave.classList.remove("playing"); if(timeEl) timeEl.textContent = "0:00"; });
     audio.addEventListener("loadedmetadata", ()=>{ if(timeEl) timeEl.textContent = fmt(audio.duration); });
   });
 }
@@ -1502,7 +1507,7 @@ function playMiniAudio(bai, item, btnEl){
   if(!data || !data.mp3) return;
   document.querySelectorAll(".miniPlayBtn.playing").forEach(b=> b.classList.remove("playing"));
   document.querySelectorAll("audio[data-tone-audio], audio[data-baitap-audio]").forEach(a=>{a.pause(); a.currentTime=0;});
-  document.querySelectorAll(".audioPlayBtn").forEach(b=> b.textContent="▶");
+  document.querySelectorAll(".audioPlayBtn").forEach(b=> b.innerHTML='<svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 2.6c0-.8.9-1.3 1.6-.9l7.4 5.4c.5.4.5 1.2 0 1.6l-7.4 5.4c-.7.4-1.6 0-1.6-.9z"/></svg>');
   document.querySelectorAll(".audioWave").forEach(w=> w.classList.remove("playing"));
   miniAudio.pause();
   miniAudio.src = data.ogg || data.mp3;
@@ -1755,22 +1760,59 @@ if(!on||on===cu)return;cu=on;box.scrollTo({left:box.scrollLeft+on.getBoundingCli
 <script>(function(){var r=document.documentElement,b=document.getElementById('naNen');
 function ve(){b.innerHTML='<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#'+(r.dataset.theme==='dark'?'mattroi':'trang')+'"></use></svg>'}ve();
 b.onclick=function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('cb-theme',r.dataset.theme)}catch(e){}ve()}})();</script>
-<!-- Nút về mục lục giáo trình, do tools/build_site.py gắn khi ghép -->
-<a class="lls-ve mo" href="../" title="Về mục lục 拼音盒" aria-label="Về mục lục 拼音盒"><img src="/img/logo-hallo-128.png" alt="" width="26" height="26"><span>Mục lục</span></a>
-<style>.lls-ve{position:fixed;left:14px;bottom:14px;z-index:2147483000;display:flex;align-items:center;padding:3px;border-radius:999px;background:#fff;color:#2B2E45!important;
-border:1.5px solid #E3DFEE;text-decoration:none!important;font:700 13px/1 "Be Vietnam Pro",system-ui,-apple-system,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.1);opacity:.92;transition:opacity .2s,padding .3s}
-.lls-ve img{width:26px;height:26px;border-radius:50%;object-fit:contain;flex:none;background:#F7F5FB}
-.lls-ve span{max-width:0;overflow:hidden;white-space:nowrap;opacity:0;transition:max-width .3s,opacity .2s,margin .3s}
-.lls-ve.mo{opacity:1;padding-right:12px}.lls-ve.mo span{max-width:220px;opacity:1;margin-left:7px}
-@media (hover:hover){.lls-ve:hover{opacity:1;padding-right:12px}.lls-ve:hover span{max-width:220px;opacity:1;margin-left:7px}}
-.lls-ve:focus-visible{opacity:1;padding-right:12px}.lls-ve:focus-visible span{max-width:220px;opacity:1;margin-left:7px}
-@media print{.lls-ve{display:none}}</style>
-<script>(function(){const b=document.querySelector('.lls-ve');if(!b)return;setTimeout(()=>b.classList.remove('mo'),4000);
-function fit(){b.style.left='';const r=b.getBoundingClientRect();let x=14;
- document.elementsFromPoint(r.left+4,r.top+r.height/2).forEach(e=>{if(e===b||b.contains(e)||e===document.body||e===document.documentElement)return;
-  for(let p=e;p&&p!==document.body;p=p.parentElement){const c=getComputedStyle(p).position;if(c==='fixed'||c==='sticky'){const q=p.getBoundingClientRect();if(q.width<innerWidth*.6)x=Math.max(x,q.right+14);break}}});
- b.style.left=x+'px'}
-addEventListener('load',fit);addEventListener('resize',fit);setTimeout(fit,1500)})();</script>
+<style id="na-ml">
+.na-ml-dau,.na-ten b{display:none}
+.na-ten{min-width:0}.na-ten small{font:inherit;color:inherit}
+@media (min-width:861px){
+.layout>.sidebar{width:262px;min-width:262px;padding:0;border:1.5px solid var(--line)}
+.na-ml-dau{display:block;padding:14px 18px 13px;background:linear-gradient(120deg,var(--ps),color-mix(in srgb,#7C6BD6 12%,var(--card)));flex:none}
+.na-ml-dau p{margin:0;display:flex;align-items:baseline;gap:10px;font-weight:800;font-size:15px;color:var(--ink)}
+.na-ml-dau p span{font:400 25px/1.2 "ZCOOL KuaiLe","Kaiti SC",sans-serif;color:var(--pd)}
+.na-ml-dau i{display:block;height:6px;border-radius:9px;background:var(--card);margin-top:10px;overflow:hidden}
+.na-ml-dau i b{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--pc),#4E86C8)}
+.sidebar .sbScroll{padding:10px 10px 4px}
+.sidebar .sbGroup{position:relative;margin:0;padding:0 0 4px}
+.sidebar .sbGroup:not(:last-child)::before{content:"";position:absolute;left:26px;top:40px;bottom:-8px;width:2px;background:var(--line)}
+.sidebar a.sbParent{position:relative;display:flex;align-items:center;gap:12px;margin:0;padding:5px 8px;border-radius:999px;line-height:1.25}
+.sidebar a.sbParent:hover{background:color-mix(in srgb,var(--m) 8%,transparent)}
+.sidebar a.sbParent>.ic{width:36px!important;height:36px;flex:none;border-radius:50%;display:grid!important;place-items:center;vertical-align:0!important;background:color-mix(in srgb,var(--m) 15%,var(--card));color:var(--m);font-size:17px;margin:0}
+.sidebar a.sbParent>.ic .lli,.sidebar a.sbParent>.ic svg{color:var(--m);width:18px;height:18px;margin:0}
+.na-ten{flex:1;display:block}
+.na-ten b{display:block;font:400 16px/1.3 "ZCOOL KuaiLe","Kaiti SC",sans-serif;color:var(--ink)}
+.na-ten small{display:block;font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.35}
+.sidebar a.sbParent.on{background:color-mix(in srgb,var(--pc) 78%,#000);box-shadow:0 6px 16px color-mix(in srgb,var(--pc) 35%,transparent)}
+.sidebar a.sbParent.on>.ic{background:#fff;color:var(--m)}
+.sidebar a.sbParent.on>.ic .lli,.sidebar a.sbParent.on>.ic svg{color:var(--m)}
+.sidebar a.sbParent.on .na-ten b,.sidebar a.sbParent.on .na-ten small,.sidebar a.sbParent.on .sbToggle{color:#fff}
+.sidebar .sbToggle{margin-left:auto;flex:none;background:none;border:0;color:var(--muted)}
+.sidebar .sbChildren:not(.collapsed){display:flex;max-height:none!important;overflow:visible;flex-wrap:wrap;gap:5px;margin:6px 0 4px 50px;padding:0;border:0}
+.sidebar .sbChildren a.sbChild{margin:0;padding:3px 10px;border-radius:999px;border:1.5px solid var(--line);font-size:13.5px;line-height:1.4}
+.sidebar .sbChildren a.sbChild.on{border-color:transparent}
+.sidebar .sbFooter{margin:0;padding:10px 18px 14px}
+}
+</style>
+<script id="na-ml-js">
+(function(){
+var sb=document.querySelector('.sidebar');if(!sb)return;
+var ZH={'kien-thuc':['基础知识','#C2952F'],'thanh-mau':['声母','#D25A62'],'van-mau':['韵母','#4E86C8'],'van-mau-1':['i 组韵母','#4E86C8'],'van-mau-2':['ü 组韵母','#7C6BD6'],
+'thanh-dieu':['声调','#7C6BD6'],'thanh-nhe':['轻声','#4C9B72'],'bien-dieu-3':['三声变调','#7C6BD6'],'bien-dieu-yi':['“一”的变调','#4C9B72'],'bien-dieu-bu':['“不”的变调','#C2952F'],
+'cach-am':['隔音符号','#4C9B72'],'van-mau-er':['儿韵母 · 儿化','#7C6BD6'],'bang-tuong-tac':['拼读练习','#D9813F'],'bang-luyen-tap':['拼读练习','#D9813F'],'bai-tap':['练习','#4C9B72']};
+var U={'van-mau':['u 组韵母','#4E86C8']};
+if(location.pathname.indexOf('phan-4')>-1)ZH['van-mau']=U['van-mau'];
+sb.querySelectorAll('a.sbParent').forEach(function(a){
+  var v=ZH[(a.getAttribute('href')||'').slice(1)];if(!v)return;
+  var chu='';[].slice.call(a.childNodes).forEach(function(n){if(n.nodeType===3){chu+=n.textContent;n.remove()}});
+  var t=document.createElement('span');t.className='na-ten';
+  t.innerHTML='<b lang="zh"></b><small></small>';t.firstChild.textContent=v[0];t.lastChild.textContent=chu.trim().replace(/^\d+\.\s*/,'');
+  var ic=a.querySelector('.ic');a.insertBefore(t,ic?ic.nextSibling:a.firstChild);a.style.setProperty('--m',v[1]);
+});
+var d=document.createElement('div');d.className='na-ml-dau';d.innerHTML='<p><span lang="zh">目录</span>Mục lục bài học</p><i><b></b></i>';
+sb.insertBefore(d,sb.firstChild);
+var v=d.querySelector('i b');
+function ve(){var m=document.documentElement.scrollHeight-innerHeight;v.style.width=(m>0?Math.min(100,scrollY/m*100):0)+'%'}
+addEventListener('scroll',ve,{passive:true});addEventListener('resize',ve);ve();
+})();
+</script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>
 <!-- Thống kê lượt xem GoatCounter, do tools/build_site.py gắn khi ghép -->
 <script>window.goatcounter={path:function(){return location.pathname}}</script><script data-goatcounter="https://lyulaoshi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script>addEventListener('load',function(){try{if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone)||sessionStorage.getItem('gcApp'))return;sessionStorage.setItem('gcApp','1');var n=0,t=setInterval(function(){if(window.goatcounter&&goatcounter.count){clearInterval(t);goatcounter.count({path:'mo-bang-app',title:'Mở bằng app',event:true})}else if(++n>20)clearInterval(t)},500)}catch(e){}})</script>
