@@ -169,8 +169,8 @@ tog('pyBtn','hide-py'); tog('viBtn','hide-vi');
   document.querySelectorAll('#np .qz[data-type="show"]').forEach(qd=>{if(qd.querySelector('.tin'))return;
     const t=document.createElement('textarea');t.className='tl-mo';t.rows=2;t.placeholder='Viết câu trả lời của em…';t.setAttribute('aria-label','Câu trả lời của em');qd.querySelector('.acts').before(t);
     t.addEventListener('input',()=>{if(t.value.trim().length>=2)qd.classList.add('da-lam')})});
-  // máy đã mở khoá của cô: xem đáp án ngay để dạy trên lớp (đang làm nhiệm vụ thì vẫn phải làm trước)
-  if(window.NV&&!NV.dangLam)NV.laCo.then(co=>{if(co)document.body.classList.add('np-xem-ngay')});
+  // máy đã mở khoá của cô: xem đáp án ngay, kể cả khi mở link giao (cô yêu cầu 08/12/2026)
+  if(window.NV)NV.laCo.then(co=>{if(co)document.body.classList.add('np-xem-ngay')});
 })();
 
 // ---------- Cấp HSK của từng phần (bài dùng chung) ----------

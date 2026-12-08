@@ -31,7 +31,7 @@ const GAME={
   'dich-cau':{t:'Dịch câu',z:'翻译',m:'Dựng câu tiếng Trung từ câu Việt',cau:['dich']},
   /* bài tập trong bài giảng 发展汉语 (01/12/2026): không phải game, không hiện ở danh sách 18 game (bg:true).
      Trang tạo link: goc-giao-vien/giao-bai-giang/. Bài giảng (src/progress.js bên Fazhan) gọi xong(số câu đúng, số câu giao). */
-  'bai-giang':{t:'Bài tập bài giảng',z:'课后练习',m:'Làm các phần bài tập thầy cô giao trong bài giảng 发展汉语',bg:true}
+  'bai-giang':{t:'Bài tập bài giảng',z:'课后练习',m:'Làm các phần bài tập thầy cô giao trong bài giảng',bg:true}
 };
 for(const k in GAME)if(GAME[k].cau||GAME[k].bg)GAME[k].kq=(v,x)=>'đúng '+v+' / '+x+' câu';
 const b64=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -59,7 +59,7 @@ const phut=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 const ra={GAME,KHO,maBai,link,linkBG,khoaKy,maHoa,doc,phut,b64,tuyChon:null,hs:null,xong:function(){}};
 
 /* ---------- Phần chạy trong game khi mở bằng link giao bài ---------- */
-const u=new URLSearchParams(location.search),laBG=/\/fazhan-(sc2|tc1)\/bai-\d+\//.test(location.pathname),
+const u=new URLSearchParams(location.search),laBG=/\/(fazhan-(sc2|tc1)|hanyu-jiaocheng)\/bai-\d+\//.test(location.pathname),
   g=laBG?'bai-giang':(location.pathname.match(/tro-choi\/([^/]+)\//)||[])[1];
 let bai=null,goi=[];try{if(u.get('giao')&&GAME[g]){goi=un64(u.get('giao'));bai=String(goi[0]||'').slice(0,60)||'Bài giao'}}catch(e){}
 if(!bai)return ra;

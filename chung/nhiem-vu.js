@@ -21,6 +21,7 @@ const laCo=(async()=>{try{
   if(!(localStorage.getItem('ll-khoa')||sessionStorage.getItem('ll-khoa')))return false;
   await napKhoa();if(!LLKhoa.duoc)return false;
   const t=await LLKhoa.thuNho(await layGoi());if(!t)return false;chayRieng(t);return true}catch(e){return false}})();
+let coGV=false;laCo.then(v=>coGV=v);   // máy giáo viên được xem đáp án ngay, kể cả khi mở link giao (cô yêu cầu 08/12/2026)
 // bấm 5 lần liên tiếp vào phần tử
 function loiRieng(nutCham){let lan=0,luc=0;nutCham.addEventListener('click',async()=>{const t=Date.now();lan=t-luc<1500?lan+1:1;luc=t;if(lan<5||daMo)return;lan=0;
   try{await napKhoa();hoiKhoa(await layGoi())}catch(e){}})}
@@ -176,13 +177,13 @@ function khungSlide(){
       let cua=items.filter(it=>nhom.some(x=>x===it.el||x.contains(it.el)));
       if(!co){const t=document.createElement('textarea');t.className='nv-tl';t.rows=3;t.placeholder='Viết câu trả lời của em cho phần này rồi mới xem được đáp án…';t.setAttribute('aria-label','Câu trả lời của em');row.before(t);
         const it=them(t,s,'viet');cua=[it];t.addEventListener('input',()=>{const v=t.value.trim();if(v.length>=2){ghi(it.id,{xong:true,dung:null,tl:v})}});it.o=t}
-      btn.addEventListener('click',e=>{if(cua.some(it=>!daLam(it.id))){e.stopImmediatePropagation();e.preventDefault();row.dataset.bao='Làm xong phần này rồi mới xem đáp án nhé.';setTimeout(()=>delete row.dataset.bao,2500)}},true)});
+      btn.addEventListener('click',e=>{if(!coGV&&cua.some(it=>!daLam(it.id))){e.stopImmediatePropagation();e.preventDefault();row.dataset.bao='Làm xong phần này rồi mới xem đáp án nhé.';setTimeout(()=>delete row.dataset.bao,2500)}},true)});
   });
   // nút xem đáp án ngoài khung câu hỏi (nghe – viết từ, nghe – viết bài khoá, gợi ý): gõ chữ Hán rồi mới mở được
   const CHAN=[['#dShow',b=>[b.closest('.dbox')&&b.closest('.dbox').querySelector('.dinp')],'Gõ câu trả lời trước rồi mới xem đáp án nhé.'],
     ['.bks,.bkh1',b=>[b.closest('.bkr')&&b.closest('.bkr').querySelector('.bki')],'Gõ câu này trước rồi mới xem được nhé.'],
     ['#bkShow',()=>[...deck.querySelectorAll('.bki')],'Gõ hết các câu rồi mới xem tất cả đáp án nhé.']];
-  document.addEventListener('click',e=>{for(const [chon,o,loi] of CHAN){const b=e.target.closest&&e.target.closest(chon);if(!b)continue;
+  document.addEventListener('click',e=>{if(coGV)return;for(const [chon,o,loi] of CHAN){const b=e.target.closest&&e.target.closest(chon);if(!b)continue;
     const ds=o(b).filter(Boolean);if(ds.length&&ds.every(i=>/[\u3400-\u9fff]/.test(i.value)))return;
     e.stopImmediatePropagation();e.preventDefault();const cu=b.parentNode.querySelector(':scope > .nv-bao');if(cu)cu.remove();
     const s=document.createElement('span');s.className='nv-bao';s.setAttribute('role','status');s.textContent=loi;b.parentNode.appendChild(s);setTimeout(()=>s.remove(),3000);return}},true);

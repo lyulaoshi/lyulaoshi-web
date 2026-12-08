@@ -1,7 +1,7 @@
 // 课本盒 · Giá sách giáo trình — dữ liệu SOẠN TAY (sửa trực tiếp file này).
 // Bài nào đã có trên web do tools/build_site.py tự dò các thư mục courses/<môn>/bai-N/ và ghi vào bai-co.js khi ghép;
 // từ mới lấy từ ../tu-vung/bai-data.js, điểm ngữ pháp từ ../ngu-phap/bai-data.js — không cần khai ở đây.
-//   id    : thư mục môn trong courses/        c    : màu (""=đỏ san hô, c-sky, c-mint, c-lav, c-peach)
+//   id    : thư mục môn trong courses/        c    : màu (""=đỏ san hô, c-sky, c-mint, c-lav, c-peach, c-rose, c-indigo, c-teal, c-gold)
 //   seal  : chữ trên dấu triện ở gáy          dim  : [độ dày, chiều cao] gáy sách (px)
 //   spine : tên in dọc trên gáy ("|" = xuống cột)
 //   total : bài cuối cùng dạy trên lớp (null = chưa rõ → mục lục vẽ tới bài cuối đã có rồi thêm dòng "……")
@@ -20,11 +20,11 @@ window.GT_SACH=[
  {id:"boya",c:"c-lav",seal:"博",dim:[68,226],spine:"博雅汉语",zh:"博雅汉语",vi:"Giáo trình BOYA sơ cấp 1",short:"博雅",total:10,   // sách 30 bài, học phần dạy 10 bài đầu
   t:{1:["你好","Chào hỏi · hỏi tên"],2:["你是哪国人","Bạn là người nước nào?"],3:["那是你的书吗","Kia là sách của bạn à?"],4:["图书馆在哪儿","Thư viện ở đâu?"],5:["在北京大学的东边","Ở phía đông của Đại học Bắc Kinh"],
      6:["现在几点","Bây giờ mấy giờ?"],7:["明天你有课吗","Ngày mai có lớp không?"],8:["你的电话号码是多少","Số điện thoại là bao nhiêu?"],9:["多少钱一瓶","Bao nhiêu tiền một chai?"],10:["你家有几口人","Gia đình bạn có mấy người?"]}},
- {id:"fazhan-sc2",c:"",seal:"发",dim:[70,238],spine:"发展汉语|初级综合 II",zh:"发展汉语初级综合 II",vi:"Phát triển Hán ngữ Sơ cấp 2",short:"发展汉语",total:null,
+ {id:"fazhan-sc2",c:"c-rose",seal:"发",dim:[70,238],spine:"发展汉语|初级综合 II",zh:"发展汉语初级综合 II",vi:"Phát triển Hán ngữ Sơ cấp 2",short:"发展汉语",total:null,
   t:{1:["入乡随俗","Nhập gia tùy tục"],2:["儿子要回家","Con trai sắp về nhà"],3:["卖辣椒的女孩儿","Cô bé bán ớt"],4:["我和中国有个约会","Tôi có hẹn với Trung Quốc"],5:["为什么我一个人站着吃","Sao một mình tôi phải đứng ăn?"],6:["我这里一切都好","Ở chỗ con mọi thứ đều tốt"],7:["我要去埃及","Tôi muốn đến Ai Cập"],8:["旧梦","Giấc mơ xưa"]}},
- {id:"fazhan-tc1",c:"c-sky",seal:"中",dim:[72,242],spine:"发展汉语|中级综合 I",zh:"发展汉语中级综合 I",vi:"Phát triển Hán ngữ Trung cấp 1",short:"发展汉语中级",total:null,
+ {id:"fazhan-tc1",c:"c-indigo",seal:"中",dim:[72,242],spine:"发展汉语|中级综合 I",zh:"发展汉语中级综合 I",vi:"Phát triển Hán ngữ Trung cấp 1",short:"发展汉语中级",total:null,
   t:{1:["北京的四季","Bốn mùa Bắc Kinh"],2:["租房只要一个条件","Thuê nhà chỉ cần một điều kiện"],3:["我和父亲的“战争”","“Cuộc chiến” giữa tôi và bố"],4:["最认真的快递员","Nhân viên giao hàng tận tâm nhất"],5:["最好的教育","Nền giáo dục tốt nhất"],6:["电梯里的1分27秒","1 phút 27 giây trong thang máy"]}},
- {id:"fazhan-tk1",c:"c-mint",seal:"口",dim:[72,236],spine:"发展汉语|中级口语 I",zh:"发展汉语中级口语 I",vi:"Phát triển Hán ngữ Khẩu ngữ Trung cấp 1",short:"发展汉语口语",total:null,
+ {id:"fazhan-tk1",c:"c-teal",seal:"口",dim:[72,236],spine:"发展汉语|中级口语 I",zh:"发展汉语中级口语 I",vi:"Phát triển Hán ngữ Khẩu ngữ Trung cấp 1",short:"发展汉语口语",total:null,
   t:{1:["第一天","Ngày đầu tiên"],2:["入乡随俗","Nhập gia tuỳ tục"],3:["家乡","Quê hương"]}},
  {id:"301",c:"c-peach",seal:"会",dim:[76,256],spine:"汉语会话301句",zh:"汉语会话301句",vi:"Giáo trình 301 câu đàm thoại tiếng Hoa",short:"301 câu",from:11,total:20,   // học phần dạy Bài 11–20 + 2 bài ôn (như sách: 复习 sau mỗi 5 bài)
   on:[{sau:15,tu:11,id:"on-tap-3",zh:"复习（三）",vi:"Ôn tập Bài 11–15"},{sau:20,tu:16,id:"on-tap-4",zh:"复习（四）",vi:"Ôn tập Bài 16–20"}],
@@ -34,6 +34,6 @@ window.GT_SACH=[
      15:["我要打国际电话","Tôi muốn gọi điện thoại ra nước ngoài"],16:["你看过京剧吗","Bạn đã từng xem Kinh kịch chưa?"],17:["去动物园","Đi sở thú"],18:["路上辛苦了","Đi đường vất vả không?"],19:["欢迎你","Xin chào mừng ông!"],20:["为我们的友谊干杯","Hãy cạn ly vì tình hữu nghị của chúng ta"],21:["请你参加"],22:["我不能去"],23:["对不起"],24:["真遗憾，我没见到他"],25:["这张画儿真美"],
      26:["祝贺你"],27:["你别抽烟了"],28:["今天比昨天冷"],29:["我也喜欢游泳"],30:["请你慢点儿说"],31:["那儿的风景美极了"],32:["买到票了没有"],33:["我们预订了两个房间"],34:["我头疼"],35:["你好点儿了吗"],
      36:["我要回国了"],37:["真舍不得你们走"],38:["这是托运单"],39:["不能送你去机场了"],40:["祝你一路平安"]}},
- {id:"hanyu-jiaocheng",c:"c-lav",seal:"汉",dim:[74,248],spine:"汉语教程|第一册（上）",zh:"汉语教程 第一册（上）",vi:"Giáo trình Hán ngữ Quyển 1",short:"汉语教程",total:15,
+ {id:"hanyu-jiaocheng",c:"c-gold",seal:"汉",dim:[74,248],spine:"汉语教程|第一册（上）",zh:"汉语教程 第一册（上）",vi:"Giáo trình Hán ngữ Quyển 1",short:"汉语教程",total:15,
   t:{1:["你好","Xin chào"],2:["汉语不太难","Tiếng Hán không khó lắm"],3:["明天见","Mai gặp nhé"],4:["你去哪儿","Bạn đi đâu?"],5:["这是王老师","Đây là thầy Vương"],6:["我学习汉语","Tôi học tiếng Hán"],7:["你吃什么","Bạn ăn gì?"],8:["苹果一斤多少钱","Táo bao nhiêu tiền một cân?"],9:["我换人民币","Tôi đổi Nhân dân tệ"],10:["他住哪儿","Anh ấy ở đâu?"],11:["我们都是留学生","Chúng tôi đều là lưu học sinh"],12:["你在哪儿学习汉语","Bạn học tiếng Hán ở đâu?"],13:["这是不是中药","Đây có phải thuốc bắc không?"],14:["你的车是新的还是旧的","Xe của bạn mới hay cũ?"],15:["你家有几口人","Nhà bạn có mấy người?"]}}
 ];

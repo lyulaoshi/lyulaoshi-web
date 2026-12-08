@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="../../tro-choi/game.css?v=4">
 <script>try{const t=localStorage.getItem('cb-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="../gv.css?v=30">
-<link rel="stylesheet" href="/chung/nhiem-vu.css?v=56a93cc9">
+<link rel="stylesheet" href="/chung/nhiem-vu.css?v=c188686a">
 <style>
 /* Giao bài giáo trình (tên cũ: Giao bài tập bài giảng; 01/12/2026): bài giảng tự đếm số câu từng phần (src/progress.js bên Fazhan, gửi qua postMessage),
    link dùng chung mã nộp bài LL1 và trang Thu bài với Giao trò chơi (tro-choi/giao-bai.js, mục 'bai-giang'). */
@@ -53,7 +53,7 @@
 <section class="ph">
   <a class="back" href="../"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#tg-trai"></use></svg>Góc giáo viên</a>
   <h1>Giao bài giáo trình<span lang="zh">课后练习</span></h1>
-  <p>Chọn bài 发展汉语, chọn các phần bài tập, gửi link. Học viên gõ họ tên, làm bài trong bài giảng, bấm Nộp bài rồi gửi mã lại; thầy cô dán mã vào trang Thu bài để xem kết quả.</p>
+  <p>Chọn bài 发展汉语 hoặc 汉语教程, chọn các phần bài tập, gửi link. Học viên gõ họ tên, làm bài trong bài giảng, bấm Nộp bài rồi gửi mã lại; thầy cô dán mã vào trang Thu bài để xem kết quả.</p>
   <a class="btn gh" href="/chung/bai-nop.html?v=12781d18" style="justify-self:start"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#thu"></use></svg>Thu bài, xem kết quả</a>
   <a class="lk-kia" href="../giao-bai/">Cần giao trò chơi? Sang <b>Giao trò chơi</b></a>
 </section>
@@ -93,7 +93,7 @@
 (function(){
 const {$,store,toast}=GV,B=GIAOBAI;
 const GOC=/lyulaoshi\.com$/.test(location.hostname)?location.origin:'https://lyulaoshi.com';
-const SACH=(window.GT_SACH||[]).filter(s=>/^fazhan-/.test(s.id));
+const SACH=(window.GT_SACH||[]).filter(s=>/^(fazhan-|hanyu-jiaocheng$)/.test(s.id));
 const o=Object.assign({sach:SACH[0]&&SACH[0].id,bai:'',ten:'',han:''},store.get('gv-giao-bg')||{});
 const luu=()=>store.set('gv-giao-bg',o);
 /* mở từ nút "Giao bài" ở mục lục giáo trình / trong bài giảng: ?sach=fazhan-sc2&bai=8 → lối về đầu trang đổi thành nút "Về mục lục" */
@@ -127,7 +127,7 @@ function ve(){const ks=pg?pg.secs.filter(s=>chon.has(s.k)):[],so=ks.reduce((a,s)
   const du=!!(pg&&ks.length);$('gui').hidden=!du;$('chuaGui').hidden=du||!pg;if(!du){hien=null;return}
   const phan=ks.map(s=>s.k).join(','),ten=tenTen(),lk=B.linkBG(GOC,pg.duong,ten,phan);
   hien={lk};$('lk').value=lk;$('aThu').href=B.linkBG(location.origin,pg.duong,ten,phan);
-  $('tin').textContent=ten+'\nBài tập trong bài giảng: '+ks.map(s=>s.n.split(' · ')[0]).join(', ')+' · '+so+' câu'+'\nCác em bấm link, gõ họ tên, làm các phần có viền "Được giao" (bấm "Xem đáp án" để chấm). Làm xong bấm "Nộp bài", chép mã và dán vào nhóm'+(o.han.trim()?' trước '+o.han.trim():'')+'.\n'+lk;
+  $('tin').textContent=ten+'\nBài tập trong bài giảng: '+ks.map(s=>s.n.split(' · ')[0]).join(', ')+' · '+so+' câu'+'\nCác em bấm link, gõ họ tên, làm các phần có viền "Được giao" (phần gõ chữ thì bấm "Xem đáp án" để chấm). Làm xong bấm "Nộp bài", chép mã và dán vào nhóm'+(o.han.trim()?' trước '+o.han.trim():'')+'.\n'+lk;
   veQR(lk)}
 /* làm thử: mở ngay trong thẻ này và ghi lại lối về để bài giảng hiện nút "Về trang giao bài" (giao-bai.js) */
 ['click','auxclick'].forEach(k=>$('aThu').addEventListener(k,()=>{try{sessionStorage.setItem('cot-gb-thu',JSON.stringify({giao:new URL($('aThu').href).searchParams.get('giao'),ve:location.pathname+location.search}))}catch(e){}}));
@@ -142,11 +142,11 @@ async function chep(t){try{await navigator.clipboard.writeText(t);return true}ca
 if(navigator.share){$('bGui').hidden=false;$('bGui').onclick=()=>{if(hien)navigator.share({text:$('tin').textContent}).catch(()=>{})}}
 $('tTen').value=o.ten;$('tTen').oninput=e=>{o.ten=e.target.value;tenTuDat=!!o.ten.trim();luu();ve()};
 $('tHan').value=o.han;$('tHan').oninput=e=>{o.han=e.target.value;luu();ve()};
-if(!SACH.length){$('dang').textContent='Chưa có bài giảng 发展汉语 nào.';return}
+if(!SACH.length){$('dang').textContent='Chưa có bài giảng nào.';return}
 veBai();
 })();
 </script>
-<script src="/chung/nhiem-vu.js?v=48d54454"></script>
+<script src="/chung/nhiem-vu.js?v=6cfb1c3c"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>
 <!-- Thống kê lượt xem GoatCounter, do tools/build_site.py gắn khi ghép -->
 <script>window.goatcounter={path:function(){return location.pathname}}</script><script data-goatcounter="https://lyulaoshi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script>addEventListener('load',function(){try{if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone)||sessionStorage.getItem('gcApp'))return;sessionStorage.setItem('gcApp','1');var n=0,t=setInterval(function(){if(window.goatcounter&&goatcounter.count){clearInterval(t);goatcounter.count({path:'mo-bang-app',title:'Mở bằng app',event:true})}else if(++n>20)clearInterval(t)},500)}catch(e){}})</script>
