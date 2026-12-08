@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ngữ âm tiếng Trung (3) — 预备课（三）</title>
+<title>Ngữ âm Phần 3 · Âm mặt lưỡi j q x – 吕老师汉语盒</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
 <style>
@@ -29,7 +29,7 @@ header::before{content:""; position:absolute; inset:0;
 .titleZh{display:inline-block; background:rgba(255,255,255,.24); border:2px solid rgba(255,255,255,.5);
   padding:8px 30px; border-radius:999px; font-size:32px; margin-bottom:14px;}
 header h1{margin:6px 0 4px; font-size:clamp(44px,6.4vw,68px); font-weight:800; animation:titleWiggle 3.2s infinite;}
-.titleBadge{display:inline-block; background:#fff; color:var(--coral-deep); font-family:'Baloo 2',sans-serif;
+.titleBadge{display:inline-block; background:var(--card); color:var(--coral-deep); font-family:'Baloo 2',sans-serif;
   font-weight:800; font-size:20px; padding:2px 14px; border-radius:999px; margin-left:8px; vertical-align:middle;}
 header .zhSub{font-size:20px; font-weight:700; opacity:.92; margin:0 0 10px;}
 header p.subDesc{max-width:760px; font-size:19px; font-weight:600; margin:6px auto 4px; opacity:.96;}
@@ -43,13 +43,13 @@ header .meta{font-size:21px; opacity:.85; font-weight:700;}
 
 /* ===== LAYOUT ===== */
 .layout{display:flex; align-items:flex-start;}
-.sidebar{width:250px; min-width:250px; height:100vh; position:sticky; top:0; background:#fff;
+.sidebar{width:250px; min-width:250px; height:100vh; position:sticky; top:0; background:var(--card);
   border-right:2px solid var(--line); display:flex; flex-direction:column;}
 .sbScroll{overflow-y:auto; flex:1; padding:18px 14px 10px;}
 .sbGroup{margin-bottom:6px;}
 .sbParent{display:flex; align-items:center; gap:8px; padding:10px 12px; border-radius:14px;
   font-weight:700; font-size:19px; text-decoration:none; color:var(--ink); cursor:pointer; transition:.15s;}
-.sbParent:hover{background:#FFF0F3;}
+.sbParent:hover{background:var(--nfff0f3);}
 .sbParent.on{background:var(--coral); color:#fff;}
 .sbParent .ic{font-size:19px; display:inline-block; width:22px; text-align:center;}
 .sbToggle{margin-left:auto; background:none; border:none; font-size:14px; color:inherit; cursor:pointer;
@@ -59,7 +59,7 @@ header .meta{font-size:21px; opacity:.85; font-weight:700;}
 .sbChildren.collapsed{max-height:0;}
 .sbChild{display:block; padding:7px 10px; border-radius:10px; font-weight:700; font-size:18px;
   text-decoration:none; color:var(--muted); margin:2px 0;}
-.sbChild:hover{background:#FFF7EE;}
+.sbChild:hover{background:var(--nfff7ee);}
 .sbChild.on{background:var(--butter); color:#6B4E00;}
 .sbFooter{padding:14px 18px; font-size:17px; line-height:1.6; color:var(--coral-deep); font-weight:700; border-top:2px solid var(--line); text-align:center;}
 
@@ -81,7 +81,7 @@ section:nth-of-type(4n+0) h2 .zh{background:var(--butter); color:#6B4E00;}
 .card p{margin:0 0 10px; line-height:1.6;}
 .card p.vi{font-size:18px; font-style:italic; color:var(--muted);}
 .card b{color:var(--coral-deep);}
-.keyHi{background:linear-gradient(180deg, transparent 55%, #FFE082 55%); font-weight:800; color:var(--coral-deep); padding:0 1px;}
+.keyHi{background:linear-gradient(180deg, transparent 55%, var(--nffe082) 55%); font-weight:800; color:var(--coral-deep); padding:0 1px;}
 
 /* ===== consonantCard / vowelCard: mô tả trái + video phải ===== */
 .consonantCard{margin-bottom:16px;}
@@ -129,7 +129,7 @@ section:nth-of-type(4n+0) h2 .zh{background:var(--butter); color:#6B4E00;}
 
 /* ===== vocabChip / vocabGrid — chuẩn DUY NHẤT cho ví dụ từ vựng ===== */
 .vocabGrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:8px; margin-top:10px;}
-.vocabChip{background:#fff; border:2px solid var(--line); border-radius:12px; padding:9px 11px; text-align:center; cursor:pointer; transition:.15s;}
+.vocabChip{background:var(--card); border:2px solid var(--line); border-radius:12px; padding:9px 11px; text-align:center; cursor:pointer; transition:.15s;}
 .vocabChip:hover{transform:translateY(-3px) scale(1.04); border-color:var(--coral);}
 .vocabChip .hz{font-family:var(--font-hanzi); font-size:23px; margin-bottom:2px;}
 .vocabChip .py{font-family:'Nunito',sans-serif; font-size:22px; font-weight:800; color:var(--coral-deep); white-space:nowrap;}
@@ -167,11 +167,11 @@ table.pinyin-table td.cons{text-align:center;}
 .pchip:hover{transform:scale(1.08);}
 .pchip.dash{cursor:default;}
 .pchip.dash:hover{transform:none;}
-.pchip.c-coral{background:rgba(255,143,163,.16); border-color:var(--coral); color:#1a1a1a;}
-.pchip.c-lavender{background:rgba(178,164,255,.18); border-color:var(--lavender); color:#1a1a1a;}
-.pchip.c-mint{background:rgba(127,224,199,.2); border-color:var(--mint); color:#1a1a1a;}
-.pchip.c-butter{background:rgba(255,217,114,.24); border-color:var(--butter); color:#1a1a1a;}
-.pchip.c-sky{background:rgba(143,211,255,.2); border-color:var(--sky); color:#1a1a1a;}
+.pchip.c-coral{background:rgba(255,143,163,.16); border-color:var(--coral); color:var(--c1a1a1a);}
+.pchip.c-lavender{background:rgba(178,164,255,.18); border-color:var(--lavender); color:var(--c1a1a1a);}
+.pchip.c-mint{background:rgba(127,224,199,.2); border-color:var(--mint); color:var(--c1a1a1a);}
+.pchip.c-butter{background:rgba(255,217,114,.24); border-color:var(--butter); color:var(--c1a1a1a);}
+.pchip.c-sky{background:rgba(143,211,255,.2); border-color:var(--sky); color:var(--c1a1a1a);}
 .pchip.dash.c-coral{background:transparent; border-color:rgba(255,143,163,.55);}
 .pchip.dash.c-lavender{background:transparent; border-color:rgba(178,164,255,.55);}
 .pchip.dash.c-mint{background:transparent; border-color:rgba(127,224,199,.65);}
@@ -185,7 +185,7 @@ table.pinyin-table th.th-sky{color:#2E93D6;}
 
 /* ===== dấu cách âm demo ===== */
 .apoDemo{display:flex; flex-wrap:wrap; gap:14px; margin-top:8px;}
-.apoChip{background:#FFF0F5; border:2px solid #FFD9E4; border-radius:14px; padding:10px 16px; text-align:center;}
+.apoChip{background:var(--nfff0f5); border:2px solid var(--nffd9e4); border-radius:14px; padding:10px 16px; text-align:center;}
 .apoChip .py{font-weight:800; color:var(--coral-deep); font-size:21px;}
 .apoChip .mn{font-size:15.5px; color:var(--muted); font-weight:600;}
 
@@ -203,9 +203,9 @@ table.pinyin-table th.th-sky{color:#2E93D6;}
   font-weight:800; font-size:17px; cursor:pointer; transition:.12s;}
 .tfCheckBtn:hover{transform:translateY(-2px);}
 .tfResult{font-weight:800; font-size:16px; padding:4px 10px; border-radius:10px; min-width:70px; text-align:center;}
-.tfResult.ok{background:#E3FBF3; border:2px solid var(--mint); color:#1C8A5F;}
-.tfResult.no{background:#FFEFF3; border:2px solid var(--coral-deep); color:var(--coral-deep);}
-.convBox{background:#FFF0DA; border:2px dashed var(--butter); border-radius:14px; padding:10px 16px; margin-bottom:14px; font-size:16.5px; color:var(--muted); font-weight:600;}
+.tfResult.ok{background:var(--ne3fbf3); border:2px solid var(--mint); color:var(--c1c8a5f);}
+.tfResult.no{background:var(--nffeff3); border:2px solid var(--coral-deep); color:var(--coral-deep);}
+.convBox{background:var(--nfff0da); border:2px dashed var(--butter); border-radius:14px; padding:10px 16px; margin-bottom:14px; font-size:16.5px; color:var(--muted); font-weight:600;}
 .scoreBar{font-family:'Baloo 2',sans-serif; font-weight:800; font-size:19px; margin-top:12px; color:var(--coral-deep);}
 .resetBtn{background:var(--lavender); color:#fff; border:none; border-radius:999px; padding:8px 18px;
   font-weight:800; font-size:16px; cursor:pointer; margin-left:10px;}
@@ -223,8 +223,8 @@ table.pinyin-table th.th-sky{color:#2E93D6;}
   font-weight:800; font-size:18px; cursor:pointer; transition:.12s; width:100%; text-align:left; box-sizing:border-box;}
 .abBtn:hover{transform:translateY(-2px);}
 .abBtn.picked{background:var(--butter); border-color:var(--butter); color:#6B4E00;}
-.abBtn.correct{background:#E3FBF3; border-color:var(--mint); color:#1C8A5F;}
-.abBtn.wrong{background:#FFEFF3; border-color:var(--coral-deep); color:var(--coral-deep);}
+.abBtn.correct{background:var(--ne3fbf3); border-color:var(--mint); color:var(--c1c8a5f);}
+.abBtn.wrong{background:var(--nffeff3); border-color:var(--coral-deep); color:var(--coral-deep);}
 
 /* hội thoại */
 .dialogCard{background:var(--bg); border:2px solid var(--line); border-radius:18px; padding:16px 20px; margin-bottom:14px;}
@@ -237,7 +237,7 @@ table.pinyin-table th.th-sky{color:#2E93D6;}
 
 /* toolbar */
 .globalToolbar{position:fixed; top:16px; right:16px; z-index:200; display:flex; align-items:center; gap:6px;
-  background:#fff; border-radius:999px; padding:6px 10px; box-shadow:0 4px 14px rgba(178,164,255,.28);}
+  background:var(--card); border-radius:999px; padding:6px 10px; box-shadow:0 4px 14px rgba(178,164,255,.28);}
 .iconBtn{width:30px; height:30px; border-radius:50%; border:none; background:var(--bg); color:var(--ink);
   font-weight:800; font-size:16px; cursor:pointer; display:flex; align-items:center; justify-content:center;}
 .iconBtn:hover{background:var(--line);}
@@ -245,7 +245,7 @@ table.pinyin-table th.th-sky{color:#2E93D6;}
 .pageZoomLabel{font-size:13px; font-weight:800; color:var(--muted); min-width:36px; text-align:center;}
 
 /* detailBar */
-#detailBar{position:fixed; left:0; right:0; bottom:-260px; height:230px; background:#fff; z-index:300;
+#detailBar{position:fixed; left:0; right:0; bottom:-260px; height:230px; background:var(--card); z-index:300;
   border-top:3px solid var(--line); box-shadow:0 -6px 20px rgba(178,164,255,.24); transition:bottom .28s ease;
   padding:16px clamp(20px,4vw,60px); overflow-y:auto;}
 #detailBar.show{bottom:0;}
@@ -281,16 +281,192 @@ footer{text-align:center; padding:22px; color:var(--muted); font-size:15px; font
   table.pinyin-table{min-width:660px;}
 }
 </style>
+<style id="na-cuoi">
+.na-cuoi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:34px 0 0}
+.na-cuoi a{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--c3f3a52);background:var(--card);border:2px solid var(--nefe7f3);border-radius:18px;padding:14px 18px;line-height:1.35}
+.na-cuoi a:hover{border-color:#F08FA0}
+.na-cuoi small{font-size:13px;font-weight:700;color:#8A849C}
+.na-cuoi b{font-size:17px}
+.na-cuoi a.tiep{background:#E0545F;border-color:#E0545F;color:#fff;text-align:right}
+.na-cuoi a.tiep small{color:#FFE3E6}
+</style>
+<script>try{var t=localStorage.getItem("cb-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=ZCOOL+KuaiLe&display=swap">
+<link rel="stylesheet" href="/chung/chu-viet.css?v=69d18d68">
+<link rel="stylesheet" href="/chung/pinyin-viet.css?v=263d34e3">
+<style id="na-dongbo">
+:root{--coral:#E0545F;--coral-deep:#C93B47;--lavender:#9D8FE6;--mint:#8FDCC0;--butter:#FBDD8A;--sky:#A9D4F5;--bg:#F7F5FB;--card:#FFFFFF;--ink:#2B2E45;--muted:#6B6E86;--line:#E3DFEE;--ground:#F7F5FB;--ground2:#EFEBF7;--pc:#2E9E73;--ps:#DDF3EA;--nfff0f3:#FFF0F3;--nfff7ee:#FFF7EE;--nffe082:#FFE082;--c1a1a1a:#1a1a1a;--nfff0f5:#FFF0F5;--nffd9e4:#FFD9E4;--ne3fbf3:#E3FBF3;--c1c8a5f:#1C8A5F;--nffeff3:#FFEFF3;--nfff0da:#FFF0DA;--nefe7f3:#EFE7F3;--c3f3a52:#3F3A52}
+:root[data-theme="dark"]{color-scheme:dark;--coral:#E0545F;--coral-deep:#F08088;--bg:#1B1C27;--card:#262839;--ink:#ECEBF5;--muted:#A9AAC0;--line:#34364A;--ground:#1B1C27;--ground2:#232534;--ps:#1D372F;--nfff0f3:color-mix(in srgb,#FFF0F3 13%,#262839);--nfff7ee:color-mix(in srgb,#FFF7EE 13%,#262839);--nffe082:color-mix(in srgb,#FFE082 13%,#262839);--c1a1a1a:color-mix(in srgb,#1a1a1a 40%,#fff);--nfff0f5:color-mix(in srgb,#FFF0F5 13%,#262839);--nffd9e4:color-mix(in srgb,#FFD9E4 13%,#262839);--ne3fbf3:color-mix(in srgb,#E3FBF3 13%,#262839);--c1c8a5f:color-mix(in srgb,#1C8A5F 40%,#fff);--nffeff3:color-mix(in srgb,#FFEFF3 13%,#262839);--nfff0da:color-mix(in srgb,#FFF0DA 13%,#262839);--nefe7f3:color-mix(in srgb,#EFE7F3 13%,#262839);--c3f3a52:color-mix(in srgb,#3F3A52 40%,#fff)}
+body{background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:17px}
+h1,h2,h3,.headfont,button,input,.sbParent,.sbChild,.titleBadge,.baseWord,#detailBar .baseWord{font-family:"Be Vietnam Pro",system-ui,sans-serif!important}
+.zh,.hz{font-family:"KhViet","STKaiti","KaiTi","Kaiti SC",serif}
+section h2{font-size:23px;font-weight:800}
+.confettiBit{display:none!important}
+.lli{display:inline-block;width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;overflow:visible}
+.na-so{display:inline-grid;place-items:center;min-width:1.6em;height:1.6em;border-radius:8px;background:var(--pc);color:#fff;font-size:.8em;margin-right:4px}
+.na-cham{display:inline-block;width:.75em;height:.75em;border-radius:50%;margin-right:6px}
+.na-top{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+.na-top nav{margin-left:auto;display:flex;gap:6px;align-items:center;font-size:14px;font-weight:600}
+.na-top nav a{text-decoration:none;color:var(--muted);padding:6px 10px;border-radius:999px;white-space:nowrap}
+.na-top nav a:hover{background:var(--ground2);color:var(--ink)}
+.na-top button{border:0;background:var(--ground2);color:var(--ink);width:36px;height:36px;border-radius:999px;cursor:pointer;display:grid;place-items:center;flex:none}
+header.na-bia{display:block;margin:16px;padding:24px 28px;border-radius:26px;text-align:left;background:var(--ps);color:var(--ink);position:relative;overflow:hidden;border-top:8px solid var(--pc)}
+header.na-bia::before{display:none}
+.na-bia .wm{position:absolute;right:18px;top:-8px;font:150px/1 "ZCOOL KuaiLe","Kaiti SC",sans-serif;color:var(--pc);opacity:.14}
+.na-bia .eb{font-size:13px;font-weight:800;color:var(--pc);letter-spacing:.04em}
+header.na-bia h1{animation:none;margin:6px 0 0;font-size:clamp(25px,3.4vw,34px);font-weight:800;text-shadow:none;color:var(--ink);display:block;line-height:1.25}
+header.na-bia h1 span{display:block;font:400 1.15em/1.3 "ZCOOL KuaiLe","Kaiti SC",sans-serif;color:var(--pc)}
+header.na-bia p{display:block;background:none;padding:0;margin:8px 0 0;font-size:15.5px;font-weight:500;color:var(--muted);max-width:640px}
+.na-bia .chon{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;position:relative}
+.na-bia .chon a{text-decoration:none;font-size:13.5px;font-weight:700;padding:6px 14px;border-radius:999px;background:var(--card);color:var(--ink)}
+.na-bia .chon a[aria-current]{background:var(--pc);color:#fff}
+.na-cuoi a{background:var(--card);color:var(--ink);border-color:var(--line)}
+.na-cuoi small{color:var(--muted)}
+.globalToolbar,.pageZoomBar{top:auto!important;bottom:14px!important;right:14px!important;background:var(--card)!important;border:1px solid var(--line)}
+.globalToolbar button{background:var(--card);color:var(--ink);border-color:var(--line)}
+body:has(#detailBar.show) .globalToolbar{display:none}
+video{background:#000}
+.abRow{flex-wrap:wrap}
+.abBtn{min-width:0;max-width:100%}
+.na-so{color:#fff!important}
+.letter[style*="--mint"],.letter[style*="--butter"],.letter[style*="--sky"],.audioPlayBtn[style*="--mint"],.audioPlayBtn[style*="--butter"],.audioPlayBtn[style*="--sky"]{color:#2B2E45!important}
+:root[data-theme="dark"] .toneVividCard{background:var(--card)!important}
+:root[data-theme="dark"] .letter[style*="--coral-deep"]{background:var(--coral)!important}
+.bigLetter .standaloneForm{color:#fff}
+:root[data-theme="dark"] .toneVividCard .mark{filter:brightness(1.7)}
+.group-block th{filter:brightness(.82)}
+:root[data-theme="dark"] .group-block th{filter:none}
+footer{color:var(--muted);font-size:13px;font-weight:500}
+@media (max-width:560px){.na-top .an{display:none}header.na-bia{margin:10px;padding:18px}.na-bia .wm{font-size:96px}.na-bia .chon a b{display:none}}
+</style>
+<style id="na-thammy">
+/* một màu nhấn cho mỗi phần, cùng khổ giữa trang với các hộp khác */
+:root{--pd:color-mix(in srgb,var(--pc) 78%,#000);--bong:0 1px 0 rgba(43,46,69,.04),0 8px 24px rgba(43,46,69,.07)}
+:root[data-theme="dark"]{--pd:color-mix(in srgb,var(--pc) 65%,#fff);--bong:0 8px 24px rgba(0,0,0,.28)}
+body{background-image:radial-gradient(circle at 8% 4%,var(--ps) 0,transparent 30%),radial-gradient(circle at 94% 14%,color-mix(in srgb,#3B87D6 12%,transparent) 0,transparent 28%);background-repeat:no-repeat}
+.na-top{max-width:1180px;margin:0 auto;border:0;background:none;padding:12px 16px 0}
+header.na-bia{max-width:1148px;margin:14px auto 0;padding:26px 32px;border-top:0;border-radius:28px;background:linear-gradient(120deg,var(--ps),color-mix(in srgb,var(--ps) 55%,var(--card)));box-shadow:var(--bong)}
+.na-bia .wm{top:50%;transform:translateY(-50%);right:34px;font-size:168px;opacity:.16}
+.na-bia .eb{display:inline-block;background:var(--card);color:var(--pd);border-radius:999px;padding:4px 12px;font-size:12px}
+header.na-bia h1{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-top:12px;font-size:clamp(23px,2.6vw,30px)}
+header.na-bia h1 span{font-size:1.1em;color:var(--pd)}
+.layout{max-width:1180px;margin:0 auto;padding:0 16px;gap:22px}
+.layout>main{padding:22px 0 96px}
+@media (min-width:861px){
+  .layout>.sidebar{width:236px;min-width:236px;height:auto;max-height:calc(100vh - 28px);top:14px;margin-top:22px;border-radius:22px;background:var(--card);box-shadow:var(--bong);padding:12px;overflow-y:auto}
+}
+.sidebar .sbParent{font-size:15px;font-weight:700;padding:9px 11px;border-radius:12px;gap:9px}
+.sidebar .sbParent .ic,.sidebar .sbParent .lli{color:var(--pc);font-size:17px}
+.sidebar .sbParent.on{background:var(--pc);color:#fff}
+.sidebar .sbParent.on .ic,.sidebar .sbParent.on .lli{color:#fff}
+.sidebar .sbChild{font-size:14.5px;font-weight:600;padding:5px 10px}
+.sidebar .sbChild.on{background:var(--ps);color:var(--pd)}
+.sidebar .sbFooter{font-size:12.5px}
+.sidebar .sbFooter b{font-size:13px;color:var(--pd)}
+/* đầu mục */
+main section{margin-bottom:46px}
+main section h2{font-size:22px;gap:12px;align-items:center;margin-bottom:8px;line-height:1.35}
+main section h2 .zh{background:var(--ps)!important;color:var(--pd)!important;box-shadow:none;transform:none!important;border-radius:12px;min-width:42px;width:auto;height:40px;padding:0 10px;font-size:17px;flex:none;display:inline-flex;align-items:center;justify-content:center}
+main section .desc,main .desc{font-size:15.5px}
+main section h2 .zh{background:var(--card)!important;border:1.5px solid color-mix(in srgb,var(--pc) 35%,transparent)}
+.sidebar>:last-child,.sidebar>:last-child *{color:var(--muted)}
+.sidebar>:last-child b{color:var(--pd)}
+main .group-title,main .groupBig,main .card h3,main h4{font-family:"Be Vietnam Pro",system-ui,sans-serif}
+main .groupBig{font-size:19px}
+main .chipRow .chip{background:var(--card);border:1.5px solid color-mix(in srgb,var(--pc) 35%,var(--line))}
+main table.pinyin-table td,main table.pinyin-table th{padding-left:3px;padding-right:3px}
+main table.pinyin-table .pchip{padding:6px 9px}
+/* pinyin: phông PinyinViet, chữ a và g kiểu viết tay như trên bảng ghép âm */
+main .chip,main .pchip,main table.pinyin-table th,main table.pinyin-table td,main .exChip,main .py,main .apoChip .py,main .vocabChip .py,
+main .toneVividHead .mark,main .toneExItem .w,main .fanCore,main .flowBox,main .quizBox .big,main .tfSyl,main .tfInput,main .abBtn,
+main .consonantHead .letter,main .consonantHead .bigLetter,main .standaloneForm,main .vtLabel,main .diagram .py,
+#detailBar .baseWord,#detailBar h4,#detailBar .toneCard,#detailBar .toneCard .mark{font-family:PinyinViet,"Be Vietnam Pro",sans-serif!important}
+main table.pinyin-table .chip,main table.pinyin-table .pchip{font-size:20px;line-height:1.25}
+main table.pinyin-table th{font-size:17px}
+main table.pinyin-table th:first-child{font-size:13px;white-space:normal!important;line-height:1.25;min-width:52px}
+main table.pinyin-table td.cons{font-size:23px}
+main .vocabChip .py,main .apoChip .py{font-size:19px}
+main .exChip{font-size:20px}
+main table.pinyin-table th:first-child{font-family:"Be Vietnam Pro",system-ui,sans-serif!important}
+/* thẻ */
+main .card,main .consonantCard,main .group-block,main .toneVividCard,main .toneNheRow,main .tfRow,main .abRow,.vanMauGrid .consonantCard{border-radius:20px;box-shadow:var(--bong);border:1px solid var(--line)}
+main .abRow,main .tfRow{border-radius:14px;box-shadow:none;padding:10px 14px;margin-bottom:8px;background:var(--card)}
+main .card:hover,main .vocabChip:hover,main .exChip:hover,main .chip:hover,main .pchip:hover,main .toneExItem:hover,main .abBtn:hover,main .btn:hover,main .choiceBtn:hover{transform:none}
+main .card h3,main .consonantHead h3{font-size:18.5px;line-height:1.4}
+main .card p,main .consonantDesc p{font-size:16px;line-height:1.65}
+main .card p.vi,main .consonantDesc p.vi{font-size:14.5px}
+main .consonantHead .letter,main .consonantHead .bigLetter,main .classPill{background:var(--pc)!important;color:#fff!important;box-shadow:none}
+main .consonantHead .letter{width:50px;height:50px;border-radius:15px;font-size:28px}
+main .consonantHead .tag{font-size:13px}
+main .keyHi{background:var(--ps);color:var(--pd);border-radius:5px;padding:0 4px}
+main .card b,main .consonantDesc b{color:var(--pd)}
+main .cVideoFrame,main .videoTile video{border-radius:16px;overflow:hidden}
+main .group-title .zh{background:var(--ps);color:var(--pd);box-shadow:none}
+/* từ ví dụ, âm tiết */
+main .vocabGrid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+main .vocabChip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center}
+main .vocabChip .hz{font-size:23px}
+main .vocabChip .py{font-size:17px;color:var(--pd)}
+main .vocabChip .mn{font-size:13.5px}
+main .exChip,main .apoChip{background:var(--card);border:1.5px solid color-mix(in srgb,var(--pc) 40%,var(--line));font-size:17px}
+main .apoChip .py{color:var(--pd)}
+main .exChip:hover{background:var(--ps)}
+main table.pinyin-table .chip,main table.pinyin-table .pchip{border:1px solid var(--line);background:var(--card)!important;color:var(--ink);font-size:16px;border-radius:10px}
+main table.pinyin-table .chip:hover,main table.pinyin-table .pchip:hover{background:var(--ps)!important;border-color:var(--pc)}
+main table.pinyin-table .dash{border:0;background:none!important;color:var(--line)}
+main table.pinyin-table th{color:var(--muted)!important;font-size:14px}
+main table.pinyin-table td.cons{color:var(--pd);font-size:19px}
+main table.pinyin-table tbody tr:nth-child(even){background:color-mix(in srgb,var(--ps) 38%,transparent)}
+/* số liệu, so sánh */
+main .statBub{background:var(--ps)!important;color:var(--pd)!important;box-shadow:none}
+main .statBub .l{color:var(--ink)}
+main .cmpCard{border-width:1.5px!important}
+main .cmpCard .t{font-size:19px;line-height:1.35}
+main .quizBox{background:var(--ps);border:0;box-shadow:none}
+main .quizBox .big{color:var(--pd)}
+/* nút */
+main .btn,main .tfCheckBtn,main .resetBtn{border-radius:999px;box-shadow:none;font-size:14.5px;font-weight:700;padding:9px 18px}
+main .btn-primary,main .tfCheckBtn{background:var(--pc);color:#fff;border:0}
+main .btn-outline,main .resetBtn{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+main .miniPlay,main .miniPlayBtn{background:var(--ps)!important;color:var(--pd);box-shadow:none}
+main .miniPlayBtn::before{border-left-color:var(--pd)}
+main .miniPlayBtn.playing,main .miniPlay.playing{background:var(--pc)!important;color:#fff}
+main .abBtn{font-size:15.5px;background:var(--card);border-width:1.5px}
+main .abBtn.picked{background:var(--ps);border-color:var(--pc);color:var(--pd)}
+main .abBtn.correct{background:color-mix(in srgb,#2E9E73 16%,var(--card));border-color:#2E9E73;color:var(--ink)}
+main .abBtn.wrong{background:color-mix(in srgb,#E0545F 16%,var(--card));border-color:#E0545F;color:var(--ink)}
+main .tfInput{border-width:1.5px;font-size:15.5px;background:var(--card);color:var(--ink)}
+.na-cuoi a{border-width:1px!important;box-shadow:var(--bong)}
+.na-cuoi a.tiep{background:var(--pc);border-color:var(--pc);color:#fff}
+.na-cuoi a.tiep small{color:#fff}
+footer{text-align:center;border:0}
+@media (max-width:860px){
+  .layout{padding:0;gap:0}
+  .layout>main{padding:18px 12px 90px}
+  .layout>.sidebar{background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);box-shadow:none}
+}
+@media (max-width:560px){
+  header.na-bia{margin:10px 10px 0;padding:18px}
+  .na-bia .wm{top:14px;transform:none;right:12px;font-size:84px}
+  .globalToolbar,.pageZoomBar{display:none!important}
+}
+</style>
 <!-- Nới vùng bấm trên màn cảm ứng, do tools/build_site.py gắn khi ghép -->
 <style>@media (pointer:coarse){button.sbToggle{min-width:34px;min-height:34px;margin-top:-6px;margin-bottom:-6px}a.sbChild{min-height:30px;align-items:center}.sbChildren:not(.collapsed)>a.sbChild{display:flex}}</style>
+<link rel="stylesheet" href="/chung/dau-trang.css?v=8f80d16d">
+<script src="/chung/ban-day-du.js?v=ad69273e"></script>
+<link rel="stylesheet" href="/chung/mua-le.css?v=88b659ae">
+<script src="/chung/mua-le.js?v=759db7ce" defer></script>
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" href="/img/favicon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="吕老师汉语盒"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="description" content="Ngữ âm tiếng Trung (3) — 预备课（三） · 拼音盒 · Ngữ âm tiếng Trung — bài giảng tiếng Trung tương tác của ThS. Lã Thị Thuỳ Phương (Lyu Laoshi): từ mới, ngữ pháp, bài khoá có audio, bài tập có đáp án.">
+<meta name="description" content="Ngữ âm Phần 3 · Âm mặt lưỡi j q x – 吕老师汉语盒 · 拼音盒 · Ngữ âm tiếng Trung — bài giảng tiếng Trung tương tác của ThS. Lã Thị Thuỳ Phương (Lyu Laoshi): từ mới, ngữ pháp, bài khoá có audio, bài tập có đáp án.">
 <link rel="canonical" href="https://lyulaoshi.com/ngu-am/phan-3/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="吕老师汉语盒 · Lyu Laoshi Chinese Box"><meta property="og:locale" content="vi_VN"><meta property="og:title" content="Ngữ âm tiếng Trung (3) — 预备课（三）"><meta property="og:description" content="Ngữ âm tiếng Trung (3) — 预备课（三） · 拼音盒 · Ngữ âm tiếng Trung — bài giảng tiếng Trung tương tác của ThS. Lã Thị Thuỳ Phương (Lyu Laoshi): từ mới, ngữ pháp, bài khoá có audio, bài tập có đáp án."><meta property="og:url" content="https://lyulaoshi.com/ngu-am/phan-3/"><meta property="og:image" content="https://lyulaoshi.com/img/og-chia-se.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="吕老师汉语盒 · Lyu Laoshi Chinese Box"><meta property="og:locale" content="vi_VN"><meta property="og:title" content="Ngữ âm Phần 3 · Âm mặt lưỡi j q x – 吕老师汉语盒"><meta property="og:description" content="Ngữ âm Phần 3 · Âm mặt lưỡi j q x – 吕老师汉语盒 · 拼音盒 · Ngữ âm tiếng Trung — bài giảng tiếng Trung tương tác của ThS. Lã Thị Thuỳ Phương (Lyu Laoshi): từ mới, ngữ pháp, bài khoá có audio, bài tập có đáp án."><meta property="og:url" content="https://lyulaoshi.com/ngu-am/phan-3/"><meta property="og:image" content="https://lyulaoshi.com/img/og-chia-se.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
+<div class="na-top"><a class="brand lld" href="../../" aria-label="Về trang chủ Lyu Laoshi Chinese Box"><span class="lld-logo logo" aria-hidden="true"><span class="lld-hop"><i class="lld-than"></i><i class="lld-nap"></i><i class="lld-bb"></i></span></span><span class="lld-ten"><span class="lld-zh" lang="zh">吕老师<span>汉语盒</span></span><span class="lld-en"><em>Lyu Laoshi</em> Chinese Box</span></span></a><nav><a href="../">Mục lục Ngữ âm</a><a class="an" href="../../">Trang chủ</a><button id="naNen" type="button" aria-label="Chuyển giao diện sáng / tối"></button></nav></div>
+
 
 <div class="globalToolbar">
   <button class="iconBtn" id="pageZoomOut" title="Thu nhỏ">−</button>
@@ -300,19 +476,13 @@ footer{text-align:center; padding:22px; color:var(--muted); font-size:15px; font
   <button class="iconBtn iconBtn-accent" id="fullscreenBtn" title="Toàn màn hình">⛶</button>
 </div>
 
-<header>
-  <span class="mascot">🐼</span>
-  <span class="titleZh">语音</span>
-  <h1>Ngữ âm tiếng Trung <span class="titleBadge">(3)</span></h1>
-  <p class="subDesc">Thanh mẫu j, q, x · Vận mẫu ia ie iao iou ian iang in ing iong · üe üan ün · Dấu cách âm</p>
-  <p class="meta">👩‍🏫 Giảng viên: ThS. Lã Thị Thùy Phương</p>
-</header>
+<header class="na-bia"><span class="wm" aria-hidden="true">调</span><span class="eb">拼音盒 · NGỮ ÂM · PHẦN 3/4</span><h1><span lang="zh">预备课（三）</span>Âm mặt lưỡi j q x</h1><p>Thanh mẫu j q x, vận mẫu nhóm i và ü, dấu cách âm.</p><div class="chon"><a href="../phan-1/">Phần 1</a><a href="../phan-2/">Phần 2</a><a href="../phan-3/" aria-current="page">Phần 3</a><a href="../phan-4/">Phần 4</a></div></header>
 
 <div class="layout">
   <aside class="sidebar">
     <div class="sbScroll">
       <div class="sbGroup">
-        <a class="sbParent" href="#thanh-mau"><span class="ic">🔤</span> 1. Thanh mẫu j q x
+        <a class="sbParent" href="#thanh-mau"><span class="ic"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=9dad2f0a#o-chu></use></svg></span> 1. Thanh mẫu j q x
           <button class="sbToggle collapsed" id="sbToggleTm">▾</button>
         </a>
         <div class="sbChildren collapsed" id="sbChildrenTm">
@@ -322,7 +492,7 @@ footer{text-align:center; padding:22px; color:var(--muted); font-size:15px; font
         </div>
       </div>
       <div class="sbGroup">
-        <a class="sbParent" href="#van-mau-1"><span class="ic">🔤</span> 2. Vận mẫu nhóm i
+        <a class="sbParent" href="#van-mau-1"><span class="ic"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=9dad2f0a#o-chu></use></svg></span> 2. Vận mẫu nhóm i
           <button class="sbToggle collapsed" id="sbToggleVm1">▾</button>
         </a>
         <div class="sbChildren collapsed" id="sbChildrenVm1">
@@ -333,7 +503,7 @@ footer{text-align:center; padding:22px; color:var(--muted); font-size:15px; font
         </div>
       </div>
       <div class="sbGroup">
-        <a class="sbParent" href="#van-mau-2"><span class="ic">🔤</span> 3. Vận mẫu nhóm ü
+        <a class="sbParent" href="#van-mau-2"><span class="ic"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=9dad2f0a#o-chu></use></svg></span> 3. Vận mẫu nhóm ü
           <button class="sbToggle collapsed" id="sbToggleVm2">▾</button>
         </a>
         <div class="sbChildren collapsed" id="sbChildrenVm2">
@@ -345,10 +515,10 @@ footer{text-align:center; padding:22px; color:var(--muted); font-size:15px; font
         <a class="sbParent" href="#cach-am"><span class="ic">＇</span> 4. Dấu cách âm</a>
       </div>
       <div class="sbGroup">
-        <a class="sbParent" href="#bang-luyen-tap"><span class="ic">📊</span> 5. Bảng luyện tập</a>
+        <a class="sbParent" href="#bang-luyen-tap"><span class="ic"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=9dad2f0a#o-chu></use></svg></span> 5. Bảng luyện tập</a>
       </div>
       <div class="sbGroup">
-        <a class="sbParent" href="#bai-tap"><span class="ic">📝</span> 6. Bài tập
+        <a class="sbParent" href="#bai-tap"><span class="ic"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=9dad2f0a#but></use></svg></span> 6. Bài tập
           <button class="sbToggle collapsed" id="sbToggleBt">▾</button>
         </a>
         <div class="sbChildren collapsed" id="sbChildrenBt">
@@ -358,7 +528,7 @@ footer{text-align:center; padding:22px; color:var(--muted); font-size:15px; font
         </div>
       </div>
     </div>
-    <div class="sbFooter">Giảng viên:<br>ThS. Lã Thị Thùy Phương</div>
+    <div class="sbFooter">Giảng viên:<br>ThS. Lã Thị Thuỳ Phương</div>
   </aside>
 
   <main>
@@ -651,7 +821,7 @@ footer{text-align:center; padding:22px; color:var(--muted); font-size:15px; font
           <h4 class="groupBig">Nhóm Mặt lưỡi — j, q, x</h4>
         </div>
         <div class="group-title">Kết hợp với ia, ie, iao, iou, ian, iang, in, ing</div>
-        <div class="scrollHint">👉 Vuốt ngang để xem đủ bảng</div>
+        <div class="scrollHint">Vuốt ngang để xem đủ bảng</div>
         <div class="group-block"><div id="wrap1"></div></div>
         <div class="group-title" style="margin-top:18px;">Kết hợp với üe, üan, ün, iong</div>
         <div class="group-block"><div id="wrap2"></div></div>
@@ -663,7 +833,7 @@ footer{text-align:center; padding:22px; color:var(--muted); font-size:15px; font
           <h4 class="groupBig">Bảng ôn tập — kết hợp với thanh mẫu đã học</h4>
         </div>
         <div class="group-title">Nhóm Môi — b, p, m, f</div>
-        <div class="scrollHint">👉 Vuốt ngang để xem đủ bảng</div>
+        <div class="scrollHint">Vuốt ngang để xem đủ bảng</div>
         <div class="group-block"><div id="wrap3"></div></div>
         <div class="group-title" style="margin-top:18px;">Nhóm Đầu lưỡi — d, t, n, l</div>
         <div class="group-block"><div id="wrap4"></div></div>
@@ -675,7 +845,7 @@ footer{text-align:center; padding:22px; color:var(--muted); font-size:15px; font
 
       <div class="card" id="bt-1">
         <h3>Bài 1 — Hãy chọn ra chữ, từ, câu mà bạn nghe được</h3>
-        <p class="vi">Nghe (nút 🔊) rồi bấm chọn A hoặc B theo đúng âm nghe được.</p>
+        <p class="vi">Nghe (nút <svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=9dad2f0a#loa></use></svg>) rồi bấm chọn A hoặc B theo đúng âm nghe được.</p>
         <div id="ab1Wrap"></div>
         <div class="scoreBar" id="ab1Score">Điểm: 0/0</div>
         <button class="resetBtn" onclick="resetAB1()">Làm lại</button>
@@ -683,7 +853,7 @@ footer{text-align:center; padding:22px; color:var(--muted); font-size:15px; font
 
       <div class="card" id="bt-2">
         <h3>Bài 2 — Hãy thêm dấu thanh điệu cho các chữ, từ, câu sau, đồng thời tập đọc to rõ</h3>
-        <div class="convBox">📌 Quy ước gõ: gõ số thanh ngay sau mỗi âm tiết (1–4, để trống hoặc 0 = thanh nhẹ). Ví dụ: <b>hao3</b> → hǎo, <b>han4yu3</b> → hànyǔ. Có thể gõ cách hoặc liền các âm tiết.</div>
+        <div class="convBox">Quy ước gõ: gõ số thanh ngay sau mỗi âm tiết (1–4, để trống hoặc 0 = thanh nhẹ). Ví dụ: <b>hao3</b> → hǎo, <b>han4yu3</b> → hànyǔ. Có thể gõ cách hoặc liền các âm tiết.</div>
         <div id="tf2Wrap"></div>
         <div class="scoreBar" id="tf2Score">Điểm: 0/0</div>
         <button class="resetBtn" onclick="resetToneFill()">Làm lại</button>
@@ -698,10 +868,15 @@ footer{text-align:center; padding:22px; color:var(--muted); font-size:15px; font
       </div>
     </section>
 
+  <nav class="na-cuoi" aria-label="Học tiếp">
+  <a href="../phan-2/"><small>← Phần trước</small><b>Phần 2 · Âm gốc lưỡi &amp; vận mẫu mũi</b></a>
+  <a href="../../tro-choi/thanh-dieu/"><small>Luyện thêm</small><b>Trò chơi Săn thanh điệu</b></a>
+  <a class="tiep" href="../phan-4/"><small>Học tiếp →</small><b>Phần 4 · Âm đầu lưỡi &amp; uốn lưỡi</b></a>
+</nav>
   </main>
 </div>
 
-<footer>Bài giảng được biên soạn bởi ThS. Lã Thị Thùy Phương.</footer>
+<footer>© Bài giảng được biên soạn bởi ThS. Lã Thị Thuỳ Phương.</footer>
 
 <div id="detailBar">
   <div class="dbHead">
@@ -1098,7 +1273,7 @@ renderTable('wrap4', CONS_TABLE4, CATS_ALL, SYL_TABLE4, COLOR_ALL);
   wrap.innerHTML = AB1_ITEMS.map((pair,i)=>`
     <div class="abRow">
       <span class="tfIdx">${i+1}.</span>
-      <button class="miniPlay" onclick="playClip('bai1_${i+1}', this)" title="Nghe">🔊</button>
+      <button class="miniPlay" onclick="playClip('bai1_${i+1}', this)" title="Nghe"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=9dad2f0a#loa></use></svg></button>
       <button class="abBtn" data-i="${i}" data-v="A" onclick="pickAB(${i},'A',this)">A. ${pair[0]}</button>
       <button class="abBtn" data-i="${i}" data-v="B" onclick="pickAB(${i},'B',this)">B. ${pair[1]}</button>
     </div>`).join('');
@@ -1133,7 +1308,7 @@ function renderToneFill(){
     const sylDisp = item.syl.join(' ');
     return `<div class="tfRow">
       <span class="tfIdx">${idx+1}.</span>
-      <button class="miniPlay" onclick="playClip('bai2_${idx+1}', this)" title="Nghe">🔊</button>
+      <button class="miniPlay" onclick="playClip('bai2_${idx+1}', this)" title="Nghe"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=9dad2f0a#loa></use></svg></button>
       <div class="tfTop">
         <span class="tfSyl">${sylDisp}</span>
         <input class="tfInput" id="tfIn${idx}" placeholder="vd: han4yu3">
@@ -1262,6 +1437,9 @@ document.getElementById('fullscreenBtn').addEventListener('click', ()=>{
   else { document.exitFullscreen && document.exitFullscreen(); }
 });
 </script>
+<script>(function(){var r=document.documentElement,b=document.getElementById('naNen');
+function ve(){b.innerHTML='<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#'+(r.dataset.theme==='dark'?'mattroi':'trang')+'"></use></svg>'}ve();
+b.onclick=function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('cb-theme',r.dataset.theme)}catch(e){}ve()}})();</script>
 <!-- Nút về mục lục giáo trình, do tools/build_site.py gắn khi ghép -->
 <a class="lls-ve mo" href="../" title="Về mục lục 拼音盒" aria-label="Về mục lục 拼音盒"><img src="/img/logo-hallo-128.png" alt="" width="26" height="26"><span>Mục lục</span></a>
 <style>.lls-ve{position:fixed;left:14px;bottom:14px;z-index:2147483000;display:flex;align-items:center;padding:3px;border-radius:999px;background:#fff;color:#2B2E45!important;
