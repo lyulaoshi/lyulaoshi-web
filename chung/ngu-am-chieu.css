@@ -19,3 +19,15 @@ table.pinyin-table .na-co-tieng::after{display:none!important}
 main .exChip.na-co-tieng::after,main .chip.na-co-tieng::after,main .vocabChip.na-co-tieng::after{display:none!important}
 main .exChip,main .chip:not(table .chip),main .vocabChip{font-size:24px!important;font-weight:700}
 main .exChip,main .chip:not(table .chip){padding:8px 22px!important}
+/* phần bài tập: chữ to hơn khi chiếu (09/12/2026) */
+@media (min-width:900px){
+ #bai-tap p,#bai-tap .vi,#bai-tap li{font-size:20px!important;line-height:1.6}
+ #bai-tap h3{font-size:26px!important}
+ #bai-tap .abNum,#bai-tap .tfNum,#bai-tap .tfIdx,#bai-tap b,#bai-tap .mono,#bai-tap .tfMeaning{font-size:22px!important}
+ #bai-tap .tfSyl{font-size:28px!important}
+ #bai-tap .abBtn{font-size:24px!important;padding:10px 20px!important;font-weight:700}
+ #bai-tap input.tfInput{font-size:24px!important;padding:8px 14px!important;min-height:48px}
+ #bai-tap .btn,#bai-tap .tfCheckBtn,#bai-tap .resetBtn{font-size:19px!important;padding:10px 22px!important}
+ #bai-tap .scoreBar{font-size:24px!important}
+ #bai-tap .quizBox .big{font-size:72px!important}
+}
