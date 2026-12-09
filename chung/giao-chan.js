@@ -9,7 +9,7 @@ const HAN=/[㐀-鿿]/;
 const KEY='giao-cham:'+location.pathname+':'+(qs.get('giao')||'')+':'+(qs.get('phan')||'');
 let cham=new Set();try{cham=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){}
 const st=document.createElement('style');
-st.textContent='.pg-nhac{display:inline-block;margin:0 12px;color:var(--coral,#E0525E);font:700 14px/1.5 var(--vi)}.pg-khoa{pointer-events:none}';
+st.textContent='.ansrow{flex-wrap:wrap;align-items:center}.ansrow .ansbtn{flex:none}.pg-nhac{display:inline-block;flex:1 1 12em;min-width:0;text-align:right;margin:0 12px 6px;color:var(--coral,#E0525E);font:700 14px/1.5 var(--vi)}.pg-khoa{pointer-events:none}';
 document.head.appendChild(st);
 function nhac(b,loi){const cha=b.parentNode;let s=cha.querySelector(':scope > .pg-nhac');
   if(!s){s=document.createElement('span');s.className='pg-nhac';s.setAttribute('role','status');cha.insertBefore(s,b)}

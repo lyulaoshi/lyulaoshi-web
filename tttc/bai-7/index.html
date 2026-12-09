@@ -1725,11 +1725,17 @@ border:1.5px solid #E3DFEE;text-decoration:none!important;font:700 13px/1 "Be Vi
 .lls-ve:focus-visible{opacity:1;padding-right:12px}.lls-ve:focus-visible span{max-width:220px;opacity:1;margin-left:7px}
 @media print{.lls-ve{display:none}}</style>
 <script>(function(){const b=document.querySelector('.lls-ve');if(!b)return;setTimeout(()=>b.classList.remove('mo'),4000);
-function fit(){b.style.left='';const r=b.getBoundingClientRect();let x=14;
+function fit(){b.style.left=b.style.bottom='';
+ ['prev','pg-chip'].forEach(id=>{const t=document.getElementById(id);if(!t||!t.getClientRects().length||getComputedStyle(t).visibility==='hidden')return;
+  const q=t.getBoundingClientRect(),m=b.getBoundingClientRect();
+  if(q.top<m.bottom&&q.bottom>m.top&&q.left<m.right&&q.right>m.left)b.style.bottom=(innerHeight-q.top+8)+'px'});
+ const r=b.getBoundingClientRect();let x=14;
  document.elementsFromPoint(r.left+4,r.top+r.height/2).forEach(e=>{if(e===b||b.contains(e)||e===document.body||e===document.documentElement)return;
   for(let p=e;p&&p!==document.body;p=p.parentElement){const c=getComputedStyle(p).position;if(c==='fixed'||c==='sticky'){const q=p.getBoundingClientRect();if(q.width<innerWidth*.6)x=Math.max(x,q.right+14);break}}});
  b.style.left=x+'px'}
-addEventListener('load',fit);addEventListener('resize',fit);setTimeout(fit,1500)})();</script>
+addEventListener('load',fit);addEventListener('resize',fit);setTimeout(fit,1500);
+new MutationObserver(()=>setTimeout(fit,350)).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+new MutationObserver(()=>setTimeout(fit,100)).observe(document.body,{childList:true})})();</script>
 <!-- Nhiệm vụ học tập, do tools/build_site.py gắn khi ghép -->
 <link rel="stylesheet" href="/chung/ic.css?v=0fb5dc3e"><link rel="stylesheet" href="/chung/nhiem-vu.css?v=c188686a"><script src="/chung/nhiem-vu.js?v=6cfb1c3c"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>

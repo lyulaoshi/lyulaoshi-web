@@ -499,6 +499,7 @@ html.scroll .foot{display:block}
 @media (max-width:600px){table.vtab{width:100%}.vtab td,.vtab th{padding:6px 5px}.vtab td.hz{font-size:26px;white-space:normal}.vtab td .sayb{width:26px;height:26px;margin-left:2px}.vtab td.vcol{min-width:0}}</style>
 <!-- Nới vùng bấm trên màn cảm ứng, do tools/build_site.py gắn khi ghép -->
 <style>@media (pointer:coarse){input.aseek{box-sizing:border-box;height:28px;border-style:solid;border-color:transparent;border-width:10px 0;border-radius:4px/14px;background-clip:padding-box;margin-top:-10px;margin-bottom:-10px}}</style>
+<link rel="stylesheet" href="/chung/han-ngu-dt.css?v=f8312f25">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" href="/img/favicon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="吕老师汉语盒"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -1656,15 +1657,21 @@ border:1.5px solid #E3DFEE;text-decoration:none!important;font:700 13px/1 "Be Vi
 .lls-ve:focus-visible{opacity:1;padding-right:12px}.lls-ve:focus-visible span{max-width:220px;opacity:1;margin-left:7px}
 @media print{.lls-ve{display:none}}</style>
 <script>(function(){const b=document.querySelector('.lls-ve');if(!b)return;setTimeout(()=>b.classList.remove('mo'),4000);
-function fit(){b.style.left='';const r=b.getBoundingClientRect();let x=14;
+function fit(){b.style.left=b.style.bottom='';
+ ['prev','pg-chip'].forEach(id=>{const t=document.getElementById(id);if(!t||!t.getClientRects().length||getComputedStyle(t).visibility==='hidden')return;
+  const q=t.getBoundingClientRect(),m=b.getBoundingClientRect();
+  if(q.top<m.bottom&&q.bottom>m.top&&q.left<m.right&&q.right>m.left)b.style.bottom=(innerHeight-q.top+8)+'px'});
+ const r=b.getBoundingClientRect();let x=14;
  document.elementsFromPoint(r.left+4,r.top+r.height/2).forEach(e=>{if(e===b||b.contains(e)||e===document.body||e===document.documentElement)return;
   for(let p=e;p&&p!==document.body;p=p.parentElement){const c=getComputedStyle(p).position;if(c==='fixed'||c==='sticky'){const q=p.getBoundingClientRect();if(q.width<innerWidth*.6)x=Math.max(x,q.right+14);break}}});
  b.style.left=x+'px'}
-addEventListener('load',fit);addEventListener('resize',fit);setTimeout(fit,1500)})();</script>
+addEventListener('load',fit);addEventListener('resize',fit);setTimeout(fit,1500);
+new MutationObserver(()=>setTimeout(fit,350)).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+new MutationObserver(()=>setTimeout(fit,100)).observe(document.body,{childList:true})})();</script>
 <!-- Nhiệm vụ học tập, do tools/build_site.py gắn khi ghép -->
 <link rel="stylesheet" href="/chung/ic.css?v=0fb5dc3e"><link rel="stylesheet" href="/chung/nhiem-vu.css?v=c188686a"><script src="/chung/nhiem-vu.js?v=6cfb1c3c"></script>
 <script src="/chung/giao-muc.js?v=51c2dcb6"></script>
-<script src="/chung/giao-chan.js?v=9c46b1fe"></script>
+<script src="/chung/giao-chan.js?v=e727f6e9"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>
 <!-- Thống kê lượt xem GoatCounter, do tools/build_site.py gắn khi ghép -->
 <script>window.goatcounter={path:function(){return location.pathname}}</script><script data-goatcounter="https://lyulaoshi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script>addEventListener('load',function(){try{if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone)||sessionStorage.getItem('gcApp'))return;sessionStorage.setItem('gcApp','1');var n=0,t=setInterval(function(){if(window.goatcounter&&goatcounter.count){clearInterval(t);goatcounter.count({path:'mo-bang-app',title:'Mở bằng app',event:true})}else if(++n>20)clearInterval(t)},500)}catch(e){}})</script>

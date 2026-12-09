@@ -1,0 +1,22 @@
+/* Chỉnh bố cục điện thoại cho bài 汉语教程 (soát 09/12/2026). build_site.py gắn vào mọi bài khi ghép. */
+@media (max-width:600px){
+  /* nhãn đầu slide dài xuống hai dòng: bo góc vừa để chữ không lọt vào mép cong */
+  html body .lab{border-radius:20px}
+  /* bảng từ mới: không ngắt đôi một từ */
+  html body .vtab td.hz{white-space:nowrap;font-size:24px}
+  /* bảng âm tiết và chữ Hán: ô nhiều chữ không xếp dọc từng chữ */
+  html body .att td{padding-left:2px;padding-right:2px}
+  html body .att td .zh{font-size:21px!important;line-height:1.6}
+  /* nhãn người nói A / B không dính vào câu */
+  html body .dlg .dl:not(.nghe){grid-template-columns:minmax(2.6em,auto) minmax(0,1fr);column-gap:10px}
+  /* câu có hội thoại: số thứ tự luôn nằm bên trái, không lúc trên lúc cạnh */
+  html body .qi:has(>.no+div){flex-wrap:nowrap;align-items:flex-start}
+  html body .qi:has(>.no+div)>.no{min-width:1.2em}
+  html body .qi>.no+div{flex:1;min-width:0}
+}
+@media (max-width:400px){
+  /* bảng ghép âm 8 cột (nhóm u): cột uang không bị lấn khỏi mép */
+  html body .pyt.hep th{font-size:13px}
+  html body .pyt.hep .sayb.pyc{font-size:10.5px}
+  html body .pyt.hep thead th:first-child{width:22px}
+}
