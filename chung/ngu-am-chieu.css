@@ -15,3 +15,7 @@ main table.pinyin-table td:first-child,main table.pinyin-table td.cons,main tabl
 #nac table th{font-size:16px!important}
 /* mọi ô trong bảng luyện tập đều có tiếng (09/12/2026) nên không cần icon loa; ô ví dụ ngoài bảng vẫn giữ */
 table.pinyin-table .na-co-tieng::after{display:none!important}
+/* âm ví dụ: chữ to hơn khi chiếu, bỏ icon loa (chip có tiếng đều bấm nghe được) */
+main .exChip.na-co-tieng::after,main .chip.na-co-tieng::after,main .vocabChip.na-co-tieng::after{display:none!important}
+main .exChip,main .chip:not(table .chip),main .vocabChip{font-size:24px!important;font-weight:700}
+main .exChip,main .chip:not(table .chip){padding:8px 22px!important}
