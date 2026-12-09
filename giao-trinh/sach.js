@@ -1,7 +1,7 @@
 // 课本盒 · Giá sách giáo trình — dữ liệu SOẠN TAY (sửa trực tiếp file này).
 // Bài nào đã có trên web do tools/build_site.py tự dò các thư mục courses/<môn>/bai-N/ và ghi vào bai-co.js khi ghép;
 // từ mới lấy từ ../tu-vung/bai-data.js, điểm ngữ pháp từ ../ngu-phap/bai-data.js — không cần khai ở đây.
-//   id    : thư mục môn trong courses/        c    : màu (""=đỏ san hô, c-sky, c-mint, c-lav, c-peach, c-rose, c-indigo, c-teal, c-gold)
+//   id    : thư mục môn trong courses/        c    : màu (""=đỏ san hô, c-sky, c-mint, c-lav, c-peach, c-rose, c-indigo, c-teal, c-gold; còn dự phòng c-brown, c-olive, c-wine, c-plum — SÁCH MỚI PHẢI DÙNG MÀU CHƯA AI DÙNG, cô dặn 09/12/2026; hết thì thêm màu ở index.html + lyulaoshi-home.html + luyen-doc/index.html)
 //   seal  : chữ trên dấu triện ở gáy          dim  : [độ dày, chiều cao] gáy sách (px)
 //   spine : tên in dọc trên gáy ("|" = xuống cột)
 //   total : bài cuối cùng dạy trên lớp (null = chưa rõ → mục lục vẽ tới bài cuối đã có rồi thêm dòng "……")
