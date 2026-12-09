@@ -1,0 +1,17 @@
+/* Hộp Ngữ âm: bảng luyện tập dễ nhìn khi chiếu lớp lớn (09/12/2026) */
+main table.pinyin-table th{color:var(--ink,#2B2E45)!important;font-size:15px!important;opacity:1!important}
+main table.pinyin-table .chip,main table.pinyin-table .pchip{font-size:20px!important;color:var(--ink,#2B2E45)!important;font-weight:700;border-width:2px!important}
+main table.pinyin-table td:first-child,main table.pinyin-table td.cons,main table.pinyin-table tbody th{font-size:22px!important;font-weight:800;color:var(--ink,#2B2E45)!important}
+@media (min-width:1200px){main table.pinyin-table .chip,main table.pinyin-table .pchip{font-size:22px!important}}
+.nac-nut{display:inline-flex;align-items:center;margin:0 0 8px;padding:7px 16px;border-radius:999px;border:2px solid var(--line,#E3DFEE);background:var(--card,#fff);color:var(--ink,#2B2E45);font:700 14px "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer}
+.nac-nut:hover{border-color:currentColor}
+@media (max-width:760px){.nac-nut{display:none}}
+#nac{position:fixed;inset:0;z-index:100;background:var(--bg,#F5F3FB);display:flex;flex-direction:column}
+#nac .nac-dau{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px;font:800 22px "Be Vietnam Pro",system-ui,sans-serif;color:var(--ink,#2B2E45)}
+#nac .nac-dau button{font:700 17px "Be Vietnam Pro",system-ui,sans-serif;padding:9px 22px;border-radius:999px;border:2px solid var(--line,#E3DFEE);background:var(--card,#fff);color:var(--ink,#2B2E45);cursor:pointer}
+#nac .nac-than{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;padding:8px 24px 24px}
+#nac table{margin:0 auto;width:auto!important;max-width:none!important}
+#nac table .chip,#nac table .pchip{cursor:pointer}
+#nac table th{font-size:16px!important}
+/* mọi ô trong bảng luyện tập đều có tiếng (09/12/2026) nên không cần icon loa; ô ví dụ ngoài bảng vẫn giữ */
+table.pinyin-table .na-co-tieng::after{display:none!important}

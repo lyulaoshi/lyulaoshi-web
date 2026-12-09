@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nghe chọn âm 听音辨音 – Trò chơi 吕老师汉语盒</title>
+<meta name="description" content="Nghe một âm tiết rồi chọn đúng thanh mẫu, vận mẫu, thanh điệu. Chia theo 4 phần Ngữ âm.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=ZCOOL+KuaiLe&display=swap">
+<link rel="stylesheet" href="../game.css?v=4">
+<link rel="stylesheet" href="/chung/pinyin-viet.css?v=6121ab48">
+<link rel="stylesheet" href="/chung/ic.css?v=0fb5dc3e">
+<script>try{const t=localStorage.getItem('cb-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+[hidden]{display:none!important}
+.screen{padding:24px 0}
+.eyebrow{font-family:var(--hz);color:var(--lav);font-size:22px}
+h1{font-size:clamp(30px,4.6vw,44px);font-weight:800;line-height:1.1;margin-top:4px}
+.lead{color:var(--muted);max-width:40em;margin:10px 0 0}
+.panel{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:20px;margin-top:20px;display:grid;gap:14px}
+.panel h2{font-size:16px;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:var(--ground);color:var(--ink);font:inherit;font-weight:700;padding:9px 15px;border-radius:999px;cursor:pointer;text-align:left}
+.chip small{display:block;font-weight:400;color:var(--muted);font-family:PinyinViet,'Be Vietnam Pro',sans-serif}
+.chip[aria-pressed="true"]{border-color:var(--lav);background:var(--lav-s);color:var(--lav)}
+.chip:disabled{opacity:.45;cursor:default}
+.muted{color:var(--muted);font-size:14px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#play{padding:16px 0}
+.hud{display:flex;align-items:center;gap:14px;font-weight:700;font-size:15px}
+.hud b{font-size:20px;font-variant-numeric:tabular-nums}
+.hud button{margin-left:auto;border:0;background:var(--ground2);color:var(--ink);font:inherit;font-weight:700;padding:8px 14px;border-radius:999px;cursor:pointer}
+.bar{height:8px;border-radius:99px;background:var(--ground2);overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:var(--mint);width:0;transition:width .3s}
+.q{margin-top:14px;background:var(--card);border-radius:24px;box-shadow:var(--shadow);padding:22px 16px;text-align:center;display:grid;gap:10px;justify-items:center}
+.q .loai{font-weight:800;color:var(--lav)}
+.loa{width:104px;height:104px;border-radius:50%;border:0;background:var(--lav-s);color:var(--lav);cursor:pointer;display:grid;place-items:center;font-size:48px}
+.loa.dang{outline:4px solid var(--lav)}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+.opt{font:700 clamp(30px,7vw,40px)/1.2 PinyinViet,'Be Vietnam Pro',sans-serif;padding:18px 8px;border:0;border-radius:20px;background:var(--card);color:var(--ink);box-shadow:var(--shadow);cursor:pointer}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--mint-s);color:var(--mint);box-shadow:0 0 0 3px var(--mint)}
+.opt.no{background:var(--coral-s);color:var(--coral);box-shadow:0 0 0 3px var(--coral)}
+.fb{min-height:92px;margin-top:14px;text-align:center;display:grid;gap:10px;justify-items:center;align-content:start}
+.fb .good{color:var(--mint);font-weight:800;font-size:18px}
+.fb .bad{color:var(--coral);font-weight:800;font-size:18px}
+.nho{border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;border-radius:999px;padding:8px 14px;cursor:pointer}
+.nho span{font-family:PinyinViet,'Be Vietnam Pro',sans-serif;font-size:20px}
+.big{font-size:54px;font-weight:800;line-height:1}
+.review{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.review li{background:var(--ground);border-radius:14px;padding:8px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.review li small{color:var(--muted);flex-basis:100%}
+</style>
+<link rel="stylesheet" href="/chung/dau-trang.css?v=8f80d16d">
+<script src="/chung/ban-day-du.js?v=ad69273e"></script>
+<link rel="stylesheet" href="/chung/mua-le.css?v=88b659ae">
+<script src="/chung/mua-le.js?v=759db7ce" defer></script>
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" href="/img/favicon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="吕老师汉语盒"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<link rel="canonical" href="https://lyulaoshi.com/tro-choi/nghe-am/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="吕老师汉语盒 · Lyu Laoshi Chinese Box"><meta property="og:locale" content="vi_VN"><meta property="og:title" content="Nghe chọn âm 听音辨音 – Trò chơi 吕老师汉语盒"><meta property="og:description" content="Nghe một âm tiết rồi chọn đúng thanh mẫu, vận mẫu, thanh điệu. Chia theo 4 phần Ngữ âm."><meta property="og:url" content="https://lyulaoshi.com/tro-choi/nghe-am/"><meta property="og:image" content="https://lyulaoshi.com/img/og-chia-se.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand lld" href="../../" aria-label="Về trang chủ Lyu Laoshi Chinese Box"><span class="lld-logo logo" aria-hidden="true"><span class="lld-hop"><i class="lld-than"></i><i class="lld-nap"></i><i class="lld-bb"></i></span></span><span class="lld-ten"><span class="lld-zh" lang="zh">吕老师<span>汉语盒</span></span><span class="lld-en"><em>Lyu Laoshi</em> Chinese Box</span></span></a>
+  <nav class="crumb"><a href="../../" class="hide-s">Trang chủ</a><a href="../">游戏盒 Trò chơi</a><button class="themebtn" id="themeBtn" type="button" aria-label="Chuyển giao diện sáng / tối"></button></nav>
+</div></header>
+
+<main class="wrap">
+  <section class="screen" id="setup">
+    <div class="eyebrow">听音辨音</div>
+    <h1>Nghe chọn âm</h1>
+    <p class="lead">Nghe một âm tiết rồi chọn đúng âm em vừa nghe: thanh mẫu, vận mẫu, thanh điệu.</p>
+    <div class="panel">
+      <h2>1. Chọn phần Ngữ âm</h2>
+      <div class="chips" id="phanChips"></div>
+      <h2>2. Luyện gì <span class="muted">(chọn được nhiều)</span></h2>
+      <div class="chips" id="loaiChips"></div>
+      <span class="muted">15 câu. Nghe lại bao nhiêu lần cũng được.</span>
+      <div class="acts"><button class="btn hot" id="startBtn" type="button">Bắt đầu</button></div>
+    </div>
+  </section>
+
+  <section id="play" hidden>
+    <div class="hud"><span>Câu <b id="so">1</b>/<span id="tong">15</span></span><span>Đúng <b id="dung">0</b></span><button type="button" id="quitBtn">Dừng</button></div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="q"><div class="loai" id="loai"></div>
+      <button type="button" class="loa" id="loa" aria-label="Nghe lại"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#loa"></use></svg></button>
+      <div class="muted">Bấm loa để nghe lại</div></div>
+    <div class="opts" id="opts"></div>
+    <div class="fb" id="fb" aria-live="polite"></div>
+  </section>
+
+  <section class="screen" id="over" hidden>
+    <div class="eyebrow">游戏结束</div>
+    <h1>Kết thúc!</h1>
+    <div class="panel">
+      <div class="acts"><span class="big" id="kq"></span><span class="muted" id="kqChu"></span></div>
+      <div id="revBox"><h2>Những âm cần nghe lại</h2><ul class="review" id="review"></ul></div>
+      <div class="acts"><button class="btn hot" id="againBtn" type="button">Chơi lại</button><button class="btn sec" id="setupBtn" type="button">Chọn phần khác</button></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap">Tiếng đọc từ bài giảng Giáo trình Hán ngữ · © 吕老师汉语盒 · Lyu Laoshi Chinese Box</footer>
+
+<script src="/chung/ngu-am-tieng-map.js?v=913fcd69"></script>
+<script src="../tien-do.js?v=1"></script>
+<script src="../giao-bai.js?v=9"></script>
+<script>
+(function(){const r=document.documentElement,b=document.getElementById('themeBtn');
+ const cur=()=>r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+ const paint=()=>{b.innerHTML='<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#'+(cur()==='dark'?'mattroi':'trang')+'"></use></svg>'};paint();
+ b.addEventListener('click',()=>{r.dataset.theme=cur()==='dark'?'light':'dark';try{localStorage.setItem('cb-theme',r.dataset.theme)}catch(e){};paint()});})();
+(function(){
+const M=window.NA_TIENG,$=id=>document.getElementById(id),TONG=15;
+const PHAN=[
+ {ten:'Phần 1',dau:'b p m f d t n l',van:'a o e i u ü ai ei ao ou'},
+ {ten:'Phần 2',dau:'g k h',van:'an ang en eng ong'},
+ {ten:'Phần 3',dau:'j q x',van:'ia ie iao iu ian iang in ing iong üe üan ün'},
+ {ten:'Phần 4',dau:'z c s zh ch sh r',van:'ua uo uai ui uan un uang ueng er'}];
+const LOAI={dau:['Thanh mẫu','声母'],van:['Vận mẫu','韵母'],thanh:['Thanh điệu','声调']};
+/* nhóm hay nghe nhầm: phương án sai lấy trong cùng nhóm */
+const NHAM_DAU=['b p','d t','g k h','n l','m n','f h','j q x','z c s','zh ch sh r','z zh','c ch','s sh','j zh','q ch','x sh x s','r l'].map(s=>s.split(' '));
+const NHAM_VAN=['an ang','en eng','in ing','ian iang','uan uang','un ong','ai ei','ao ou','e o','u ü','i ü','ia ie','ie üe','uan üan','un ün','uo ou','a e','ong eng','iao iu','ui uai','ua uo','an en','ang eng'].map(s=>s.split(' '));
+
+/* tách âm tiết (đã viết theo chính tả pinyin) → [thanh mẫu, vận mẫu thật] */
+const ZERO={yi:'i',ya:'ia',ye:'ie',yao:'iao',you:'iu',yan:'ian',yin:'in',yang:'iang',ying:'ing',yong:'iong',yu:'ü',yue:'üe',yuan:'üan',yun:'ün',
+  wu:'u',wa:'ua',wo:'uo',wai:'uai',wei:'ui',wan:'uan',wen:'un',wang:'uang',weng:'ueng'};
+function tach(s){
+  if(ZERO[s])return['',ZERO[s]];
+  const m=s.match(/^(zh|ch|sh|[bpmfdtnlgkhjqxrzcs])/);let d=m?m[1]:'',v=s.slice(d.length);
+  if('jqx'.includes(d)&&d&&v[0]==='u')v='ü'+v.slice(1);
+  return[d,v];
+}
+const capDau={'':1},capVan={};
+PHAN.forEach((p,i)=>{p.dau.split(' ').forEach(x=>capDau[x]=i+1);p.van.split(' ').forEach(x=>capVan[x]=i+1)});
+const bang={};   // "thanh mẫu|vận mẫu" → âm tiết có tiếng
+const DS=Object.keys(M.s).map(s=>{const [d,v]=tach(s),c=Math.max(capDau[d]||9,capVan[v]||9);const x={s,d,v,c,f:M.s[s]};if(c<9)bang[d+'|'+v]=x;return x}).filter(x=>x.c<9);
+const DAU_THANH=['̄','́','̌','̀'];
+function boDau(t){const n=t.normalize('NFD');let k=0,r=n;DAU_THANH.forEach((c,i)=>{if(r.includes(c)){k=i+1;r=r.replace(c,'')}});return[r.normalize('NFC'),k]}
+function themDau(s,k){const v=s.includes('a')?'a':s.includes('e')?'e':s.includes('ou')?'o':[...s].filter(c=>'iouü'.includes(c)).pop();
+  return s.replace(v,(v+DAU_THANH[k-1]).normalize('NFC'))}
+const THANH=Object.keys(M.t).map(t=>{const [s,k]=boDau(t);if(!k)return null;const [d,v]=tach(s),c=Math.max(capDau[d]||9,capVan[v]||9);return c<9&&M.c[s]?{t,s,k,c,f:M.t[t]}:null}).filter(Boolean);
+
+const tron=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+/* âm mới của phần n (phần 1 là mọi âm phần 1) */
+const moi=(x,n)=>x.c===n;
+function sai(x,n,loai){
+  const nhom=loai==='dau'?NHAM_DAU:NHAM_VAN,cua=loai==='dau'?x.d:x.v,ra=new Map();
+  nhom.filter(g=>g.includes(cua)).forEach(g=>g.forEach(k=>{if(k===cua)return;const y=bang[loai==='dau'?k+'|'+x.v:x.d+'|'+k];if(y&&y.c<=n&&y.s!==x.s)ra.set(y.s,y)}));
+  return tron([...ra.values()]).slice(0,3);
+}
+function cauHoi(n,loai){
+  if(loai==='thanh')return tron(THANH.filter(x=>moi(x,n))).map(x=>{
+    const co=[...M.c[x.s]].map(Number);if(!co.includes(x.k))co.push(x.k);if(co.length<2)return null;
+    return{loai,dung:x.t,f:x.f,chon:co.sort().map(k=>({chu:themDau(x.s,k),f:M.t[themDau(x.s,k)]}))}}).filter(Boolean);
+  return tron(DS.filter(x=>moi(x,n)&&x.d)).map(x=>{const s=sai(x,n,loai);if(!s.length)return null;
+    return{loai,dung:x.s,f:x.f,chon:tron([x,...s]).map(y=>({chu:y.s,f:y.f}))}}).filter(Boolean);
+}
+
+/* ---------- chọn ---------- */
+const tham=new URLSearchParams(location.search),epPhan=+((tham.get('bo')||'').match(/^am:([1-4])$/)||[])[1]||0;
+let phan=epPhan||1;const loaiChon=new Set(['dau','van','thanh']);
+PHAN.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.innerHTML=p.ten+'<small>'+p.dau+'</small>';
+  b.setAttribute('aria-pressed',phan===i+1);b.disabled=!!epPhan&&epPhan!==i+1;
+  b.onclick=()=>{phan=i+1;[...$('phanChips').children].forEach((c,j)=>c.setAttribute('aria-pressed',j===i))};$('phanChips').append(b)});
+Object.entries(LOAI).forEach(([k,[vi,zh]])=>{const b=document.createElement('button');b.type='button';b.className='chip';b.innerHTML=vi+'<small lang="zh">'+zh+'</small>';b.setAttribute('aria-pressed','true');
+  b.onclick=()=>{if(loaiChon.has(k)){if(loaiChon.size>1)loaiChon.delete(k)}else loaiChon.add(k);b.setAttribute('aria-pressed',loaiChon.has(k))};$('loaiChips').append(b)});
+
+/* ---------- chơi ---------- */
+const may=new Audio();
+function phat(f,nut){if(!f)return;may.src='/chung/am-na/'+f;if(nut){nut.classList.add('dang');may.onended=()=>nut.classList.remove('dang')}may.play().catch(()=>nut&&nut.classList.remove('dang'))}
+let bo=[],i=0,dung=0,cur=null,khoa=false,nham=[],hen=0;
+function soanDe(){
+  const kho=[...loaiChon].map(k=>cauHoi(phan,k)),ra=[];let j=0;
+  while(ra.length<TONG&&kho.some(a=>a.length)){const a=kho[j++%kho.length];if(a.length)ra.push(a.pop())}
+  return tron(ra);
+}
+function start(){clearTimeout(hen);bo=soanDe();i=0;dung=0;nham=[];$('setup').hidden=true;$('over').hidden=true;$('play').hidden=false;$('tong').textContent=bo.length;scrollTo(0,0);tiep()}
+function tiep(){
+  if(i>=bo.length)return het();
+  cur=bo[i++];khoa=false;$('so').textContent=i;$('dung').textContent=dung;$('bar').style.width=(i-1)/bo.length*100+'%';
+  $('loai').textContent=LOAI[cur.loai][0]+' · nghe rồi chọn';$('fb').textContent='';$('opts').textContent='';
+  cur.chon.forEach(c=>{const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=c.chu;b.onclick=()=>traLoi(c,b);$('opts').append(b)});
+  phat(cur.f,$('loa'));
+}
+function nutNghe(c){const b=document.createElement('button');b.type='button';b.className='nho';b.innerHTML='Nghe <span></span>';b.lastChild.textContent=c.chu;b.onclick=()=>phat(c.f);b.disabled=!c.f;return b}
+function traLoi(c,b){
+  if(khoa)return;khoa=true;const d=cur.chon.find(x=>x.chu===cur.dung),ok=c.chu===cur.dung;
+  [...$('opts').children].forEach(x=>{x.disabled=true;if(x.textContent===cur.dung)x.classList.add('ok')});
+  const fb=$('fb'),p=document.createElement('div');p.className=ok?'good':'bad';p.textContent=ok?'Đúng rồi!':'Chưa đúng. Nghe lại hai âm để phân biệt nhé.';fb.append(p);
+  const h=document.createElement('div');h.className='acts';
+  if(ok){dung++;$('dung').textContent=dung}else{b.classList.add('no');nham.push({d,c,loai:cur.loai});h.append(nutNghe(d));if(c.f)h.append(nutNghe(c))}
+  const t=document.createElement('button');t.type='button';t.className='btn sec';t.textContent=i<bo.length?'Câu tiếp':'Xem kết quả';t.onclick=()=>{clearTimeout(hen);tiep()};h.append(t);fb.append(h);
+  if(ok)hen=setTimeout(tiep,900);
+}
+function het(){
+  $('play').hidden=true;$('over').hidden=false;$('kq').textContent=dung+'/'+bo.length;
+  $('kqChu').textContent=PHAN[phan-1].ten+' · '+[...loaiChon].map(k=>LOAI[k][0].toLowerCase()).join(', ');
+  const ul=$('review');ul.textContent='';$('revBox').hidden=!nham.length;
+  nham.forEach(n=>{const li=document.createElement('li'),s=document.createElement('small');s.textContent=LOAI[n.loai][0]+': đúng là âm bên trái, em đã chọn âm bên phải';li.append(nutNghe(n.d),nutNghe(n.c),s);ul.append(li)});
+  window.TCX&&TCX.xong();window.GIAOBAI&&GIAOBAI.xong(dung,bo.length);
+}
+$('startBtn').onclick=start;$('againBtn').onclick=start;
+$('setupBtn').onclick=()=>{$('over').hidden=true;$('setup').hidden=false};
+$('quitBtn').onclick=()=>{clearTimeout(hen);may.pause();$('play').hidden=true;$('setup').hidden=false};
+$('loa').onclick=()=>cur&&phat(cur.f,$('loa'));
+})();
+</script>
+<script src="/chung/ve-gv.js?v=ef0825a9" defer></script>
+<script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>
+<!-- Thống kê lượt xem GoatCounter, do tools/build_site.py gắn khi ghép -->
+<script>window.goatcounter={path:function(){return location.pathname}}</script><script data-goatcounter="https://lyulaoshi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script>addEventListener('load',function(){try{if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone)||sessionStorage.getItem('gcApp'))return;sessionStorage.setItem('gcApp','1');var n=0,t=setInterval(function(){if(window.goatcounter&&goatcounter.count){clearInterval(t);goatcounter.count({path:'mo-bang-app',title:'Mở bằng app',event:true})}else if(++n>20)clearInterval(t)},500)}catch(e){}})</script>
+</body>
+</html>
