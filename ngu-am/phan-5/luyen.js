@@ -321,22 +321,30 @@
    {zh:'句子跟读',vi:'Đọc câu, ghi âm và đối chiếu',mo:'Nghe cả câu theo băng bài khoá, bấm Ghi âm rồi đọc, sau đó bấm Đối chiếu để so ngữ điệu và nhịp ngắt.',so:8,dem:'Đã ghi ',lam:ghiAm(function(){return tron(DAI).slice(0,8)})}
   ];
   var goc=document.getElementById('cac-bai');
+  /* link giao bài (?nv=, v:'luyen', b:[số bài]): chỉ hiện các bài được giao, đề giống nhau cho cả lớp */
+  var NV_=window.NV&&NV.dangLam?NV._.nhiem():null, GIAO=NV_&&NV_.v==='luyen'&&NV_.b&&NV_.b.length?NV_.b:null, MUC=[], PHAN_GIAO=[];
+  function hatGiong(chuoi){var h=2166136261;for(var i=0;i<chuoi.length;i++){h^=chuoi.charCodeAt(i);h=Math.imul(h,16777619)}
+    return function(){h=Math.imul(h^(h>>>15),h|1);h^=h+Math.imul(h^(h>>>7),h|61);return((h^(h>>>14))>>>0)/4294967296}}
   function veBai(noi,b,n){
     var s=el('div','card bai');s.id='bai-'+(n+1);s.innerHTML='<h3><span class="zh"></span></h3><p class="mota"></p><div class="ds"></div><div class="cuoi"><span></span></div>';
     var h=s.querySelector('h3');h.firstChild.textContent=b.zh;h.appendChild(document.createTextNode('Bài '+(n+1)+' — '+b.vi));
     s.querySelector('p').textContent=b.mo;
     h.textContent='';h.appendChild(el('span','so',String(n+1)));var ten=el('span','ten',b.vi);ten.appendChild(el('span','zh',b.zh));h.appendChild(ten);
     var tien=el('div','tien'),vach=el('i');tien.appendChild(vach);s.insertBefore(tien,s.querySelector('.ds'));
-    var ds=s.querySelector('.ds'),kq=s.querySelector('.cuoi span'),vua=null;
-    ds.addEventListener('click',function(e){var c=e.target.closest('.cau');if(c)vua=c},true);
-    function de(){luot++;may.pause();dungThu();ds.textContent='';var d=0,lam=0,so=0,dem=b.dem||'Đúng ';function viet(){kq.textContent=dem+d+' / '+so;vach.style.width=(so?100*lam/so:0)+'%';s.classList.toggle('xong',so>0&&lam>=so)}
+    var ds=s.querySelector('.ds'),kq=s.querySelector('.cuoi span'),vua=null,dong_=null,bam_=null,don=[];
+    ds.addEventListener('click',function(e){var c=e.target.closest('.cau');if(c)vua=c;dong_=e.target.closest('tr');bam_=e.target.closest('button')},true);
+    function de(){var ngauNhien=Math.random;if(GIAO)Math.random=hatGiong(NV_.i+'|'+n);luot++;may.pause();dungThu();ds.textContent='';var d=0,lam=0,so=0,dem=b.dem||'Đúng ';function viet(){kq.textContent=dem+d+' / '+so;vach.style.width=(so?100*lam/so:0)+'%';s.classList.toggle('xong',so>0&&lam>=so)}
       b.lam(ds,function(ok){lam++;if(ok)d++;viet();
+        if(GIAO){var u=don.indexOf(don.indexOf(dong_)>=0?dong_:vua);if(u>=0)NV.ghi('b'+(n+1)+'-'+(u+1),{xong:true,dung:b.dem?null:ok,tl:bam_?(bam_.textContent||bam_.getAttribute('aria-label')||''):''})}
         if(!vua)return;var cu=vua.querySelector('.khen');if(cu)cu.remove();
         var than=vua.querySelector('.than'),k=cuoiNheo(ok,!!b.dem);
         if(than)than.insertBefore(k,than.querySelector(':scope>.giai:last-child'));else vua.appendChild(k)});
       var c=ds.querySelectorAll('.cau'),dong=ds.querySelectorAll('table.bk tr').length;
-      so=/bangVan|bangThanh/.test(b.lam.name)?dong-1:b.lam.name==='bangSo'?1:c.length;viet();s.hidden=!c.length}
+      so=/bangVan|bangThanh/.test(b.lam.name)?dong-1:b.lam.name==='bangSo'?1:c.length;viet();s.hidden=!c.length;
+      Math.random=ngauNhien;
+      don=/bangVan|bangThanh/.test(b.lam.name)?[].slice.call(ds.querySelectorAll('table.bk tr'),1):[].slice.call(c)}
     var doi=o('','doi',de);nutIc(doi,'lai','Đổi đề');s.querySelector('.cuoi').appendChild(doi);noi.appendChild(s);de();
+    if(GIAO){doi.remove();PHAN_GIAO.push({el:s,name:'Bài '+(n+1)+' · '+b.vi});don.forEach(function(x,k){MUC.push({id:'b'+(n+1)+'-'+(k+1),el:x,label:'Bài '+(n+1)+' · câu '+(k+1)})})}
   }
   /* bốn nhóm theo dạng bài; mỗi nhóm một khối gập, bài chỉ dựng khi mở khối */
   var NHOM=[
@@ -349,19 +357,49 @@
     /* cùng kiểu đầu mục với Phần 1–4: biểu ngữ màu, chữ Hán mờ; bấm để mở / gập */
     var k=el('section','khoi k-'+g[0]);k.id=g[0];
     var h=el('h2'),nut=el('button','mo'),than=el('div','khoi-than');nut.type='button';than.hidden=true;
-    nut.appendChild(el('b',null,g[1]));nut.appendChild(el('small',null,g[2]+' · '+g[3].length+' bài'));
+    nut.appendChild(el('b',null,g[1]));nut.appendChild(el('small',null,g[2]+' · '+g[3].filter(function(z,i){return !GIAO||GIAO.indexOf(so+i+1)>=0}).length+' bài'));
     h.appendChild(nut);var wm=el('span','zh',g[4]);wm.setAttribute('aria-hidden','true');h.appendChild(wm);
     k.appendChild(h);k.appendChild(than);goc.appendChild(k);
     var dau=so; so+=g[3].length;
     var dung=false;
     function dat(mo){than.hidden=!mo;nut.setAttribute('aria-expanded',mo);if(mo&&!dung){dung=true;
-      g[3].forEach(function(zh,i){veBai(than,BAI.filter(function(b){return b.zh===zh})[0],dau+i)})}}
+      g[3].forEach(function(zh,i){if(!GIAO||GIAO.indexOf(dau+i+1)>=0)veBai(than,BAI.filter(function(b){return b.zh===zh})[0],dau+i)})}}
     nut.onclick=function(){dat(than.hidden)};
     nut.setAttribute('aria-expanded',false);
     k.moNgay=function(){dat(true)};
+    k.ds={id:g[0],ten:g[1],bai:g[3].map(function(zh,i){var b=BAI.filter(function(x){return x.zh===zh})[0];return{n:dau+i+1,zh:zh,vi:b.vi}}).filter(function(x){return!GIAO||GIAO.indexOf(x.n)>=0})};
     return k;
   });
-  var chon=KHOI.filter(function(k){return location.hash==='#'+k.id})[0];
-  (chon||KHOI[0]).moNgay();
-  if(chon)chon.scrollIntoView();
+  /* mục lục: cột trái trên máy tính, thanh ngang trên điện thoại */
+  window.NA_LUYEN=KHOI.map(function(k){return k.ds});
+  /* mục lục cùng kiểu Phần 1–4: đầu 目录 + vạch tiến độ, nhóm có biểu tượng tròn, bài là viên nhỏ */
+  var MAU={'nhan-am':['辨音','#4E86C8','tai-nghe'],'thanh-dieu':['声调','#7C6BD6','thanh-dieu'],'nghe-tu':['听词语','#2E9E73','loa'],'cum-cau':['听句子','#D9813F','hoi-thoai'],'noi':['朗读','#D25A62','mic']};
+  var ml=el('nav','p5-ml');ml.setAttribute('aria-label','Mục lục');
+  var dau=el('div','p5-dau');dau.innerHTML='<p><span lang="zh">目录</span>Mục lục bài học</p><i><b></b></i>';ml.appendChild(dau);
+  var cuon=el('div','p5-cuon');ml.appendChild(cuon);
+  function moNhom(nh){[].forEach.call(cuon.children,function(x){x.classList.toggle('mo',x===nh);x.classList.toggle('on',x===nh)})}
+  KHOI.forEach(function(k){if(!k.ds.bai.length){k.hidden=true;return}
+    var m=MAU[k.id],nh=el('div','p5-nhom'),a=el('a','p5-ten'),con=el('div','p5-con');nh.setAttribute('data-k',k.id);nh.style.setProperty('--m',m[1]);a.href='#'+k.id;
+    a.innerHTML='<span class="p5-ic"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#'+m[2]+'"></use></svg></span><span class="p5-chu"><b lang="zh"></b><small></small></span><em aria-hidden="true">▾</em>';
+    a.querySelector('b').textContent=m[0];a.querySelector('small').textContent=k.ds.ten.replace(/^[A-E] · /,'');
+    a.onclick=function(e){e.preventDefault();if(e.target.tagName==='EM'){nh.classList.toggle('mo');return}moNhom(nh);k.moNgay();k.scrollIntoView({behavior:'smooth'})};
+    k.ds.bai.forEach(function(x){var l=el('a','p5-bai',x.n+'. '+x.vi);l.href='#bai-'+x.n;l.setAttribute('data-n',x.n);
+      l.onclick=function(e){e.preventDefault();k.moNgay();var t=document.getElementById('bai-'+x.n);if(t)t.scrollIntoView({behavior:'smooth'})};con.appendChild(l)});
+    nh.appendChild(a);nh.appendChild(con);cuon.appendChild(nh)});
+  ml.appendChild(el('p','p5-chan','Giảng viên: ThS. Lã Thị Thuỳ Phương'));
+  var chinh=document.querySelector('main.wrap'),khung=el('div','p5-khung');chinh.parentNode.insertBefore(khung,chinh);khung.appendChild(ml);khung.appendChild(chinh);
+  if(cuon.firstChild)moNhom(cuon.firstChild);
+  var vach=dau.querySelector('i b'),dangO=null;
+  function ve(){var n=null,kh=null;[].forEach.call(document.querySelectorAll('.card.bai'),function(c){var r=c.getBoundingClientRect();if(r.height&&r.top<innerHeight*.4){n=c.id.slice(4);kh=c.closest('.khoi')}});
+    [].forEach.call(ml.querySelectorAll('.p5-bai'),function(l){l.classList.toggle('day',l.getAttribute('data-n')===n)});
+    if(kh&&kh.id!==dangO){dangO=kh.id;var nh=cuon.querySelector('[data-k="'+kh.id+'"]');if(nh){moNhom(nh);if(cuon.scrollWidth>cuon.clientWidth)cuon.scrollLeft=nh.offsetLeft-cuon.offsetLeft-8}}
+    var h=document.documentElement.scrollHeight-innerHeight;vach.style.width=(h>0?Math.min(100,scrollY/h*100):0)+'%'}
+  addEventListener('scroll',ve,{passive:true});addEventListener('resize',ve);ve();
+  if(GIAO){KHOI.forEach(function(k){if(k.ds.bai.length)k.moNgay()});
+    NV.bat({title:'Ngữ âm · Luyện tập tổng hợp (bài '+GIAO.join(', ')+')',sections:PHAN_GIAO,items:MUC});
+  }else{
+    var chon=KHOI.filter(function(k){return location.hash==='#'+k.id})[0];
+    (chon||KHOI[0]).moNgay();
+    if(chon)chon.scrollIntoView();
+  }
 })();

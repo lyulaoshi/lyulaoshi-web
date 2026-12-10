@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="/chung/pinyin-viet.css?v=3c60dab0">
 <link rel="stylesheet" href="/chung/ic.css?v=0fb5dc3e">
 <link rel="stylesheet" href="/chung/ngu-am-moi.css?v=ec186a6c">
+<link rel="stylesheet" href="/chung/nhiem-vu.css?v=c188686a">
 <script>try{const t=localStorage.getItem('cb-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 .brand img{width:34px;height:34px;flex:none}
@@ -169,6 +170,70 @@ main .o.cap.dung i{animation:lon .6s ease}
 main .o.chi-dau{min-width:72px;height:52px;padding:6px 14px}
 @media (max-width:600px){.dau{width:30px;height:24px}main .o.chi-dau{min-width:56px;height:44px;padding:5px 10px}}
 .cau.rong>.khen{margin-top:10px}
+
+/* ---- mục lục và bề ngang (11/12) ---- */
+.p5-khung{--pc:#3B87D6;--ps:color-mix(in srgb,#3B87D6 16%,var(--card));--pd:color-mix(in srgb,#3B87D6 72%,var(--ink))}
+.p5-ml{position:sticky;top:0;z-index:20;background:var(--card);box-shadow:var(--bong)}
+.p5-dau,.p5-con,.p5-chan,.p5-ten em{display:none}
+.p5-cuon{display:flex;gap:6px;overflow-x:auto;padding:8px 10px}
+.p5-nhom{flex:none}
+.p5-ten{display:flex;align-items:center;gap:8px;padding:4px 12px 4px 5px;border-radius:999px;text-decoration:none;color:var(--ink);line-height:1.25;font-family:'Be Vietnam Pro',sans-serif;white-space:nowrap}
+.p5-ic{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--m) 15%,var(--card));color:var(--m)}
+.p5-ic .lli{width:18px;height:18px;margin:0}
+.p5-chu{flex:1;min-width:0}
+.p5-chu b{display:block;font:400 16px/1.3 "ZCOOL KuaiLe","Kaiti SC",sans-serif}
+.p5-chu small{display:block;font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.35}
+.p5-nhom.on .p5-ten{background:color-mix(in srgb,var(--m) 78%,#000);box-shadow:0 6px 16px color-mix(in srgb,var(--m) 35%,transparent);color:#fff}
+.p5-nhom.on .p5-ic{background:#fff}
+.p5-nhom.on small,.p5-nhom.on em{color:#fff}
+@media (min-width:861px){
+  .p5-khung{display:flex;gap:16px;align-items:flex-start;max-width:1500px;margin:0 auto;padding:0 16px}
+  .p5-khung>main.wrap{flex:1;min-width:0;margin:0!important;max-width:none!important;padding-left:0;padding-right:0}
+  .p5-ml{top:78px;width:262px;flex:none;display:flex;flex-direction:column;max-height:calc(100vh - 92px);overflow:hidden;border:1.5px solid var(--line);border-radius:22px;z-index:1}
+  .p5-dau{display:block;padding:14px 18px 13px;background:linear-gradient(120deg,var(--ps),color-mix(in srgb,#7C6BD6 12%,var(--card)));flex:none}
+  .p5-dau p{margin:0;display:flex;align-items:baseline;gap:10px;font-weight:800;font-size:15px;color:var(--ink)}
+  .p5-dau p span{font:400 25px/1.2 "ZCOOL KuaiLe","Kaiti SC",sans-serif;color:var(--pd)}
+  .p5-dau i{display:block;height:6px;border-radius:9px;background:var(--card);margin-top:10px;overflow:hidden}
+  .p5-dau i b{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--pc),#4E86C8)}
+  .p5-cuon{display:block;overflow:auto;padding:10px 10px 4px;min-height:0}
+  .p5-nhom{position:relative;padding-bottom:4px}
+  .p5-nhom:not(:last-child)::before{content:"";position:absolute;left:26px;top:40px;bottom:-8px;width:2px;background:var(--line)}
+  .p5-ten{position:relative;gap:12px;padding:5px 8px;white-space:normal}
+  .p5-ten:hover{background:color-mix(in srgb,var(--m) 8%,transparent)}
+  .p5-nhom.on .p5-ten:hover{background:color-mix(in srgb,var(--m) 78%,#000)}
+  .p5-ic{width:36px;height:36px}
+  .p5-ten em{display:block;font-style:normal;color:var(--muted);padding:4px 6px}
+  .p5-nhom:not(.mo) em{transform:rotate(-90deg)}
+  .p5-nhom.mo .p5-con{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 4px 50px;position:relative}
+  .p5-bai{padding:3px 10px;border-radius:999px;border:1.5px solid var(--line);font:600 13px/1.4 'Be Vietnam Pro',sans-serif;color:var(--ink);text-decoration:none;background:var(--card)}
+  .p5-bai:hover{border-color:var(--m)}
+  .p5-bai.day{background:var(--m);border-color:transparent;color:#fff}
+  .p5-chan{display:block;flex:none;margin:0;padding:10px 18px 14px;border-top:1.5px solid var(--line);font-size:12.5px;font-weight:700;color:var(--muted);text-align:center;line-height:1.5}
+}
+/* hàng bốn đáp án không xuống dòng */
+main .khoi .ds:has(.hang>.o:nth-child(4)):not(:has(.hang.doc)){grid-template-columns:repeat(auto-fill,minmax(min(100%,640px),1fr))}
+@media (min-width:601px){main .hang:not(.doc):has(>.o.p){flex-wrap:nowrap}}
+@media (max-width:600px){main .hang>span{flex-basis:100%;min-width:0}main .hang:not(.doc) .o.p{min-width:0;padding:7px 9px;font-size:18px}main .hang{gap:5px}}
+.lls-ve{display:none!important}
+@media (max-width:600px){main .cau:not(.rong):has(.o:nth-of-type(4),.o.cap){flex-direction:column;align-items:stretch}main .cau:not(.rong):has(.o:nth-of-type(4),.o.cap) .nghe{align-self:flex-start}main .hang:not(.doc):has(>.o.p){justify-content:space-between}}
+main .khoi.k-noi .ds{grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr))}
+@media (max-width:600px){main #bai-16 .hang{display:grid;grid-template-columns:1fr 1fr}}
+@media (max-width:420px){
+  main .hang:not(.doc):has(>.o.p){gap:4px}
+  main .khoi .card:not(#bai-16) .hang:not(.doc) .o.p{flex:1 1 auto;min-width:0;padding:7px 2px;font-size:16px;letter-spacing:0}
+  main #bai-11 .cau{flex-direction:column;align-items:stretch}
+  main #bai-11 .cau .nghe{align-self:flex-start}
+  main #bai-10 .hang,main #bai-11 .hang{gap:6px}
+  main #bai-10 .hang .o,main #bai-11 .hang .o{flex:1 1 0;min-width:0;padding:8px 1px;font-size:14px;white-space:nowrap}
+}
+/* điện thoại: hàng đáp án trải hết bề ngang, nút đủ lớn để bấm; mục lục nằm dưới thanh đầu trang */
+@media (max-width:600px){
+  main .cau:not(.rong)>.than>.hang:not(.doc){flex:1 1 100%;width:100%;min-width:0}
+  main .khoi .hang:not(.doc) .o{min-height:46px}
+  main .khoi .card:not(#bai-16) .hang:not(.doc):has(>.o.p) .o.p{flex:1 1 auto;min-width:48px}
+}
+@media (max-width:860px){.p5-ml{top:57px;border-radius:16px;overflow:hidden}.p5-cuon{scrollbar-width:none}.p5-cuon::-webkit-scrollbar{display:none}main .khoi .card{scroll-margin-top:128px}}
+@media (max-width:600px){main .khoi .bk td.nhan{white-space:nowrap;font-size:14px;padding:2px 3px}}
 </style>
 <link rel="stylesheet" href="/chung/dau-trang.css?v=8f80d16d">
 <script src="/chung/ban-day-du.js?v=ad69273e"></script>
@@ -191,29 +256,8 @@ main .o.chi-dau{min-width:72px;height:52px;padding:6px 14px}
 </main>
 <div class="wrap"><footer>© Bài giảng được biên soạn bởi ThS. Lã Thị Thuỳ Phương.</footer></div>
 <script src="/chung/ngu-am-tieng-map.js?v=d61fee55"></script>
-<script src="luyen.js?v=1012h"></script>
-<!-- Nút về mục lục giáo trình, do tools/build_site.py gắn khi ghép -->
-<a class="lls-ve mo" href="../" title="Về mục lục 拼音盒" aria-label="Về mục lục 拼音盒"><img src="/img/logo-hallo-128.png" alt="" width="26" height="26"><span>Mục lục</span></a>
-<style>.lls-ve{position:fixed;left:14px;bottom:14px;z-index:2147483000;display:flex;align-items:center;padding:3px;border-radius:999px;background:#fff;color:#2B2E45!important;
-border:1.5px solid #E3DFEE;text-decoration:none!important;font:700 13px/1 "Be Vietnam Pro",system-ui,-apple-system,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.1);opacity:.92;transition:opacity .2s,padding .3s}
-.lls-ve img{width:26px;height:26px;border-radius:50%;object-fit:contain;flex:none;background:#F7F5FB}
-.lls-ve span{max-width:0;overflow:hidden;white-space:nowrap;opacity:0;transition:max-width .3s,opacity .2s,margin .3s}
-.lls-ve.mo{opacity:1;padding-right:12px}.lls-ve.mo span{max-width:220px;opacity:1;margin-left:7px}
-@media (hover:hover){.lls-ve:hover{opacity:1;padding-right:12px}.lls-ve:hover span{max-width:220px;opacity:1;margin-left:7px}}
-.lls-ve:focus-visible{opacity:1;padding-right:12px}.lls-ve:focus-visible span{max-width:220px;opacity:1;margin-left:7px}
-@media print{.lls-ve{display:none}}</style>
-<script>(function(){const b=document.querySelector('.lls-ve');if(!b)return;setTimeout(()=>b.classList.remove('mo'),4000);
-function fit(){b.style.left=b.style.bottom='';
- ['prev','pg-chip'].forEach(id=>{const t=document.getElementById(id);if(!t||!t.getClientRects().length||getComputedStyle(t).visibility==='hidden')return;
-  const q=t.getBoundingClientRect(),m=b.getBoundingClientRect();
-  if(q.top<m.bottom&&q.bottom>m.top&&q.left<m.right&&q.right>m.left)b.style.bottom=(innerHeight-q.top+8)+'px'});
- const r=b.getBoundingClientRect();let x=14;
- document.elementsFromPoint(r.left+4,r.top+r.height/2).forEach(e=>{if(e===b||b.contains(e)||e===document.body||e===document.documentElement)return;
-  for(let p=e;p&&p!==document.body;p=p.parentElement){const c=getComputedStyle(p).position;if(c==='fixed'||c==='sticky'){const q=p.getBoundingClientRect();if(q.width<innerWidth*.6)x=Math.max(x,q.right+14);break}}});
- b.style.left=x+'px'}
-addEventListener('load',fit);addEventListener('resize',fit);setTimeout(fit,1500);
-new MutationObserver(()=>setTimeout(fit,350)).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
-new MutationObserver(()=>setTimeout(fit,100)).observe(document.body,{childList:true})})();</script>
+<script src="/chung/nhiem-vu.js?v=6cfb1c3c"></script>
+<script src="luyen.js?v=1112c"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>
 <!-- Thống kê lượt xem GoatCounter, do tools/build_site.py gắn khi ghép -->
 <script>window.goatcounter={path:function(){return location.pathname}}</script><script data-goatcounter="https://lyulaoshi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script>addEventListener('load',function(){try{if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone)||sessionStorage.getItem('gcApp'))return;sessionStorage.setItem('gcApp','1');var n=0,t=setInterval(function(){if(window.goatcounter&&goatcounter.count){clearInterval(t);goatcounter.count({path:'mo-bang-app',title:'Mở bằng app',event:true})}else if(++n>20)clearInterval(t)},500)}catch(e){}})</script>
