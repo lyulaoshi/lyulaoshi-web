@@ -436,7 +436,7 @@
 <script>try{var t=localStorage.getItem("cb-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=ZCOOL+KuaiLe&display=swap">
 <link rel="stylesheet" href="/chung/chu-viet.css?v=69d18d68">
-<link rel="stylesheet" href="/chung/pinyin-viet.css?v=6121ab48">
+<link rel="stylesheet" href="/chung/pinyin-viet.css?v=3c60dab0">
 <style id="na-dongbo">
 :root{--coral:#E0545F;--coral-deep:#C93B47;--lavender:#9D8FE6;--mint:#8FDCC0;--butter:#FBDD8A;--sky:#A9D4F5;--bg:#F7F5FB;--card:#FFFFFF;--ink:#2B2E45;--muted:#6B6E86;--line:#E3DFEE;--ground:#F7F5FB;--ground2:#EFEBF7;--pc:#E0545F;--ps:#FDE6E7;--nffe3e9:#FFE3E9;--ne3fbf3:#E3FBF3;--nfff0f5:#FFF0F5;--nfbf3fa:#FBF3FA;--nffeff3:#FFEFF3;--nffd3de:#FFD3DE;--nffe1e8:#FFE1E8;--nffb8c6:#FFB8C6;--nf1eeff:#F1EEFF;--nd9d1ff:#D9D1FF;--neafbf6:#EAFBF6;--nbff0e1:#BFF0E1;--nfff8e3:#FFF8E3;--nffe7a8:#FFE7A8;--neaf6ff:#EAF6FF;--nbfe3ff:#BFE3FF;--cff4e6e:#FF4E6E;--c1c8a5f:#1C8A5F;--nfff0da:#FFF0DA;--nefe7f3:#EFE7F3;--c3f3a52:#3F3A52;--ne9f9f7:#E9F9F7;--c1c5b4a:#1C5B4A;--c6b4e00:#6B4E00;--c5b4fb8:#5B4FB8}
 :root[data-theme="dark"]{color-scheme:dark;--coral:#E0545F;--coral-deep:#F08088;--bg:#1B1C27;--card:#262839;--ink:#ECEBF5;--muted:#A9AAC0;--line:#34364A;--ground:#1B1C27;--ground2:#232534;--ps:#40262D;--nffe3e9:color-mix(in srgb,#FFE3E9 13%,#262839);--ne3fbf3:color-mix(in srgb,#E3FBF3 13%,#262839);--nfff0f5:color-mix(in srgb,#FFF0F5 13%,#262839);--nfbf3fa:color-mix(in srgb,#FBF3FA 13%,#262839);--nffeff3:color-mix(in srgb,#FFEFF3 13%,#262839);--nffd3de:color-mix(in srgb,#FFD3DE 13%,#262839);--nffe1e8:color-mix(in srgb,#FFE1E8 13%,#262839);--nffb8c6:color-mix(in srgb,#FFB8C6 13%,#262839);--nf1eeff:color-mix(in srgb,#F1EEFF 13%,#262839);--nd9d1ff:color-mix(in srgb,#D9D1FF 13%,#262839);--neafbf6:color-mix(in srgb,#EAFBF6 13%,#262839);--nbff0e1:color-mix(in srgb,#BFF0E1 13%,#262839);--nfff8e3:color-mix(in srgb,#FFF8E3 13%,#262839);--nffe7a8:color-mix(in srgb,#FFE7A8 13%,#262839);--neaf6ff:color-mix(in srgb,#EAF6FF 13%,#262839);--nbfe3ff:color-mix(in srgb,#BFE3FF 13%,#262839);--cff4e6e:color-mix(in srgb,#FF4E6E 40%,#fff);--c1c8a5f:color-mix(in srgb,#1C8A5F 40%,#fff);--nfff0da:color-mix(in srgb,#FFF0DA 13%,#262839);--nefe7f3:color-mix(in srgb,#EFE7F3 13%,#262839);--c3f3a52:color-mix(in srgb,#3F3A52 40%,#fff);--ne9f9f7:color-mix(in srgb,#E9F9F7 13%,#262839);--c1c5b4a:color-mix(in srgb,#1C5B4A 40%,#fff);--c6b4e00:color-mix(in srgb,#6B4E00 40%,#fff);--c5b4fb8:color-mix(in srgb,#5B4FB8 40%,#fff)}
@@ -617,7 +617,8 @@ main :is(#consonantCards,#vowelCards,#thanh-mau)>.consonantCard .vocabChip .py{f
 main :is(#consonantCards,#vowelCards,#thanh-mau)>.consonantCard .vocabChip .mn{font-size:15.5px}
 }
 </style>
-<link rel="stylesheet" href="/chung/ngu-am-chieu.css?v=205f6c45">
+<link rel="stylesheet" href="/chung/ngu-am-chieu.css?v=e01a05a0">
+<link rel="stylesheet" href="/chung/ngu-am-moi.css?v=2e3d75ba">
 <!-- Nới vùng bấm trên màn cảm ứng, do tools/build_site.py gắn khi ghép -->
 <style>@media (pointer:coarse){button.sbToggle{min-width:34px;min-height:34px;margin-top:-6px;margin-bottom:-6px}a.sbChild{min-height:30px;align-items:center}.sbChildren:not(.collapsed)>a.sbChild{display:flex}}</style>
 <link rel="stylesheet" href="/chung/dau-trang.css?v=8f80d16d">
@@ -644,15 +645,15 @@ main :is(#consonantCards,#vowelCards,#thanh-mau)>.consonantCard .vocabChip .mn{f
 </div>
 
 <div id="zoomRoot">
-<header class="na-bia"><span class="wm" aria-hidden="true">声</span><span class="eb">拼音盒 · NGỮ ÂM · PHẦN 1/4</span><h1><span lang="zh">预备课（一）</span>Nền tảng</h1><p>Thanh mẫu b p m f · d t n l, vận mẫu đơn và kép, 4 thanh điệu và thanh nhẹ.</p><div class="chon"><a href="../phan-1/" aria-current="page">Phần 1</a><a href="../phan-2/">Phần 2</a><a href="../phan-3/">Phần 3</a><a href="../phan-4/">Phần 4</a></div></header>
+<header class="na-bia" data-p="1"><span class="wm" aria-hidden="true">声</span><span class="eb">拼音盒 · NGỮ ÂM · PHẦN 1/4</span><h1><span lang="zh">预备课（一）</span>Nền tảng</h1><p>Thanh mẫu b p m f · d t n l, vận mẫu đơn và kép, 4 thanh điệu và thanh nhẹ.</p><div class="chon"><a href="../phan-1/" aria-current="page">Phần 1</a><a href="../phan-2/">Phần 2</a><a href="../phan-3/">Phần 3</a><a href="../phan-4/">Phần 4</a></div></header>
 
 <div class="layout">
   <aside class="sidebar" id="sidebar">
     <div class="sbScroll">
-      <div class="sbGroup"><a class="sbParent" href="#kien-thuc"><span class="ic"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=9dad2f0a#sach></use></svg></span> 1. Kiến thức cơ bản</a></div>
+      <div class="sbGroup"><a class="sbParent" href="#kien-thuc"><span class="ic"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=6fb322a0#sach></use></svg></span> 1. Kiến thức cơ bản</a></div>
 
       <div class="sbGroup">
-        <a class="sbParent" href="#thanh-mau"><span class="ic"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=9dad2f0a#hoi-thoai></use></svg></span> 2. Thanh mẫu
+        <a class="sbParent" href="#thanh-mau"><span class="ic"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=6fb322a0#hoi-thoai></use></svg></span> 2. Thanh mẫu
           <button class="sbToggle collapsed" id="sbToggleThanhMau" title="Ẩn/hiện danh sách">▾</button>
         </a>
         <div class="sbChildren collapsed" id="sbChildrenThanhMau">
@@ -668,7 +669,7 @@ main :is(#consonantCards,#vowelCards,#thanh-mau)>.consonantCard .vocabChip .mn{f
       </div>
 
       <div class="sbGroup">
-        <a class="sbParent" href="#van-mau"><span class="ic"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=9dad2f0a#o-chu></use></svg></span> 3. Vận mẫu
+        <a class="sbParent" href="#van-mau"><span class="ic"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=6fb322a0#o-chu></use></svg></span> 3. Vận mẫu
           <button class="sbToggle collapsed" id="sbToggleVanMau" title="Ẩn/hiện danh sách">▾</button>
         </a>
         <div class="sbChildren collapsed" id="sbChildrenVanMau">
@@ -685,7 +686,7 @@ main :is(#consonantCards,#vowelCards,#thanh-mau)>.consonantCard .vocabChip .mn{f
         </div>
       </div>
       <div class="sbGroup">
-        <a class="sbParent" href="#thanh-dieu"><span class="ic"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=9dad2f0a#nhac></use></svg></span> 4. Thanh điệu
+        <a class="sbParent" href="#thanh-dieu"><span class="ic"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=6fb322a0#nhac></use></svg></span> 4. Thanh điệu
           <button class="sbToggle collapsed" id="sbToggleThanhDieu" title="Ẩn/hiện danh sách">▾</button>
         </a>
         <div class="sbChildren collapsed" id="sbChildrenThanhDieu">
@@ -695,9 +696,9 @@ main :is(#consonantCards,#vowelCards,#thanh-mau)>.consonantCard .vocabChip .mn{f
           <a class="sbChild" href="#thanh-4">Thanh 4</a>
         </div>
       </div>
-      <div class="sbGroup"><a class="sbParent" href="#thanh-nhe"><span class="ic"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=9dad2f0a#la></use></svg></span> Thanh nhẹ</a></div>
-      <div class="sbGroup"><a class="sbParent" href="#bang-tuong-tac"><span class="ic"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=9dad2f0a#xuc-xac></use></svg></span> Bảng luyện tập</a></div>
-      <div class="sbGroup"><a class="sbParent" href="#bai-tap"><span class="ic"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=9dad2f0a#but></use></svg></span> Bài tập</a></div>
+      <div class="sbGroup"><a class="sbParent" href="#thanh-nhe"><span class="ic"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=6fb322a0#la></use></svg></span> 5. Thanh nhẹ</a></div>
+      <div class="sbGroup"><a class="sbParent" href="#bang-tuong-tac"><span class="ic"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=6fb322a0#xuc-xac></use></svg></span> 6. Bảng luyện tập</a></div>
+      <div class="sbGroup"><a class="sbParent" href="#bai-tap"><span class="ic"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=6fb322a0#but></use></svg></span> 7. Bài tập</a></div>
     </div>
 
     <div class="sbFooter">
@@ -713,18 +714,14 @@ main :is(#consonantCards,#vowelCards,#thanh-mau)>.consonantCard .vocabChip .mn{f
       <h2><span class="zh">语音</span> 1. Kiến thức cơ bản về ngữ âm tiếng Hán</h2>
       <div class="card">
         <h3>Một âm tiết được ghép từ 3 mảnh</h3>
-        <div class="diagramWrap">
-          <div class="diagram">
-            <svg viewBox="0 0 420 420"><g stroke="#D9D1FF" stroke-width="2" fill="none">
-              <line x1="210" y1="96" x2="210" y2="125"/>
-              <line x1="170" y1="285" x2="87.5" y2="322"/>
-              <line x1="250" y1="285" x2="332.5" y2="322"/>
-            </g></svg>
-            <div class="bubble b1"><div class="bzh">声调</div><div class="bvi">Thanh điệu (ˇ)</div></div>
-            <div class="bubble b2"><div class="bzh">声母</div><div class="bvi">Thanh mẫu (n)</div></div>
-            <div class="bubble b3"><div class="bzh">韵母</div><div class="bvi">Vận mẫu (i)</div></div>
-            <div class="core"><div class="hz">你</div><div class="py">nǐ</div></div>
+        <div class="na-ghep" role="img" aria-label="你 nǐ gồm thanh mẫu n, vận mẫu i và thanh 3">
+          <div class="nag-hang">
+            <div class="nag-manh sm"><div class="nag-to"><span class="nag-py">n</span></div><div class="nag-zh" lang="zh">声母</div><div class="nag-vi">Thanh mẫu</div></div><span class="nag-cong" aria-hidden="true">+</span>
+            <div class="nag-manh ym"><div class="nag-to"><span class="nag-py">i</span></div><div class="nag-zh" lang="zh">韵母</div><div class="nag-vi">Vận mẫu</div></div><span class="nag-cong" aria-hidden="true">+</span>
+            <div class="nag-manh sd"><div class="nag-to"><svg viewBox="0 0 76 64" aria-hidden="true"><line x1="8" y1="10" x2="68" y2="10" stroke="currentColor" stroke-opacity=".2" stroke-width="1"/><line x1="8" y1="21" x2="68" y2="21" stroke="currentColor" stroke-opacity=".2" stroke-width="1"/><line x1="8" y1="32" x2="68" y2="32" stroke="currentColor" stroke-opacity=".2" stroke-width="1"/><line x1="8" y1="43" x2="68" y2="43" stroke="currentColor" stroke-opacity=".2" stroke-width="1"/><line x1="8" y1="54" x2="68" y2="54" stroke="currentColor" stroke-opacity=".2" stroke-width="1"/><path d="M12,43 C18,54 26,57 34,53 C46,47 56,32 64,21" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="12" cy="43" r="3" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="64" cy="21" r="4.4" fill="currentColor"/></svg></div><div class="nag-zh" lang="zh">声调</div><div class="nag-vi">Thanh điệu 3</div></div>
           </div>
+          <div class="nag-noi" aria-hidden="true"></div>
+          <div class="nag-ra"><span class="nag-hz" lang="zh">你</span><span class="nag-kq"><i class="sm">n</i><i class="ym nag-i">ǐ</i></span></div>
         </div>
         <p class="vi" style="text-align:center;">一个音节可以没有声母，但是必须有韵母。(Một âm tiết có thể không có thanh mẫu, nhưng bắt buộc phải có vận mẫu.)</p>
       </div>
@@ -811,28 +808,7 @@ main :is(#consonantCards,#vowelCards,#thanh-mau)>.consonantCard .vocabChip .mn{f
       <div class="card">
         <h3>Sơ đồ độ cao 4 thanh (五度标调法 — Zhao Yuanren)</h3>
         <div style="display:flex; justify-content:center; padding:10px 0 4px;">
-          <svg viewBox="0 0 340 210" width="100%" style="max-width:420px;">
-            <g stroke="#F1E4F5" stroke-width="1.5">
-              <line x1="50" y1="20" x2="310" y2="20"/>
-              <line x1="50" y1="55" x2="310" y2="55"/>
-              <line x1="50" y1="90" x2="310" y2="90"/>
-              <line x1="50" y1="125" x2="310" y2="125"/>
-              <line x1="50" y1="160" x2="310" y2="160"/>
-            </g>
-            <line x1="50" y1="14" x2="50" y2="166" stroke="var(--muted)" stroke-width="2"/>
-            <g font-family="'Baloo 2',sans-serif" font-size="14" font-weight="700" fill="var(--muted)">
-              <text x="30" y="25">5</text><text x="30" y="60">4</text><text x="30" y="95">3</text>
-              <text x="30" y="130">2</text><text x="30" y="165">1</text>
-            </g>
-            <!-- Thanh 1: 5-5 -->
-            <path d="M60,20 L300,20" fill="none" stroke="var(--mint)" stroke-width="5" stroke-linecap="round"/>
-            <!-- Thanh 2: 3-5 -->
-            <path d="M60,90 L300,20" fill="none" stroke="var(--butter)" stroke-width="5" stroke-linecap="round"/>
-            <!-- Thanh 3: 2-1-4 -->
-            <path d="M60,125 Q130,168 180,160 T300,55" fill="none" stroke="var(--coral)" stroke-width="5" stroke-linecap="round"/>
-            <!-- Thanh 4: 5-1 -->
-            <path d="M60,20 L300,160" fill="none" stroke="var(--lavender)" stroke-width="5" stroke-linecap="round"/>
-          </svg>
+          <svg class="na-so-do" viewBox="0 0 580 320" width="100%" style="max-width:720px;" role="img" aria-label="Sơ đồ độ cao 4 thanh điệu theo thang 5 bậc"><defs><marker id="na-ah0" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="22" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2E9E73"/></marker><marker id="na-ah1" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="22" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C99A14"/></marker><marker id="na-ah2" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="22" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E0545F"/></marker><marker id="na-ah3" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="22" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7C6BD6"/></marker></defs><g stroke="currentColor" stroke-width="1.5" opacity=".2" stroke-dasharray="2 6"><line x1="70" y1="40" x2="520" y2="40"/><line x1="70" y1="95" x2="520" y2="95"/><line x1="70" y1="150" x2="520" y2="150"/><line x1="70" y1="205" x2="520" y2="205"/><line x1="70" y1="260" x2="520" y2="260"/></g><line x1="70" y1="30" x2="70" y2="270" stroke="currentColor" opacity=".45" stroke-width="2"/><g font-family="'Be Vietnam Pro',sans-serif" font-size="22" font-weight="800" fill="currentColor" text-anchor="end"><text x="56" y="48">5</text><text x="56" y="103">4</text><text x="56" y="158">3</text><text x="56" y="213">2</text><text x="56" y="268">1</text></g><g font-family="'Be Vietnam Pro',sans-serif" font-size="14" font-weight="700" fill="currentColor" opacity=".6"><text x="14" y="22">cao</text><text x="14" y="300">thấp</text></g><g fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M96,40 L470,40" stroke="#2E9E73" marker-end="url(#na-ah0)"/><path d="M96,150 L470,40" stroke="#C99A14" marker-end="url(#na-ah1)"/><path d="M96,205 C120,265 200,278 290,240 S420,115 470,95" stroke="#E0545F" marker-end="url(#na-ah2)"/><path d="M96,40 L470,260" stroke="#7C6BD6" marker-end="url(#na-ah3)"/></g><g stroke="var(--card,#fff)" stroke-width="3"><circle cx="96" cy="40" r="7" fill="#2E9E73"/><circle cx="96" cy="150" r="7" fill="#C99A14"/><circle cx="96" cy="205" r="7" fill="#E0545F"/></g><g font-family="PinyinViet,'Be Vietnam Pro',sans-serif" font-size="26" font-weight="800" paint-order="stroke" stroke="var(--card,#fff)" stroke-width="6" stroke-linejoin="round"><text x="486" y="48" fill="#2E9E73">mā  55</text><text x="112" y="186" fill="#C99A14" >má  35</text><text x="486" y="104" fill="#E0545F" >mǎ  214</text><text x="486" y="268" fill="#7C6BD6">mà  51</text></g></svg>
         </div>
         <div class="pairGrid" style="margin-top:6px;">
           <div class="pairItem" style="background:var(--ne9f9f7);"><b style="color:var(--c1c5b4a);"><i class=na-cham style=background:#2E9E73></i> T1 — 5→5</b> giữ ở bậc cao nhất, không đổi</div>
@@ -873,25 +849,25 @@ main :is(#consonantCards,#vowelCards,#thanh-mau)>.consonantCard .vocabChip .mn{f
 
     <!-- THANH NHẸ -->
     <section id="thanh-nhe">
-      <h2><span class="zh">轻声</span> Thanh nhẹ (khinh thanh)</h2>
+      <h2><span class="zh">轻声</span> 5. Thanh nhẹ (khinh thanh)</h2>
       <div class="card">
-        <p><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=9dad2f0a#la></use></svg> Thanh nhẹ không mang thanh điệu cố định — cao độ phụ thuộc vào thanh điệu của âm tiết ĐỨNG TRƯỚC, đọc <b>ngắn, nhẹ, mờ dần</b> (thể hiện bằng nét đứt trong sơ đồ).</p>
+        <p><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=6fb322a0#la></use></svg> Thanh nhẹ không mang thanh điệu cố định — cao độ phụ thuộc vào thanh điệu của âm tiết ĐỨNG TRƯỚC, đọc <b>ngắn, nhẹ, mờ dần</b> (thể hiện bằng nét đứt trong sơ đồ).</p>
       </div>
       <div id="toneNheRows"></div>
     </section>
 
     <!-- BẢNG LUYỆN TẬP TƯƠNG TÁC -->
     <section id="bang-tuong-tac">
-      <h2><span class="zh">练习</span> Bảng luyện tập</h2>
+      <h2><span class="zh">练习</span> 6. Bảng luyện tập</h2>
 
       <p class="scrollHint">➜ Vuốt ngang trong bảng để xem đủ 10 vận mẫu</p>
       <div id="wrap1"></div>
 
       <div class="quizBox">
-        <div style="font-weight:700;color:var(--ink); font-family:'Nunito',sans-serif; font-size:19.5px;"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=9dad2f0a#xuc-xac></use></svg> Luyện nhanh </div>
+        <div style="font-weight:700;color:var(--ink); font-family:'Nunito',sans-serif; font-size:19.5px;"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=6fb322a0#xuc-xac></use></svg> Luyện nhanh </div>
         <div class="big" id="quizWord1">—</div>
         <div class="quizBtns">
-          <button class="btn btn-gold" data-act="new"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=9dad2f0a#xuc-xac></use></svg> Bốc âm tiết mới</button>
+          <button class="btn btn-gold" data-act="new"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=6fb322a0#xuc-xac></use></svg> Bốc âm tiết mới</button>
           <button class="btn btn-primary" data-act="right">✓ Đọc đúng</button>
           <button class="btn btn-outline" data-act="wrong">✗ Đọc sai</button>
         </div>
@@ -901,10 +877,10 @@ main :is(#consonantCards,#vowelCards,#thanh-mau)>.consonantCard .vocabChip .mn{f
 
     <!-- BÀI TẬP -->
     <section id="bai-tap">
-      <h2><span class="zh">练习</span> Bài tập</h2>
+      <h2><span class="zh">练习</span> 7. Bài tập</h2>
 
       <div class="card">
-        <h3><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=9dad2f0a#tai-nghe></use></svg> Bài 1 — Chọn ra chữ/từ/câu mà bạn nghe được</h3>
+        <h3><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=6fb322a0#tai-nghe></use></svg> Bài 1 — Chọn ra chữ/từ/câu mà bạn nghe được</h3>
         <p style="font-size:15px; color:var(--muted);">Bấm nút phát ở mỗi câu để nghe, sau đó chọn A hoặc B.</p>
         <div id="listenPairsInteractive"></div>
         <div class="quizBtns" style="justify-content:flex-start;">
@@ -915,7 +891,7 @@ main :is(#consonantCards,#vowelCards,#thanh-mau)>.consonantCard .vocabChip .mn{f
       </div>
 
       <div class="card">
-        <h3><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=9dad2f0a#but></use></svg> Bài 2 — Thêm dấu thanh điệu cho các âm tiết đã nghe</h3>
+        <h3><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=6fb322a0#but></use></svg> Bài 2 — Thêm dấu thanh điệu cho các âm tiết đã nghe</h3>
         <p style="font-size:15px; color:var(--muted);">Bấm nút phát ở mỗi câu để nghe, gõ số thanh điệu (1-4, hoặc 0 nếu là thanh nhẹ) cách nhau bằng dấu cách, rồi bấm Kiểm tra.</p>
         <div class="note-audio" style="display:flex; gap:18px; flex-wrap:wrap; justify-content:center; align-items:center;">
           <b style="color:var(--ink);">Quy ước:</b>
@@ -936,7 +912,8 @@ main :is(#consonantCards,#vowelCards,#thanh-mau)>.consonantCard .vocabChip .mn{f
     </section>
 
   <nav class="na-cuoi" aria-label="Học tiếp">
-  <a href="../../tro-choi/thanh-dieu/"><small>Luyện thêm</small><b>Trò chơi Săn thanh điệu</b></a>
+  <a href="../../tro-choi/nghe-am/?bo=am:1"><small>Luyện thêm</small><b>Trò chơi Nghe chọn âm · Phần 1</b></a>
+  <a href="../../tro-choi/thanh-dieu/"><small>Luyện thêm thanh điệu</small><b>Trò chơi Săn thanh điệu</b></a>
   <a class="tiep" href="../phan-2/"><small>Học tiếp →</small><b>Phần 2 · Âm gốc lưỡi &amp; vận mẫu mũi</b></a>
 </nav>
   </main>
@@ -1030,7 +1007,7 @@ const VOWEL_INFO = {
      desc:"Tròn môi như đọc \"u\" nhưng lưỡi lại để ở vị trí của \"i\". Đây là âm KHÔNG có trong tiếng Việt — âm khó nhất trong 6 nguyên âm đơn.",
      vi:"ü 是越南语中没有的音，是最难的元音。", examples:["nü","lü","nüe","lüe"],
      extra:`<div class="arrowFlow" style="justify-content:flex-start; margin-top:14px;">
-       <div class="flowBox">ü</div><div class="flowArrow"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=9dad2f0a#ban-phim></use></svg></div><div class="flowBox hi">v</div>
+       <div class="flowBox">ü</div><div class="flowArrow"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=6fb322a0#ban-phim></use></svg></div><div class="flowBox hi">v</div>
        <span style="font-size:14.5px; color:var(--muted); font-weight:700;">— khi gõ máy tính/điện thoại, một số bộ gõ dùng "v" thay cho "ü"</span>
      </div>
      <div class="exWrap" style="justify-content:flex-start; margin-top:10px;">
@@ -1071,7 +1048,7 @@ function videoHTMLGeneric(cfg, label){
     const webm = cfg.src.replace(/\.mp4$/, ".webm");
     return `<div class="cVideoFrame"><video controls playsinline controlsList="nodownload noremoteplayback" disablePictureInPicture oncontextmenu="return false" preload="metadata"><source src="${webm}" type="video/webm"><source src="${cfg.src}" type="video/mp4"></video></div>`;
   }
-  return `<div class="cVideoEmpty"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=9dad2f0a#tv></use></svg> Video hướng dẫn khẩu hình "${label}"<br>sẽ được thêm khi giảng viên gửi clip.</div>`;
+  return `<div class="cVideoEmpty"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=6fb322a0#tv></use></svg> Video hướng dẫn khẩu hình "${label}"<br>sẽ được thêm khi giảng viên gửi clip.</div>`;
 }
 function renderVowelCards(){
   const box = document.getElementById("vowelCards");
@@ -1111,32 +1088,32 @@ function renderVowelCards(){
 
 /* ================= 4 THẺ THANH ĐIỆU SINH ĐỘNG (kèm audio) ================= */
 const TONE_AUDIO = {
-  1:{mp3:"am/941bc3fef134.mp3", ogg:"am/d8e1e879137d.ogg"},
-  2:{mp3:"am/49a76409a11d.mp3", ogg:"am/d766791e63b0.ogg"},
-  3:{mp3:"am/fea7aba48379.mp3", ogg:"am/fb7c1d7d671b.ogg"},
-  4:{mp3:"am/2d0d9ec5db33.mp3", ogg:"am/eea26be03935.ogg"},
+  1:{mp3:"am/e97bd7dea107.m4a"},
+  2:{mp3:"am/df647afd2d08.m4a"},
+  3:{mp3:"am/869202cf07d3.m4a"},
+  4:{mp3:"am/351d534dd37f.m4a"},
 };
 const TONE_VIVID = {
-  1:{color:"var(--mint)", textColor:"#1C5B4A", mark:"ā", seq:"55", bg:"#E9F9F7",
+  1:{line:"#2E9E73", color:"var(--mint)", textColor:"#1C5B4A", mark:"mā", seq:"55", bg:"#E9F9F7",
      miniPath:"M20,20 L140,20", desc:"Giữ đều ở mức CAO NHẤT từ đầu đến cuối, giống như đang \"kéo dài hơi\" một nốt nhạc cao, không lên không xuống.",
      vi:"就像唱歌时拉长一个高音，平稳不变。"},
-  2:{color:"var(--butter)", textColor:"#6B4E00", mark:"á", seq:"35", bg:"#FFF8E3",
+  2:{line:"#C99A14", color:"var(--butter)", textColor:"#6B4E00", mark:"má", seq:"35", bg:"#FFF8E3",
      miniPath:"M20,90 L140,20", desc:"Bắt đầu ở mức GIỮA rồi bay vút lên CAO — giống ngữ điệu khi hỏi lại đầy ngạc nhiên: \"Hả?!\"",
      vi:"就像惊讶地反问\"啊？!\"，从中间升到最高。"},
-  3:{color:"var(--coral)", textColor:"var(--coral-deep)", mark:"ǎ", seq:"214", bg:"#FFEFF3",
-     miniPath:"M20,120 Q75,155 100,148 T140,55", desc:"Từ mức THẤP-VỪA rơi xuống ĐÁY rồi bật ngược lên gần CAO — giống cảm giác xe đi vào ổ gà rồi vọt lên.",
+  3:{line:"#E0545F", color:"var(--coral)", textColor:"var(--coral-deep)", mark:"mǎ", seq:"214", bg:"#FFEFF3",
+     miniPath:"M20,125 C45,175 85,170 105,130 S130,70 140,55", desc:"Từ mức THẤP-VỪA rơi xuống ĐÁY rồi bật ngược lên gần CAO — giống cảm giác xe đi vào ổ gà rồi vọt lên.",
      vi:"像车子陷进坑里又弹起来，先降到最低再升高。"},
-  4:{color:"var(--lavender)", textColor:"#5B4FB8", mark:"à", seq:"51", bg:"#F1EEFF",
-     miniPath:"M20,20 L140,150", desc:"Từ mức CAO NHẤT rơi THẲNG xuống ĐÁY thật nhanh và dứt khoát — giống như ra lệnh gọn: \"Được!\"",
+  4:{line:"#7C6BD6", color:"var(--lavender)", textColor:"#5B4FB8", mark:"mà", seq:"51", bg:"#F1EEFF",
+     miniPath:"M20,20 L140,160", desc:"Từ mức CAO NHẤT rơi THẲNG xuống ĐÁY thật nhanh và dứt khoát — giống như ra lệnh gọn: \"Được!\"",
      vi:"像下命令一样果断，从最高音快速降到最低音。"},
 };
 function toneAudioHTML(n, color){
   const a = TONE_AUDIO[n];
   if(!a || !a.mp3){
-    return `<div class="toneAudioBox"><div class="lbl"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=9dad2f0a#loa></use></svg> File nghe mẫu</div><div style="color:var(--muted); font-size:13px;">sẽ được thêm khi giảng viên gửi file.</div></div>`;
+    return `<div class="toneAudioBox"><div class="lbl"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=6fb322a0#loa></use></svg> File nghe mẫu</div><div style="color:var(--muted); font-size:13px;">sẽ được thêm khi giảng viên gửi file.</div></div>`;
   }
   return `<div class="toneAudioBox">
-    <div class="lbl"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=9dad2f0a#loa></use></svg> Nghe mẫu Thanh ${n}</div>
+    <div class="lbl"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=6fb322a0#loa></use></svg> Nghe mẫu Thanh ${n}</div>
     <div class="audioPlayer">
       <button class="audioPlayBtn" style="background:${color};" data-tone="${n}" aria-label="Phát âm thanh ${n}">${'<svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 2.6c0-.8.9-1.3 1.6-.9l7.4 5.4c.5.4.5 1.2 0 1.6l-7.4 5.4c-.7.4-1.6 0-1.6-.9z"/></svg>'}</button>
       <div class="audioWave" style="color:${color};" data-tone-wave="${n}">
@@ -1145,8 +1122,7 @@ function toneAudioHTML(n, color){
       <span class="audioTime" data-tone-time="${n}">0:00</span>
     </div>
     <audio data-tone-audio="${n}" preload="metadata" oncontextmenu="return false">
-      <source src="${a.ogg}" type="audio/ogg">
-      <source src="${a.mp3}" type="audio/mpeg">
+      <source src="${a.mp3}" type="audio/mp4">
     </audio>
   </div>`;
 }
@@ -1168,14 +1144,13 @@ function renderToneVivid(){
       </div>
       <div class="toneVividBody">
         <div class="miniPitch">
-          <svg viewBox="0 0 160 170" width="105" height="112">
-            <g stroke="#F1E4F5" stroke-width="1.5">
+          <svg viewBox="0 0 160 170" width="130" height="138">
+            <g stroke="var(--line)" stroke-width="1.3">
               <line x1="20" y1="20" x2="140" y2="20"/><line x1="20" y1="55" x2="140" y2="55"/>
-              <line x1="20" y1="90" x2="140" y2="90"/><line x1="20" y1="120" x2="140" y2="120"/>
-              <line x1="20" y1="150" x2="140" y2="150"/>
+              <line x1="20" y1="90" x2="140" y2="90"/><line x1="20" y1="125" x2="140" y2="125"/>
+              <line x1="20" y1="160" x2="140" y2="160"/>
             </g>
-            <line x1="20" y1="16" x2="20" y2="154" stroke="var(--muted)" stroke-width="1.5"/>
-            <path d="${t.miniPath}" fill="none" stroke="${t.color}" stroke-width="6" stroke-linecap="round"/>
+            <path d="${t.miniPath}" fill="none" stroke="${t.line}" stroke-width="8" stroke-linecap="round"/>${(()=>{const q=t.miniPath.match(/-?[\d.]+,-?[\d.]+/g).map(x=>x.split(","));const a=q[0],e=q[q.length-1];return `<circle cx="${a[0]}" cy="${a[1]}" r="6" fill="var(--card)" stroke="${t.line}" stroke-width="3"/><circle cx="${e[0]}" cy="${e[1]}" r="9" fill="${t.line}"/>`})()}
           </svg>
         </div>
         <div class="toneVividDesc">
@@ -1195,7 +1170,7 @@ function wireToneAudioButtons(){
     const wave = document.querySelector(`[data-tone-wave="${n}"]`);
     const timeEl = document.querySelector(`[data-tone-time="${n}"]`);
     if(!btn) return;
-    function fmt(s){ s = Math.max(0, s||0); return Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"); }
+    function fmt(s){ s = Math.max(0, s||0); s = Math.ceil(s); /* tiếng ngắn dưới 1 giây vẫn hiện 0:01 */ return Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"); }
     btn.addEventListener("click", ()=>{
       document.querySelectorAll("audio[data-tone-audio]").forEach(other=>{
         if(other!==audio){ other.pause(); other.currentTime = 0; }
@@ -1239,7 +1214,7 @@ function videoHTML(cons){
     const webm = cfg.src.replace(/\.mp4$/, ".webm");
     return `<div class="cVideoFrame"><video controls playsinline controlsList="nodownload noremoteplayback" disablePictureInPicture oncontextmenu="return false" preload="metadata"><source src="${webm}" type="video/webm"><source src="${cfg.src}" type="video/mp4"></video></div>`;
   }
-  return `<div class="cVideoEmpty"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=9dad2f0a#tv></use></svg> Video hướng dẫn phát âm "${cons}"<br>sẽ được thêm khi giảng viên gửi clip.</div>`;
+  return `<div class="cVideoEmpty"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=6fb322a0#tv></use></svg> Video hướng dẫn phát âm "${cons}"<br>sẽ được thêm khi giảng viên gửi clip.</div>`;
 }
 
 /* Render consonant deep-dive cards */
@@ -1280,10 +1255,10 @@ function renderConsonantCards(){
 
 const TONE_LABELS = ["Thanh 1","Thanh 2","Thanh 3","Thanh 4"];
 const TONE_CONTOUR = [
-  `<svg viewBox="0 0 54 34" width="44" height="28"><path d="M5,7 L49,7" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg>`,
-  `<svg viewBox="0 0 54 34" width="44" height="28"><path d="M5,27 L49,7" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg>`,
-  `<svg viewBox="0 0 54 34" width="44" height="28"><path d="M5,18 Q16,32 24,30 T49,8" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg>`,
-  `<svg viewBox="0 0 54 34" width="44" height="28"><path d="M5,7 L49,29" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg>`,
+  `<svg viewBox="0 0 76 64" width="52" height="44" aria-hidden="true"><line x1="8" y1="10" x2="68" y2="10" stroke="currentColor" stroke-opacity=".18" stroke-width="1.2"/><line x1="8" y1="21" x2="68" y2="21" stroke="currentColor" stroke-opacity=".18" stroke-width="1.2"/><line x1="8" y1="32" x2="68" y2="32" stroke="currentColor" stroke-opacity=".18" stroke-width="1.2"/><line x1="8" y1="43" x2="68" y2="43" stroke="currentColor" stroke-opacity=".18" stroke-width="1.2"/><line x1="8" y1="54" x2="68" y2="54" stroke="currentColor" stroke-opacity=".18" stroke-width="1.2"/><path d="M12,10 L64,10" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="64" cy="10" r="4.4" fill="currentColor"/></svg>`,
+  `<svg viewBox="0 0 76 64" width="52" height="44" aria-hidden="true"><line x1="8" y1="10" x2="68" y2="10" stroke="currentColor" stroke-opacity=".18" stroke-width="1.2"/><line x1="8" y1="21" x2="68" y2="21" stroke="currentColor" stroke-opacity=".18" stroke-width="1.2"/><line x1="8" y1="32" x2="68" y2="32" stroke="currentColor" stroke-opacity=".18" stroke-width="1.2"/><line x1="8" y1="43" x2="68" y2="43" stroke="currentColor" stroke-opacity=".18" stroke-width="1.2"/><line x1="8" y1="54" x2="68" y2="54" stroke="currentColor" stroke-opacity=".18" stroke-width="1.2"/><path d="M12,32 L64,10" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="32" r="3" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="64" cy="10" r="4.4" fill="currentColor"/></svg>`,
+  `<svg viewBox="0 0 76 64" width="52" height="44" aria-hidden="true"><line x1="8" y1="10" x2="68" y2="10" stroke="currentColor" stroke-opacity=".18" stroke-width="1.2"/><line x1="8" y1="21" x2="68" y2="21" stroke="currentColor" stroke-opacity=".18" stroke-width="1.2"/><line x1="8" y1="32" x2="68" y2="32" stroke="currentColor" stroke-opacity=".18" stroke-width="1.2"/><line x1="8" y1="43" x2="68" y2="43" stroke="currentColor" stroke-opacity=".18" stroke-width="1.2"/><line x1="8" y1="54" x2="68" y2="54" stroke="currentColor" stroke-opacity=".18" stroke-width="1.2"/><path d="M12,43 C18,54 26,57 34,53 C46,47 56,32 64,21" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="43" r="3" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="64" cy="21" r="4.4" fill="currentColor"/></svg>`,
+  `<svg viewBox="0 0 76 64" width="52" height="44" aria-hidden="true"><line x1="8" y1="10" x2="68" y2="10" stroke="currentColor" stroke-opacity=".18" stroke-width="1.2"/><line x1="8" y1="21" x2="68" y2="21" stroke="currentColor" stroke-opacity=".18" stroke-width="1.2"/><line x1="8" y1="32" x2="68" y2="32" stroke="currentColor" stroke-opacity=".18" stroke-width="1.2"/><line x1="8" y1="43" x2="68" y2="43" stroke="currentColor" stroke-opacity=".18" stroke-width="1.2"/><line x1="8" y1="54" x2="68" y2="54" stroke="currentColor" stroke-opacity=".18" stroke-width="1.2"/><path d="M12,10 L64,54" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="64" cy="54" r="4.4" fill="currentColor"/></svg>`,
 ];
 const MARKS = {a:["ā","á","ǎ","à"], e:["ē","é","ě","è"], i:["ī","í","ǐ","ì"],
                o:["ō","ó","ǒ","ò"], u:["ū","ú","ǔ","ù"], "ü":["ǖ","ǘ","ǚ","ǜ"]};
@@ -1304,7 +1279,7 @@ function markTone(syl, tone){
   const idx = syl.indexOf(target);
   return syl.slice(0,idx) + MARKS[target][tone-1] + syl.slice(idx+target.length);
 }
-function showDetail(word){
+function showDetail(word){ return; /* 09/12: bấm từ ví dụ chỉ nghe, không hiện thẻ 4 thanh */
   document.getElementById("detailWord").textContent = word;
   const tonesDiv = document.getElementById("detailTones");
   tonesDiv.innerHTML = "";
@@ -1339,17 +1314,18 @@ function chipRow_exBO(){
 const TONE_NHE_ROWS = [
   {n:1, label:"一声", color:"var(--mint)", textColor:"#1C5B4A",
    miniPath:"M20,20 L90,20", dotPath:"M90,20 L140,125",
-   examples:[{w:"māma", m:"mẹ"}, {w:"tā ne", m:"còn anh ấy/cô ấy thì sao?"}, {w:"tāde", m:"của anh ấy/cô ấy"}]},
+   examples:[{w:"māma", m:"mẹ"}, {w:"dōngbian", m:"phía đông"}, {w:"tāde", m:"của anh ấy/cô ấy"}]},
   {n:2, label:"二声", color:"var(--butter)", textColor:"#6B4E00",
    miniPath:"M20,90 L90,55", dotPath:"M90,55 L140,90",
-   examples:[{w:"lái ba", m:"lại đây!"}, {w:"bái de", m:"cái màu trắng"}]},
+   examples:[{w:"láima", m:"đến không?"}, {w:"mángma", m:"bận không?"}, {w:"bái de", m:"cái màu trắng"}]},
   {n:3, label:"三声", color:"var(--coral)", textColor:"var(--coral-deep)",
    miniPath:"M20,125 Q50,158 90,90", dotPath:"M90,90 L140,55",
-   examples:[{w:"nǐ ne", m:"còn bạn thì sao?"}, {w:"hǎo de", m:"được!"}, {w:"wǒde", m:"của tôi"}]},
+   examples:[{w:"hǎoma", m:"được không?"}, {w:"hǎoba", m:"được thôi"}, {w:"bǎole", m:"no rồi"}]},
   {n:4, label:"四声", color:"var(--lavender)", textColor:"#5B4FB8",
-   miniPath:"M20,20 L90,125", dotPath:"M90,125 L140,150",
+   miniPath:"M20,20 L90,125", dotPath:"M90,125 L140,160",
    examples:[{w:"bàba", m:"bố, cha, ba"}, {w:"mèimei", m:"em gái"}, {w:"dìdi", m:"em trai"}]},
 ];
+const NHE_COL={1:"#1C8A5F",2:"#B8860B",3:"var(--coral-deep)",4:"#5B4FB8"};
 function renderToneNheRows(){
   const box = document.getElementById("toneNheRows");
   TONE_NHE_ROWS.forEach(row=>{
@@ -1360,14 +1336,13 @@ function renderToneNheRows(){
       <div class="toneNheLabel" style="color:${row.textColor};">${row.label} <span class="plus">+</span> 轻声<span class="plus">(Thanh ${row.n} + nhẹ)</span></div>
       <div class="toneNheMini">
         <svg viewBox="0 0 160 170" width="100%" height="150">
-          <g stroke="#F1E4F5" stroke-width="1.5">
+          <g stroke="var(--line)" stroke-width="1.3">
             <line x1="20" y1="20" x2="140" y2="20"/><line x1="20" y1="55" x2="140" y2="55"/>
-            <line x1="20" y1="90" x2="140" y2="90"/><line x1="20" y1="120" x2="140" y2="120"/>
-            <line x1="20" y1="150" x2="140" y2="150"/>
+            <line x1="20" y1="90" x2="140" y2="90"/><line x1="20" y1="125" x2="140" y2="125"/>
+            <line x1="20" y1="160" x2="140" y2="160"/>
           </g>
-          <line x1="20" y1="16" x2="20" y2="154" stroke="var(--muted)" stroke-width="1.5"/>
-          <path d="${row.miniPath}" fill="none" stroke="${row.color}" stroke-width="6" stroke-linecap="round"/>
-          <path d="${row.dotPath}" fill="none" stroke="${row.color}" stroke-width="6" stroke-linecap="round" stroke-dasharray="1,10" opacity="0.75"/>
+          <path d="${row.miniPath}" fill="none" stroke="${NHE_COL[row.n]}" stroke-width="7" stroke-linecap="round"/>
+          <path d="${row.dotPath}" fill="none" stroke="${NHE_COL[row.n]}" stroke-width="7" stroke-linecap="round" stroke-dasharray="1,10" opacity="0.75"/>${(()=>{const q=row.miniPath.match(/-?[\d.]+,-?[\d.]+/g).map(x=>x.split(",")),a=q[0],d=row.dotPath.match(/-?[\d.]+,-?[\d.]+/g).map(x=>x.split(",")),e=d[d.length-1];return `<circle cx="${a[0]}" cy="${a[1]}" r="6" fill="var(--card)" stroke="${NHE_COL[row.n]}" stroke-width="3"/><circle cx="${e[0]}" cy="${e[1]}" r="8" fill="${NHE_COL[row.n]}"/>`})()}
         </svg>
       </div>
       <div class="toneNheEx2">
@@ -1777,7 +1752,7 @@ setInterval(function(){if(innerWidth>860)return;var on=box.querySelector('.sbChi
 if(!on||on===cu)return;cu=on;box.scrollTo({left:box.scrollLeft+on.getBoundingClientRect().left-box.getBoundingClientRect().left-12,behavior:'smooth'})},300)})();
 </script>
 <script>(function(){var r=document.documentElement,b=document.getElementById('naNen');
-function ve(){b.innerHTML='<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#'+(r.dataset.theme==='dark'?'mattroi':'trang')+'"></use></svg>'}ve();
+function ve(){b.innerHTML='<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#'+(r.dataset.theme==='dark'?'mattroi':'trang')+'"></use></svg>'}ve();
 b.onclick=function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('cb-theme',r.dataset.theme)}catch(e){}ve()}})();</script>
 <style id="na-ml">
 .na-ml-dau,.na-ten b{display:none}
@@ -1834,7 +1809,7 @@ addEventListener('scroll',ve,{passive:true});addEventListener('resize',ve);ve();
 </script>
 <script src="/chung/ngu-am-tieng-map.js?v=913fcd69"></script>
 <script src="/chung/ngu-am-tieng.js?v=8c032a62"></script>
-<script src="/chung/ngu-am-chieu.js?v=6a86837c"></script>
+<script src="/chung/ngu-am-chieu.js?v=46e8f0c6"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>
 <!-- Thống kê lượt xem GoatCounter, do tools/build_site.py gắn khi ghép -->
 <script>window.goatcounter={path:function(){return location.pathname}}</script><script data-goatcounter="https://lyulaoshi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script>addEventListener('load',function(){try{if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone)||sessionStorage.getItem('gcApp'))return;sessionStorage.setItem('gcApp','1');var n=0,t=setInterval(function(){if(window.goatcounter&&goatcounter.count){clearInterval(t);goatcounter.count({path:'mo-bang-app',title:'Mở bằng app',event:true})}else if(++n>20)clearInterval(t)},500)}catch(e){}})</script>

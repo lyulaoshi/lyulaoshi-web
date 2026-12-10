@@ -4,7 +4,7 @@
 // Trò chỉ cần gọi TT.mo({id, lop, kyChu, ketQua…, choi(api)}).
 window.TT=(function(){
 const $=i=>document.getElementById(i);
-const IC=(n,c)=>'<svg class="'+(c||'lli')+'" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#'+n+'"></use></svg>';
+const IC=(n,c)=>'<svg class="'+(c||'lli')+'" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#'+n+'"></use></svg>';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const tron=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};

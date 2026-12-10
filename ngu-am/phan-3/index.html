@@ -293,7 +293,7 @@ footer{text-align:center; padding:22px; color:var(--muted); font-size:15px; font
 <script>try{var t=localStorage.getItem("cb-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=ZCOOL+KuaiLe&display=swap">
 <link rel="stylesheet" href="/chung/chu-viet.css?v=69d18d68">
-<link rel="stylesheet" href="/chung/pinyin-viet.css?v=6121ab48">
+<link rel="stylesheet" href="/chung/pinyin-viet.css?v=3c60dab0">
 <style id="na-dongbo">
 :root{--coral:#E0545F;--coral-deep:#C93B47;--lavender:#9D8FE6;--mint:#8FDCC0;--butter:#FBDD8A;--sky:#A9D4F5;--bg:#F7F5FB;--card:#FFFFFF;--ink:#2B2E45;--muted:#6B6E86;--line:#E3DFEE;--ground:#F7F5FB;--ground2:#EFEBF7;--pc:#2E9E73;--ps:#DDF3EA;--nfff0f3:#FFF0F3;--nfff7ee:#FFF7EE;--nffe082:#FFE082;--c1a1a1a:#1a1a1a;--nfff0f5:#FFF0F5;--nffd9e4:#FFD9E4;--ne3fbf3:#E3FBF3;--c1c8a5f:#1C8A5F;--nffeff3:#FFEFF3;--nfff0da:#FFF0DA;--nefe7f3:#EFE7F3;--c3f3a52:#3F3A52}
 :root[data-theme="dark"]{color-scheme:dark;--coral:#E0545F;--coral-deep:#F08088;--bg:#1B1C27;--card:#262839;--ink:#ECEBF5;--muted:#A9AAC0;--line:#34364A;--ground:#1B1C27;--ground2:#232534;--ps:#1D372F;--nfff0f3:color-mix(in srgb,#FFF0F3 13%,#262839);--nfff7ee:color-mix(in srgb,#FFF7EE 13%,#262839);--nffe082:color-mix(in srgb,#FFE082 13%,#262839);--c1a1a1a:color-mix(in srgb,#1a1a1a 40%,#fff);--nfff0f5:color-mix(in srgb,#FFF0F5 13%,#262839);--nffd9e4:color-mix(in srgb,#FFD9E4 13%,#262839);--ne3fbf3:color-mix(in srgb,#E3FBF3 13%,#262839);--c1c8a5f:color-mix(in srgb,#1C8A5F 40%,#fff);--nffeff3:color-mix(in srgb,#FFEFF3 13%,#262839);--nfff0da:color-mix(in srgb,#FFF0DA 13%,#262839);--nefe7f3:color-mix(in srgb,#EFE7F3 13%,#262839);--c3f3a52:color-mix(in srgb,#3F3A52 40%,#fff)}
@@ -473,7 +473,8 @@ main :is(#consonantCards,#vowelCards,#thanh-mau)>.consonantCard .vocabChip .py{f
 main :is(#consonantCards,#vowelCards,#thanh-mau)>.consonantCard .vocabChip .mn{font-size:15.5px}
 }
 </style>
-<link rel="stylesheet" href="/chung/ngu-am-chieu.css?v=205f6c45">
+<link rel="stylesheet" href="/chung/ngu-am-chieu.css?v=e01a05a0">
+<link rel="stylesheet" href="/chung/ngu-am-moi.css?v=2e3d75ba">
 <!-- Nới vùng bấm trên màn cảm ứng, do tools/build_site.py gắn khi ghép -->
 <style>@media (pointer:coarse){button.sbToggle{min-width:34px;min-height:34px;margin-top:-6px;margin-bottom:-6px}a.sbChild{min-height:30px;align-items:center}.sbChildren:not(.collapsed)>a.sbChild{display:flex}}</style>
 <link rel="stylesheet" href="/chung/dau-trang.css?v=8f80d16d">
@@ -499,13 +500,13 @@ main :is(#consonantCards,#vowelCards,#thanh-mau)>.consonantCard .vocabChip .mn{f
   <button class="iconBtn iconBtn-accent" id="fullscreenBtn" title="Toàn màn hình">⛶</button>
 </div>
 
-<header class="na-bia"><span class="wm" aria-hidden="true">调</span><span class="eb">拼音盒 · NGỮ ÂM · PHẦN 3/4</span><h1><span lang="zh">预备课（三）</span>Âm mặt lưỡi j q x</h1><p>Thanh mẫu j q x, vận mẫu nhóm i và ü, dấu cách âm.</p><div class="chon"><a href="../phan-1/">Phần 1</a><a href="../phan-2/">Phần 2</a><a href="../phan-3/" aria-current="page">Phần 3</a><a href="../phan-4/">Phần 4</a></div></header>
+<header class="na-bia" data-p="3"><span class="wm" aria-hidden="true">调</span><span class="eb">拼音盒 · NGỮ ÂM · PHẦN 3/4</span><h1><span lang="zh">预备课（三）</span>Âm mặt lưỡi j q x</h1><p>Thanh mẫu j q x, vận mẫu nhóm i và ü, dấu cách âm.</p><div class="chon"><a href="../phan-1/">Phần 1</a><a href="../phan-2/">Phần 2</a><a href="../phan-3/" aria-current="page">Phần 3</a><a href="../phan-4/">Phần 4</a></div></header>
 
 <div class="layout">
   <aside class="sidebar">
     <div class="sbScroll">
       <div class="sbGroup">
-        <a class="sbParent" href="#thanh-mau"><span class="ic"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=9dad2f0a#o-chu></use></svg></span> 1. Thanh mẫu j q x
+        <a class="sbParent" href="#thanh-mau"><span class="ic"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=6fb322a0#o-chu></use></svg></span> 1. Thanh mẫu j q x
           <button class="sbToggle collapsed" id="sbToggleTm">▾</button>
         </a>
         <div class="sbChildren collapsed" id="sbChildrenTm">
@@ -515,7 +516,7 @@ main :is(#consonantCards,#vowelCards,#thanh-mau)>.consonantCard .vocabChip .mn{f
         </div>
       </div>
       <div class="sbGroup">
-        <a class="sbParent" href="#van-mau-1"><span class="ic"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=9dad2f0a#o-chu></use></svg></span> 2. Vận mẫu nhóm i
+        <a class="sbParent" href="#van-mau-1"><span class="ic"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=6fb322a0#o-chu></use></svg></span> 2. Vận mẫu nhóm i
           <button class="sbToggle collapsed" id="sbToggleVm1">▾</button>
         </a>
         <div class="sbChildren collapsed" id="sbChildrenVm1">
@@ -526,7 +527,7 @@ main :is(#consonantCards,#vowelCards,#thanh-mau)>.consonantCard .vocabChip .mn{f
         </div>
       </div>
       <div class="sbGroup">
-        <a class="sbParent" href="#van-mau-2"><span class="ic"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=9dad2f0a#o-chu></use></svg></span> 3. Vận mẫu nhóm ü
+        <a class="sbParent" href="#van-mau-2"><span class="ic"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=6fb322a0#o-chu></use></svg></span> 3. Vận mẫu nhóm ü
           <button class="sbToggle collapsed" id="sbToggleVm2">▾</button>
         </a>
         <div class="sbChildren collapsed" id="sbChildrenVm2">
@@ -538,10 +539,10 @@ main :is(#consonantCards,#vowelCards,#thanh-mau)>.consonantCard .vocabChip .mn{f
         <a class="sbParent" href="#cach-am"><span class="ic">＇</span> 4. Dấu cách âm</a>
       </div>
       <div class="sbGroup">
-        <a class="sbParent" href="#bang-luyen-tap"><span class="ic"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=9dad2f0a#o-chu></use></svg></span> 5. Bảng luyện tập</a>
+        <a class="sbParent" href="#bang-luyen-tap"><span class="ic"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=6fb322a0#o-chu></use></svg></span> 5. Bảng luyện tập</a>
       </div>
       <div class="sbGroup">
-        <a class="sbParent" href="#bai-tap"><span class="ic"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=9dad2f0a#but></use></svg></span> 6. Bài tập
+        <a class="sbParent" href="#bai-tap"><span class="ic"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=6fb322a0#but></use></svg></span> 6. Bài tập
           <button class="sbToggle collapsed" id="sbToggleBt">▾</button>
         </a>
         <div class="sbChildren collapsed" id="sbChildrenBt">
@@ -868,7 +869,7 @@ main :is(#consonantCards,#vowelCards,#thanh-mau)>.consonantCard .vocabChip .mn{f
 
       <div class="card" id="bt-1">
         <h3>Bài 1 — Hãy chọn ra chữ, từ, câu mà bạn nghe được</h3>
-        <p class="vi">Nghe (nút <svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=9dad2f0a#loa></use></svg>) rồi bấm chọn A hoặc B theo đúng âm nghe được.</p>
+        <p class="vi">Nghe (nút <svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=6fb322a0#loa></use></svg>) rồi bấm chọn A hoặc B theo đúng âm nghe được.</p>
         <div id="ab1Wrap"></div>
         <div class="scoreBar" id="ab1Score">Điểm: 0/0</div>
         <button class="resetBtn" onclick="resetAB1()">Làm lại</button>
@@ -893,7 +894,8 @@ main :is(#consonantCards,#vowelCards,#thanh-mau)>.consonantCard .vocabChip .mn{f
 
   <nav class="na-cuoi" aria-label="Học tiếp">
   <a href="../phan-2/"><small>← Phần trước</small><b>Phần 2 · Âm gốc lưỡi &amp; vận mẫu mũi</b></a>
-  <a href="../../tro-choi/thanh-dieu/"><small>Luyện thêm</small><b>Trò chơi Săn thanh điệu</b></a>
+  <a href="../../tro-choi/nghe-am/?bo=am:3"><small>Luyện thêm</small><b>Trò chơi Nghe chọn âm · Phần 3</b></a>
+  <a href="../../tro-choi/thanh-dieu/"><small>Luyện thêm thanh điệu</small><b>Trò chơi Săn thanh điệu</b></a>
   <a class="tiep" href="../phan-4/"><small>Học tiếp →</small><b>Phần 4 · Âm đầu lưỡi &amp; uốn lưỡi</b></a>
 </nav>
   </main>
@@ -987,7 +989,7 @@ function renderVocab(id, items){
 
 /* ===== detailBar: 4 thanh điệu của 1 âm tiết gốc (không dấu) ===== */
 const TONE_LABEL = ['Thanh 1','Thanh 2','Thanh 3','Thanh 4'];
-function showDetail(base){
+function showDetail(base){ return; /* 09/12: bấm từ ví dụ chỉ nghe, không hiện thẻ 4 thanh */
   base = base.replace(/[1-4]$/,'');
   document.getElementById('dbTitle').textContent = base + ' — 4 thanh điệu';
   let html = '';
@@ -1296,7 +1298,7 @@ renderTable('wrap4', CONS_TABLE4, CATS_ALL, SYL_TABLE4, COLOR_ALL);
   wrap.innerHTML = AB1_ITEMS.map((pair,i)=>`
     <div class="abRow">
       <span class="tfIdx">${i+1}.</span>
-      <button class="miniPlay" onclick="playClip('bai1_${i+1}', this)" title="Nghe"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=9dad2f0a#loa></use></svg></button>
+      <button class="miniPlay" onclick="playClip('bai1_${i+1}', this)" title="Nghe"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=6fb322a0#loa></use></svg></button>
       <button class="abBtn" data-i="${i}" data-v="A" onclick="pickAB(${i},'A',this)">A. ${pair[0]}</button>
       <button class="abBtn" data-i="${i}" data-v="B" onclick="pickAB(${i},'B',this)">B. ${pair[1]}</button>
     </div>`).join('');
@@ -1331,7 +1333,7 @@ function renderToneFill(){
     const sylDisp = item.syl.join(' ');
     return `<div class="tfRow">
       <span class="tfIdx">${idx+1}.</span>
-      <button class="miniPlay" onclick="playClip('bai2_${idx+1}', this)" title="Nghe"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=9dad2f0a#loa></use></svg></button>
+      <button class="miniPlay" onclick="playClip('bai2_${idx+1}', this)" title="Nghe"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=6fb322a0#loa></use></svg></button>
       <div class="tfTop">
         <span class="tfSyl">${sylDisp}</span>
         <input class="tfInput" id="tfIn${idx}" placeholder="vd: han4yu3">
@@ -1461,7 +1463,7 @@ document.getElementById('fullscreenBtn').addEventListener('click', ()=>{
 });
 </script>
 <script>(function(){var r=document.documentElement,b=document.getElementById('naNen');
-function ve(){b.innerHTML='<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#'+(r.dataset.theme==='dark'?'mattroi':'trang')+'"></use></svg>'}ve();
+function ve(){b.innerHTML='<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#'+(r.dataset.theme==='dark'?'mattroi':'trang')+'"></use></svg>'}ve();
 b.onclick=function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('cb-theme',r.dataset.theme)}catch(e){}ve()}})();</script>
 <style id="na-ml">
 .na-ml-dau,.na-ten b{display:none}
@@ -1518,7 +1520,7 @@ addEventListener('scroll',ve,{passive:true});addEventListener('resize',ve);ve();
 </script>
 <script src="/chung/ngu-am-tieng-map.js?v=913fcd69"></script>
 <script src="/chung/ngu-am-tieng.js?v=8c032a62"></script>
-<script src="/chung/ngu-am-chieu.js?v=6a86837c"></script>
+<script src="/chung/ngu-am-chieu.js?v=46e8f0c6"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>
 <!-- Thống kê lượt xem GoatCounter, do tools/build_site.py gắn khi ghép -->
 <script>window.goatcounter={path:function(){return location.pathname}}</script><script data-goatcounter="https://lyulaoshi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script>addEventListener('load',function(){try{if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone)||sessionStorage.getItem('gcApp'))return;sessionStorage.setItem('gcApp','1');var n=0,t=setInterval(function(){if(window.goatcounter&&goatcounter.count){clearInterval(t);goatcounter.count({path:'mo-bang-app',title:'Mở bằng app',event:true})}else if(++n>20)clearInterval(t)},500)}catch(e){}})</script>

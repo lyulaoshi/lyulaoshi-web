@@ -52,7 +52,7 @@
     // link bộ từ của cô / link giao bài bị cắt thiếu: báo rõ, KHÔNG lặng lẽ cho chơi HSK 1 (30/11: học viên tưởng đó là bài được giao)
     if(/^(cot|cz)/i.test(id)||q.get('giao'))document.addEventListener('DOMContentLoaded',()=>{
       const s=document.getElementById('setup'),p=document.createElement('div');p.className='bo-hong';p.setAttribute('role','alert');
-      p.innerHTML='<b><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=9dad2f0a#sai></use></svg> Không mở được bộ từ</b><span>Link bị thiếu hoặc hỏng. Em nhờ thầy cô gửi lại link đầy đủ rồi bấm thẳng vào link đó.</span><a href="./">Chơi theo HSK</a>';
+      p.innerHTML='<b><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=6fb322a0#sai></use></svg> Không mở được bộ từ</b><span>Link bị thiếu hoặc hỏng. Em nhờ thầy cô gửi lại link đầy đủ rồi bấm thẳng vào link đó.</span><a href="./">Chơi theo HSK</a>';
       if(s){s.before(p);s.style.display='none'}else(document.querySelector('main')||document.body).prepend(p)});
     const st=document.createElement('style');
     st.textContent='.bo-hong{display:grid;gap:8px;justify-items:start;margin:16px auto;max-width:560px;padding:18px 20px;border-radius:18px;border:3px solid var(--coral,#E0545F);background:var(--card,#fff);color:var(--ink,#222);line-height:1.6}.bo-hong b{font-size:18px}.bo-hong a{font-weight:700;color:inherit}';
@@ -71,7 +71,7 @@
     const h=row.previousElementSibling;   // "1. Chọn cấp HSK …" -> "1. Bộ từ"
     if(h&&/^H\d$/.test(h.tagName))h.textContent=(h.textContent.match(/^\s*\d+\.\s*/)||[''])[0]+'Bộ từ';
     const p=document.createElement('p');p.className='bo-tu';
-    p.innerHTML='<svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=9dad2f0a#the-bai></use></svg> Đang chơi bộ từ <b lang="zh"></b><span class="bo-vi"></span> ('+w.length+' từ) · '+(back?'<a href="../../tu-vung/#'+back+'">Về thẻ từ</a> · ':'')+'<a href="./">Chơi theo HSK</a>';
+    p.innerHTML='<svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=6fb322a0#the-bai></use></svg> Đang chơi bộ từ <b lang="zh"></b><span class="bo-vi"></span> ('+w.length+' từ) · '+(back?'<a href="../../tu-vung/#'+back+'">Về thẻ từ</a> · ':'')+'<a href="./">Chơi theo HSK</a>';
     /* chỉ phần chữ Hán (tên sách, chủ đề) dùng phông KuaiLe; tên tiếng Việt như "Bộ từ của cô · …" nằm trọn trong .bo-vi */
     const k=name.indexOf(' · '),dau=k<0?name:name.slice(0,k),han=/[\u3400-\u9fff]/.test(dau),b=p.querySelector('b');
     if(han)b.textContent=dau;else b.remove();

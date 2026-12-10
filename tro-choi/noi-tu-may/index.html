@@ -162,10 +162,10 @@ h1{font-size:clamp(30px,4.6vw,46px);font-weight:800;line-height:1.1;margin-top:4
         <li>Mỗi ván bạn có <b>3 tim</b>: chọn sai hoặc hết 15 giây là mất 1 tim; hết tim thì máy thắng ván. Bí quá thì dùng <b>Gợi ý</b> (3 lần cả trận).</li>
         <li>Từ nào cũng chỉ dùng <b>một lần</b>. Trận gồm <b>3 ván</b>, thắng nhiều ván hơn là thắng trận.</li>
       </ul>
-      <div class="acts"><button class="btn hot" id="startBtn" type="button">Bắt đầu <svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#phat"></use></svg></button><span class="muted" id="bestSetup"></span></div>
-      <div class="acts"><button class="btn sec" id="xemBtn" type="button"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#tim"></use></svg> Chuỗi cho người xem</button><span class="muted">máy nối sẵn 4 từ, người xem nối tiếp</span></div>
-      <div class="acts"><button class="btn sec" id="pbBtn" type="button"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#den"></use></svg> Phân biệt 2 từ</button><span class="muted">đố người xem chọn đúng 1 trong 2 từ HSK 1</span></div>
-      <div class="acts"><button class="btn sec" id="hcBtn" type="button"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#link"></use></svg> Họ chữ</button><span class="muted">một chữ ghép được những từ nào (HSK 1–2)</span></div>
+      <div class="acts"><button class="btn hot" id="startBtn" type="button">Bắt đầu <svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#phat"></use></svg></button><span class="muted" id="bestSetup"></span></div>
+      <div class="acts"><button class="btn sec" id="xemBtn" type="button"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#tim"></use></svg> Chuỗi cho người xem</button><span class="muted">máy nối sẵn 4 từ, người xem nối tiếp</span></div>
+      <div class="acts"><button class="btn sec" id="pbBtn" type="button"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#den"></use></svg> Phân biệt 2 từ</button><span class="muted">đố người xem chọn đúng 1 trong 2 từ HSK 1</span></div>
+      <div class="acts"><button class="btn sec" id="hcBtn" type="button"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#link"></use></svg> Họ chữ</button><span class="muted">một chữ ghép được những từ nào (HSK 1–2)</span></div>
     </div>
   </section>
 
@@ -175,13 +175,13 @@ h1{font-size:clamp(30px,4.6vw,46px);font-weight:800;line-height:1.1;margin-top:4
       <span class="score"><span class="me">Bạn <b id="sMe">0</b></span>:<span class="ai"><b id="sAi">0</b> Máy</span></span>
       <span class="heart" id="hearts" aria-label="Số tim còn lại"></span>
       <span class="sp"></span>
-      <button type="button" id="hintBtn"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#den"></use></svg> <span id="hintN">3</span></button>
-      <button type="button" id="quitBtn"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#sai"></use></svg> Dừng</button>
+      <button type="button" id="hintBtn"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#den"></use></svg> <span id="hintN">3</span></button>
+      <button type="button" id="quitBtn"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#sai"></use></svg> Dừng</button>
     </div>
     <div class="timer"><i id="timer"></i></div>
     <div class="chain" id="chain" aria-label="Chuỗi đã nối"></div>
     <div class="q">
-      <span class="who" id="who"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#may"></use></svg> Máy ra</span>
+      <span class="who" id="who"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#may"></use></svg> Máy ra</span>
       <div class="w" id="word" lang="zh"></div><div class="py" id="py"></div><div class="vi" id="vi"></div>
       <div class="ask" id="ask"></div>
     </div>
@@ -197,7 +197,7 @@ h1{font-size:clamp(30px,4.6vw,46px);font-weight:800;line-height:1.1;margin-top:4
       <div class="hctop"><div class="hcz" id="hcZ" lang="zh"></div><div><div class="hcpy" id="hcPy"></div><div class="hcvi" id="hcVi"></div><div class="hcn" id="hcN"></div></div></div>
       <div class="hcgrid" id="hcGrid"></div>
       <p class="xask" id="hcAsk"></p>
-      <div class="acts"><button class="btn hot" id="hcMore" type="button">Xem thêm đáp án</button><button class="btn pri" id="hcNew" type="button"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#lai"></use></svg> Chữ khác</button><button class="btn sec" id="hcCopy" type="button">Chép lời đề</button><button class="btn sec" id="hcBack" type="button">Về trò chơi</button></div>
+      <div class="acts"><button class="btn hot" id="hcMore" type="button">Xem thêm đáp án</button><button class="btn pri" id="hcNew" type="button"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#lai"></use></svg> Chữ khác</button><button class="btn sec" id="hcCopy" type="button">Chép lời đề</button><button class="btn sec" id="hcBack" type="button">Về trò chơi</button></div>
       <span class="muted" id="hcMsg"></span>
     </div>
   </section>
@@ -210,7 +210,7 @@ h1{font-size:clamp(30px,4.6vw,46px);font-weight:800;line-height:1.1;margin-top:4
       <div class="pbq" id="pbQ" lang="zh"></div>
       <p class="xask" id="pbAsk"></p>
       <div class="pbans" id="pbAns" hidden></div>
-      <div class="acts"><button class="btn hot" id="pbReveal" type="button">Xem đáp án</button><button class="btn pri" id="pbNew" type="button"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#lai"></use></svg> Cặp khác</button><button class="btn sec" id="pbCopy" type="button">Chép lời đề</button><button class="btn sec" id="pbBack" type="button">Về trò chơi</button></div>
+      <div class="acts"><button class="btn hot" id="pbReveal" type="button">Xem đáp án</button><button class="btn pri" id="pbNew" type="button"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#lai"></use></svg> Cặp khác</button><button class="btn sec" id="pbCopy" type="button">Chép lời đề</button><button class="btn sec" id="pbBack" type="button">Về trò chơi</button></div>
       <span class="muted" id="pbMsg"></span>
     </div>
   </section>
@@ -222,7 +222,7 @@ h1{font-size:clamp(30px,4.6vw,46px);font-weight:800;line-height:1.1;margin-top:4
       <div class="xchain" id="xchain" lang="zh" aria-live="polite"></div>
       <p class="xask" id="xask"></p>
       <div class="hand" id="xans" hidden></div>
-      <div class="acts"><button class="btn hot" id="xAns" type="button">Xem gợi ý đáp án</button><button class="btn pri" id="xNew" type="button"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#lai"></use></svg> Chuỗi khác</button><button class="btn sec" id="xCopy" type="button">Chép lời đề</button><button class="btn sec" id="xBack" type="button">Về trò chơi</button></div>
+      <div class="acts"><button class="btn hot" id="xAns" type="button">Xem gợi ý đáp án</button><button class="btn pri" id="xNew" type="button"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#lai"></use></svg> Chuỗi khác</button><button class="btn sec" id="xCopy" type="button">Chép lời đề</button><button class="btn sec" id="xBack" type="button">Về trò chơi</button></div>
       <span class="muted" id="xMsg"></span>
     </div>
   </section>
@@ -234,7 +234,7 @@ h1{font-size:clamp(30px,4.6vw,46px);font-weight:800;line-height:1.1;margin-top:4
       <div class="acts"><span class="big" id="finalScore">0</span><span><span class="rank" id="rank"></span><br><span class="muted" id="finalInfo"></span></span></div>
       <div class="rounds" id="rounds"></div>
       <div><h2>Chuỗi dài nhất trận</h2><ul class="review" id="review"></ul></div>
-      <div class="acts"><button class="btn hot" id="againBtn" type="button">Chơi lại <svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#lai"></use></svg></button><button class="btn sec" id="setupBtn" type="button">Đổi luật</button></div>
+      <div class="acts"><button class="btn hot" id="againBtn" type="button">Chơi lại <svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#lai"></use></svg></button><button class="btn sec" id="setupBtn" type="button">Đổi luật</button></div>
     </div>
   </section>
 </main>
@@ -249,7 +249,7 @@ h1{font-size:clamp(30px,4.6vw,46px);font-weight:800;line-height:1.1;margin-top:4
 <script>
 (function(){const r=document.documentElement,b=document.getElementById('themeBtn');
  const cur=()=>r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
- const paint=()=>{b.innerHTML='<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#'+(cur()==='dark'?'mattroi':'trang')+'"></use></svg>'};paint();
+ const paint=()=>{b.innerHTML='<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#'+(cur()==='dark'?'mattroi':'trang')+'"></use></svg>'};paint();
  b.addEventListener('click',()=>{r.dataset.theme=cur()==='dark'?'light':'dark';try{localStorage.setItem('cb-theme',r.dataset.theme)}catch(e){};paint()});})();
 
 (function(){
@@ -257,7 +257,7 @@ const $=id=>document.getElementById(id);
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const any=a=>a[Math.random()*a.length|0];
-const ico=(n,c)=>'<svg class="lli'+(c?' '+c:'')+'" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#'+n+'"></use></svg>';
+const ico=(n,c)=>'<svg class="lli'+(c?' '+c:'')+'" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#'+n+'"></use></svg>';
 const norm=s=>s.toLowerCase().replace(/ü/g,'v').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z]/g,'');
 
 // ---- tách âm tiết pinyin (pinyin trong hsk-words.js viết liền) ----

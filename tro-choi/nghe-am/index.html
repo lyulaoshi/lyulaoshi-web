@@ -7,7 +7,7 @@
 <meta name="description" content="Nghe một âm tiết rồi chọn đúng thanh mẫu, vận mẫu, thanh điệu. Chia theo 4 phần Ngữ âm.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=ZCOOL+KuaiLe&display=swap">
 <link rel="stylesheet" href="../game.css?v=4">
-<link rel="stylesheet" href="/chung/pinyin-viet.css?v=6121ab48">
+<link rel="stylesheet" href="/chung/pinyin-viet.css?v=3c60dab0">
 <link rel="stylesheet" href="/chung/ic.css?v=0fb5dc3e">
 <script>try{const t=localStorage.getItem('cb-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
@@ -85,7 +85,7 @@ h1{font-size:clamp(30px,4.6vw,44px);font-weight:800;line-height:1.1;margin-top:4
     <div class="hud"><span>Câu <b id="so">1</b>/<span id="tong">15</span></span><span>Đúng <b id="dung">0</b></span><button type="button" id="quitBtn">Dừng</button></div>
     <div class="bar"><i id="bar"></i></div>
     <div class="q"><div class="loai" id="loai"></div>
-      <button type="button" class="loa" id="loa" aria-label="Nghe lại"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#loa"></use></svg></button>
+      <button type="button" class="loa" id="loa" aria-label="Nghe lại"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#loa"></use></svg></button>
       <div class="muted">Bấm loa để nghe lại</div></div>
     <div class="opts" id="opts"></div>
     <div class="fb" id="fb" aria-live="polite"></div>
@@ -109,7 +109,7 @@ h1{font-size:clamp(30px,4.6vw,44px);font-weight:800;line-height:1.1;margin-top:4
 <script>
 (function(){const r=document.documentElement,b=document.getElementById('themeBtn');
  const cur=()=>r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
- const paint=()=>{b.innerHTML='<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#'+(cur()==='dark'?'mattroi':'trang')+'"></use></svg>'};paint();
+ const paint=()=>{b.innerHTML='<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#'+(cur()==='dark'?'mattroi':'trang')+'"></use></svg>'};paint();
  b.addEventListener('click',()=>{r.dataset.theme=cur()==='dark'?'light':'dark';try{localStorage.setItem('cb-theme',r.dataset.theme)}catch(e){};paint()});})();
 (function(){
 const M=window.NA_TIENG,$=id=>document.getElementById(id),TONG=15;

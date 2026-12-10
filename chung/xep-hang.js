@@ -3,7 +3,7 @@
    Ảnh vẽ trên canvas ngay trong máy (không gửi đi đâu), luôn có logo + © lyulaoshi.com. Chỉ đưa họ tên, kết quả, thời gian. */
 window.XH=(function(){
 const RONG=1080,TI=1.5,F='"Be Vietnam Pro",system-ui,sans-serif',HZ='"ZCOOL KuaiLe","KaiTi","Kaiti SC",sans-serif',MUC='#2B2D47',MO='#6C6E88',XANH='#127F88';
-const IC=n=>'<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=9dad2f0a#'+n+'"></use></svg>';
+const IC=n=>'<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#'+n+'"></use></svg>';
 const nho=()=>{try{return Object.assign({so:0,tg:true},JSON.parse(localStorage.getItem('nv-xh')||'{}'))}catch(e){return{so:0,tg:true}}};
 const luu=o=>{try{localStorage.setItem('nv-xh',JSON.stringify(o))}catch(e){}};
 const ngay=()=>{const d=new Date(),h=n=>String(n).padStart(2,'0');return h(d.getDate())+'/'+h(d.getMonth()+1)+'/'+d.getFullYear()};
