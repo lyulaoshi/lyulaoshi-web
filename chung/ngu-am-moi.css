@@ -286,3 +286,19 @@ html main .na-ghep .nag-kq{font-size:80px;line-height:1.15;font-weight:500;-webk
 html main .na-ghep .nag-kq .nag-i{position:relative;display:inline-block;color:#D9434F}
 html main .na-ghep .nag-kq .nag-i::after{content:"ı";position:absolute;left:0;top:0;width:100%;color:#7C6BD6;-webkit-text-stroke:1.4px #7C6BD6}
 @media (max-width:520px){html main .na-ghep .nag-kq{font-size:58px}html main .na-ghep .nag-ra{gap:18px;padding:12px 28px 16px}}
+
+/* mục lục vận mẫu theo nhóm — Phần 1: a o e / i u ü / ai ei ao ou ; Phần 2: an en (-n) / ang eng ong (-ng) */
+@media (min-width:861px){
+ html .sidebar #sbChildrenVanMau:not(.collapsed){display:grid!important;grid-template-columns:repeat(4,max-content);justify-content:start}
+ html .sidebar #sbChildrenVanMau a.sbChild{justify-content:center;text-align:center;min-width:34px}
+ html .sidebar #sbChildrenVanMau a[href="#vm-i"],html .sidebar #sbChildrenVanMau a[href="#vm-ai"],html .sidebar #sbChildrenVanMau a[href="#vm-ang"]{grid-column-start:1}
+ html .sidebar #sbChildrenVanMau a[href="#vm-an"]{order:-2}
+ html .sidebar #sbChildrenVanMau a[href="#vm-en"]{order:-1}
+}
+
+/* ô góc bảng ghép âm: giữ đường chéo, chữ nghiêng song song với đường để không bị đè (--goc = góc chéo của ô) */
+html main table.pinyin-table th.nac-goc{background:var(--card)!important;border:0!important;border-radius:0!important;overflow:hidden}
+html main th.nac-goc span{position:absolute!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;display:block;font-size:12.5px!important;font-weight:800;line-height:1!important;white-space:nowrap;transform:translate(-50%,-50%) rotate(var(--goc,26deg))}
+html main th.nac-goc .vm{left:64%!important;top:33%!important;color:var(--pd)!important}
+html main th.nac-goc .tm{left:36%!important;top:69%!important;color:var(--muted)!important}
+@media (max-width:899px){html main th.nac-goc span{font-size:10.5px!important}}
