@@ -298,7 +298,29 @@ html main .na-ghep .nag-kq .nag-i::after{content:"ı";position:absolute;left:0;t
 
 /* ô góc bảng ghép âm: giữ đường chéo, chữ nghiêng song song với đường để không bị đè (--goc = góc chéo của ô) */
 html main table.pinyin-table th.nac-goc{background:var(--card)!important;border:0!important;border-radius:0!important;overflow:hidden}
-html main th.nac-goc span{position:absolute!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;display:block;font-size:12.5px!important;font-weight:800;line-height:1!important;white-space:nowrap;transform:translate(-50%,-50%) rotate(var(--goc,26deg))}
-html main th.nac-goc .vm{left:64%!important;top:33%!important;color:var(--pd)!important}
-html main th.nac-goc .tm{left:36%!important;top:69%!important;color:var(--muted)!important}
-@media (max-width:899px){html main th.nac-goc span{font-size:10.5px!important}}
+
+/* Chú thích: chữ to hơn, dễ đọc (10/12/2026) */
+html main section .desc,html main .desc{font-size:18px;line-height:1.65}
+html main .card p.vi,html main .consonantDesc p.vi{font-size:17.5px;line-height:1.65}
+html main .cmpCard .d{font-size:17px;line-height:1.5}
+html main .convBox{font-size:18px;line-height:1.7}
+html main .scrollHint{font-size:15px}
+@media(max-width:700px){html main section .desc,html main .desc,html main .card p.vi,html main .consonantDesc p.vi{font-size:16.5px}html main .convBox{font-size:16.5px}}
+html main .consonantHead .tag{font-size:16px;line-height:1.5;font-family:"KhViet",KaiTi,STKaiti,"Kaiti SC",DFKai-SB,BiauKai,Nunito,sans-serif}
+/* Phần 4: các âm tiết zi ci si · zhi chi shi ri nổi thành ô màu */
+html main h3 .am-i{display:inline-block;font-family:"PinyinViet",Nunito,sans-serif;font-size:1.25em;line-height:1.25;color:#fff;background:var(--pd);border-radius:10px;padding:1px 12px 3px;margin:3px 1px;vertical-align:middle}
+html main h3 .am-i.cuon{background:#D9722F}
+html[data-theme="dark"] main h3 .am-i{background:#6A5BB8}
+html[data-theme="dark"] main h3 .am-i.cuon{background:#B85F22}
+/* chữ 一 · 不 trong sơ đồ biến điệu: ô chữ to để 一 không bị nhìn thành dấu gạch */
+html main .flowBox .chu-bd{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:76px;height:84px;margin-right:4px;border:2px solid var(--pd);border-radius:14px;background:var(--ps);color:var(--pd);line-height:1;vertical-align:middle}
+html main .flowBox .chu-bd b{font-family:"KaiSub","LXGW WenKai TC","LXGW WenKai",STKaiti,"Kaiti SC",KaiTi,serif;font-weight:400;font-size:52px;line-height:1;height:54px}
+html main .flowBox .chu-bd i{font-style:normal;font-family:"PinyinViet",Nunito,sans-serif;font-size:18px;font-weight:700;line-height:1.1}
+/* chữ Hán trong tiêu đề, nhãn nhóm âm: cùng phông tiêu đề ZCOOL KuaiLe */
+html main .han-td,html main .group-title .zh{font-family:"ZCOOL KuaiLe","Kaiti SC",STKaiti,KaiTi,serif!important;font-weight:400}
+html main .group-title .zh{font-size:20px;line-height:1.4}
+
+/* bảng ghép âm: cột tự giãn theo chữ để các ô không đè nhau (10/12/2026) */
+html main table.pinyin-table{table-layout:auto!important}
+html main table.pinyin-table td,html main table.pinyin-table th:not(:first-child){padding-left:2px!important;padding-right:2px!important}
+html main table.pinyin-table .chip,html main table.pinyin-table .pchip{white-space:nowrap;padding-left:7px!important;padding-right:7px!important}

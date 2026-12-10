@@ -1,4 +1,4 @@
-/* Hộp Ngữ âm — bài "Luyện tai" cuối mỗi phần: Giống hay khác · Âm nào khác · Nghe thứ tự. Tiếng giáo trình Hán ngữ (am-na). */
+/* Hộp Ngữ âm — bài "Luyện tai" cuối mỗi phần: Giống hay khác · Âm nào khác · Nghe thứ tự · Thanh điệu · Ghép âm (4 câu mỗi kiểu). Tiếng giáo trình Hán ngữ (am-na). */
 (function(){
   var M=window.NA_TIENG, muc=document.getElementById('bai-tap'), h=document.querySelector('header[data-p]');
   var N=+((h&&h.dataset.p)||(location.pathname.match(/phan-(\d)/)||[])[1]); if(!M||!muc||!(N>=1&&N<=4)) return;
@@ -27,16 +27,31 @@
   if(CAP.length<6) return;
 
   function tron(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=a[i];a[i]=a[j];a[j]=t}return a}
+  /* âm đơn của phần N để hỏi thanh điệu và ghép âm */
+  var CO_T=[]; Object.keys(theoGoc).forEach(function(g){theoGoc[g].forEach(function(x){var d=x.chu.normalize('NFD');DT.forEach(function(c,i){if(d.indexOf(c)>=0)CO_T.push({chu:x.chu,f:x.f,k:i})})})});
+  var MOI=Object.keys(bang).map(function(k){return bang[k]}).filter(function(x){return x.c===N&&x.d});
+  function nhieu(dung,nhom,ca,hop){ /* 4 lựa chọn: đáp án + âm dễ lẫn, thiếu thì lấy âm đã học */
+    var l=[]; nhom.forEach(function(g){if(g.indexOf(dung)>=0)g.forEach(function(k){if(k!==dung&&hop[k]<=N&&l.indexOf(k)<0)l.push(k)})});
+    l=tron(l); tron(ca).forEach(function(k){if(l.length<3&&k!==dung&&l.indexOf(k)<0)l.push(k)});
+    return tron([dung].concat(l.slice(0,3)));
+  }
   function soan(){
     var c=tron(CAP), t=tron(CAPT), i=0, ra=[];
     function lay(coThanh){ var p=coThanh&&t.length?t.pop():c[i++%c.length]; return tron(p) }
     var giong=tron([1,1,0,0]);
     giong.forEach(function(g,k){var p=lay(k===1);ra.push({loai:'giong',phat:g?[p[0],p[0]]:p,dung:g?0:1,chon:['Giống nhau','Khác nhau'],xem:g?[p[0]]:p})});
-    [0,1,2].forEach(function(k){var p=lay(k===1),vt=Math.random()*3|0,d=[p[0],p[0],p[0]];d[vt]=p[1];ra.push({loai:'le',phat:d,dung:vt,chon:['Âm 1','Âm 2','Âm 3'],xem:p})});
-    [0,1,2].forEach(function(k){var p=lay(k===2),dung=Math.random()*2|0,d=dung?[p[1],p[0]]:[p[0],p[1]];ra.push({loai:'thutu',phat:d,dung:dung,chon:[p[0].chu+' → '+p[1].chu,p[1].chu+' → '+p[0].chu],xem:p,py:true})});
+    [0,1,2,3].forEach(function(k){var p=lay(k===1),vt=Math.random()*3|0,d=[p[0],p[0],p[0]];d[vt]=p[1];ra.push({loai:'le',phat:d,dung:vt,chon:['Âm 1','Âm 2','Âm 3'],xem:p})});
+    [0,1,2,3].forEach(function(k){var p=lay(k===2),dung=Math.random()*2|0,d=dung?[p[1],p[0]]:[p[0],p[1]];ra.push({loai:'thutu',phat:d,dung:dung,chon:[p[0].chu+' → '+p[1].chu,p[1].chu+' → '+p[0].chu],xem:p,py:true})});
+    tron(CO_T).slice(0,4).forEach(function(a){ra.push({loai:'thanh',phat:[a],dung:a.k,chon:['Thanh 1 ˉ','Thanh 2 ˊ','Thanh 3 ˇ','Thanh 4 ˋ'],xem:[a]})});
+    var caD=PHAN.slice(0,N).join().split(/[ ,]/), dauN=PHAN[N-1][0].split(' '), vanN=PHAN[N-1][1].split(' ');
+    tron(MOI).slice(0,4).forEach(function(a){
+      var d=nhieu(a.d,DAU,dauN,capD), v=nhieu(a.v,VAN,vanN,capV);
+      ra.push({loai:'ghep',phat:[a],hang:[{ten:'Thanh mẫu',chon:d,dung:d.indexOf(a.d)},{ten:'Vận mẫu',chon:v,dung:v.indexOf(a.v)}],xem:[a],py:true});
+    });
     return ra;
   }
-  var HOI={giong:'Hai âm vừa nghe giống nhau hay khác nhau?',le:'Ba âm, có một âm khác hai âm còn lại. Âm số mấy?',thutu:'Em nghe thấy thứ tự nào?'};
+  var HOI={giong:'Hai âm vừa nghe giống nhau hay khác nhau?',le:'Ba âm, có một âm khác hai âm còn lại. Âm số mấy?',thutu:'Em nghe thấy thứ tự nào?',thanh:'Âm vừa nghe mang thanh mấy?',ghep:'Ghép lại âm vừa nghe: chọn thanh mẫu và vận mẫu.'};
+  var NHOM={giong:'Giống hay khác',le:'Âm nào khác',thutu:'Nghe thứ tự',thanh:'Nghe thanh điệu',ghep:'Nghe và ghép âm'};
 
   var css=document.createElement('style');
   css.textContent='.nlt-ds{display:grid;gap:10px;margin:10px 0}'
@@ -51,7 +66,10 @@
    +'.nlt-chon button.dung{opacity:1;border-color:#1C8A5F;color:#1C8A5F;box-shadow:0 0 0 2px #1C8A5F}'
    +'.nlt-chon button.sai{opacity:1;border-color:var(--coral-deep,#C0434E);color:var(--coral-deep,#C0434E);text-decoration:line-through}'
    +'.nlt-xem{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--muted)}'
-   +'.nlt-xem:empty{display:none}';
+   +'.nlt-xem:empty{display:none}'
+   +'.nlt-nhom{margin:8px 0 0;font-weight:800;font-size:15px;color:var(--pd,#444)}'
+   +'.nlt-chon.nlt-hang{align-items:center}.nlt-hang span{font-size:13px;font-weight:700;color:var(--muted);min-width:80px}'
+   +'.nlt-chon button.dang-chon{border-color:var(--pc,#888);background:var(--ps,#eee)}';
   document.head.appendChild(css);
 
   var so=[].filter.call(muc.querySelectorAll('h3'),function(x){return /Bài \d/.test(x.textContent)}).length+1;
@@ -59,7 +77,7 @@
   the.innerHTML='<h3><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#tai-nghe"></use></svg> Bài '+so+' — Luyện tai: phân biệt âm</h3>'
     +'<p style="font-size:15px;color:var(--muted)">Bấm loa để nghe (nghe lại bao nhiêu lần cũng được), rồi chọn. Mỗi lần "Đổi đề" sẽ ra câu khác.</p>'
     +'<div class="nlt-ds"></div><div class="quizBtns" style="justify-content:flex-start"><button type="button" class="btn btn-outline">↺ Đổi đề</button></div>'
-    +'<div class="scoreLine">Kết quả: <b>0</b> / 10 câu đúng</div>';
+    +'<div class="scoreLine">Kết quả: <b>0</b> / 20 câu đúng</div>';
   muc.appendChild(the);
   var ds=the.querySelector('.nlt-ds'), diem=the.querySelector('.scoreLine b'), may=new Audio(), luot=0, nutDang=null;
   function dung(){ luot++; may.pause(); if(nutDang) nutDang.classList.remove('dang') }
@@ -73,19 +91,33 @@
   document.addEventListener('play',function(){dung()},true);
   function de(){
     dung(); ds.textContent=''; var d=0; diem.textContent=0;
+    var truoc='';
     soan().forEach(function(q){
+      if(q.loai!==truoc){truoc=q.loai;var td=document.createElement('p');td.className='nlt-nhom';td.textContent=NHOM[q.loai];ds.appendChild(td)}
       var el=document.createElement('div'); el.className='nlt-cau'+(q.py?' nlt-py':'');
       el.innerHTML='<button type="button" class="nlt-nghe" aria-label="Nghe"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#loa"></use></svg></button><p class="nlt-hoi"></p><div class="nlt-chon"></div><div class="nlt-xem"></div>';
       el.querySelector('.nlt-hoi').textContent=HOI[q.loai];
       var nghe=el.querySelector('.nlt-nghe'), chon=el.querySelector('.nlt-chon'), xem=el.querySelector('.nlt-xem');
       nghe.onclick=function(){phat(q.phat,nghe)};
-      q.chon.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.textContent=t;chon.appendChild(b);
-        b.onclick=function(){
-          [].forEach.call(chon.children,function(x,j){x.disabled=true;if(j===q.dung)x.classList.add('dung')});
-          if(i===q.dung){diem.textContent=++d}else b.classList.add('sai');
-          xem.appendChild(document.createTextNode(q.xem.length>1?'Nghe so:':'Âm đó là:'));
-          q.xem.forEach(function(a){var n=document.createElement('button');n.type='button';n.textContent=a.chu;n.onclick=function(){phat([a])};xem.appendChild(n)});
-        }});
+      function xong(ok){
+        if(ok) diem.textContent=++d;
+        xem.appendChild(document.createTextNode(q.xem.length>1?'Nghe so:':'Âm đó là:'));
+        q.xem.forEach(function(a){var n=document.createElement('button');n.type='button';n.textContent=a.chu;n.onclick=function(){phat([a])};xem.appendChild(n)});
+      }
+      function nut(hop,t,bam){var b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=bam;hop.appendChild(b);return b}
+      function cham(hop,dungSo,chonSo){var l=hop.querySelectorAll('button');[].forEach.call(l,function(x,j){x.disabled=true;x.classList.remove('dang-chon');if(j===dungSo)x.classList.add('dung')});if(chonSo!==dungSo)l[chonSo].classList.add('sai')}
+      if(q.hang){ var da=[], hop=[];
+        q.hang.forEach(function(h,r){
+          var o=r?document.createElement('div'):chon; o.className='nlt-chon nlt-hang';
+          if(r) el.insertBefore(o,xem);
+          var ten=document.createElement('span');ten.textContent=h.ten;o.appendChild(ten);hop[r]=o;
+          h.chon.forEach(function(t,i){var b=nut(o,t,function(){
+            da[r]=i; [].forEach.call(o.querySelectorAll('button'),function(x){x.classList.remove('dang-chon')}); b.classList.add('dang-chon');
+            if(da[0]!=null&&da[1]!=null){q.hang.forEach(function(h2,k){cham(hop[k],h2.dung,da[k])});xong(q.hang.every(function(h2,k){return da[k]===h2.dung}))}
+          })});
+        });
+        nghe.style.gridRow='span 4';
+      } else q.chon.forEach(function(t,i){nut(chon,t,function(){cham(chon,q.dung,i);xong(i===q.dung)})});
       ds.appendChild(el);
     });
   }

@@ -134,5 +134,5 @@ setTimeout(g,800);setTimeout(g,2500)})();
 ['mousemove','touchstart','keydown'].forEach(function(e){addEventListener(e,on,{passive:true})})})();
 /* ô góc bảng luyện tập: Vận mẫu (cột) / Thanh mẫu (hàng) */
 (function(){function g(){document.querySelectorAll('main table.pinyin-table').forEach(function(t){var c=t.rows[0]&&t.rows[0].cells[0];if(!c||c.classList.contains('nac-goc'))return;
- c.classList.add('nac-goc');c.innerHTML='<svg class="nac-cheo" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="0" x2="100" y2="100" vector-effect="non-scaling-stroke"/></svg><span class="vm">Vận mẫu</span><span class="tm">Thanh mẫu</span>'})}
+ c.classList.add('nac-goc');c.innerHTML='<span class="nac-nhan vm"><b lang="zh">韵母</b>Vận mẫu</span><span class="nac-nhan tm"><b lang="zh">声母</b>Thanh mẫu</span>'})}
 if(document.readyState!=='loading')g();else document.addEventListener('DOMContentLoaded',g);setTimeout(g,500);setTimeout(g,1500);setTimeout(g,3000)})();
