@@ -1370,6 +1370,7 @@ b.onclick=function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try
 .sidebar .sbFooter{margin:0;padding:10px 18px 14px;text-align:left}
 }
 </style>
+<style id="na-ml-dau-bam">.na-ml-dau{cursor:pointer;position:relative}.na-ml-dau p::after{content:"";width:9px;height:9px;margin-left:auto;align-self:center;border-left:2.5px solid var(--pd);border-top:2.5px solid var(--pd);transform:translateY(2px) rotate(45deg);flex:none}.na-ml-dau:hover p::after{transform:translateY(-1px) rotate(45deg)}.na-ml-dau:focus-visible{outline:3px solid var(--pc);outline-offset:-3px}</style>
 <script id="na-ml-js">
 (function(){
 var sb=document.querySelector('.sidebar');if(!sb)return;
@@ -1387,6 +1388,7 @@ sb.querySelectorAll('a.sbParent').forEach(function(a){
 });
 var d=document.createElement('div');d.className='na-ml-dau';d.innerHTML='<p><span lang="zh">目录</span>Mục lục bài học</p><i><b></b></i>';
 sb.insertBefore(d,sb.firstChild);
+d.setAttribute('role','button');d.tabIndex=0;d.title='Về đầu trang';function lenDau(){scrollTo({top:0,behavior:'smooth'})}d.addEventListener('click',lenDau);d.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();lenDau()}});
 var v=d.querySelector('i b');
 function ve(){var m=document.documentElement.scrollHeight-innerHeight;v.style.width=(m>0?Math.min(100,scrollY/m*100):0)+'%'}
 addEventListener('scroll',ve,{passive:true});addEventListener('resize',ve);ve();

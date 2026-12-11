@@ -46,7 +46,8 @@
 html header.na-bia .chon a{text-decoration:none}
 .wrap{max-width:1148px}
 html header.na-bia h1 span,html header.na-bia .wm{font-family:"ZCOOL KuaiLe","Kaiti SC",sans-serif;font-weight:400}
-html header.na-bia{max-width:1148px;width:calc(100% - 12px)}
+html header.na-bia{max-width:1408px}
+.top .wrap{max-width:1440px}
 html header.na-bia[data-p="5"]{--mau:"tīng shuō liàn"}
 main section.khoi{margin-top:26px}
 main section.khoi>h2{margin:0;padding:0!important}
@@ -187,7 +188,7 @@ main .o.chi-dau{min-width:72px;height:52px;padding:6px 14px}
 .p5-nhom.on .p5-ic{background:#fff}
 .p5-nhom.on small,.p5-nhom.on em{color:#fff}
 @media (min-width:861px){
-  .p5-khung{display:flex;gap:16px;align-items:flex-start;max-width:1500px;margin:0 auto;padding:0 16px}
+  .p5-khung{display:flex;gap:16px;align-items:flex-start;max-width:1440px;margin:0 auto;padding:0 16px}
   .p5-khung>main.wrap{flex:1;min-width:0;margin:0!important;max-width:none!important;padding-left:0;padding-right:0}
   .p5-ml{top:78px;width:262px;flex:none;display:flex;flex-direction:column;max-height:calc(100vh - 92px);overflow:hidden;border:1.5px solid var(--line);border-radius:22px;z-index:1}
   .p5-dau{display:block;padding:14px 18px 13px;background:linear-gradient(120deg,var(--ps),color-mix(in srgb,#7C6BD6 12%,var(--card)));flex:none}
@@ -234,6 +235,17 @@ main .khoi.k-noi .ds{grid-template-columns:repeat(auto-fill,minmax(min(100%,520p
 }
 @media (max-width:860px){.p5-ml{top:57px;border-radius:16px;overflow:hidden}.p5-cuon{scrollbar-width:none}.p5-cuon::-webkit-scrollbar{display:none}main .khoi .card{scroll-margin-top:128px}}
 @media (max-width:600px){main .khoi .bk td.nhan{white-space:nowrap;font-size:14px;padding:2px 3px}}
+/* đầu bài và lề giống Phần 1–4 */
+html body{padding-left:0;padding-right:0}
+html body header.top{margin-left:0;margin-right:0}
+@media (max-width:860px){.p5-khung{padding:0 12px}}
+@media (min-width:900px){
+  html header.na-bia{padding-top:12px!important;padding-bottom:12px!important;min-height:0!important}
+  html header.na-bia h1{margin:4px 0 2px!important;font-size:25px!important}
+  html header.na-bia>p{margin:0 0 8px!important;font-size:14.5px!important}
+  html header.na-bia .chon{margin-top:4px!important}
+}
+.p5-dau{cursor:pointer;position:relative}.p5-dau p::after{content:"";width:9px;height:9px;margin-left:auto;align-self:center;border-left:2.5px solid var(--pd);border-top:2.5px solid var(--pd);transform:translateY(2px) rotate(45deg);flex:none}.p5-dau:hover p::after{transform:translateY(-1px) rotate(45deg)}.p5-dau:focus-visible{outline:3px solid var(--pc);outline-offset:-3px}
 </style>
 <link rel="stylesheet" href="/chung/dau-trang.css?v=8f80d16d">
 <script src="/chung/ban-day-du.js?v=ad69273e"></script>
@@ -257,7 +269,7 @@ main .khoi.k-noi .ds{grid-template-columns:repeat(auto-fill,minmax(min(100%,520p
 <div class="wrap"><footer>© Bài giảng được biên soạn bởi ThS. Lã Thị Thuỳ Phương.</footer></div>
 <script src="/chung/ngu-am-tieng-map.js?v=d61fee55"></script>
 <script src="/chung/nhiem-vu.js?v=6cfb1c3c"></script>
-<script src="luyen.js?v=1112d"></script>
+<script src="luyen.js?v=1112e"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>
 <!-- Thống kê lượt xem GoatCounter, do tools/build_site.py gắn khi ghép -->
 <script>window.goatcounter={path:function(){return location.pathname}}</script><script data-goatcounter="https://lyulaoshi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script>addEventListener('load',function(){try{if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone)||sessionStorage.getItem('gcApp'))return;sessionStorage.setItem('gcApp','1');var n=0,t=setInterval(function(){if(window.goatcounter&&goatcounter.count){clearInterval(t);goatcounter.count({path:'mo-bang-app',title:'Mở bằng app',event:true})}else if(++n>20)clearInterval(t)},500)}catch(e){}})</script>

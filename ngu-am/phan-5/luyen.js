@@ -376,6 +376,7 @@
   var MAU={'nhan-am':['辨音','#4E86C8','tai-nghe'],'thanh-dieu':['声调','#7C6BD6','thanh-dieu'],'nghe-tu':['听词语','#2E9E73','loa'],'cum-cau':['听句子','#D9813F','hoi-thoai'],'noi':['朗读','#D25A62','mic']};
   var ml=el('nav','p5-ml');ml.setAttribute('aria-label','Mục lục');
   var dau=el('div','p5-dau');dau.innerHTML='<p><span lang="zh">目录</span>Mục lục bài học</p><i><b></b></i>';ml.appendChild(dau);
+  dau.setAttribute('role','button');dau.tabIndex=0;dau.title='Về đầu trang';function lenDau(){scrollTo({top:0,behavior:'smooth'})}dau.addEventListener('click',lenDau);dau.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();lenDau()}});
   var cuon=el('div','p5-cuon');ml.appendChild(cuon);
   function moNhom(nh){[].forEach.call(cuon.children,function(x){x.classList.toggle('mo',x===nh);x.classList.toggle('on',x===nh)})}
   KHOI.forEach(function(k){if(!k.ds.bai.length){k.hidden=true;return}
