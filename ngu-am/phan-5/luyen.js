@@ -386,7 +386,7 @@
     k.ds.bai.forEach(function(x){var l=el('a','p5-bai',x.n+'. '+x.vi);l.href='#bai-'+x.n;l.setAttribute('data-n',x.n);
       l.onclick=function(e){e.preventDefault();k.moNgay();var t=document.getElementById('bai-'+x.n);if(t)t.scrollIntoView({behavior:'smooth'})};con.appendChild(l)});
     nh.appendChild(a);nh.appendChild(con);cuon.appendChild(nh)});
-  ml.appendChild(el('p','p5-chan','Giảng viên: ThS. Lã Thị Thuỳ Phương'));
+  ml.appendChild(el('p','p5-chan','Giảng viên:\nThS. Lã Thị Thuỳ Phương'));
   var chinh=document.querySelector('main.wrap'),khung=el('div','p5-khung');chinh.parentNode.insertBefore(khung,chinh);khung.appendChild(ml);khung.appendChild(chinh);
   if(cuon.firstChild)moNhom(cuon.firstChild);
   var vach=dau.querySelector('i b'),dangO=null;
