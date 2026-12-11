@@ -35,6 +35,6 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["我","下午","要","去","一趟","银行"], a:"我下午要去一趟银行。", alt:["下午我要去一趟银行。"], vi:"Chiều nay tôi phải ra ngân hàng một chuyến."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Mình mời bạn ăn một bữa.", a:"我请你吃一顿饭。/ 我请你吃顿饭。"}]}],
+  {q:"Mình mời bạn ăn một bữa.", a:"我请你吃一顿饭。/ 我请你吃顿饭。", alt:"我请你吃{一|}顿{饭|}"}]}],
 rel:["三10","二11","新4.03"]
 };

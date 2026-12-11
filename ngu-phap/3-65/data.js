@@ -22,6 +22,6 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["她","学习","很努力，","并且","成绩","很好"], a:"她学习很努力，并且成绩很好。", vi:"Cô ấy học rất chăm, hơn nữa thành tích rất tốt."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Cách này có thể bảo quản thực phẩm, hơn nữa bảo quản được rất lâu.", a:"这种办法可以保存食物，并且能保存很久。/ 这种办法可以保存食物，而且能保存很久。"}]}],
+  {q:"Cách này có thể bảo quản thực phẩm, hơn nữa bảo quản được rất lâu.", a:"这种办法可以保存食物，并且能保存很久。/ 这种办法可以保存食物，而且能保存很久。", alt:"{这种|这个}{办法|方法}{可以|能}保{存|鲜}食物{，|}{而且|并且}{能|可以}{保存|}很{久|长时间}"}]}],
 rel:["三30","三66","二63","三62"]
 };

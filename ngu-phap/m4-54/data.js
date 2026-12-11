@@ -36,7 +36,7 @@ practice:[
   {w:["我","不是","不想去，","是","没时间"], a:"我不是不想去，是没时间。", vi:"Không phải tôi không muốn đi, là không có thời gian."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
   {q:"Không ai không biết chuyện này.", a:"没有人不知道这件事。/ 没有一个人不知道这件事。"},
-  {q:"Mưa to, chúng tôi buộc phải hủy hoạt động.", a:"下大雨了，我们不得不取消活动。"}]},
+  {q:"Mưa to, chúng tôi buộc phải hủy hoạt động.", a:"下大雨了，我们不得不取消活动。", alt:"{因为|}{下大雨|雨很大}{了|}{，|}{所以|}我们不得不取消{这次|}活动"}]},
  {t:"D. Đúng hay sai?", sub:"câu này đúng hay sai — sai thì sửa thế nào?", type:"choice", items:[
   {q:"他太忙了，不得不加班。", vi:"Anh ấy bận quá, đành tăng ca.", o:["Đúng","Sai"], a:0, why:"不得不 + V."},
   {q:"这里禁止停车，你不得不停。", vi:"Ở đây cấm đỗ xe, bạn không được đỗ.", o:["Đúng","Sai"], a:1, why:"Cấm → 你不得停车 / 你不能停车。"},
@@ -45,7 +45,7 @@ practice:[
   {q:"要想身体好，＿锻炼不可。", vi:"Muốn khỏe thì nhất định phải rèn luyện.", o:["非","不","没"], a:0, why:"非……不可."},
   {q:"这么大的事，你不能＿告诉家里。", vi:"Chuyện lớn thế, bạn không thể không báo gia đình.", o:["不","没","别"], a:0, why:"不能不."}]},
  {t:"F. Dịch thêm", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Tôi không thể không đồng ý.", a:"我不能不同意。"},
-  {q:"Không phải tôi không muốn đi, là không có thời gian.", a:"我不是不想去，是没时间。/ 我不是不想去，而是没时间。/ 我不是不想去，是没有时间。"}]}],
+  {q:"Tôi không thể không đồng ý.", a:"我不能不同意。", alt:"我不得不同意"},
+  {q:"Không phải tôi không muốn đi, là không có thời gian.", a:"我不是不想去，是没时间。/ 我不是不想去，而是没时间。/ 我不是不想去，是没有时间。", alt:"{我|}不是{我|}不想去{，|}{而是|是}{我|}{没|没有}时间"}]}],
 rel:["一14","三76","新4.65"]
 };

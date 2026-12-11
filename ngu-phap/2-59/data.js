@@ -34,7 +34,7 @@ practice:[
   {w:["我的爱好","跟","姐姐","一样"], a:"我的爱好跟姐姐一样。", vi:"Sở thích của tôi giống chị gái."},
   {w:["哥哥","和","弟弟","一样","高"], a:"哥哥和弟弟一样高。", vi:"Anh cao bằng em."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Thời tiết Bắc Kinh khác Hà Nội.", a:"北京的天气跟河内不一样。"},
-  {q:"Hai chiếc áo này đắt như nhau.", a:"这两件衣服一样贵。"}]}],
+  {q:"Thời tiết Bắc Kinh khác Hà Nội.", a:"北京的天气跟河内不一样。", alt:"北京的天气{跟|和|与}河内{的|}{天气|}{不一样|不同}"},
+  {q:"Hai chiếc áo này đắt như nhau.", a:"这两件衣服一样贵。", alt:"这两件衣服{价钱|价格|}一样贵/这两件衣服{一样地|同样}贵"}]}],
 rel:["二58","一38","一17","三58"]
 };

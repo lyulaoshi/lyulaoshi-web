@@ -46,8 +46,8 @@ practice:[
   {w:["我","要","两个","本子"], a:"我要两个本子。", vi:"Tôi muốn hai quyển vở."},
   {w:["我","妈妈","是","老师"], a:"我妈妈是老师。", vi:"Mẹ tôi là giáo viên."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Chúng tôi là người Việt Nam, các bạn là người nước nào?", a:"我们是越南人，你们是哪国人？"},
-  {q:"Cô ấy rất cao.", a:"她很高。"},
-  {q:"Thưa cô, mời cô uống trà.", a:"老师，您喝茶。/ 老师，请喝茶。"}]}],
+  {q:"Chúng tôi là người Việt Nam, các bạn là người nước nào?", a:"我们是越南人，你们是哪国人？", alt:"我们是越南人{，|}你们是{哪个国家|哪一国|什么国家}{的|}人"},
+  {q:"Cô ấy rất cao.", a:"她很高。", alt:"她{的|}个子{很|}高/她个子{很|}高"},
+  {q:"Thưa cô, mời cô uống trà.", a:"老师，您喝茶。/ 老师，请喝茶。", alt:"老师{，|}请{您|}喝茶/老师{，|}请用茶"}]}],
 rel:["二06","一20","一24","一36"]
 };

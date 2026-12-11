@@ -28,7 +28,7 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["他的","汉字","写得","不怎么样"], a:"他的汉字写得不怎么样。", vi:"Chữ Hán anh ấy viết không đẹp lắm."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Thông thường tôi ngủ lúc 11 giờ tối.", a:"一般来说，我晚上十一点睡觉。"},
-  {q:"Bộ phim đó chẳng ra sao.", a:"那个电影不怎么样。/ 那部电影不怎么样。"}]}],
+  {q:"Thông thường tôi ngủ lúc 11 giờ tối.", a:"一般来说，我晚上十一点睡觉。", alt:"一般来说{，|}我{晚上|}十一点{钟|}睡{觉|}"},
+  {q:"Bộ phim đó chẳng ra sao.", a:"那个电影不怎么样。/ 那部电影不怎么样。", alt:"{那个|那部}电影不怎么样"}]}],
 rel:["二19","新3.33","三12","二76"]
 };

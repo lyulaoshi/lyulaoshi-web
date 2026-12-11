@@ -35,7 +35,7 @@ practice:[
   {w:["我","给","你","介绍","一下儿"], a:"我给你介绍一下儿。", vi:"Để tôi giới thiệu với bạn một chút."},
   {w:["我们","给","她","送","什么","礼物"], a:"我们给她送什么礼物？", vi:"Chúng ta tặng cô ấy quà gì?"}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Anh ấy gửi cho tôi một tin nhắn.", a:"他给我发了一个短信。"},
-  {q:"Tôi muốn mua cho mẹ một chiếc áo.", a:"我想给妈妈买一件衣服。"}]}],
+  {q:"Anh ấy gửi cho tôi một tin nhắn.", a:"他给我发了一个短信。", alt:"他给我发了一{个|条}{短信|消息|信息}"},
+  {q:"Tôi muốn mua cho mẹ một chiếc áo.", a:"我想给妈妈买一件衣服。", alt:"我想{给妈妈买|买给妈妈|给我妈妈买}一件衣服"}]}],
 rel:["二61","二25","一17","二28"]
 };

@@ -39,8 +39,8 @@ practice:[
   {w:["他","从书包里","拿出","一本书","来"], a:"他从书包里拿出一本书来。", vi:"Anh ấy lấy ra một quyển sách từ trong cặp."},
   {w:["他","从二楼","走下来"], a:"他从二楼走下来。", vi:"Anh ấy từ tầng hai đi xuống."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Hôm qua tôi mua về một ít hoa quả.", a:"我昨天买回来了一些水果。/ 我昨天买回来一些水果。/ 昨天我买回来了一些水果。"},
-  {q:"Mời mọi người đứng dậy.", a:"请大家站起来。"}]},
+  {q:"Hôm qua tôi mua về một ít hoa quả.", a:"我昨天买回来了一些水果。/ 我昨天买回来一些水果。/ 昨天我买回来了一些水果。", alt:"{昨天|}我{昨天|}买{回来了|回来|了}一{些|点}水果{回来|}"},
+  {q:"Mời mọi người đứng dậy.", a:"请大家站起来。", alt:"请大家{起立|站起来}"}]},
  {t:"D. Đúng hay sai?", sub:"câu này đúng hay sai — sai thì sửa thế nào?", type:"choice", items:[
   {q:"他跑上楼去了。", vi:"Anh ấy chạy lên lầu rồi.", o:["Đúng","Sai"], a:0, why:"Nơi chốn chen giữa 上 và 去."},
   {q:"她走回去宿舍了。", vi:"Cô ấy đi về ký túc xá rồi.", o:["Đúng","Sai"], a:1, why:"Nơi chốn đứng trước 去: 她走回宿舍去了。"},
@@ -52,9 +52,9 @@ practice:[
   {q:"Anh ấy chạy vào lớp.", o:["他跑进教室来了。", "他跑进来教室了。", "他跑教室进来了。"], a:0, why:"V + 进 + nơi chốn + 来."},
   {q:"Mọi người đứng dậy.", o:["大家站起来。", "大家站起去。"], a:0, why:"起 chỉ đi với 来."}]},
  {t:"F. Dịch thêm", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Anh ấy lấy một quyển sách ra.", a:"他拿出一本书来。/ 他拿出来一本书。/ 他拿了一本书出来。"},
-  {q:"Bạn đứng dậy đi.", a:"你站起来吧。/ 你站起来。/ 请你站起来。"},
-  {q:"Anh ấy chạy lên tầng hai rồi.", a:"他跑上二楼去了。/ 他跑上二楼了。"},
-  {q:"Mời vào! (tôi ở trong phòng)", a:"请进来！/ 请进！/ 快进来！"}]}],
+  {q:"Anh ấy lấy một quyển sách ra.", a:"他拿出一本书来。/ 他拿出来一本书。/ 他拿了一本书出来。", alt:"他{拿出|拿出了}一本书{来|}/他拿出来{了|}一本书/他{把|}{一本|那本|}书拿出来了"},
+  {q:"Bạn đứng dậy đi.", a:"你站起来吧。/ 你站起来。/ 请你站起来。", alt:"{请|}{你|}站起来{吧|}"},
+  {q:"Anh ấy chạy lên tầng hai rồi.", a:"他跑上二楼去了。/ 他跑上二楼了。", alt:"他跑上{了|}二{楼|层}{去|}了"},
+  {q:"Mời vào! (tôi ở trong phòng)", a:"请进来！/ 请进！/ 快进来！", alt:"请进{来|}"}]}],
 rel:["二50","三46","三48","三35"]
 };

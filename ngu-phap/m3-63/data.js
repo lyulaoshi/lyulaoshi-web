@@ -26,6 +26,6 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["周末","我","或者","在家","看书，","或者","去","看电影"], a:"周末我或者在家看书，或者去看电影。", vi:"Cuối tuần tôi hoặc ở nhà đọc sách, hoặc đi xem phim."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Bạn đi tàu điện ngầm hoặc xe buýt đều tới được.", a:"你或者坐地铁，或者坐公交车，都能到。/ 你坐地铁或者坐公交车，都能到。"}]}],
+  {q:"Bạn đi tàu điện ngầm hoặc xe buýt đều tới được.", a:"你或者坐地铁，或者坐公交车，都能到。/ 你坐地铁或者坐公交车，都能到。", alt:"你{或者|}坐地铁{，|}或者坐{公交车|公共汽车}{，|}都{能|可以}到"}]}],
 rel:["二64","二29","三26","新3.33"]
 };

@@ -37,8 +37,8 @@ practice:[
   {w:["姐姐","中文","说得","比我","流利"], a:"姐姐中文说得比我流利。", vi:"Chị nói tiếng Trung lưu loát hơn tôi."},
   {w:["这个笔记本","不比","那个","大"], a:"这个笔记本不比那个大。", vi:"Cuốn sổ này không to hơn cuốn kia."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Cô ấy hát hay hơn tôi.", a:"她唱歌唱得比我好。/ 她唱得比我好。/ 她比我唱得好。"},
-  {q:"Tôi đến sớm hơn anh ấy 10 phút.", a:"我比他早来十分钟。/ 我比他早到十分钟。"}]},
+  {q:"Cô ấy hát hay hơn tôi.", a:"她唱歌唱得比我好。/ 她唱得比我好。/ 她比我唱得好。", alt:"她唱{歌|}{唱得|得}比我{好|好听}/她{唱歌|}比我唱得{好|好听}"},
+  {q:"Tôi đến sớm hơn anh ấy 10 phút.", a:"我比他早来十分钟。/ 我比他早到十分钟。", alt:"我比他早{来|到}了十分钟/我比他早十分钟{到|来}{的|}"}]},
  {t:"D. Đúng hay sai?", sub:"câu này đúng hay sai — sai thì sửa thế nào?", type:"choice", items:[
   {q:"我跑得比他快。", vi:"Tôi chạy nhanh hơn anh ấy.", o:["Đúng","Sai"], a:0, why:"V得 + 比 B + Adj."},
   {q:"我比他跑快。", vi:"Tôi chạy nhanh hơn anh ấy.", o:["Đúng","Sai"], a:1, why:"Cần 得: 我比他跑得快。"},
@@ -49,8 +49,8 @@ practice:[
   {q:"Tôi đến sớm hơn anh ấy 5 phút.", o:["我比他早来五分钟。", "我比他来早五分钟。"], a:0, why:"早 + V + số lượng."},
   {q:"Chị không cao hơn tôi (cũng xêm xêm).", o:["姐姐不比我高。", "姐姐比我不高。"], a:0, why:"A 不比 B + Adj."}]},
  {t:"F. Dịch thêm", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Anh ấy chạy nhanh hơn tôi.", a:"他跑得比我快。/ 他比我跑得快。"},
-  {q:"Tôi mua nhiều hơn bạn hai quả táo.", a:"我比你多买了两个苹果。/ 我比你多买两个苹果。"},
-  {q:"Hôm nay tôi dậy muộn hơn hôm qua nửa tiếng.", a:"今天我比昨天晚起了半个小时。/ 我今天比昨天晚起了半个小时。/ 今天我比昨天晚起半个小时。/ 我今天比昨天晚起半个小时。"}]}],
+  {q:"Anh ấy chạy nhanh hơn tôi.", a:"他跑得比我快。/ 他比我跑得快。", alt:"他{跑步|}比我跑得快/他跑{步跑|}得比我快"},
+  {q:"Tôi mua nhiều hơn bạn hai quả táo.", a:"我比你多买了两个苹果。/ 我比你多买两个苹果。", alt:"我比你多买{了|}两个苹果"},
+  {q:"Hôm nay tôi dậy muộn hơn hôm qua nửa tiếng.", a:"今天我比昨天晚起了半个小时。/ 我今天比昨天晚起了半个小时。/ 今天我比昨天晚起半个小时。/ 我今天比昨天晚起半个小时。", alt:"{今天|}我{今天|}比昨天晚起{了|}半{个|}{小时|钟头}"}]}],
 rel:["一38","二58","二51","二59"]
 };

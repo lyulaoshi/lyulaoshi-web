@@ -24,6 +24,6 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["妈妈","每天","为","我们","做饭"], a:"妈妈每天为我们做饭。", vi:"Mẹ ngày nào cũng nấu cơm cho chúng tôi."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Thầy cô chuẩn bị cho chúng tôi nhiều tài liệu.", a:"老师为我们准备了很多资料。/ 老师给我们准备了很多资料。"}]}],
+  {q:"Thầy cô chuẩn bị cho chúng tôi nhiều tài liệu.", a:"老师为我们准备了很多资料。/ 老师给我们准备了很多资料。", alt:"老师{为|给}我们准备了{很多|许多|不少}{资料|材料}"}]}],
 rel:["二28","二26","三26","三24"]
 };

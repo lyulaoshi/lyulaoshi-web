@@ -146,9 +146,9 @@ function tiles(st){
     $('bank').querySelectorAll('.tile').forEach(b=>b.onclick=()=>{if(S.busy)return;ans.push(bank.splice(+b.dataset.i,1)[0]);AM.play('pick',ans.length);paint()});
   };paint();
   if($('hintBtn'))$('hintBtn').onclick=()=>{if($('hint').hidden){S.hints++;S.tl=Math.max(2,S.tl-5);$('hint').hidden=false;AM.play('choose')}};
-  const done=(ok,to)=>{lock();$('ans').querySelectorAll('.tile').forEach((b,i)=>{b.disabled=true;b.classList.add(ans[i].t===it.p[i]?'ok':'no')});
+  const done=(ok,to)=>{lock();$('ans').querySelectorAll('.tile').forEach((b,i)=>{b.disabled=true;b.classList.add(ok||ans[i].t===it.p[i]?'ok':'no')});
     $('bank').innerHTML='';$('goBtn').hidden=true;if($('hintBtn'))$('hintBtn').hidden=true;judge(ok,st,{zh:full,py:it.py,vi:it.vi},to)};
-  $('goBtn').onclick=()=>{if(S.busy)return;done(ans.map(x=>x.t).join('')===it.p.join(''))};
+  $('goBtn').onclick=()=>{if(S.busy)return;done((!isD||ans.length===it.p.length)&&VA_XEP_DUNG(it,ans.map(x=>x.t).join('')))};
   S.timeout=()=>done(false,true);
 }
 

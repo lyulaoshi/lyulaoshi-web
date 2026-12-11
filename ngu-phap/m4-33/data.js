@@ -31,7 +31,7 @@ practice:[
   {w:["那家饭馆","我","再也","不","去","了"], a:"那家饭馆我再也不去了。", vi:"Quán đó tôi không bao giờ đến nữa."},
   {w:["毕业以后，","我们","再也","没","见过","面"], a:"毕业以后，我们再也没见过面。", vi:"Sau khi tốt nghiệp, chúng tôi chưa gặp lại lần nào."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Tôi không bao giờ tin anh ta nữa.", a:"我再也不相信他了。"},
-  {q:"Sau khi đi, anh ấy chưa từng quay lại.", a:"他离开以后，再也没回来过。/ 他走了以后，再也没回来过。"}]}],
+  {q:"Tôi không bao giờ tin anh ta nữa.", a:"我再也不相信他了。", alt:"我再也不{会|}相信他了"},
+  {q:"Sau khi đi, anh ấy chưa từng quay lại.", a:"他离开以后，再也没回来过。/ 他走了以后，再也没回来过。", alt:"他{走了|离开|离开了|走}{以后|之后|后}{，|}{就|}{再也没|再也没有|从来没|从来没有}回来过"}]}],
 rel:["三16","一12","一14"]
 };

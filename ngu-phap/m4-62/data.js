@@ -29,6 +29,6 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["既然","大家都同意，","就","这么办","吧"], a:"既然大家都同意，就这么办吧。", vi:"Mọi người đã đồng ý thì cứ làm thế."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Đã biết sai thì nên sửa.", a:"既然知道错了，就应该改。/ 既然知道错了，就应该改正。/ 既然知道错了，就要改。"}]}],
+  {q:"Đã biết sai thì nên sửa.", a:"既然知道错了，就应该改。/ 既然知道错了，就应该改正。/ 既然知道错了，就要改。", alt:"既然{知道|}{自己|}错了{，|}{就|}{应该|要|得}{改|改正}"}]}],
 rel:["三71","新4.19","新5.37"]
 };

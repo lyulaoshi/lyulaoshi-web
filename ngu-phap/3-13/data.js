@@ -37,8 +37,8 @@ practice:[
   {w:["这次旅行","仅仅","花了","三千块"], a:"这次旅行仅仅花了三千块。", vi:"Chuyến du lịch này chỉ tốn 3.000 tệ."},
   {w:["你","至少","要","睡","七个小时"], a:"你至少要睡七个小时。", vi:"Bạn phải ngủ ít nhất bảy tiếng."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Trong nhà chỉ có mình tôi.", a:"家里就我一个人。/ 家里只有我一个人。"},
-  {q:"Tôi chỉ lấy một cây bút.", a:"我就拿了一支笔。/ 我只拿了一支笔。"}]},
+  {q:"Trong nhà chỉ có mình tôi.", a:"家里就我一个人。/ 家里只有我一个人。", alt:"家里{就|只有}我一个人/家里{只|就}剩我一个人"},
+  {q:"Tôi chỉ lấy một cây bút.", a:"我就拿了一支笔。/ 我只拿了一支笔。", alt:"我{就|只}{拿了|拿}一{支|枝}笔"}]},
  {t:"D. Từ bổ sung", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"房间里＿都是书。", vi:"Trong phòng đâu đâu cũng là sách.", o:["到处", "只是", "一共"], a:0, why:"到处都是."}]}],
 rel:["二14","一10","三12","二20"]

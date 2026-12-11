@@ -18,6 +18,6 @@ errs:[
 practice:[
  {"t": "A. Chọn đáp án", "sub": "bấm vào đáp án", "type": "choice", "items": [{"q": "茶也好，咖啡也好，我＿可以。", "vi": "Trà hay cà phê tôi đều được.", "o": ["都", "才", "却"], "a": 0, "why": "……也好……也好，都."}, {"q": "你早点儿回去＿，家里人放心。", "vi": "Bạn về sớm cũng được, nhà yên tâm.", "o": ["好也", "也好", "也很"], "a": 1, "why": "……也好."}]},
  {"t": "B. Sắp xếp thành câu", "sub": "bấm thẻ theo thứ tự", "type": "order", "items": [{"w": ["让他", "知道", "也好"], "a": "让他知道也好。", "vi": "Để anh ấy biết cũng được."}]},
- {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Làm hay học đều phải nghiêm túc.", "a": "工作也好，学习也好，都要认真。 / 工作也好，学习也好，都应该认真。"}]}],
+ {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Làm hay học đều phải nghiêm túc.", "a": "工作也好，学习也好，都要认真。 / 工作也好，学习也好，都应该认真。", "alt":"{工作|做事}也好{，|}学习也好{，|}都{要|应该|得}认真"}]}],
 rel:["新6.19", "新4.61", "二29"]
 };

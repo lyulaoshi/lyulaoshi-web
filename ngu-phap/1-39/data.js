@@ -37,8 +37,8 @@ practice:[
   {w:["哥哥","一边","看电视","一边","吃东西"], a:"哥哥一边看电视，一边吃东西。", vi:"Anh trai vừa xem ti vi vừa ăn."},
   {w:["他","有","一个哥哥","没有","姐姐"], a:"他有一个哥哥，没有姐姐。", vi:"Anh ấy có một anh trai, không có chị gái."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Tôi vừa ăn cơm vừa xem điện thoại.", a:"我一边吃饭，一边看手机。"},
-  {q:"Bố là bác sĩ, mẹ là giáo viên.", a:"爸爸是医生，妈妈是老师。"},
-  {q:"Cô ấy biết tiếng Trung, cũng biết tiếng Anh.", a:"她会说中文，也会说英语。"}]}],
+  {q:"Tôi vừa ăn cơm vừa xem điện thoại.", a:"我一边吃饭，一边看手机。", alt:"我{一边|一面}看手机{，|}{一边|一面}吃饭/我边吃饭边看手机/我边看手机边吃饭"},
+  {q:"Bố là bác sĩ, mẹ là giáo viên.", a:"爸爸是医生，妈妈是老师。", alt:"我爸爸是{医生|大夫}{，|}{我|}妈妈是{老师|教师}/爸爸是大夫{，|}妈妈是老师"},
+  {q:"Cô ấy biết tiếng Trung, cũng biết tiếng Anh.", a:"她会说中文，也会说英语。", alt:"她会{说|}{中文|汉语}{，|}也会{说|}英{语|文}/她{不但|}会中文{，|}{也|还}会英语"}]}],
 rel:["一13","一19","二62","三60"]
 };

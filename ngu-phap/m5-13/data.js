@@ -32,6 +32,6 @@ practice:[
   {w:["我们","沿着","河边","散步"], a:"我们沿着河边散步。", vi:"Chúng tôi đi dạo dọc bờ sông."},
   {w:["他","朝","我","点了点头"], a:"他朝我点了点头。", vi:"Anh ấy gật đầu với tôi."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Bạn đi thẳng theo con đường này.", a:"你沿着这条路一直走。/ 你沿这条路一直走。"}]}],
+  {q:"Bạn đi thẳng theo con đường này.", a:"你沿着这条路一直走。/ 你沿这条路一直走。", alt:"你{沿着|沿|顺着}这条路一直{往前|}走"}]}],
 rel:["三22","二23","二22"]
 };

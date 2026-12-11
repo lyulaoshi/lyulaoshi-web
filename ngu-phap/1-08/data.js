@@ -47,9 +47,9 @@ practice:[
   {w:["我","要","一","杯","水"], a:"我要一杯水。", vi:"Tôi muốn một cốc nước."},
   {w:["这","本","书","很","好看"], a:"这本书很好看。", vi:"Quyển sách này rất hay."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"sáu gian phòng", a:"六间房子"},
-  {q:"Mời xem trang 20.", a:"请看第二十页。"},
-  {q:"Trước trường có hai nhà hàng.", a:"学校前边有两家饭店。"}]},
+  {q:"sáu gian phòng", a:"六间房子", alt:"六个房间/六间屋子/六间房"},
+  {q:"Mời xem trang 20.", a:"请看第二十页。", alt:"请{看|看看|翻到|打开}第二十页/请{大家|你们|}看二十页"},
+  {q:"Trước trường có hai nhà hàng.", a:"学校前边有两家饭店。", alt:"学校{的|}{前|前面|前边|门前|门口}有两{家|个|间}{饭店|餐厅|饭馆|餐馆}"}]},
  {t:"D. Từ bổ sung", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"这个本子五＿。", vi:"Cuốn vở này 5 tệ.", o:["元", "个", "本"], a:0, why:"元 là đơn vị tiền."}]}],
 rel:["一07","一23","一06","二10"]

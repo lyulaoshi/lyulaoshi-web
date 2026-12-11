@@ -57,8 +57,8 @@ practice:[
   {q:"Tôi không hút thuốc (xưa nay vẫn thế).", o:["我不抽烟。", "我不抽烟了。"], a:0, why:"Không có thay đổi → không dùng 了."},
   {q:"Anh ấy là sinh viên rồi (trước kia chưa phải).", o:["他是大学生。", "他是大学生了。"], a:1, why:"Trạng thái mới → 了."}]},
  {t:"F. Dịch thêm", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Tôi biết lái xe rồi.", a:"我会开车了。"},
-  {q:"Cô ấy không đến nữa.", a:"她不来了。"},
-  {q:"Bây giờ 9 giờ rồi.", a:"现在九点了。"}]}],
+  {q:"Tôi biết lái xe rồi.", a:"我会开车了。", alt:"我{学|}会开车了/我{现在|}会开车了"},
+  {q:"Cô ấy không đến nữa.", a:"她不来了。", alt:"她{不会|不}来了"},
+  {q:"Bây giờ 9 giờ rồi.", a:"现在九点了。", alt:"现在{是|}九点{钟|}了"}]}],
 rel:["一22","一41","一21","二81"]
 };

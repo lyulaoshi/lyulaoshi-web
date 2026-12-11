@@ -19,6 +19,6 @@ errs:[
 practice:[
  {"t": "A. Chọn đáp án", "sub": "bấm vào đáp án", "type": "choice", "items": [{"q": "他是这次比赛的＿军。", "vi": "Anh ấy là á quân.", "o": ["无", "反", "亚"], "a": 2, "why": "亚军 = giải nhì."}, {"q": "商店里卖＿糖口香糖。", "vi": "Cửa hàng bán kẹo cao su không đường.", "o": ["无", "超", "准"], "a": 0, "why": "无糖 = không đường."}]},
  {"t": "B. Sắp xếp thành câu", "sub": "bấm thẻ theo thứ tự", "type": "order", "items": [{"w": ["这里", "提供", "无线", "网络"], "a": "这里提供无线网络。", "vi": "Ở đây có mạng không dây."}]},
- {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Đây là điện thoại đa chức năng.", "a": "这是一个多功能手机。 / 这是一部多功能手机。"}]}],
+ {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Đây là điện thoại đa chức năng.", "a": "这是一个多功能手机。 / 这是一部多功能手机。", "alt":"这{是|}{一个|一部}{手机}{是|}多功能{的|}手机"}]}],
 rel:["一01", "三01", "新6.02"]
 };

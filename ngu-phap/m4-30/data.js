@@ -30,6 +30,6 @@ practice:[
   {w:["公司","在","技术","方面","进步","很快"], a:"公司在技术方面进步很快。", alt:["在技术方面公司进步很快。"], vi:"Công ty tiến bộ rất nhanh về kỹ thuật."},
   {w:["在这方面，","我","不如","你"], a:"在这方面，我不如你。", vi:"Về mặt này, tôi không bằng bạn."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Về mặt học tập, anh ấy giúp tôi rất nhiều.", a:"在学习方面，他帮了我很多。/ 在学习方面他帮助了我很多。"}]}],
+  {q:"Về mặt học tập, anh ấy giúp tôi rất nhiều.", a:"在学习方面，他帮了我很多。/ 在学习方面他帮助了我很多。", alt:"在学习{方面|上}{，|}他{帮|帮助}了我很多"}]}],
 rel:["三40","新4.32","新3.45"]
 };

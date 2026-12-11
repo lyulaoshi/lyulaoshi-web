@@ -22,6 +22,6 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["玩儿","什么，","我们","赶快","工作吧"], a:"玩儿什么，我们赶快工作吧。", vi:"Chơi gì mà chơi, chúng ta mau làm việc đi."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Rẻ gì mà rẻ, những một trăm tệ đấy!", a:"便宜什么啊，一百块呢！/ 便宜什么，一百块呢！"}]}],
+  {q:"Rẻ gì mà rẻ, những một trăm tệ đấy!", a:"便宜什么啊，一百块呢！/ 便宜什么，一百块呢！", alt:"便宜什么{啊|}{，|}{要|}一百{块|元}{钱|}呢"}]}],
 rel:["三07","三76","三80","三79"]
 };

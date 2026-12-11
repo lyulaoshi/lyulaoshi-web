@@ -33,6 +33,6 @@ practice:[
   {w:["这次活动","由","王老师","负责"], a:"这次活动由王老师负责。", vi:"Hoạt động lần này do thầy Vương phụ trách."},
   {w:["雨伞","让","他","拿走了"], a:"雨伞让他拿走了。", vi:"Ô bị anh ấy cầm đi mất."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Đi hay không do bạn quyết.", a:"去不去由你决定。"}]}],
+  {q:"Đi hay không do bạn quyết.", a:"去不去由你决定。", alt:"去不去{由|}你{决定|定}"}]}],
 rel:["三27","三55","新4.50"]
 };

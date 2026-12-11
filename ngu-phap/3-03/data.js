@@ -28,7 +28,7 @@ practice:[
   {w:["晚上","我","不敢","一个人","出去"], a:"晚上我不敢一个人出去。", vi:"Buổi tối tôi không dám ra ngoài một mình."},
   {w:["你","敢","跳下去","吗"], a:"你敢跳下去吗？", vi:"Bạn dám nhảy xuống không?"}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Tôi không dám nói.", a:"我不敢说。"},
-  {q:"Anh ấy dám nói thật với thầy.", a:"他敢跟老师说真话。"}]}],
+  {q:"Tôi không dám nói.", a:"我不敢说。", alt:"我不敢{讲|}"},
+  {q:"Anh ấy dám nói thật với thầy.", a:"他敢跟老师说真话。", alt:"他敢{跟|对}老师说{实话|真话}"}]}],
 rel:["一02","三04","二01","一03"]
 };

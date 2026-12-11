@@ -25,6 +25,6 @@ practice:[
   {w:["房租","按月","计算"], a:"房租按月计算。", vi:"Tiền thuê nhà tính theo tháng."},
   {w:["他们","按照","地图","找到了","东西"], a:"他们按照地图找到了东西。", vi:"Họ tìm được đồ theo bản đồ."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Làm theo kế hoạch.", a:"按照计划做。/ 按计划做。"}]}],
+  {q:"Làm theo kế hoạch.", a:"按照计划做。/ 按计划做。", alt:"{按照|按|照|依照}计划{做|进行|办}"}]}],
 rel:["三25","一28","三26","三20"]
 };

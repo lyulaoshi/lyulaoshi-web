@@ -37,8 +37,8 @@ practice:[
   {w:["我的","手机","比","你的","新"], a:"我的手机比你的新。", vi:"Điện thoại của tôi mới hơn của bạn."},
   {w:["坐飞机","比","坐火车","快"], a:"坐飞机比坐火车快。", vi:"Đi máy bay nhanh hơn đi tàu hỏa."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Tôi cao hơn em gái.", a:"我比妹妹高。"},
-  {q:"Cái áo này đắt hơn cái kia.", a:"这件衣服比那件贵。"},
-  {q:"Tiếng Trung khó hơn tiếng Anh không?", a:"中文比英语难吗？"}]}],
+  {q:"Tôi cao hơn em gái.", a:"我比妹妹高。", alt:"我个子比妹妹高/我比妹妹{长得|个子}高"},
+  {q:"Cái áo này đắt hơn cái kia.", a:"这件衣服比那件贵。", alt:"这件衣服{的价格|}比那{一|}件{衣服|}贵"},
+  {q:"Tiếng Trung khó hơn tiếng Anh không?", a:"中文比英语难吗？", alt:"中文比英语难{吗|}/汉语比英{文|语}难吗/中文比英{文|语}难不难"}]}],
 rel:["一38","二58","二59","三58"]
 };

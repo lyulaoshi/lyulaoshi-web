@@ -20,6 +20,6 @@ errs:[
 practice:[
  {"t": "A. Chọn đáp án", "sub": "bấm vào đáp án", "type": "choice", "items": [{"q": "经过一＿调查，问题清楚了。", "vi": "Qua điều tra, vấn đề đã rõ.", "o": ["滴", "番", "扇"], "a": 1, "why": "一番调查."}, {"q": "收入翻了两＿。", "vi": "Thu nhập tăng gấp bốn.", "o": ["次", "遍", "番"], "a": 2, "why": "翻番."}]},
  {"t": "B. Sắp xếp thành câu", "sub": "bấm thẻ theo thứ tự", "type": "order", "items": [{"w": ["他", "考虑了", "一番，", "终于", "同意了"], "a": "他考虑了一番，终于同意了。", "vi": "Anh ấy cân nhắc một hồi rồi đồng ý."}]},
- {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Cảm ơn tấm lòng tốt của bạn (dùng 一番).", "a": "谢谢你的一番好意。"}]}],
+ {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Cảm ơn tấm lòng tốt của bạn (dùng 一番).", "a": "谢谢你的一番好意。", "alt":"谢谢你的一番{心意|好意}"}]}],
 rel:["新4.04", "二11", "三10"]
 };

@@ -30,7 +30,7 @@ practice:[
   {w:["书","在","桌子","上面"], a:"书在桌子上面。", vi:"Sách ở trên bàn."},
   {w:["学校","后面","有","一个","饭店"], a:"学校后面有一个饭店。", vi:"Phía sau trường có một nhà hàng."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Điện thoại ở trong cặp.", a:"手机在书包里面。/ 手机在书包里边。/ 手机在书包里。"},
-  {q:"Bên ngoài mưa rồi.", a:"外面下雨了。/ 外边下雨了。"}]}],
+  {q:"Điện thoại ở trong cặp.", a:"手机在书包里面。/ 手机在书包里边。/ 手机在书包里。", alt:"{手机|电话}在{书|}包{里|里面|里边}"},
+  {q:"Bên ngoài mưa rồi.", a:"外面下雨了。/ 外边下雨了。", alt:"外{面|边}下雨了"}]}],
 rel:["一01","三02","新1.45","一16"]
 };

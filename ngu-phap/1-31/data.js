@@ -34,8 +34,8 @@ practice:[
   {w:["下","雨","了"], a:"下雨了。", vi:"Mưa rồi."},
   {w:["下雨了","我们","别","去","了"], a:"下雨了，我们别去了。", vi:"Mưa rồi, chúng mình đừng đi nữa."}]},
  {t:"C. Nói bằng tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Tuyết rơi rồi!", a:"下雪了！"},
-  {q:"Cẩn thận! Xe kìa!", a:"小心！车！"},
-  {q:"Tan học rồi!", a:"下课了！"}]}],
+  {q:"Tuyết rơi rồi!", a:"下雪了！", alt:"下{起|}雪了"},
+  {q:"Cẩn thận! Xe kìa!", a:"小心！车！", alt:"小心{，|}有车/当心{，|}车/小心车"},
+  {q:"Tan học rồi!", a:"下课了！", alt:"放学了"}]}],
 rel:["一32","一40","一35","二56"]
 };

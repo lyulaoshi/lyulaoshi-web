@@ -39,8 +39,8 @@ practice:[
   {w:["他的手机","比","我的","更","贵"], a:"他的手机比我的更贵。", vi:"Điện thoại của anh ấy còn đắt hơn của tôi."},
   {w:["我的","中文成绩","不如","班长"], a:"我的中文成绩不如班长。", vi:"Điểm tiếng Trung của tôi không bằng lớp trưởng."}]},
  {t:"C. Viết lại theo yêu cầu", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {ask:"Dùng 不如", q:"飞机比火车快。", vi:"Máy bay nhanh hơn tàu hỏa.", a:"火车不如飞机快。"},
-  {ask:"Dùng 没有……那么", q:"他比我高。", vi:"Anh ấy cao hơn tôi.", a:"我没有他那么高。"}]},
+  {ask:"Dùng 不如", q:"飞机比火车快。", vi:"Máy bay nhanh hơn tàu hỏa.", a:"火车不如飞机快。", alt:"火车{没有|没}飞机{那么|}快"},
+  {ask:"Dùng 没有……那么", q:"他比我高。", vi:"Anh ấy cao hơn tôi.", a:"我没有他那么高。", alt:"我{没有|没}他{那么|这么}高"}]},
  {t:"D. Đúng hay sai?", sub:"câu này đúng hay sai — sai thì sửa thế nào?", type:"choice", items:[
   {q:"他比我很高。", vi:"Anh ấy cao hơn tôi nhiều.", o:["Đúng","Sai"], a:1, why:"Không dùng 很 trong câu 比: 他比我高多了。/ 他比我高得多。"},
   {q:"我比他大两岁。", vi:"Tôi lớn hơn anh ấy hai tuổi.", o:["Đúng","Sai"], a:0, why:"Số lượng đứng sau tính từ."},
@@ -51,8 +51,8 @@ practice:[
   {q:"Tiếng Anh của tôi không bằng anh ấy.", o:["我的英语不如他。", "我的英语不比如他。", "我的英语如不他。"], a:0, why:"A 不如 B."},
   {q:"Em trai không cao bằng anh trai.", o:["弟弟没有哥哥那么高。", "弟弟没有哥哥很高。"], a:0, why:"没有 B 那么 + Adj, không dùng 很."}]},
  {t:"F. Dịch thêm", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Hôm nay nóng hơn hôm qua.", a:"今天比昨天热。/ 今天比昨天还热。/ 今天比昨天更热。"},
-  {q:"Anh ấy lớn hơn tôi ba tuổi.", a:"他比我大三岁。"},
-  {q:"Tàu hỏa không nhanh bằng máy bay.", a:"火车不如飞机快。/ 火车没有飞机快。/ 火车没有飞机那么快。"}]}],
+  {q:"Hôm nay nóng hơn hôm qua.", a:"今天比昨天热。/ 今天比昨天还热。/ 今天比昨天更热。", alt:"今天比昨天{还|更|}热"},
+  {q:"Anh ấy lớn hơn tôi ba tuổi.", a:"他比我大三岁。", alt:"他比我大三{个|}岁"},
+  {q:"Tàu hỏa không nhanh bằng máy bay.", a:"火车不如飞机快。/ 火车没有飞机快。/ 火车没有飞机那么快。", alt:"火车{不如|没有}飞机{那么|}快"}]}],
 rel:["一38","二53","二59","三58"]
 };

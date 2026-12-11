@@ -33,7 +33,7 @@ practice:[
   {w:["没有","你的帮助，","就没有","我的","今天"], a:"没有你的帮助，就没有我的今天。", vi:"Không có bạn giúp thì không có tôi hôm nay."},
   {w:["天气","再不好，","我们","也","要去"], a:"天气再不好，我们也要去。", vi:"Thời tiết xấu mấy chúng tôi cũng đi."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Không bỏ công thì không có thu hoạch.", a:"没有付出就没有收获。"},
-  {q:"Đắt mấy cũng mua.", a:"再贵也买。/ 再贵我也买。/ 再贵也要买。"}]}],
+  {q:"Không bỏ công thì không có thu hoạch.", a:"没有付出就没有收获。", alt:"{没有|没|不}付出{，|}就{没有|没|不会有}收获"},
+  {q:"Đắt mấy cũng mua.", a:"再贵也买。/ 再贵我也买。/ 再贵也要买。", alt:"{再贵|多贵}{，|}{我|}也{要|会|}买"}]}],
 rel:["新4.65","新5.38","三42"]
 };

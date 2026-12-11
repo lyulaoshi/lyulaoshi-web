@@ -23,6 +23,6 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["他","看上去","只有","二十岁"], a:"他看上去只有二十岁。", vi:"Anh ấy nhìn chỉ khoảng 20 tuổi."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Cô ấy nhìn trẻ lắm.", a:"她看上去很年轻。/ 她看起来很年轻。"}]}],
+  {q:"Cô ấy nhìn trẻ lắm.", a:"她看上去很年轻。/ 她看起来很年轻。", alt:"她看{上去|起来}{很|}年轻"}]}],
 rel:["三35","二19","三47","一30"]
 };

@@ -22,6 +22,6 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["首先","洗手，","然后","吃饭"], a:"首先洗手，然后吃饭。", vi:"Đầu tiên rửa tay, sau đó ăn cơm."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Đầu tiên mở máy tính, sau đó nhập mật khẩu.", a:"首先打开电脑，然后输入密码。"}]}],
+  {q:"Đầu tiên mở máy tính, sau đó nhập mật khẩu.", a:"首先打开电脑，然后输入密码。", alt:"{首先|先}{打开|开}电脑{，|}然后{再|}输入密码"}]}],
 rel:["二62","三73","三65","三62"]
 };

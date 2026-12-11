@@ -26,6 +26,6 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["妈妈","为了","健康","坚持","每天","跑步"], a:"妈妈为了健康坚持每天跑步。", vi:"Mẹ vì sức khỏe kiên trì chạy bộ mỗi ngày."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Để học tiếng Trung, tôi sang Trung Quốc.", a:"为了学中文，我来中国。/ 为了学中文，我来到中国。"}]}],
+  {q:"Để học tiếng Trung, tôi sang Trung Quốc.", a:"为了学中文，我来中国。/ 为了学中文，我来到中国。", alt:"为了学{习|}{中文|汉语}{，|}我{来|去|来到}{了|}中国"}]}],
 rel:["三72","三25","二28","二68"]
 };

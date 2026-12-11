@@ -30,7 +30,7 @@ practice:[
   {w:["我","下午","去打球","或者","去爬山"], a:"我下午去打球或者去爬山。", vi:"Chiều tôi đi chơi bóng hoặc đi leo núi."},
   {w:["你","明天","或者","后天","来","都行"], a:"你明天或者后天来都行。", vi:"Bạn đến mai hoặc ngày kia đều được."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Cuối tuần tôi đọc sách hoặc lên mạng.", a:"周末我看书或者上网。"},
-  {q:"Bạn đi hôm nay hay ngày mai?", a:"你今天去还是明天去？"}]}],
+  {q:"Cuối tuần tôi đọc sách hoặc lên mạng.", a:"周末我看书或者上网。", alt:"周末我{看书|读书}{或者|或}{是|}上网"},
+  {q:"Bạn đi hôm nay hay ngày mai?", a:"你今天去还是明天去？", alt:"你{是|}今天{去|走}还是明天{去|走}"}]}],
 rel:["一19","一47","二64","二30"]
 };

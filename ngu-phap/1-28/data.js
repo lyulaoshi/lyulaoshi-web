@@ -43,8 +43,8 @@ practice:[
   {w:["我们","下午","去","吧"], a:"我们下午去吧。", vi:"Chiều chúng mình đi nhé."},
   {w:["我","七点","在家","吃饭"], a:"我七点在家吃饭。", vi:"Tôi ăn cơm ở nhà lúc 7 giờ."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Anh trai từ Bắc Kinh về rồi.", a:"哥哥从北京回来了。"},
-  {q:"Hằng ngày tôi học tiếng Trung ở trường.", a:"我每天在学校学中文。"},
-  {q:"Mai tôi cũng không đi.", a:"我明天也不去。/ 明天我也不去。"}]}],
+  {q:"Anh trai từ Bắc Kinh về rồi.", a:"哥哥从北京回来了。", alt:"{我|}哥哥{已经|}从北京回来了"},
+  {q:"Hằng ngày tôi học tiếng Trung ở trường.", a:"我每天在学校学中文。", alt:"{我|}{每天|天天}{我|}{都|}在学校{里|}学{习|}中文/我天天{都|}在学校学中文"},
+  {q:"Mai tôi cũng không đi.", a:"我明天也不去。/ 明天我也不去。", alt:"明天我也{不会|不}去/我明天也不会去"}]}],
 rel:["一16","一15","一11","一20"]
 };

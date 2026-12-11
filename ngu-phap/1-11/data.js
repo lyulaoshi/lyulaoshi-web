@@ -47,8 +47,8 @@ practice:[
   {w:["他们","正在","唱歌"], a:"他们正在唱歌。", vi:"Họ đang hát."},
   {w:["我","在","看","电视","呢"], a:"我在看电视呢。", vi:"Tôi đang xem ti vi."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Thưa cô, em nói trước nhé.", a:"老师，我先说吧。"},
-  {q:"Bạn đợi một chút, anh ấy đang ăn cơm.", a:"你等一下儿，他正（在）吃饭呢。"},
-  {q:"Tôi lúc uống cà phê, lúc uống trà.", a:"我有时喝咖啡，有时喝茶。"}]}],
+  {q:"Thưa cô, em nói trước nhé.", a:"老师，我先说吧。", alt:"老师{，|}我先{说|讲}{吧|了|}"},
+  {q:"Bạn đợi một chút, anh ấy đang ăn cơm.", a:"你等一下儿，他正（在）吃饭呢。", alt:"{请|}{你|}等一{下|会}{，|}他{正|正在|在}吃饭{呢|}"},
+  {q:"Tôi lúc uống cà phê, lúc uống trà.", a:"我有时喝咖啡，有时喝茶。", alt:"我有时{候|}喝咖啡{，|}有时{候|}喝茶/我一会喝咖啡{，|}一会喝茶"}]}],
 rel:["一42","一12","二15","二62"]
 };

@@ -24,6 +24,6 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["从","现在","起","你","要","努力学习"], a:"从现在起，你要努力学习。", vi:"Kể từ bây giờ, em phải chăm chỉ học."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Kể từ tháng sau, tôi sẽ đi làm ở Thượng Hải.", a:"从下个月起，我要去上海工作。/ 从下个月起，我去上海工作。"}]}],
+  {q:"Kể từ tháng sau, tôi sẽ đi làm ở Thượng Hải.", a:"从下个月起，我要去上海工作。/ 从下个月起，我去上海工作。", alt:"从下{个|}月{起|开始}{，|}我{要|就|会|}{去|到|在}上海{工作|上班}"}]}],
 rel:["三21","一15","二47","三20"]
 };

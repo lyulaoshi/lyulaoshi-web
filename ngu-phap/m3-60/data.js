@@ -27,7 +27,7 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["学中文","是","很有意思","的"], a:"学中文是很有意思的。", vi:"Học tiếng Trung là rất thú vị đấy."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Tôi sẽ không quên bạn đâu.", a:"我是不会忘记你的。/ 我不会忘记你的。"},
-  {q:"Vấn đề này có thể giải quyết được.", a:"这个问题是可以解决的。/ 这个问题是能解决的。"}]}],
+  {q:"Tôi sẽ không quên bạn đâu.", a:"我是不会忘记你的。/ 我不会忘记你的。", alt:"我{是|}不会忘{记|}{你的|你}"},
+  {q:"Vấn đề này có thể giải quyết được.", a:"这个问题是可以解决的。/ 这个问题是能解决的。", alt:"这个问题是{可以|能}解决的"}]}],
 rel:["二60","三77","新2.46","一02"]
 };

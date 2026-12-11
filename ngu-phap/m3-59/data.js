@@ -30,7 +30,7 @@ practice:[
   {w:["门口","走过来","一个","人"], a:"门口走过来一个人。", vi:"Ở cửa có một người đi tới."},
   {w:["宿舍里","搬走了","两个","人"], a:"宿舍里搬走了两个人。", vi:"Ký túc xá chuyển đi mất hai người."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Lớp mình đến một bạn mới.", a:"我们班来了一个新同学。/ 我们班来了一位新同学。"},
-  {q:"Công ty chúng tôi đi mất ba người.", a:"我们公司走了三个人。"}]}],
+  {q:"Lớp mình đến một bạn mới.", a:"我们班来了一个新同学。/ 我们班来了一位新同学。", alt:"我们班{来了|新来了}一{个|位|名}新同学"},
+  {q:"Công ty chúng tôi đi mất ba người.", a:"我们公司走了三个人。", alt:"我们公司{走了|走掉了}三个人"}]}],
 rel:["新1.45","二56","三47","一37"]
 };

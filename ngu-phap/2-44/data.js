@@ -30,7 +30,7 @@ practice:[
   {w:["天气","越来越","热","了"], a:"天气越来越热了。", vi:"Thời tiết càng ngày càng nóng."},
   {w:["你的","中文","越来越","好","了"], a:"你的中文越来越好了。", vi:"Tiếng Trung của bạn càng ngày càng giỏi."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Em gái càng ngày càng xinh.", a:"妹妹越来越漂亮了。"},
-  {q:"Học sinh học tiếng Trung càng ngày càng đông.", a:"学中文的学生越来越多了。"}]}],
+  {q:"Em gái càng ngày càng xinh.", a:"妹妹越来越漂亮了。", alt:"{我|}妹妹越来越{漂亮|好看|美}{了|}"},
+  {q:"Học sinh học tiếng Trung càng ngày càng đông.", a:"学中文的学生越来越多了。", alt:"学{中文|汉语}的{学生|人}越来越{多|}了"}]}],
 rel:["三42","一40","一09","二13"]
 };

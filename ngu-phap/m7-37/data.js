@@ -20,6 +20,6 @@ errs:[
 practice:[
  {"t": "A. Chọn đáp án", "sub": "bấm vào đáp án", "type": "choice", "items": [{"q": "这孩子＿就哭。", "vi": "Đứa bé hơi tí là khóc.", "o": ["动不动", "不知", "别提"], "a": 0, "why": "Hơi tí."}, {"q": "面对这么多礼物，她不知选哪个＿。", "vi": "…không biết chọn cái nào.", "o": ["才好", "就好了吗", "得个"], "a": 0, "why": "不知…才好."}]},
  {"t": "B. Sắp xếp thành câu", "sub": "bấm thẻ theo thứ tự", "type": "order", "items": [{"w": ["他", "动不动就", "发脾气"], "a": "他动不动就发脾气。", "vi": "Anh ta hơi tí là nổi cáu."}]},
- {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Tôi không biết nói gì cho phải.", "a": "我不知说什么才好。 / 我不知道说什么才好。 / 我不知说什么是好。"}]}],
+ {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Tôi không biết nói gì cho phải.", "a": "我不知说什么才好。 / 我不知道说什么才好。 / 我不知说什么是好。", "alt":"我{真|}不知{道|}{该|}说{什么|}{才好|好|是好}"}]}],
 rel:["新6.29", "新5.28", "新7.35"]
 };

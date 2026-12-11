@@ -19,6 +19,6 @@ errs:[
 practice:[
  {"t": "A. Chọn đáp án", "sub": "bấm vào đáp án", "type": "choice", "items": [{"q": "湖水＿平静。", "vi": "Mặt hồ yên ả lạ thường.", "o": ["特地", "异常", "一向"], "a": 1, "why": "异常 + Adj."}, {"q": "这种方法＿简单。", "vi": "Cách này tương đối đơn giản.", "o": ["不禁", "未必", "较为"], "a": 2, "why": "较为 = tương đối."}]},
  {"t": "B. Sắp xếp thành câu", "sub": "bấm thẻ theo thứ tự", "type": "order", "items": [{"w": ["听到这个消息，", "他", "异常", "激动"], "a": "听到这个消息，他异常激动。", "vi": "Nghe tin, anh ấy xúc động khác thường."}]},
- {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Món nhà này ngon cực (dùng 特).", "a": "这家的菜特好吃。 / 这家菜特好吃。"}]}],
+ {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Món nhà này ngon cực (dùng 特).", "a": "这家的菜特好吃。 / 这家菜特好吃。", "alt":"这{个|}{家|店}{的|}菜{特|特别}好吃"}]}],
 rel:["新5.05", "新4.05", "三12"]
 };

@@ -34,8 +34,8 @@ practice:[
   {w:["他","终于","买到","火车票","了"], a:"他终于买到火车票了。", vi:"Cuối cùng anh ấy đã mua được vé tàu."},
   {w:["我","没","找到","他"], a:"我没找到他。", vi:"Tôi không tìm thấy anh ấy."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Tôi tìm thấy điện thoại rồi.", a:"我找到手机了。/ 我找到我的手机了。"},
-  {q:"Ai lấy mất ô của tôi rồi?", a:"谁把我的伞拿走了？/ 谁拿走了我的伞？"}]},
+  {q:"Tôi tìm thấy điện thoại rồi.", a:"我找到手机了。/ 我找到我的手机了。", alt:"我找到{我的|}{手机|电话}了"},
+  {q:"Ai lấy mất ô của tôi rồi?", a:"谁把我的伞拿走了？/ 谁拿走了我的伞？", alt:"谁把我的{雨|}伞{拿走|拿去}了/谁{拿走|拿去}了我的{雨|}伞"}]},
  {t:"D. Đúng hay sai?", sub:"câu này đúng hay sai — sai thì sửa thế nào?", type:"choice", items:[
   {q:"我找到了我的手机。", vi:"Tôi tìm thấy điện thoại rồi.", o:["Đúng","Sai"], a:0, why:"找到 = tìm thấy."},
   {q:"我没找到了他。", vi:"Tôi không tìm thấy anh ấy.", o:["Đúng","Sai"], a:1, why:"没 + V + bổ ngữ, bỏ 了: 我没找到他。"},
@@ -47,10 +47,10 @@ practice:[
   {q:"谁把我的自行车骑＿＿了？", vi:"Ai đạp ＿＿ xe đạp của tôi rồi?", o:["走", "住", "到"], a:0, why:"骑走 = đạp đi mất."},
   {q:"这些生词你记＿＿了吗？", vi:"Những từ mới này bạn nhớ ＿＿ chưa?", o:["住", "走", "到"], a:0, why:"记住 = nhớ được."}]},
  {t:"F. Dịch thêm", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Cuối cùng tôi đã mua được vé.", a:"我终于买到票了。/ 我终于买到了票。/ 终于买到票了。"},
-  {q:"Tôi không tìm thấy anh ấy.", a:"我没找到他。/ 我没有找到他。"},
-  {q:"Ai mang quyển sách của tôi đi rồi?", a:"谁把我的书拿走了？/ 谁拿走了我的书？"},
-  {q:"Hãy nhớ kỹ số này.", a:"请记住这个号码。/ 你记住这个号码。/ 记住这个号码。"}]},
+  {q:"Cuối cùng tôi đã mua được vé.", a:"我终于买到票了。/ 我终于买到了票。/ 终于买到票了。", alt:"{我|}终于{我|}买到{了|}票{了|}"},
+  {q:"Tôi không tìm thấy anh ấy.", a:"我没找到他。/ 我没有找到他。", alt:"我{没|没有}找到他/我找不到他"},
+  {q:"Ai mang quyển sách của tôi đi rồi?", a:"谁把我的书拿走了？/ 谁拿走了我的书？", alt:"谁把我的{那本|}书{拿走|拿去}了"},
+  {q:"Hãy nhớ kỹ số này.", a:"请记住这个号码。/ 你记住这个号码。/ 记住这个号码。", alt:"{请|}{你|}{记住|记好|记清楚}这个{号码|数字}"}]},
  {t:"G. Từ bổ sung", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"天冷了，穿＿大衣吧。", vi:"Trời lạnh rồi, mặc áo khoác vào đi.", o:["上", "到", "住"], a:0, why:"穿上 = mặc vào."}]}],
 rel:["二49","三48","三47","三54"]

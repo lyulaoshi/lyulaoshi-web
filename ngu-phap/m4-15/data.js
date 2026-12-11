@@ -31,6 +31,6 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["我们","按计划","完成了","工作"], a:"我们按计划完成了工作。", vi:"Chúng tôi hoàn thành công việc theo kế hoạch."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Theo quy định, ở đây không được hút thuốc.", a:"按照规定，这里不能抽烟。/ 按规定，这里不能抽烟。/ 按照规定，这儿不能抽烟。"}]}],
+  {q:"Theo quy định, ở đây không được hút thuốc.", a:"按照规定，这里不能抽烟。/ 按规定，这里不能抽烟。/ 按照规定，这儿不能抽烟。", alt:"{按照|按|根据}规定{，|}{这儿|这里}{不能|不可以|不准|禁止}{抽烟|吸烟}"}]}],
 rel:["三29","新5.14","新3.25"]
 };

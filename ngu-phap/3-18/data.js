@@ -33,8 +33,8 @@ practice:[
   {w:["他","今天","大概","不会","来了"], a:"他今天大概不会来了。", vi:"Hôm nay có lẽ anh ấy sẽ không đến."},
   {w:["我","恐怕","是","感冒了"], a:"我恐怕是感冒了。", vi:"E là tôi bị cảm rồi."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Ra sân bay mất khoảng một tiếng.", a:"去机场大概要一个小时。/ 到机场大概要一个小时。"},
-  {q:"E rằng anh ấy sẽ không đồng ý.", a:"恐怕他不会同意。/ 他恐怕不会同意。"}]},
+  {q:"Ra sân bay mất khoảng một tiếng.", a:"去机场大概要一个小时。/ 到机场大概要一个小时。", alt:"{去|到}机场{大概|大约}{要|需要}一{个|}{小时|钟头}{左右|}"},
+  {q:"E rằng anh ấy sẽ không đồng ý.", a:"恐怕他不会同意。/ 他恐怕不会同意。", alt:"恐怕他不{会|}同意/他恐怕不{会|}同意"}]},
  {t:"D. Từ bổ sung", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"这里的人我＿都认识。", vi:"Người ở đây tôi gần như quen hết.", o:["几乎", "到底", "千万"], a:0, why:"几乎 = gần như."}]}],
 rel:["二19","二01","三74","二79"]

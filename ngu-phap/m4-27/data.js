@@ -32,7 +32,7 @@ practice:[
   {w:["我","不怎么","喜欢","喝","咖啡"], a:"我不怎么喜欢喝咖啡。", vi:"Tôi không thích uống cà phê lắm."},
   {w:["我","跟","他","不怎么","熟"], a:"我跟他不怎么熟。", vi:"Tôi không thân với anh ấy lắm."}]},
  {t:"C. Dịch sang tiếng Trung (dùng 不怎么)", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Món này không ngon lắm.", a:"这个菜不怎么好吃。"},
-  {q:"Anh ấy ít khi xem ti vi.", a:"他不怎么看电视。"}]}],
+  {q:"Món này không ngon lắm.", a:"这个菜不怎么好吃。", alt:"这{个|道}菜不{太|很|怎么}好吃"},
+  {q:"Anh ấy ít khi xem ti vi.", a:"他不怎么看电视。", alt:"他{很少|不太|不常|很少会}看电视"}]}],
 rel:["一14","一09","新4.34"]
 };

@@ -34,8 +34,8 @@ practice:[
   {w:["我","比较","喜欢","游泳"], a:"我比较喜欢游泳。", vi:"Tôi khá thích bơi."},
   {w:["这个公园的","景色","相当","漂亮"], a:"这个公园的景色相当漂亮。", vi:"Phong cảnh công viên này khá đẹp."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Anh ấy nói tiếng Trung khá giỏi.", a:"他的中文说得相当好。/ 他中文说得相当好。/ 他的中文说得比较好。"},
-  {q:"Bây giờ cô ấy càng chăm chỉ hơn.", a:"现在她更加努力了。/ 她现在更加努力了。"}]},
+  {q:"Anh ấy nói tiếng Trung khá giỏi.", a:"他的中文说得相当好。/ 他中文说得相当好。/ 他的中文说得比较好。", alt:"他{的|}{中文|汉语}{说得|讲得}{相当|比较|挺}{好|棒|流利}"},
+  {q:"Bây giờ cô ấy càng chăm chỉ hơn.", a:"现在她更加努力了。/ 她现在更加努力了。", alt:"{现在|}她{现在|}{更加|更}{努力|用功|认真}了"}]},
  {t:"D. Từ bổ sung", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"天气越来＿热了。", vi:"Trời ngày càng nóng.", o:["越", "极", "有些"], a:0, why:"越来越."},
   {q:"第一次上台，我＿紧张。", vi:"Lần đầu lên sân khấu, tôi hơi hồi hộp.", o:["有些", "越", "极了"], a:0, why:"有些 = hơi."}]}],

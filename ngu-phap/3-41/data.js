@@ -28,7 +28,7 @@ practice:[
   {w:["他","一句","中文","也不","会说"], a:"他一句中文也不会说。", vi:"Anh ấy không biết nói một câu tiếng Trung nào."},
   {w:["教室里","一个人","也","没有"], a:"教室里一个人也没有。", vi:"Trong lớp không có một ai."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Tôi không mệt chút nào.", a:"我一点儿也不累。/ 我一点儿都不累。"},
-  {q:"Tôi không có một đồng nào.", a:"我一分钱也没有。/ 我一分钱都没有。"}]}],
+  {q:"Tôi không mệt chút nào.", a:"我一点儿也不累。/ 我一点儿都不累。", alt:"我一{点|}{也|都}不累"},
+  {q:"Tôi không có một đồng nào.", a:"我一分钱也没有。/ 我一分钱都没有。", alt:"我一{分钱|块钱|分}{也|都}{没有|没}"}]}],
 rel:["三75","三07","一14","二32"]
 };

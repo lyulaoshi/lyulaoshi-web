@@ -30,7 +30,7 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["明天","不用","上课"], a:"明天不用上课。", vi:"Mai không cần đi học."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Bạn không cần mua, tôi có rồi.", a:"你不用买，我有了。/ 你不必买，我有了。/ 你不用买了，我有了。"},
-  {q:"Không cần vội.", a:"不用着急。/ 不必着急。/ 不用急。"}]}],
+  {q:"Bạn không cần mua, tôi có rồi.", a:"你不用买，我有了。/ 你不必买，我有了。/ 你不用买了，我有了。", alt:"你{不用|不必|不需要}买{了|}{，|}我{已经|}有了"},
+  {q:"Không cần vội.", a:"不用着急。/ 不必着急。/ 不用急。", alt:"{不用|不必|不要|别}{着急|急}"}]}],
 rel:["一14","一34","二02","三04"]
 };

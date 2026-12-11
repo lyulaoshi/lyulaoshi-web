@@ -33,8 +33,8 @@ practice:[
   {w:["教室","前边","坐着","一位","老师"], a:"教室前边坐着一位老师。", vi:"Phía trước lớp có một thầy giáo đang ngồi."},
   {w:["黑板上","写着","两个","字"], a:"黑板上写着两个字。", vi:"Trên bảng có viết hai chữ."}]},
  {t:"C. Miêu tả bằng câu tồn hiện", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Trên bàn để sách, bút và vở.", a:"桌子上放着书、笔和本子。"},
-  {q:"Ở cửa có nhiều người đang đứng.", a:"门口站着很多人。"}]},
+  {q:"Trên bàn để sách, bút và vở.", a:"桌子上放着书、笔和本子。", alt:"桌{子|}上放着书{、|}笔{和|}{本子|笔记本}"},
+  {q:"Ở cửa có nhiều người đang đứng.", a:"门口站着很多人。", alt:"门口{有很多人站着|站着许多人|站着好多人}"}]},
  {t:"D. Đúng hay sai?", sub:"câu này đúng hay sai — sai thì sửa thế nào?", type:"choice", items:[
   {q:"桌子上放着一本词典。", vi:"Trên bàn có đặt một quyển từ điển.", o:["Đúng","Sai"], a:0, why:"Nơi chốn + V着 + số lượng + N."},
   {q:"在桌子上放着一本书。", vi:"Trên bàn có đặt một quyển sách.", o:["Đúng","Sai"], a:1, why:"Câu tồn hiện không có 在 ở đầu: 桌子上放着一本书。"},
@@ -45,8 +45,8 @@ practice:[
   {q:"Trong phòng có mấy người đang ngồi.", o:["房间里坐着几个人。", "房间里坐几个人着。"], a:0, why:"着 ngay sau động từ."},
   {q:"Trên bảng có viết hai chữ.", o:["黑板上写着两个字。", "黑板上两个字写着。"], a:0, why:"Người / vật đứng sau V着."}]},
  {t:"F. Dịch thêm", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Trên bàn đặt một cốc trà.", a:"桌子上放着一杯茶。"},
-  {q:"Trên tường treo một bức ảnh.", a:"墙上挂着一张照片。/ 墙上挂着一张相片。"},
-  {q:"Ở cửa có một chiếc xe đang đỗ.", a:"门口停着一辆车。/ 门口停着一辆汽车。"}]}],
+  {q:"Trên bàn đặt một cốc trà.", a:"桌子上放着一杯茶。", alt:"桌{子|}上{放|摆}着一杯茶"},
+  {q:"Trên tường treo một bức ảnh.", a:"墙上挂着一张照片。/ 墙上挂着一张相片。", alt:"墙上{挂|贴}着一张{照片|相片}"},
+  {q:"Ở cửa có một chiếc xe đang đỗ.", a:"门口停着一辆车。/ 门口停着一辆汽车。", alt:"门口{停|}着一{辆|部}{车|汽车}"}]}],
 rel:["一37","二33","一01","二70"]
 };

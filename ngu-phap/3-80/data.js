@@ -22,6 +22,6 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["贵","就","贵","点儿","吧"], a:"贵就贵点儿吧。", vi:"Đắt thì đắt chút thôi."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Chậm thì chậm thôi, hoàn thành được là tốt rồi.", a:"慢就慢吧，能完成就很不错了。/ 慢就慢吧，能完成就好了。/ 慢就慢吧，能完成就行了。"}]}],
+  {q:"Chậm thì chậm thôi, hoàn thành được là tốt rồi.", a:"慢就慢吧，能完成就很不错了。/ 慢就慢吧，能完成就好了。/ 慢就慢吧，能完成就行了。", alt:"慢就慢吧{，|}{能|}{做完|完成}{就好|就行|就很好|就不错}了"}]}],
 rel:["三68","三79","三81","二45"]
 };

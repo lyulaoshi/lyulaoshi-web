@@ -29,7 +29,7 @@ practice:[
   {w:["他","有","一米八","高"], a:"他有一米八高。", vi:"Anh ấy cao chừng 1m8."},
   {w:["这条河","有","一百米","宽"], a:"这条河有一百米宽。", vi:"Con sông này rộng chừng 100 mét."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Từ đây đến trường chừng 2 km.", a:"从这儿到学校有两公里。"},
-  {q:"Cô ấy chừng hơn 20 tuổi.", a:"她有二十多岁。"}]}],
+  {q:"Từ đây đến trường chừng 2 km.", a:"从这儿到学校有两公里。", alt:"从这儿到学校{大概|大约|有}{两公里|二公里}{左右|}/从这儿到学校两公里{左右|}"},
+  {q:"Cô ấy chừng hơn 20 tuổi.", a:"她有二十多岁。", alt:"她{大概|大约|}{有|}二十多岁"}]}],
 rel:["一37","二58","二73","二07"]
 };

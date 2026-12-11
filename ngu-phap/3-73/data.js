@@ -25,6 +25,6 @@ practice:[
   {w:["他","下了","课","就","去","图书馆"], a:"他下了课就去图书馆。", vi:"Tan học là anh ấy đi thư viện."},
   {w:["他","喝了","酒","就","会","脸红"], a:"他喝了酒就会脸红。", vi:"Anh ấy hễ uống rượu là đỏ mặt."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Tôi đến Bắc Kinh là gọi điện cho bạn ngay.", a:"我到了北京就给你打电话。"}]}],
+  {q:"Tôi đến Bắc Kinh là gọi điện cho bạn ngay.", a:"我到了北京就给你打电话。", alt:"我{一|}到{了|}北京就{马上|立刻|}给你打电话"}]}],
 rel:["二69","三64","二62","二47"]
 };

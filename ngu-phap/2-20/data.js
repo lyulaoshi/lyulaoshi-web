@@ -40,9 +40,9 @@ practice:[
   {w:["班长","七点半","就","到","教室","了"], a:"班长七点半就到教室了。", vi:"Lớp trưởng 7 rưỡi đã đến lớp rồi."},
   {w:["都","十二点","了","我们","该","睡觉","了"], a:"都十二点了，我们该睡觉了。", vi:"Đã 12 giờ rồi, chúng ta nên đi ngủ."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Năm nay sinh nhật tôi đúng vào Chủ nhật.", a:"今年我的生日正好是星期天。"},
-  {q:"Tôi năm phút đã làm xong.", a:"我五分钟就做完了。"},
-  {q:"11 giờ anh ấy mới về nhà.", a:"他十一点才回家。"}]},
+  {q:"Năm nay sinh nhật tôi đúng vào Chủ nhật.", a:"今年我的生日正好是星期天。", alt:"{今年|}我{的|}生日{今年|}{正好|刚好|恰好}{是|在}{星期天|星期日|周日}"},
+  {q:"Tôi năm phút đã làm xong.", a:"我五分钟就做完了。", alt:"我五分钟就{做|干}{完|好}了/我只用了五分钟就做完了"},
+  {q:"11 giờ anh ấy mới về nhà.", a:"他十一点才回家。", alt:"他{到|}十一点{钟|}才{回家|回到家|回来}"}]},
  {t:"D. Đúng hay sai?", sub:"câu này đúng hay sai — sai thì sửa thế nào?", type:"choice", items:[
   {q:"他十点才起床了。", vi:"10 giờ anh ấy mới dậy.", o:["Đúng","Sai"], a:1, why:"Câu có 才 không dùng 了: 他十点才起床。"},
   {q:"我五分钟就做完了。", vi:"Tôi năm phút đã làm xong.", o:["Đúng","Sai"], a:0, why:"Nhanh → 就……了."},
@@ -54,8 +54,8 @@ practice:[
   {q:"他学了两年，＿＿会说一点儿中文。", vi:"Anh ấy học hai năm ＿＿ nói được chút tiếng Trung.", o:["才", "就"], a:0, why:"Lâu mà được ít → 才."},
   {q:"我一看＿＿明白了。", vi:"Tôi vừa nhìn ＿＿ hiểu rồi.", o:["才", "就"], a:1, why:"Nhanh → 就."}]},
  {t:"F. Dịch thêm", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"8 giờ tôi mới dậy.", a:"我八点才起床。/ 八点我才起床。"},
-  {q:"6 giờ anh ấy đã đi rồi.", a:"他六点就走了。/ 他六点就去了。"},
-  {q:"Đã 12 giờ rồi, đi ngủ thôi.", a:"都十二点了，睡觉吧。/ 都十二点了，我们睡觉吧。/ 都十二点了，该睡觉了。"}]}],
+  {q:"8 giờ tôi mới dậy.", a:"我八点才起床。/ 八点我才起床。", alt:"我八点{钟|}才{起来|起}"},
+  {q:"6 giờ anh ấy đã đi rồi.", a:"他六点就走了。/ 他六点就去了。", alt:"他六点{钟|}就{走|去|出发}了"},
+  {q:"Đã 12 giờ rồi, đi ngủ thôi.", a:"都十二点了，睡觉吧。/ 都十二点了，我们睡觉吧。/ 都十二点了，该睡觉了。", alt:"{已经|都}十二点{钟|}了{，|}{我们|咱们|}{快|该|}{去|}睡{觉|}{吧|了}"}]}],
 rel:["二17","二15","三14","二80"]
 };

@@ -31,7 +31,7 @@ practice:[
   {w:["我","不是","故意","弄坏","电脑","的"], a:"我不是故意弄坏电脑的。", vi:"Tôi không cố ý làm hỏng máy tính."},
   {w:["他","故意","提高","声音"], a:"他故意提高声音。", vi:"Anh ấy cố ý nói to lên."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Có phải bạn cố ý không?", a:"你是不是故意的？"},
-  {q:"Anh ấy cố tình đến muộn.", a:"他故意来晚了。/ 他故意迟到。"}]}],
+  {q:"Có phải bạn cố ý không?", a:"你是不是故意的？", alt:"你是{不是|}故意的{吗|}"},
+  {q:"Anh ấy cố tình đến muộn.", a:"他故意来晚了。/ 他故意迟到。", alt:"他{是|}故意{来晚|迟到|来得很晚}{的|了|}"}]}],
 rel:["二60","一28","三17","二19"]
 };

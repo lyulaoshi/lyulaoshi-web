@@ -19,6 +19,6 @@ errs:[
 practice:[
  {"t": "A. Chọn đáp án", "sub": "bấm vào đáp án", "type": "choice", "items": [{"q": "＿大人，小孩子都知道。（ý: đừng nói người lớn）", "vi": "Đừng nói người lớn, trẻ con cũng biết.", "o": ["别看着", "别说", "不说还"], "a": 1, "why": "Lưu ý chọn đúng mẫu."}, {"q": "他不帮忙＿，还添乱。", "vi": "Đã không giúp lại còn phá.", "o": ["不说", "别说", "说道"], "a": 0, "why": "…不说，还."}]},
  {"t": "B. Sắp xếp thành câu", "sub": "bấm thẻ theo thứ tự", "type": "order", "items": [{"w": ["连", "老师", "都不会，", "更不用说", "我了"], "a": "连老师都不会，更不用说我了。", "vi": "Đến thầy còn không làm được, nói gì tôi."}]},
- {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Anh ta đã đến muộn lại còn không xin lỗi (dùng 不说).", "a": "他迟到不说，还不道歉。"}]}],
+ {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Anh ta đã đến muộn lại còn không xin lỗi (dùng 不说).", "a": "他迟到不说，还不道歉。", "alt":"{幸好|幸亏|好在}{发现得早|发现得及时}{，|}{否则|不然|要不然}后果{很|非常}严重"}]}],
 rel:["新4.57", "新5.39", "新7.52"]
 };

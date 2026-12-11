@@ -28,7 +28,7 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["面条儿","我","也","爱吃，","米饭","我","也","爱吃"], a:"面条儿我也爱吃，米饭我也爱吃。", vi:"Mì tôi cũng thích ăn, cơm tôi cũng thích ăn."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Chỗ này cũng có, chỗ kia cũng có.", a:"这儿也有，那儿也有。/ 这里也有，那里也有。"}]},
+  {q:"Chỗ này cũng có, chỗ kia cũng có.", a:"这儿也有，那儿也有。/ 这里也有，那里也有。", alt:"{这儿|这边}也有{，|}{那儿|那边}也有"}]},
  {t:"D. Từ bổ sung", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"我有一个哥哥，＿有一个妹妹。", vi:"Tôi có một anh trai, còn có một em gái.", o:["还", "才", "就"], a:0, why:"还 = còn."}]}],
 rel:["三63","三61","二46","三66"]

@@ -33,6 +33,6 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["他","再次","获得了","第一名"], a:"他再次获得了第一名。", vi:"Anh ấy lại giành giải nhất."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Thỉnh thoảng tôi mới đi xem phim.", a:"我偶尔去看电影。/ 我偶尔去看一次电影。"}]}],
+  {q:"Thỉnh thoảng tôi mới đi xem phim.", a:"我偶尔去看电影。/ 我偶尔去看一次电影。", alt:"我偶尔{去|}看{一次|}电影"}]}],
 rel:["二16","三15","新5.07"]
 };

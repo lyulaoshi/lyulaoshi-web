@@ -19,6 +19,6 @@ errs:[
 practice:[
  {"t": "A. Chọn đáp án", "sub": "bấm vào đáp án", "type": "choice", "items": [{"q": "今天我是＿来看你的。", "vi": "Hôm nay tôi cất công đến thăm bạn.", "o": ["特地", "不禁", "赶忙"], "a": 0, "why": "特地 = cố ý đến."}, {"q": "听了他的话，大家都＿笑了。", "vi": "Nghe xong ai cũng bất giác cười.", "o": ["特意", "偷偷地都", "不禁"], "a": 2, "why": "Không kìm được."}]},
  {"t": "B. Sắp xếp thành câu", "sub": "bấm thẻ theo thứ tự", "type": "order", "items": [{"w": ["他", "特地", "从上海", "赶来"], "a": "他特地从上海赶来。", "vi": "Anh ấy cất công từ Thượng Hải đến."}]},
- {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Đứa bé lén chơi điện thoại.", "a": "孩子偷偷地玩儿手机。 / 孩子偷偷玩儿手机。 / 孩子偷偷地玩手机。"}]}],
+ {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Đứa bé lén chơi điện thoại.", "a": "孩子偷偷地玩儿手机。 / 孩子偷偷玩儿手机。 / 孩子偷偷地玩手机。", "alt":"{小|}孩{子|}{偷偷|悄悄}{地|}玩{手机}"}]}],
 rel:["新5.06", "三17", "新4.09"]
 };

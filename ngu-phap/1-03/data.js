@@ -44,9 +44,9 @@ practice:[
   {w:["他","要","去","书店"], a:"他要去书店。", vi:"Anh ấy muốn đi hiệu sách."},
   {w:["你","想","去","哪儿"], a:"你想去哪儿？", vi:"Bạn muốn đi đâu?"}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Tôi rất nhớ mẹ.", a:"我很想妈妈。"},
-  {q:"Tôi muốn một cốc cà phê.", a:"我要一杯咖啡。"},
-  {q:"Ngày mai tôi sẽ đi Bắc Kinh.", a:"明天我要去北京。"},
-  {q:"Tôi không muốn xem phim.", a:"我不想看电影。"}]}],
+  {q:"Tôi rất nhớ mẹ.", a:"我很想妈妈。", alt:"我{很|好|非常|}想{念|}{我|}妈妈"},
+  {q:"Tôi muốn một cốc cà phê.", a:"我要一杯咖啡。", alt:"我{想|要}{喝|}{要|}一杯咖啡/我想要一杯咖啡/给我一杯咖啡"},
+  {q:"Ngày mai tôi sẽ đi Bắc Kinh.", a:"明天我要去北京。", alt:"我明天{要|会|去|}去北京/明天我{会|}去北京/明天我{要|}到北京去/我明天{要|}到北京去"},
+  {q:"Tôi không muốn xem phim.", a:"我不想看电影。", alt:"我不{想|要|愿意}看电影"}]}],
 rel:["一02","二01","二02","二81"]
 };

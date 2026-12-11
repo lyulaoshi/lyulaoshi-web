@@ -37,8 +37,8 @@ practice:[
   {w:["我","常","跟","朋友","一起","打球"], a:"我常跟朋友一起打球。", vi:"Tôi thường chơi bóng với bạn."},
   {w:["我","想","跟","你","说","一件事"], a:"我想跟你说一件事。", vi:"Tôi muốn nói với bạn một chuyện."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Tôi đi Bắc Kinh cùng bố mẹ.", a:"我跟（和）爸爸妈妈一起去北京。"},
-  {q:"Tôi không muốn nói chuyện với anh ấy.", a:"我不想跟他说话。"},
-  {q:"Bạn học tiếng Trung với ai?", a:"你跟谁学中文？"}]}],
+  {q:"Tôi đi Bắc Kinh cùng bố mẹ.", a:"我跟（和）爸爸妈妈一起去北京。", alt:"我{和|跟|同}{我|}爸爸妈妈{一起|一块|}去北京/我{和|跟}父母{一起|一块|}去北京"},
+  {q:"Tôi không muốn nói chuyện với anh ấy.", a:"我不想跟他说话。", alt:"我不{想|愿意|愿|要}{跟|和|同|与}{他|她}{说话|聊天|讲话|说}"},
+  {q:"Bạn học tiếng Trung với ai?", a:"你跟谁学中文？", alt:"你{跟|和|同}谁{一起|}{学习|学}中文"}]}],
 rel:["一19","一10","二25","二59"]
 };

@@ -26,6 +26,6 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["难道","你","没","去过","长城","吗"], a:"难道你没去过长城吗？", vi:"Lẽ nào bạn chưa đi Trường Thành sao?"}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Chẳng phải bạn biết rồi sao?", a:"你不是知道了吗？/ 你不是已经知道了吗？"}]}],
+  {q:"Chẳng phải bạn biết rồi sao?", a:"你不是知道了吗？/ 你不是已经知道了吗？", alt:"你不是{已经|}知道了吗"}]}],
 rel:["三19","三75","三77","二78"]
 };

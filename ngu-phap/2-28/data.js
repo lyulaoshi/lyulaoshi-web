@@ -31,7 +31,7 @@ practice:[
   {w:["我们","都","为","你的","好成绩","高兴"], a:"我们都为你的好成绩高兴。", vi:"Chúng tôi đều mừng cho thành tích tốt của bạn."},
   {w:["妈妈","常常","为","我","担心"], a:"妈妈常常为我担心。", vi:"Mẹ thường lo cho tôi."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Cạn ly vì tình bạn của chúng ta!", a:"为我们的友谊干杯！"},
-  {q:"Tôi thật mừng cho anh ấy.", a:"我真为他高兴。"}]}],
+  {q:"Cạn ly vì tình bạn của chúng ta!", a:"为我们的友谊干杯！", alt:"为{了|}我们的友{谊|情}干杯"},
+  {q:"Tôi thật mừng cho anh ấy.", a:"我真为他高兴。", alt:"我{真|很|真的}{为|替}他{感到|}高兴"}]}],
 rel:["三26","三23","二26","二25"]
 };

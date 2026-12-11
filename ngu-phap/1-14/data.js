@@ -65,9 +65,9 @@ practice:[
   {q:"我＿＿会说日语。", vi:"Tôi ＿＿ biết nói tiếng Nhật.", o:["不", "没"], a:0, why:"会 phủ định bằng 不."},
   {q:"我还＿＿吃晚饭呢。", vi:"Tôi vẫn ＿＿ ăn tối.", o:["不", "没"], a:1, why:"“chưa” (việc chưa xảy ra) → 还没……呢."}]},
  {t:"F. Dịch thêm", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Hôm qua tôi không đi siêu thị.", a:"昨天我没去超市。/ 我昨天没去超市。/ 昨天我没有去超市。/ 我昨天没有去超市。"},
-  {q:"Anh ấy không phải giáo viên.", a:"他不是老师。"},
-  {q:"Đừng uống nữa!", a:"别喝了！/ 你别喝了！"}]},
+  {q:"Hôm qua tôi không đi siêu thị.", a:"昨天我没去超市。/ 我昨天没去超市。/ 昨天我没有去超市。/ 我昨天没有去超市。", alt:"昨天我{没|没有}去超级市场/我昨天{没|没有}去超级市场/昨天我{没|没有}去超市"},
+  {q:"Anh ấy không phải giáo viên.", a:"他不是老师。", alt:"他{并|}不是{老师|教师}"},
+  {q:"Đừng uống nữa!", a:"别喝了！/ 你别喝了！", alt:"{你|}{别|不要}再喝了/不要喝了/别喝了"}]},
  {t:"G. Từ bổ sung", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"上课的时候＿说话。", vi:"Trong giờ học đừng nói chuyện.", o:["不要", "没有", "不是"], a:0, why:"Cấm → 不要."}]}],
 rel:["一34","一21","一40","一37"]

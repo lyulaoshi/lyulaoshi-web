@@ -33,8 +33,8 @@ practice:[
   {w:["我们","完不成","这个","任务"], a:"我们完不成这个任务。", vi:"Chúng tôi không hoàn thành được nhiệm vụ này."},
   {w:["这个门","我","打不开"], a:"这个门我打不开。", vi:"Cái cửa này tôi mở không được."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Bạn có nhìn thấy không?", a:"你看得见吗？"},
-  {q:"File này tôi không mở được.", a:"这个文件我打不开。"}]},
+  {q:"Bạn có nhìn thấy không?", a:"你看得见吗？", alt:"你{能看见|能看到|看得到}{吗}/你看{得见|得到}看不见"},
+  {q:"File này tôi không mở được.", a:"这个文件我打不开。", alt:"这个文件我{打|}不开/我打不开这个文件"}]},
  {t:"D. Từ bổ sung", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"这两个字太像了，我分＿开。", vi:"Hai chữ này giống quá, tôi không phân biệt được.", o:["不", "没的", "很"], a:0, why:"分不开."}]}],
 rel:["三05","三48","二49","三46"]

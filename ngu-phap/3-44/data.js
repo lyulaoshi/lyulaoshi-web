@@ -27,6 +27,6 @@ practice:[
   {w:["老师","希望","大家","都能","取得","好成绩"], a:"老师希望大家都能取得好成绩。", vi:"Thầy cô hy vọng mọi người đều đạt thành tích tốt."},
   {w:["我","打算","去","上海"], a:"我打算去上海。", vi:"Tôi định đi Thượng Hải."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Tôi biết mai anh ấy không đến.", a:"我知道他明天不来。"}]}],
+  {q:"Tôi biết mai anh ấy không đến.", a:"我知道他明天不来。", alt:"我知道{他明天|明天他}{不|不会}来"}]}],
 rel:["一26","三43","三45","二40"]
 };

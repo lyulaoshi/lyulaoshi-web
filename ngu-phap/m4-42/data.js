@@ -30,7 +30,7 @@ practice:[
   {w:["你","睡","你的","吧，","我","关灯"], a:"你睡你的吧，我关灯。", vi:"Bạn cứ ngủ đi, tôi tắt đèn."},
   {w:["我们","走","我们的，","别","管","他"], a:"我们走我们的，别管他。", vi:"Chúng ta cứ đi, mặc kệ anh ta."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Bạn cứ làm việc của bạn đi.", a:"你忙你的吧。/ 你做你的吧。"},
+  {q:"Bạn cứ làm việc của bạn đi.", a:"你忙你的吧。/ 你做你的吧。", alt:"你{忙|做|干}你的{事|}{去|}吧"},
   {q:"Bạn cứ ăn đi, đừng đợi tôi.", a:"你吃你的吧，别等我。/ 你吃你的吧，不用等我。"}]}],
 rel:["二34","新4.40","新4.43"]
 };

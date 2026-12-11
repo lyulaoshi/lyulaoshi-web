@@ -31,6 +31,6 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["老师","请","他","进来"], a:"老师请他进来。", vi:"Thầy mời anh ấy vào."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Bạn tôi Tiểu Trương mai đến.", a:"我的朋友小张明天来。"}]}],
+  {q:"Bạn tôi Tiểu Trương mai đến.", a:"我的朋友小张明天来。", alt:"我{的|}朋友小张明天{会|要|}来"}]}],
 rel:["二37","二38","三57","一01"]
 };

@@ -58,10 +58,10 @@ practice:[
   {w:["他","去","东边的","车站"], a:"他去东边的车站。", vi:"Anh ấy đi đến nhà ga phía đông."},
   {w:["我家","在","学校","后边"], a:"我家在学校后边。", vi:"Nhà tôi ở phía sau trường."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Cặp sách ở dưới gầm bàn.", a:"书包在桌子下（边）。"},
-  {q:"Bên ngoài rất lạnh.", a:"外边很冷。"},
-  {q:"Nhà tôi ở phía bắc trường học.", a:"我家在学校（的）北边。"},
-  {q:"Cửa hàng ở bên phải là của bạn tôi.", a:"右边的商店是我朋友的。"}]},
+  {q:"Cặp sách ở dưới gầm bàn.", a:"书包在桌子下（边）。", alt:"书包在桌子{的|}下{面|边|}"},
+  {q:"Bên ngoài rất lạnh.", a:"外边很冷。", alt:"外{面|边}{很|}冷"},
+  {q:"Nhà tôi ở phía bắc trường học.", a:"我家在学校（的）北边。", alt:"我{的|}家在学校{的|}北{边|面|部|方}"},
+  {q:"Cửa hàng ở bên phải là của bạn tôi.", a:"右边的商店是我朋友的。", alt:"右{边|面}的{那个|那家|}{商店|店}是我{的|}朋友的"}]},
  {t:"D. Từ bổ sung", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"银行在学校和书店＿。", vi:"Ngân hàng ở giữa trường và hiệu sách.", o:["中间", "北方", "西方"], a:0, why:"A 和 B 中间."}]}],
 rel:["一16","一37","一36","三32"]

@@ -33,7 +33,7 @@ practice:[
   {w:["他","同意","并","支持","我的想法"], a:"他同意并支持我的想法。", vi:"Anh ấy đồng ý và ủng hộ ý tưởng của tôi."},
   {w:["老师的话","简单","而","清楚"], a:"老师的话简单而清楚。", vi:"Lời thầy nói đơn giản mà rõ ràng."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Chúng tôi đã thảo luận và giải quyết vấn đề (dùng 并).", a:"我们讨论并解决了问题。/ 我们讨论并解决了这个问题。"},
-  {q:"Đây là một nơi yên tĩnh mà đẹp (dùng 而).", a:"这是一个安静而美丽的地方。"}]}],
+  {q:"Chúng tôi đã thảo luận và giải quyết vấn đề (dùng 并).", a:"我们讨论并解决了问题。/ 我们讨论并解决了这个问题。", alt:"我们讨论并解决了{这个|}问题"},
+  {q:"Đây là một nơi yên tĩnh mà đẹp (dùng 而).", a:"这是一个安静而美丽的地方。", alt:"这是一个安静而{美丽|漂亮}的地方"}]}],
 rel:["一19","新4.17"]
 };

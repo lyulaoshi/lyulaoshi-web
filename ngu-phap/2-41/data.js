@@ -30,7 +30,7 @@ practice:[
   {w:["她的女儿","又漂亮","又可爱"], a:"她的女儿又漂亮又可爱。", vi:"Con gái chị ấy vừa xinh vừa đáng yêu."},
   {w:["有没有","大一点儿","的"], a:"有没有大一点儿的？", vi:"Có cái nào to hơn một chút không?"}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Hôm nay tôi vô cùng vui.", a:"今天我非常高兴。"},
-  {q:"một quán ăn vừa rẻ vừa ngon", a:"一个又便宜又好吃的饭馆"}]}],
+  {q:"Hôm nay tôi vô cùng vui.", a:"今天我非常高兴。", alt:"我今天{非常|特别}{高兴|开心}/今天我{非常|特别}开心"},
+  {q:"một quán ăn vừa rẻ vừa ngon", a:"一个又便宜又好吃的饭馆", alt:"一{家|个}又{便宜|好吃}又{好吃|便宜}的{饭馆|饭店|餐厅}"}]}],
 rel:["二37","二46","二53","一30"]
 };

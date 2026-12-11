@@ -31,7 +31,7 @@ practice:[
   {w:["妹妹","小","我","两岁"], a:"妹妹小我两岁。", vi:"Em gái nhỏ hơn tôi hai tuổi."},
   {w:["他","高","我","一头"], a:"他高我一头。", vi:"Anh ấy cao hơn tôi một cái đầu."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Chị hơn tôi hai tuổi.", a:"姐姐大我两岁。/ 姐姐比我大两岁。"},
+  {q:"Chị hơn tôi hai tuổi.", a:"姐姐大我两岁。/ 姐姐比我大两岁。", alt:"{我|}姐姐{比我大|大我}两岁"},
   {q:"Nhiệt độ hôm nay cao hơn hôm qua năm độ.", a:"今天的气温高昨天五度。/ 今天的气温比昨天高五度。/ 今天气温比昨天高五度。"}]}],
 rel:["二53","一38","新4.67"]
 };

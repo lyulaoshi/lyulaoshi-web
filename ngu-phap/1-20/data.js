@@ -40,8 +40,8 @@ practice:[
   {w:["这","是","谁的","手机"], a:"这是谁的手机？", vi:"Đây là điện thoại của ai?"},
   {w:["他","高兴地","说"], a:"他高兴地说。", vi:"Anh ấy vui vẻ nói."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"điện thoại của mẹ tôi", a:"我妈妈的手机"},
-  {q:"cuốn sách tôi mua hôm qua", a:"我昨天买的书"},
-  {q:"Các bạn chăm chỉ học tập.", a:"同学们认真地学习。"}]}],
+  {q:"điện thoại của mẹ tôi", a:"我妈妈的手机", alt:"我{的|}妈妈的{手机|电话}"},
+  {q:"cuốn sách tôi mua hôm qua", a:"我昨天买的书", alt:"昨天我买的{那本|}书/我昨天买的那本书/昨天买的书"},
+  {q:"Các bạn chăm chỉ học tập.", a:"同学们认真地学习。", alt:"同学们{很|}{认真|努力|用功}{地|}学习"}]}],
 rel:["一27","一28","二31","二38"]
 };

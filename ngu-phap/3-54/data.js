@@ -37,8 +37,8 @@ practice:[
   {w:["老师","把","书","放在","桌子上","了"], a:"老师把书放在桌子上了。", vi:"Thầy đặt sách lên bàn rồi."},
   {w:["我","把","作业","做完","了"], a:"我把作业做完了。", vi:"Tôi làm xong bài tập rồi."}]},
  {t:"C. Dịch sang tiếng Trung (dùng 把)", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Làm ơn đóng cửa lại.", a:"请把门关上。"},
-  {q:"Bạn trả quyển sách này cho thư viện đi.", a:"你把这本书还给图书馆吧。"}]},
+  {q:"Làm ơn đóng cửa lại.", a:"请把门关上。", alt:"请{您|你|}把门关{上|好}"},
+  {q:"Bạn trả quyển sách này cho thư viện đi.", a:"你把这本书还给图书馆吧。", alt:"{请|}你把{这本|那本}书还给图书馆{吧|}"}]},
  {t:"D. Đúng hay sai?", sub:"câu này đúng hay sai — sai thì sửa thế nào?", type:"choice", items:[
   {q:"我把作业做。", vi:"Tôi làm bài tập.", o:["Đúng","Sai"], a:1, why:"Sau động từ cần thành phần khác: 我把作业做完了。"},
   {q:"请把窗户打开。", vi:"Làm ơn mở cửa sổ ra.", o:["Đúng","Sai"], a:0, why:"把 + O + V + bổ ngữ."},
@@ -49,8 +49,8 @@ practice:[
   {q:"我把这本书送＿你。", vi:"Tôi tặng bạn quyển sách này.", o:["给", "在", "好"], a:0, why:"送给 + người."},
   {q:"请把门关＿。", vi:"Làm ơn đóng cửa lại.", o:["上", "下", "给"], a:0, why:"关上 = đóng lại."}]},
  {t:"F. Dịch thêm", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Tôi để chìa khóa trên bàn rồi.", a:"我把钥匙放在桌子上了。/ 我把钥匙放桌子上了。"},
-  {q:"Bạn đưa hộ chiếu cho tôi.", a:"你把护照给我。/ 请把护照给我。/ 请你把护照给我。/ 你把护照交给我。"},
-  {q:"Tôi chưa làm xong bài tập (dùng 把).", a:"我没把作业做完。/ 我还没把作业做完。"}]}],
+  {q:"Tôi để chìa khóa trên bàn rồi.", a:"我把钥匙放在桌子上了。/ 我把钥匙放桌子上了。", alt:"我把钥匙放{在|}桌{子|}上了"},
+  {q:"Bạn đưa hộ chiếu cho tôi.", a:"你把护照给我。/ 请把护照给我。/ 请你把护照给我。/ 你把护照交给我。", alt:"{请|}{你|}把护照{给|交给|递给}我"},
+  {q:"Tôi chưa làm xong bài tập (dùng 把).", a:"我没把作业做完。/ 我还没把作业做完。", alt:"我{还|}{没|没有}把作业{做|写}完"}]}],
 rel:["三27","三55","三46","二50"]
 };

@@ -30,6 +30,6 @@ practice:[
   {w:["作业","能做","一点儿","是","一点儿"], a:"作业能做一点儿是一点儿。", vi:"Bài tập làm được chút nào hay chút ấy."},
   {w:["能多","休息","一会儿","是","一会儿"], a:"能多休息一会儿是一会儿。", vi:"Nghỉ thêm được lúc nào hay lúc ấy."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Tiền tiết kiệm được chút nào hay chút ấy.", a:"钱能省一点儿是一点儿。/ 能省一点儿是一点儿。"}]}],
+  {q:"Tiền tiết kiệm được chút nào hay chút ấy.", a:"钱能省一点儿是一点儿。/ 能省一点儿是一点儿。", alt:"钱能省{一点|点}是{一点|点}"}]}],
 rel:["三33","二53","二11"]
 };

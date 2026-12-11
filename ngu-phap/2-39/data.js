@@ -27,7 +27,7 @@ practice:[
   {w:["我的","中文","水平","不太高"], a:"我的中文水平不太高。", vi:"Trình độ tiếng Trung của tôi không cao lắm."},
   {w:["那条","河","很","长"], a:"那条河很长。", vi:"Con sông kia rất dài."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"điện thoại mới của mẹ tôi", a:"我妈妈的新手机"},
-  {q:"ba chiếc áo này", a:"这三件衣服"}]}],
+  {q:"điện thoại mới của mẹ tôi", a:"我妈妈的新手机", alt:"我妈妈的新{电话}"},
+  {q:"ba chiếc áo này", a:"这三件衣服", alt:"这三件{上衣}"}]}],
 rel:["二37","二40","二41","一27"]
 };

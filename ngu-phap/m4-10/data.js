@@ -32,7 +32,7 @@ practice:[
   {w:["大家","都","知道，","他","却","不知道"], a:"大家都知道，他却不知道。", vi:"Mọi người đều biết, thế mà anh ấy lại không biết."},
   {w:["天气","很冷，","他","却","穿得很少"], a:"天气很冷，他却穿得很少。", vi:"Trời rất lạnh, anh ấy lại mặc rất ít."}]},
  {t:"C. Dịch sang tiếng Trung (dùng 却)", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Nói thì dễ, làm lại rất khó.", a:"说起来容易，做起来却很难。/ 说起来很容易，做起来却很难。"},
-  {q:"Tôi gọi anh ấy, anh ấy lại không trả lời.", a:"我叫他，他却没回答。"}]}],
+  {q:"Nói thì dễ, làm lại rất khó.", a:"说起来容易，做起来却很难。/ 说起来很容易，做起来却很难。", alt:"说起来{很|}容易{，|}做起来{却|}很难"},
+  {q:"Tôi gọi anh ấy, anh ấy lại không trả lời.", a:"我叫他，他却没回答。", alt:"我叫他{，|}他{却|}{没|没有|不}回答"}]}],
 rel:["二30","二65","三68"]
 };

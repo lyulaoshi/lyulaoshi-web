@@ -25,6 +25,6 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["咱们图书馆","有的是","书"], a:"咱们图书馆有的是书。", vi:"Thư viện chúng ta có đầy sách."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Cơ hội còn nhiều, đừng buồn.", a:"机会有的是，别难过。"}]}],
+  {q:"Cơ hội còn nhiều, đừng buồn.", a:"机会有的是，别难过。", alt:"机会{还|}有的是{，|}{别|不要}{难过|伤心}"}]}],
 rel:["一06","一37","三08","二14"]
 };

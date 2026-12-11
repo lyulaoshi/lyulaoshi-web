@@ -30,7 +30,7 @@ practice:[
   {w:["教学楼","就","在","前边"], a:"教学楼就在前边。", vi:"Tòa giảng đường ở ngay phía trước."},
   {w:["他","就","是","我哥哥"], a:"他就是我哥哥。", vi:"Anh ấy chính là anh trai tôi."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Nhà tôi ở ngay đằng kia.", a:"我家就在那儿。"},
-  {q:"Cái tôi cần chính là cái này.", a:"我要的就是这个。"}]}],
+  {q:"Nhà tôi ở ngay đằng kia.", a:"我家就在那儿。", alt:"我{的|}家就在{那儿|那边}"},
+  {q:"Cái tôi cần chính là cái này.", a:"我要的就是这个。", alt:"我要的{就是|正是}{这个}"}]}],
 rel:["二17","二60","三77","一36"]
 };

@@ -41,8 +41,8 @@ practice:[
   {w:["他","是","一位","有名的","画家"], a:"他是一位有名的画家。", vi:"Ông ấy là một họa sĩ nổi tiếng."},
   {w:["瓶子里","没有","水","了"], a:"瓶子里没有水了。", vi:"Trong chai hết nước rồi."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Bạn có rảnh không?", a:"你有空儿吗？/ 你有空吗？"},
-  {q:"Các em, vào học rồi!", a:"同学们，上课了！"}]},
+  {q:"Bạn có rảnh không?", a:"你有空儿吗？/ 你有空吗？", alt:"你有{没有|}空{吗|}"},
+  {q:"Các em, vào học rồi!", a:"同学们，上课了！", alt:"{同学们|各位同学}{，|}上课了"}]},
  {t:"D. Từ bổ sung", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"她在商店工作，是一名售货＿。", vi:"Chị ấy làm ở cửa hàng, là người bán hàng.", o:["员", "家", "子"], a:0, why:"Người làm nghề → 员."}]}],
 rel:["三01","一05","二06","一08"]

@@ -34,8 +34,8 @@ practice:[
   {w:["老师的话","我","都","听得懂"], a:"老师的话我都听得懂。", vi:"Lời thầy tôi đều nghe hiểu được."},
   {w:["这件衣服","洗不干净","了"], a:"这件衣服洗不干净了。", vi:"Chiếc áo này giặt không sạch được nữa."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Chữ trên bảng bạn nhìn rõ không?", a:"黑板上的字你看得清楚吗？/ 黑板上的字你看得清楚看不清楚？"},
-  {q:"Mai tôi không đi được.", a:"明天我去不了。/ 我明天去不了。"}]},
+  {q:"Chữ trên bảng bạn nhìn rõ không?", a:"黑板上的字你看得清楚吗？/ 黑板上的字你看得清楚看不清楚？", alt:"黑板上的字你{看得清|看得清楚|能看清|能看清楚}{吗|}"},
+  {q:"Mai tôi không đi được.", a:"明天我去不了。/ 我明天去不了。", alt:"{我|}明天{我|}去不了"}]},
  {t:"D. Đúng hay sai?", sub:"câu này đúng hay sai — sai thì sửa thế nào?", type:"choice", items:[
   {q:"我听不懂他说的话。", vi:"Tôi nghe không hiểu lời anh ấy nói.", o:["Đúng","Sai"], a:0, why:"V + 不 + bổ ngữ."},
   {q:"我不听懂你的话。", vi:"Tôi không hiểu lời bạn.", o:["Đúng","Sai"], a:1, why:"Không thể hiểu → bổ ngữ khả năng: 我听不懂你的话。"},
@@ -47,8 +47,8 @@ practice:[
   {q:"Chữ nhỏ quá, tôi nhìn không rõ.", o:["我看不清楚。", "我不看清楚。"], a:0, why:"V不C."},
   {q:"Bạn nghe có hiểu không?", o:["你听得懂吗？", "你得听懂吗？"], a:0, why:"V得C + 吗."}]},
  {t:"F. Dịch thêm", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Tôi nghe không hiểu.", a:"我听不懂。"},
-  {q:"Mai tôi bận, không đến được.", a:"明天我很忙，来不了。/ 我明天很忙，来不了。/ 明天我很忙，去不了。/ 我明天很忙，去不了。"},
-  {q:"Bạn nhìn có rõ không?", a:"你看得清楚吗？/ 你看得清楚看不清楚？"}]}],
+  {q:"Tôi nghe không hiểu.", a:"我听不懂。", alt:"我听不{明白|}"},
+  {q:"Mai tôi bận, không đến được.", a:"明天我很忙，来不了。/ 我明天很忙，来不了。/ 明天我很忙，去不了。/ 我明天很忙，去不了。", alt:"{明天|}我{明天|}{很|}忙{，|}{来|去}不了"},
+  {q:"Bạn nhìn có rõ không?", a:"你看得清楚吗？/ 你看得清楚看不清楚？", alt:"你看{得清|得清楚}{吗}/你能看清楚吗"}]}],
 rel:["二49","三06","三46","二31"]
 };

@@ -27,6 +27,6 @@ practice:[
   {w:["哭","对身体","有","好处"], a:"哭对身体有好处。", vi:"Khóc có lợi cho sức khỏe."},
   {w:["紧张","有","什么","用"], a:"紧张有什么用？", vi:"Căng thẳng thì có ích gì?"}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Vận động tốt cho sức khỏe.", a:"运动对身体好。/ 运动对身体很好。"}]}],
+  {q:"Vận động tốt cho sức khỏe.", a:"运动对身体好。/ 运动对身体很好。", alt:"{运动|锻炼}对{身体|健康}{很|}好/运动有益健康"}]}],
 rel:["一24","三44","三45","二40"]
 };

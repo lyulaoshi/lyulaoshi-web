@@ -36,6 +36,6 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["朋友","之间","要","互相","帮助"], a:"朋友之间要互相帮助。", vi:"Giữa bạn bè phải giúp nhau."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Trên thực tế anh ấy không hề biết.", a:"事实上，他并不知道。/ 实际上，他并不知道。"}]}],
+  {q:"Trên thực tế anh ấy không hề biết.", a:"事实上，他并不知道。/ 实际上，他并不知道。", alt:"{事实上|实际上}{，|}他{并|根本}不知道"}]}],
 rel:["二35","新4.40","新5.18"]
 };

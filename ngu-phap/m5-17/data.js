@@ -34,6 +34,6 @@ practice:[
   {w:["总之，","我们","要","做好","准备"], a:"总之，我们要做好准备。", vi:"Tóm lại, chúng ta phải chuẩn bị kỹ."},
   {w:["假如","我是你，","我就","接受","这个工作"], a:"假如我是你，我就接受这个工作。", vi:"Nếu là bạn, tôi sẽ nhận công việc này."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Ai cũng khen, đủ thấy cách này hay.", a:"大家都说好，可见这个办法不错。/ 大家都说好，可见这个办法很好。"}]}],
+  {q:"Ai cũng khen, đủ thấy cách này hay.", a:"大家都说好，可见这个办法不错。/ 大家都说好，可见这个办法很好。", alt:"大家都{说|}{夸|称赞}{好|}{，|}可见这{个|种}{办法|方法}{很|}{好|不错}"}]}],
 rel:["三71","二66","新5.37"]
 };

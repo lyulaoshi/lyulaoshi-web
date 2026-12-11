@@ -31,7 +31,7 @@ practice:[
   {w:["妈妈","买了","一","大","包","东西"], a:"妈妈买了一大包东西。", vi:"Mẹ mua một túi to đồ."},
   {w:["我","昨天","睡了","一","整","天"], a:"我昨天睡了一整天。", alt:["昨天我睡了一整天。"], vi:"Hôm qua tôi ngủ cả ngày."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Anh ấy uống một cốc nước đầy.", a:"他喝了一满杯水。/ 他喝了满满一杯水。"},
-  {q:"Trên bàn để một đống sách to.", a:"桌子上放着一大堆书。"}]}],
+  {q:"Anh ấy uống một cốc nước đầy.", a:"他喝了一满杯水。/ 他喝了满满一杯水。", alt:"他喝了{一满杯|满满一杯}水"},
+  {q:"Trên bàn để một đống sách to.", a:"桌子上放着一大堆书。", alt:"桌{子|}上{放|堆}着一大堆书"}]}],
 rel:["一23","三09","三11"]
 };

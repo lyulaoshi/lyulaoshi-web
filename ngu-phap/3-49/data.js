@@ -34,8 +34,8 @@ practice:[
   {w:["这个游戏","孩子们","喜欢","极了"], a:"这个游戏孩子们喜欢极了。", vi:"Trò chơi này bọn trẻ thích lắm."},
   {w:["他们","今天","忙","死了"], a:"他们今天忙死了。", vi:"Hôm nay họ bận chết đi được."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Món này ngon cực!", a:"这个菜好吃极了！"},
-  {q:"Tôi đói chết mất.", a:"我饿死了。"}]},
+  {q:"Món này ngon cực!", a:"这个菜好吃极了！", alt:"这{个|道|}菜{好吃极了|太好吃了}"},
+  {q:"Tôi đói chết mất.", a:"我饿死了。", alt:"我{快|}饿死了"}]},
  {t:"D. Đúng hay sai?", sub:"câu này đúng hay sai — sai thì sửa thế nào?", type:"choice", items:[
   {q:"今天热极了。", vi:"Hôm nay nóng vô cùng.", o:["Đúng","Sai"], a:0, why:"Adj + 极了."},
   {q:"我累得很。", vi:"Tôi mệt lắm.", o:["Đúng","Sai"], a:0, why:"Adj + 得很."},
@@ -47,9 +47,9 @@ practice:[
   {q:"Tôi mệt lắm.", o:["我累得很。", "我得很累。"], a:0, why:"Adj + 得很."},
   {q:"Hôm nay đẹp trời vô cùng.", o:["今天天气好极了。", "今天天气很好极了。"], a:0, why:"Không thêm 很."}]},
  {t:"F. Dịch thêm", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Mệt chết đi được!", a:"累死了！/ 我累死了！"},
-  {q:"Hôm nay lạnh vô cùng.", a:"今天冷极了。/ 今天冷死了。/ 今天冷得很。"},
-  {q:"Câu hỏi này khó lắm.", a:"这个问题难极了。/ 这个问题难得很。/ 这个问题难死了。"}]},
+  {q:"Mệt chết đi được!", a:"累死了！/ 我累死了！", alt:"{我|}{快|}累死{我|}了"},
+  {q:"Hôm nay lạnh vô cùng.", a:"今天冷极了。/ 今天冷死了。/ 今天冷得很。", alt:"今天{冷极了|冷死了|冷得很|非常冷|特别冷}/今天{非常|特别}冷"},
+  {q:"Câu hỏi này khó lắm.", a:"这个问题难极了。/ 这个问题难得很。/ 这个问题难死了。", alt:"这{个|道}{问题|题}{很|非常|特别}难"}]},
  {t:"G. Từ bổ sung", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"一天没吃饭，我饿＿。", vi:"Cả ngày chưa ăn, tôi đói lả.", o:["坏了", "很了", "得"], a:0, why:"饿坏了."}]}],
 rel:["二51","一09","二31","三75"]

@@ -26,8 +26,8 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["我父母","结婚","二十年","了"], a:"我父母结婚二十年了。", vi:"Bố mẹ tôi cưới nhau được 20 năm rồi."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Anh ấy rời nhà được nửa năm rồi.", a:"他离开家半年了。"},
-  {q:"Tôi đến đây được 10 phút rồi.", a:"我到这儿十分钟了。/ 我来这儿十分钟了。"}]},
+  {q:"Anh ấy rời nhà được nửa năm rồi.", a:"他离开家半年了。", alt:"他离开家{已经|}半年了"},
+  {q:"Tôi đến đây được 10 phút rồi.", a:"我到这儿十分钟了。/ 我来这儿十分钟了。", alt:"我{到|来}{这儿|这}{已经|}十分钟了"}]},
  {t:"D. Đúng hay sai?", sub:"câu này đúng hay sai — sai thì sửa thế nào?", type:"choice", items:[
   {q:"我来越南一年了。", vi:"Tôi đến Việt Nam được một năm rồi.", o:["Đúng","Sai"], a:0, why:"V + O + thời gian + 了."},
   {q:"我来了中国两个月。", vi:"Tôi đến Trung Quốc được hai tháng.", o:["Đúng","Sai"], a:1, why:"Hành động không kéo dài: 我来中国两个月了。"},
@@ -38,8 +38,8 @@ practice:[
   {q:"Tôi quen cô ấy 5 năm rồi.", o:["我认识她五年了。", "我五年认识她了。"], a:0, why:"V + O + thời gian + 了."},
   {q:"Anh ấy tốt nghiệp được hai năm rồi.", o:["他毕业两年了。", "他两年毕业了。"], a:0, why:"Thời gian sau động từ."}]},
  {t:"F. Dịch thêm", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Tôi đến Trung Quốc được hai năm rồi.", a:"我来中国两年了。/ 我来中国已经两年了。"},
-  {q:"Anh ấy đi được một tuần rồi.", a:"他走了一个星期了。/ 他走了一周了。/ 他走一个星期了。"},
-  {q:"Phim bắt đầu 10 phút rồi.", a:"电影开始十分钟了。/ 电影已经开始十分钟了。"}]}],
+  {q:"Tôi đến Trung Quốc được hai năm rồi.", a:"我来中国两年了。/ 我来中国已经两年了。", alt:"我{来|到}中国{已经|}两年了"},
+  {q:"Anh ấy đi được một tuần rồi.", a:"他走了一个星期了。/ 他走了一周了。/ 他走一个星期了。", alt:"他走了{已经|}一{个|}{星期|周|礼拜}了"},
+  {q:"Phim bắt đầu 10 phút rồi.", a:"电影开始十分钟了。/ 电影已经开始十分钟了。", alt:"电影{已经|}开始{了|}十分钟了"}]}],
 rel:["三51","二12","三05","一40"]
 };

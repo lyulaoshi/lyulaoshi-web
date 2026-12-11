@@ -21,6 +21,6 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["要是","你","不懂，","就","问","老师"], a:"要是你不懂，就问老师。", vi:"Nếu bạn không hiểu thì hỏi thầy."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Nếu mai bạn có thời gian thì đi với tôi nhé.", a:"要是你明天有时间，就跟我一起去吧。/ 你明天要是有时间，就跟我一起去吧。/ 如果你明天有时间，就跟我一起去吧。"}]}],
+  {q:"Nếu mai bạn có thời gian thì đi với tôi nhé.", a:"要是你明天有时间，就跟我一起去吧。/ 你明天要是有时间，就跟我一起去吧。/ 如果你明天有时间，就跟我一起去吧。", alt:"{要是|如果}{你|}明天{你|}有{时间|空}{的话|}{，|}就{跟|和}我{一起|}去吧"}]}],
 rel:["二66","三30","三70","二67"]
 };

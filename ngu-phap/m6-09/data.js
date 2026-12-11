@@ -18,6 +18,6 @@ errs:[
 practice:[
  {"t": "A. Chọn đáp án", "sub": "bấm vào đáp án", "type": "choice", "items": [{"q": "她考虑＿，还是拒绝了。", "vi": "Cô ấy cân nhắc mãi vẫn từ chối.", "o": ["一再", "一向", "再三"], "a": 2, "why": "V + 再三."}, {"q": "公司＿提高要求。", "vi": "Công ty liên tục nâng yêu cầu.", "o": ["一时", "未必", "一再"], "a": 2, "why": "一再 + V."}]},
  {"t": "B. Sắp xếp thành câu", "sub": "bấm thẻ theo thứ tự", "type": "order", "items": [{"w": ["他", "再三", "向我", "道歉"], "a": "他再三向我道歉。", "vi": "Anh ấy xin lỗi tôi mấy lần liền."}]},
- {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Mẹ nhắc đi nhắc lại tôi chú ý an toàn.", "a": "妈妈一再提醒我注意安全。 / 妈妈再三提醒我注意安全。"}]}],
+ {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Mẹ nhắc đi nhắc lại tôi chú ý an toàn.", "a": "妈妈一再提醒我注意安全。 / 妈妈再三提醒我注意安全。", "alt":"妈妈{一再|再三|反复}{提醒|叮嘱|嘱咐|告诉}我{要|}注意安全"}]}],
 rel:["新4.08", "新5.07", "一12"]
 };

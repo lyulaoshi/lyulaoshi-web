@@ -39,7 +39,7 @@ practice:[
   {w:["墙上","挂着","一","幅","画儿"], a:"墙上挂着一幅画儿。", vi:"Trên tường treo một bức tranh."},
   {w:["一","屋子","人","都","笑了"], a:"一屋子人都笑了。", vi:"Cả phòng đều cười."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Anh ấy mặt đầy mồ hôi.", a:"他一脸汗。/ 他满脸汗。/ 他一脸的汗。"},
-  {q:"Anh ấy mua một tá bia.", a:"他买了一打啤酒。"}]}],
+  {q:"Anh ấy mặt đầy mồ hôi.", a:"他一脸汗。/ 他满脸汗。/ 他一脸的汗。", alt:"他{一脸|满脸}{的|}汗"},
+  {q:"Anh ấy mua một tá bia.", a:"他买了一打啤酒。", alt:"他买了一打啤酒"}]}],
 rel:["三09","新5.03","新4.22"]
 };

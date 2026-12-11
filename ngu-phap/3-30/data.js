@@ -34,7 +34,7 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["他","很努力","因此","进步","很快"], a:"他很努力，因此进步很快。", vi:"Anh ấy rất chăm, vì vậy tiến bộ rất nhanh."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Không chỉ tôi thích, mẹ tôi cũng thích.", a:"不仅我喜欢，我妈妈也喜欢。/ 不光我喜欢，我妈妈也喜欢。"}]},
+  {q:"Không chỉ tôi thích, mẹ tôi cũng thích.", a:"不仅我喜欢，我妈妈也喜欢。/ 不光我喜欢，我妈妈也喜欢。", alt:"不{仅|光|但}{是|}我喜欢{，|}{而且|}我妈妈也喜欢"}]},
  {t:"D. Từ bổ sung", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"你先洗手，＿吃水果。", vi:"Con rửa tay trước rồi ăn hoa quả.", o:["然后", "可是", "因此"], a:0, why:"先……然后……."}]}],
 rel:["三65","三66","三69","三70","三71"]

@@ -36,7 +36,7 @@ practice:[
   {w:["病人","终于","醒","过来","了"], a:"病人终于醒过来了。", vi:"Bệnh nhân cuối cùng đã tỉnh lại."},
   {w:["我","还是","要","坚持","下去"], a:"我还是要坚持下去。", vi:"Tôi vẫn phải kiên trì tiếp."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Xe từ từ dừng lại.", a:"车慢慢停下来了。/ 车慢慢地停下来了。"},
+  {q:"Xe từ từ dừng lại.", a:"车慢慢停下来了。/ 车慢慢地停下来了。", alt:"车{子|}慢慢{地|}停{了下来|下来了}"},
   {q:"Nói tiếp đi.", a:"你说下去。/ 说下去。/ 说下去吧。/ 你说下去吧。"}]},
  {t:"D. Đúng hay sai?", sub:"câu này đúng hay sai — sai thì sửa thế nào?", type:"choice", items:[
   {q:"天黑下来了。", vi:"Trời tối dần.", o:["Đúng","Sai"], a:0, why:"黑下来 đúng."},

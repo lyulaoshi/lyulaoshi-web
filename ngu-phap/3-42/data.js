@@ -25,7 +25,7 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["他","越说","越","高兴"], a:"他越说越高兴。", vi:"Anh ấy càng nói càng vui."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Càng nghĩ càng giận.", a:"越想越生气。"},
-  {q:"Nhãn hiệu càng nổi tiếng, giá càng đắt.", a:"牌子越有名，价钱越贵。"}]}],
+  {q:"Càng nghĩ càng giận.", a:"越想越生气。", alt:"越想越{气|}"},
+  {q:"Nhãn hiệu càng nổi tiếng, giá càng đắt.", a:"牌子越有名，价钱越贵。", alt:"{牌子}越有名{，|}{价钱|价格}越贵"}]}],
 rel:["二44","二13","一40","三12"]
 };

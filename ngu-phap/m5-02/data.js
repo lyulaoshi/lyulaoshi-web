@@ -34,7 +34,7 @@ practice:[
   {w:["我们","应该","彼此","尊重"], a:"我们应该彼此尊重。", vi:"Chúng ta nên tôn trọng lẫn nhau."},
   {w:["没想到","结果","如此","顺利"], a:"没想到结果如此顺利。", vi:"Không ngờ kết quả thuận lợi đến thế."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Công ty chúng tôi hoan nghênh quý vị (dùng 本).", a:"本公司欢迎您。/ 本公司欢迎您的到来。"},
+  {q:"Công ty chúng tôi hoan nghênh quý vị (dùng 本).", a:"本公司欢迎您。/ 本公司欢迎您的到来。", alt:"本公司欢迎{您|你|各位|大家}"},
   {q:"Chúng ta nên hiểu nhau (dùng 彼此).", a:"我们应该彼此了解。/ 我们应该彼此理解。/ 我们要彼此理解。/ 我们要彼此了解。"}]}],
 rel:["三17","二07","新4.18"]
 };

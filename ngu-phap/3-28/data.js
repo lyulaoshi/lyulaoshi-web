@@ -29,6 +29,6 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["除了","游泳","我","也","喜欢","跑步"], a:"除了游泳，我也喜欢跑步。", vi:"Ngoài bơi, tôi cũng thích chạy bộ."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Trừ anh ấy ra, ai cũng đến.", a:"除了他，大家都来了。/ 除了他，别人都来了。"}]}],
+  {q:"Trừ anh ấy ra, ai cũng đến.", a:"除了他，大家都来了。/ 除了他，别人都来了。", alt:"除了他{以外|之外|}{，|}{大家|别人|谁}都来了"}]}],
 rel:["三38","一10","一13","三30"]
 };

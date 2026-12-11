@@ -28,7 +28,7 @@ practice:[
   {w:["你","要","向","老师","请假"], a:"你要向老师请假。", vi:"Em phải xin phép thầy cô."},
   {w:["我","向","大家","介绍","一下儿"], a:"我向大家介绍一下儿。", vi:"Tôi xin giới thiệu với mọi người."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Anh ấy bày tỏ lời cảm ơn với tôi.", a:"他向我表示感谢。"}]},
+  {q:"Anh ấy bày tỏ lời cảm ơn với tôi.", a:"他向我表示感谢。", alt:"他向我{表示|表达}{了|}{感谢|谢意}"}]},
  {t:"D. Từ bổ sung", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"＿这件事，我知道得不多。", vi:"Về việc này, tôi biết không nhiều.", o:["关于", "为了", "向"], a:0, why:"关于 nêu chủ đề."}]}],
 rel:["二23","三22","二25","三23"]

@@ -30,7 +30,7 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["他","咳嗽","得","很厉害"], a:"他咳嗽得很厉害。", vi:"Anh ấy ho dữ lắm."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Tôi mệt chết đi được.", a:"我累死了。"},
-  {q:"Đường tắc kinh khủng (dùng 厉害).", a:"路上堵得厉害。/ 路上堵得很厉害。"}]}],
+  {q:"Tôi mệt chết đi được.", a:"我累死了。", alt:"我快累死了"},
+  {q:"Đường tắc kinh khủng (dùng 厉害).", a:"路上堵得厉害。/ 路上堵得很厉害。", alt:"{路上|}{车|}堵得{很|}厉害"}]}],
 rel:["三49","新5.26","新4.31"]
 };

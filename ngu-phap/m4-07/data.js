@@ -37,6 +37,6 @@ practice:[
   {w:["会议","将","在","明天","举行"], a:"会议将在明天举行。", vi:"Hội nghị sẽ tổ chức vào ngày mai."},
   {w:["病人","要","按时","吃药"], a:"病人要按时吃药。", vi:"Người bệnh phải uống thuốc đúng giờ."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Anh ấy không bao giờ đi muộn.", a:"他从不迟到。/ 他从来不迟到。"}]}],
+  {q:"Anh ấy không bao giờ đi muộn.", a:"他从不迟到。/ 他从来不迟到。", alt:"他{从不|从来不}迟到"}]}],
 rel:["三14","二15","新5.06"]
 };

@@ -30,8 +30,8 @@ practice:[
   {w:["他","天天","都","来","图书馆"], a:"他天天都来图书馆。", vi:"Ngày nào anh ấy cũng đến thư viện."},
   {w:["这些衣服","件件","都","很漂亮"], a:"这些衣服件件都很漂亮。", vi:"Chỗ quần áo này chiếc nào cũng đẹp."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Ngày nào tôi cũng tập thể dục.", a:"我天天都运动。/ 我天天运动。"},
-  {q:"Năm nào cũng như vậy.", a:"年年都这样。"}]},
+  {q:"Ngày nào tôi cũng tập thể dục.", a:"我天天都运动。/ 我天天运动。", alt:"我天天{都|}{锻炼|锻炼身体|运动}"},
+  {q:"Năm nào cũng như vậy.", a:"年年都这样。", alt:"年年都{是|}{这样|如此}"}]},
  {t:"D. Từ bổ sung", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"这些照片＿都很漂亮。", vi:"Những tấm ảnh này tấm nào cũng đẹp.", o:["张张", "一张", "张的"], a:0, why:"张张 = tấm nào cũng."}]}],
 rel:["三08","一10","三33","二04"]

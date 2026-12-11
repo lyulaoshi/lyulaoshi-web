@@ -30,7 +30,7 @@ practice:[
   {w:["喂","您","找","哪位"], a:"喂，您找哪位？", vi:"A lô, anh / chị tìm ai ạ?"},
   {w:["喂","请问","李老师","在吗"], a:"喂，请问李老师在吗？", vi:"A lô, cho hỏi cô Lý có đó không ạ?"}]},
  {t:"C. Tập nói điện thoại", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"A lô, tôi là học sinh của cô Lã.", a:"喂，我是吕老师的学生。"},
-  {q:"A lô, bạn nghe thấy không?", a:"喂，你听得见吗？"}]}],
+  {q:"A lô, tôi là học sinh của cô Lã.", a:"喂，我是吕老师的学生。", alt:"喂{，|}我是吕老师的{学生}"},
+  {q:"A lô, bạn nghe thấy không?", a:"喂，你听得见吗？", alt:"喂{，|}你{听得见|听得到|能听见|能听到}{吗|}"}]}],
 rel:["一22","一34","二75","一45"]
 };

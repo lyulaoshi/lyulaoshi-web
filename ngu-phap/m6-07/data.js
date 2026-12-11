@@ -19,6 +19,6 @@ errs:[
 practice:[
  {"t": "A. Chọn đáp án", "sub": "bấm vào đáp án", "type": "choice", "items": [{"q": "地上＿是水，小心点儿。", "vi": "Dưới đất toàn nước, cẩn thận.", "o": ["净", "一同", "未必"], "a": 0, "why": "净是 = toàn là."}, {"q": "年轻人＿喜欢上网。", "vi": "Người trẻ phần lớn thích lên mạng.", "o": ["大都", "一再", "特意"], "a": 0, "why": "Phần lớn."}]},
  {"t": "B. Sắp xếp thành câu", "sub": "bấm thẻ theo thứ tự", "type": "order", "items": [{"w": ["我们", "一同", "前往", "北京"], "a": "我们一同前往北京。", "vi": "Chúng tôi cùng đến Bắc Kinh."}]},
- {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Người đến đây phần lớn là học sinh.", "a": "来这儿的人大都是学生。 / 来这里的人大都是学生。"}]}],
+ {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Người đến đây phần lớn là học sinh.", "a": "来这儿的人大都是学生。 / 来这里的人大都是学生。", "alt":"{来|到}{这儿|这}的{人|}{大都|大部分|大多}是学生"}]}],
 rel:["三13", "二14", "新6.06"]
 };

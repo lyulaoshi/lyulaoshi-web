@@ -31,6 +31,6 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["在","工作上，","她","帮了我","很多"], a:"在工作上，她帮了我很多。", vi:"Trong công việc, chị ấy giúp tôi rất nhiều."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Nhờ bạn bè giúp, tôi tìm được việc.", a:"在朋友的帮助下，我找到了工作。"}]}],
+  {q:"Nhờ bạn bè giúp, tôi tìm được việc.", a:"在朋友的帮助下，我找到了工作。", alt:"在朋友{的|们的}帮助下{，|}我找到了{一份|}工作"}]}],
 rel:["一16","一01","三40","新3.33"]
 };

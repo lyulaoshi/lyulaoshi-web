@@ -22,6 +22,6 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["一方面","可以","增加经验，","另一方面","可以","学习知识"], a:"一方面可以增加经验，另一方面可以学习知识。", vi:"Một mặt tăng thêm kinh nghiệm, mặt khác học được kiến thức."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Học tiếng Trung, một mặt phải nghe nhiều, mặt khác cũng phải nói nhiều.", a:"学中文一方面要多听，另一方面也要多说。"}]}],
+  {q:"Học tiếng Trung, một mặt phải nghe nhiều, mặt khác cũng phải nói nhiều.", a:"学中文一方面要多听，另一方面也要多说。", alt:"学{习|}{中文|汉语}{，|}一方面要多听{，|}{另一方面|一方面}{也|还}要多说"}]}],
 rel:["三60","三66","三65","三64"]
 };

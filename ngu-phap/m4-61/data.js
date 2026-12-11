@@ -33,7 +33,7 @@ practice:[
   {w:["无论","你","去哪儿，","我","都","跟你","一起去"], a:"无论你去哪儿，我都跟你一起去。", vi:"Bạn đi đâu tôi cũng đi cùng."},
   {w:["不管","怎么样，","我","都","支持","你"], a:"不管怎么样，我都支持你。", vi:"Dù thế nào tôi cũng ủng hộ bạn."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Bất kể ai hỏi, anh ấy đều không nói.", a:"不管谁问，他都不说。/ 无论谁问，他都不说。"},
+  {q:"Bất kể ai hỏi, anh ấy đều không nói.", a:"不管谁问，他都不说。/ 无论谁问，他都不说。", alt:"{不管|无论}谁问{他|}{，|}他都不{说|告诉}"},
   {q:"Dù công việc bận đến đâu, cô ấy vẫn kiên trì tập luyện.", a:"不管工作多忙，她都坚持锻炼。/ 无论工作多忙，她都坚持锻炼。/ 无论工作多么忙，她都坚持锻炼。/ 不管工作多么忙，她都坚持锻炼。"}]},
  {t:"D. Đúng hay sai?", sub:"câu này đúng hay sai — sai thì sửa thế nào?", type:"choice", items:[
   {q:"无论你同意不同意，我都要去。", vi:"Bạn đồng ý hay không tôi cũng đi.", o:["Đúng","Sai"], a:0, why:"A不A hợp lệ."},

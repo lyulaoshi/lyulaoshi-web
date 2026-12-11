@@ -32,7 +32,7 @@ practice:[
   {w:["别","着急，","时间","还","来得及"], a:"别着急，时间还来得及。", vi:"Đừng vội, vẫn còn kịp."},
   {w:["他","来不及","换衣服","就","走了"], a:"他来不及换衣服就走了。", vi:"Anh ấy không kịp thay quần áo đã đi."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Chúng ta vẫn kịp uống cốc cà phê.", a:"我们还来得及喝杯咖啡。/ 我们还来得及喝一杯咖啡。"},
-  {q:"Bây giờ đăng ký còn kịp không?", a:"现在报名还来得及吗？"}]}],
+  {q:"Chúng ta vẫn kịp uống cốc cà phê.", a:"我们还来得及喝杯咖啡。/ 我们还来得及喝一杯咖啡。", alt:"{我们|咱们}还来得及喝{一|}杯咖啡"},
+  {q:"Bây giờ đăng ký còn kịp không?", a:"现在报名还来得及吗？", alt:"现在报名还来得及{吗}"}]}],
 rel:["三48","新4.26"]
 };

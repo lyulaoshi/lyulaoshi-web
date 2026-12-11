@@ -20,6 +20,6 @@ errs:[
 practice:[
  {"t": "A. Chọn đáp án", "sub": "bấm vào đáp án", "type": "choice", "items": [{"q": "起初他不同意，＿被大家说服了。", "vi": "Lúc đầu không đồng ý, sau đó bị thuyết phục.", "o": ["首先", "东边", "后来"], "a": 2, "why": "Trật tự thời gian."}, {"q": "“进门是客厅，左边是书房，往里是卧室。” Đoạn này theo trật tự:", "vi": "Chọn loại trật tự.", "o": ["không gian", "thời gian", "logic"], "a": 0, "why": "Tả vị trí."}]},
  {"t": "B. Sắp xếp thành câu", "sub": "bấm thẻ theo thứ tự", "type": "order", "items": [{"w": ["首先要有目标，", "其次要有计划，", "最后要坚持"], "a": "首先要有目标，其次要有计划，最后要坚持。", "vi": "Trước hết cần mục tiêu, sau đó kế hoạch, cuối cùng kiên trì."}]},
- {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Trước giảng đường là sân vận động, phía sau là thư viện.", "a": "教学楼前面是操场，后面是图书馆。 / 教学楼的前面是操场，后面是图书馆。"}]}],
+ {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Trước giảng đường là sân vận động, phía sau là thư viện.", "a": "教学楼前面是操场，后面是图书馆。 / 教学楼的前面是操场，后面是图书馆。", "alt":"{教学楼|}{的|}前{面|边}是操场{，|}后{面|边}是图书馆"}]}],
 rel:["新4.56", "一01", "新7.57"]
 };

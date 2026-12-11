@@ -21,6 +21,6 @@ errs:[
 practice:[
  {"t": "A. Chọn đáp án", "sub": "bấm vào đáp án", "type": "choice", "items": [{"q": "天气这么好，我们＿出去走走。", "vi": "Trời đẹp, ta ra ngoài đi dạo xem.", "o": ["不免", "不妨", "分明"], "a": 1, "why": "Đề nghị nhẹ."}, {"q": "他说不知道，其实他＿看见了。", "vi": "Nó bảo không biết, rõ ràng đã thấy.", "o": ["必将", "不妨", "分明"], "a": 2, "why": "Rõ ràng."}]},
  {"t": "B. Sắp xếp thành câu", "sub": "bấm thẻ theo thứ tự", "type": "order", "items": [{"w": ["你", "不妨", "试试", "这个办法"], "a": "你不妨试试这个办法。", "vi": "Bạn thử cách này xem sao."}]},
- {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Thảo nào anh ấy không đến.", "a": "怪不得他没来。 / 怪不得他没有来。"}]}],
+ {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Thảo nào anh ấy không đến.", "a": "怪不得他没来。 / 怪不得他没有来。", "alt":"{怪不得|难怪}他{没|没有}来{呢|}"}]}],
 rel:["新5.11", "新7.21", "新6.12"]
 };

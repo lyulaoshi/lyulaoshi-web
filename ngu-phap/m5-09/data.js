@@ -32,7 +32,7 @@ practice:[
   {w:["吃过晚饭，","他","便","回房间","工作了"], a:"吃过晚饭，他便回房间工作了。", vi:"Ăn tối xong, anh ấy liền về phòng làm việc."},
   {w:["一旦","发现问题，","请","马上","告诉我"], a:"一旦发现问题，请马上告诉我。", vi:"Một khi phát hiện vấn đề, xin báo tôi ngay."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Một khi đã quyết thì đừng hối hận.", a:"一旦决定了，就不要后悔。/ 一旦决定了，就别后悔。"},
+  {q:"Một khi đã quyết thì đừng hối hận.", a:"一旦决定了，就不要后悔。/ 一旦决定了，就别后悔。", alt:"一旦决定了{，|}就{别|不要}后悔"},
   {q:"Nói xong, anh ấy liền rời đi (dùng 便).", a:"说完，他便离开了。/ 说完，他便走了。"}]}],
 rel:["二17","二69","新5.36"]
 };

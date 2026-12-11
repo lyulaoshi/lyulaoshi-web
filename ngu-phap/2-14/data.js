@@ -38,7 +38,7 @@ practice:[
   {w:["我","只","会","说","一点儿","中文"], a:"我只会说一点儿中文。", vi:"Tôi chỉ biết nói một chút tiếng Trung."},
   {w:["他们","全","是","我的","朋友"], a:"他们全是我的朋友。", vi:"Họ toàn là bạn của tôi."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Tôi chỉ uống một cốc cà phê.", a:"我只喝了一杯咖啡。"},
-  {q:"Chúng tôi tổng cộng đi năm nơi.", a:"我们一共去了五个地方。"}]}],
+  {q:"Tôi chỉ uống một cốc cà phê.", a:"我只喝了一杯咖啡。", alt:"我只{喝了|喝|要了}一杯咖啡"},
+  {q:"Chúng tôi tổng cộng đi năm nơi.", a:"我们一共去了五个地方。", alt:"我们一共去了五{个|处}地方/我们总共去了五个地方"}]}],
 rel:["一10","三13","二20","一23"]
 };

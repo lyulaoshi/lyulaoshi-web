@@ -23,6 +23,6 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["孩子们","哈哈","大笑"], a:"孩子们哈哈大笑。", vi:"Bọn trẻ cười ha hả."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Ha ha, bạn nói đúng quá!", a:"哈哈，你说得太对了！"}]}],
+  {q:"Ha ha, bạn nói đúng quá!", a:"哈哈，你说得太对了！", alt:"哈哈{，|}你说得太{对|好}了"}]}],
 rel:["一20","二36","三49","一35"]
 };

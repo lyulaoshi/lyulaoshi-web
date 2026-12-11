@@ -38,8 +38,8 @@ practice:[
   {w:["王老师","收","他","做","学生","了"], a:"王老师收他做学生了。", vi:"Thầy Vương nhận anh ấy làm học trò rồi."},
   {w:["他的话","让","我","明白了","很多"], a:"他的话让我明白了很多。", vi:"Lời anh ấy giúp tôi hiểu ra nhiều điều."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Việc này khiến tôi rất cảm động (dùng 使).", a:"这件事使我很感动。"},
-  {q:"Mẹ khen tôi nấu ăn ngon.", a:"妈妈夸我做饭好吃。/ 妈妈表扬我做饭好吃。"}]},
+  {q:"Việc này khiến tôi rất cảm động (dùng 使).", a:"这件事使我很感动。", alt:"这件事{情|}使我{很|非常}感动"},
+  {q:"Mẹ khen tôi nấu ăn ngon.", a:"妈妈夸我做饭好吃。/ 妈妈表扬我做饭好吃。", alt:"妈妈{夸|表扬|称赞}我{做的饭|做饭做得|做菜}{很|}好吃"}]},
  {t:"D. Đúng hay sai?", sub:"câu này đúng hay sai — sai thì sửa thế nào?", type:"choice", items:[
   {q:"同学们选他为代表。", vi:"Các bạn bầu anh ấy làm đại biểu.", o:["Đúng","Sai"], a:0, why:"选……为…… dùng trong văn viết."},
   {q:"他的态度使很生气我。", vi:"Thái độ của anh ấy làm tôi rất giận.", o:["Đúng","Sai"], a:1, why:"他的态度使我很生气。"},

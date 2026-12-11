@@ -43,8 +43,8 @@ practice:[
   {w:["明天","他们","一起","去","图书馆"], a:"明天他们一起去图书馆。", alt:["他们明天一起去图书馆。"], vi:"Ngày mai họ cùng đi thư viện."},
   {w:["我们","常","一块儿","玩儿"], a:"我们常一块儿玩儿。", vi:"Chúng tôi thường chơi cùng nhau."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Những quyển sách này đều rất đắt.", a:"这些书都很贵。"},
-  {q:"Chúng mình cùng ăn cơm đi.", a:"我们一起吃饭吧。"},
-  {q:"Họ đều không phải giáo viên.", a:"他们都不是老师。"}]}],
+  {q:"Những quyển sách này đều rất đắt.", a:"这些书都很贵。", alt:"这几本书都{很|}贵/这些书{本本|}都{很|非常}贵"},
+  {q:"Chúng mình cùng ăn cơm đi.", a:"我们一起吃饭吧。", alt:"咱们{一起|一块儿}{去|}吃饭吧/我们{一块|一起}{去|}吃饭吧"},
+  {q:"Họ đều không phải giáo viên.", a:"他们都不是老师。", alt:"他们{全|都}不是{老师|教师}"}]}],
 rel:["一13","一17","二20","三41"]
 };

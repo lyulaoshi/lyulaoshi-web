@@ -40,7 +40,7 @@ practice:[
   {w:["他","早已","离开","北京","了"], a:"他早已离开北京了。", vi:"Anh ấy đã rời Bắc Kinh từ lâu rồi."},
   {w:["我","连忙","站起来","让他坐"], a:"我连忙站起来让他坐。", vi:"Tôi vội đứng dậy nhường chỗ cho ông ấy."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Tôi chưa bao giờ đi Bắc Kinh.", a:"我从来没去过北京。"},
-  {q:"Tôi từng sống ở Bắc Kinh hai năm.", a:"我曾经在北京住过两年。"}]}],
+  {q:"Tôi chưa bao giờ đi Bắc Kinh.", a:"我从来没去过北京。", alt:"我{从来|}{没|没有}{去过|到过}北京"},
+  {q:"Tôi từng sống ở Bắc Kinh hai năm.", a:"我曾经在北京住过两年。", alt:"我{曾经|曾}{在北京|}{住过|生活过}两年"}]}],
 rel:["二15","二20","二32","一11"]
 };

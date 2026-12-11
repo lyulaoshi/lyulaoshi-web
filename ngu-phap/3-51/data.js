@@ -32,8 +32,8 @@ practice:[
   {w:["他","看电视","看了","两个小时"], a:"他看电视看了两个小时。", vi:"Anh ấy xem ti vi hai tiếng."},
   {w:["我","学了","两年","中文"], a:"我学了两年中文。", vi:"Tôi học hai năm tiếng Trung."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Hôm qua tôi ngủ tám tiếng.", a:"我昨天睡了八个小时。/ 昨天我睡了八个小时。"},
-  {q:"Anh ấy bơi 40 phút.", a:"他游泳游了四十分钟。/ 他游了四十分钟的泳。"}]},
+  {q:"Hôm qua tôi ngủ tám tiếng.", a:"我昨天睡了八个小时。/ 昨天我睡了八个小时。", alt:"{昨天|}我{昨天|}睡了八{个|}{小时|钟头}{的觉|}"},
+  {q:"Anh ấy bơi 40 phút.", a:"他游泳游了四十分钟。/ 他游了四十分钟的泳。", alt:"他游{泳游|}了四十分钟{的泳|}"}]},
  {t:"D. Đúng hay sai?", sub:"câu này đúng hay sai — sai thì sửa thế nào?", type:"choice", items:[
   {q:"我学了两年中文。", vi:"Tôi học hai năm tiếng Trung.", o:["Đúng","Sai"], a:0, why:"V + 了 + thời lượng + O."},
   {q:"我两个小时看电视。", vi:"Tôi xem ti vi hai tiếng.", o:["Đúng","Sai"], a:1, why:"Thời lượng đứng sau động từ: 我看了两个小时电视。/ 我看电视看了两个小时。"},
@@ -45,8 +45,8 @@ practice:[
   {q:"Anh ấy học tiếng Trung được hai năm rồi (vẫn đang học).", o:["他学中文学了两年了。", "他学中文学了两年。"], a:0, why:"了 cuối câu: đến giờ vẫn tiếp tục."},
   {q:"Hôm qua tôi chạy bộ một tiếng.", o:["昨天我跑步跑了一个小时。", "昨天我跑步了一个小时。"], a:0, why:"V + O + V + 了 + thời lượng."}]},
  {t:"F. Dịch thêm", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Tôi học tiếng Trung một năm.", a:"我学了一年中文。/ 我学中文学了一年。/ 我学了一年的中文。"},
-  {q:"Hôm qua tôi xem ti vi hai tiếng.", a:"昨天我看了两个小时电视。/ 我昨天看了两个小时电视。/ 昨天我看电视看了两个小时。/ 我昨天看电视看了两个小时。/ 昨天我看了两个小时的电视。/ 我昨天看了两个小时的电视。"},
-  {q:"Tôi đợi bạn 20 phút.", a:"我等了你二十分钟。/ 我等你等了二十分钟。"}]}],
+  {q:"Tôi học tiếng Trung một năm.", a:"我学了一年中文。/ 我学中文学了一年。/ 我学了一年的中文。", alt:"我学{了|}一年{的|}{中文|汉语}/我学{中文|汉语}学了一年"},
+  {q:"Hôm qua tôi xem ti vi hai tiếng.", a:"昨天我看了两个小时电视。/ 我昨天看了两个小时电视。/ 昨天我看电视看了两个小时。/ 我昨天看电视看了两个小时。/ 昨天我看了两个小时的电视。/ 我昨天看了两个小时的电视。", alt:"{昨天|}我{昨天|}{看电视看|看}了两{个|}{小时|钟头}{的|}{电视|}"},
+  {q:"Tôi đợi bạn 20 phút.", a:"我等了你二十分钟。/ 我等你等了二十分钟。", alt:"我{等了你|等你等了}二十分钟"}]}],
 rel:["二12","三52","三59","三50"]
 };

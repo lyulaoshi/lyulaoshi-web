@@ -32,8 +32,8 @@ practice:[
   {w:["他","看了","我","一眼"], a:"他看了我一眼。", vi:"Anh ấy nhìn tôi một cái."},
   {w:["我","只","喝了","一口","咖啡"], a:"我只喝了一口咖啡。", vi:"Tôi chỉ uống một ngụm cà phê."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Bạn nếm thử một miếng đi.", a:"你尝一口吧。"},
-  {q:"Một ngày tôi ăn ba bữa.", a:"我一天吃三顿饭。"}]},
+  {q:"Bạn nếm thử một miếng đi.", a:"你尝一口吧。", alt:"你{尝尝|尝一尝|尝一下}{吧|}"},
+  {q:"Một ngày tôi ăn ba bữa.", a:"我一天吃三顿饭。", alt:"我{一天|每天}吃三{顿|餐}{饭|}"}]},
  {t:"D. Từ bổ sung", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"走的时候叫我一＿。", vi:"Lúc đi gọi tôi một tiếng.", o:["声", "趟的", "页"], a:0, why:"叫一声."}]}],
 rel:["二11","三09","二52","三50"]

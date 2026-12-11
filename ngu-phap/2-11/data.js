@@ -36,8 +36,8 @@ practice:[
   {w:["请","再","说","一遍"], a:"请再说一遍。", vi:"Xin nói lại một lượt."},
   {w:["你","等","一下儿"], a:"你等一下儿。", vi:"Bạn đợi một chút."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Bộ phim này tôi xem hai lượt rồi.", a:"这个电影我看了两遍。"},
-  {q:"Anh ấy đến ba lần rồi.", a:"他来了三次（回）了。"},
-  {q:"Mời xem một chút.", a:"请看一下。"}]}],
+  {q:"Bộ phim này tôi xem hai lượt rồi.", a:"这个电影我看了两遍。", alt:"{这个|这部}电影我看了两{遍|次}/我看了两{遍|次}{这个|这部}电影/{这个|这部}电影我{已经|}看过两{遍|次}了"},
+  {q:"Anh ấy đến ba lần rồi.", a:"他来了三次（回）了。", alt:"他{已经|}来{过|}三{次|回}了"},
+  {q:"Mời xem một chút.", a:"请看一下。", alt:"请{您|你|}看{一下|看|一看}"}]}],
 rel:["二52","三50","二10","二32"]
 };

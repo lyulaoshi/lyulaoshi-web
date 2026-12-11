@@ -23,6 +23,6 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["为了","找工作，","他","去了","上海"], a:"为了找工作，他去了上海。", vi:"Để tìm việc, anh ấy đã đến Thượng Hải."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Để học giỏi tiếng Trung, ngày nào tôi cũng xem phim Trung Quốc.", a:"为了学好中文，我每天都看中国电影。/ 为了学好中文，我每天都要看中国电影。/ 为了学好中文，我每天都看中国电视剧。"}]}],
+  {q:"Để học giỏi tiếng Trung, ngày nào tôi cũng xem phim Trung Quốc.", a:"为了学好中文，我每天都看中国电影。/ 为了学好中文，我每天都要看中国电影。/ 为了学好中文，我每天都看中国电视剧。", alt:"为了学好{中文|汉语}{，|}我{每天|天天}都{要|}看中国{电影|电视剧}"}]}],
 rel:["三26","三71","三56","三25"]
 };

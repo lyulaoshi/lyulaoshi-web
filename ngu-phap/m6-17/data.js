@@ -17,6 +17,6 @@ errs:[
 practice:[
  {"t": "A. Chọn đáp án", "sub": "bấm vào đáp án", "type": "choice", "items": [{"q": "我以为很简单，＿这么难。", "vi": "Tưởng dễ, ai ngờ khó thế.", "o": ["未必", "以便", "不料"], "a": 2, "why": "Bất ngờ."}, {"q": "他刚要睡觉，＿电话响了。", "vi": "Vừa định ngủ thì chuông reo.", "o": ["不料", "要么", "除非"], "a": 0, "why": "不料."}]},
  {"t": "B. Sắp xếp thành câu", "sub": "bấm thẻ theo thứ tự", "type": "order", "items": [{"w": ["不料", "下起了", "大雨"], "a": "不料下起了大雨。", "vi": "Nào ngờ mưa to."}]},
- {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Ai cũng tưởng anh ấy thua, không ngờ anh ấy đứng nhất.", "a": "大家都以为他会输，不料他得了第一。 / 大家都以为他会输，没想到他得了第一。"}]}],
+ {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Ai cũng tưởng anh ấy thua, không ngờ anh ấy đứng nhất.", "a": "大家都以为他会输，不料他得了第一。 / 大家都以为他会输，没想到他得了第一。", "alt":"大家都以为他{会|要}{输|输了}{，|}{没想到|不料|想不到}他{得了|拿了|是}第一{名|}"}]}],
 rel:["新4.10", "新5.11", "三61"]
 };

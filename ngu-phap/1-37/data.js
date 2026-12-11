@@ -42,8 +42,8 @@ practice:[
   {w:["房间里","没有","桌子"], a:"房间里没有桌子。", vi:"Trong phòng không có bàn."},
   {w:["学校","前边","有","一个","商店"], a:"学校前边有一个商店。", vi:"Trước trường có một cửa hàng."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Nhà tôi có bốn người.", a:"我家有四口人。"},
-  {q:"Trên bàn không có điện thoại.", a:"桌子上没有手机。"},
-  {q:"Bạn có anh chị em không?", a:"你有没有兄弟姐妹？/ 你有兄弟姐妹吗？"}]}],
+  {q:"Nhà tôi có bốn người.", a:"我家有四口人。", alt:"我{们|}家有四{个|口}人/我{的|}家{一共|}有四口人"},
+  {q:"Trên bàn không có điện thoại.", a:"桌子上没有手机。", alt:"桌{子|}上没有{电话|手机}/手机不在桌子上"},
+  {q:"Bạn có anh chị em không?", a:"你有没有兄弟姐妹？/ 你有兄弟姐妹吗？", alt:"你有{没有|}哥哥姐姐{吗|}/你有{没有|}兄弟姐妹"}]}],
 rel:["一01","一36","一16","二55","二56"]
 };

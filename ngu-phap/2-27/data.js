@@ -32,7 +32,7 @@ practice:[
   {w:["这儿","离","车站","有点儿","远"], a:"这儿离车站有点儿远。", vi:"Chỗ này cách ga hơi xa."},
   {w:["离","考试","还有","三天"], a:"离考试还有三天。", vi:"Còn ba ngày nữa là thi."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Nhà bạn cách đây có xa không?", a:"你家离这儿远吗？"},
-  {q:"Còn một tuần nữa là nghỉ.", a:"离放假还有一个星期。"}]}],
+  {q:"Nhà bạn cách đây có xa không?", a:"你家离这儿远吗？", alt:"你{的|}家{离这儿|离这里}远{吗|不远}"},
+  {q:"Còn một tuần nữa là nghỉ.", a:"离放假还有一个星期。", alt:"离放假还有一{个|}{星期|周|礼拜}/还有一{个|}{星期|周}就放假了"}]}],
 rel:["一15","二24","二12","一30"]
 };

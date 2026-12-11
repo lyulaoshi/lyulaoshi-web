@@ -26,6 +26,6 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["自从","来到中国","他","就","喜欢上了","中国菜"], a:"自从来到中国，他就喜欢上了中国菜。", vi:"Từ khi đến Trung Quốc, anh ấy thích món Trung Quốc."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Từ hôm đó, tôi không gặp lại anh ấy nữa.", a:"自从那天以后，我再也没见过他。/ 自从那天，我再也没见过他。"}]}],
+  {q:"Từ hôm đó, tôi không gặp lại anh ấy nữa.", a:"自从那天以后，我再也没见过他。/ 自从那天，我再也没见过他。", alt:"{自从|从}那天{以后|起|开始|}{，|}我{就|}{再也没|再也没有}见{过|到}他"}]}],
 rel:["三39","一15","二47","三20"]
 };

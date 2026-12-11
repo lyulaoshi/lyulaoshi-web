@@ -30,7 +30,7 @@ practice:[
   {w:["周末","我","通常","在家","休息"], a:"周末我通常在家休息。", alt:["我周末通常在家休息。"], vi:"Cuối tuần tôi thường nghỉ ở nhà."},
   {w:["他","去机场","总是","提前","出发"], a:"他去机场总是提前出发。", vi:"Anh ấy ra sân bay lúc nào cũng đi sớm."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Cô ấy lúc nào cũng cười.", a:"她总是笑。/ 她总是笑着。"},
-  {q:"Giám đốc Lý thường đến công ty rất sớm.", a:"李经理通常很早就到公司。"}]}],
+  {q:"Cô ấy lúc nào cũng cười.", a:"她总是笑。/ 她总是笑着。", alt:"她{总是|老是|一直}{在|}笑{着|}"},
+  {q:"Giám đốc Lý thường đến công ty rất sớm.", a:"李经理通常很早就到公司。", alt:"{李经理}{通常|常常|经常}很早就{到|来}公司"}]}],
 rel:["一12","二16","三14","一11"]
 };

@@ -30,7 +30,7 @@ practice:[
   {w:["我们","明天","八点","出发","好吗"], a:"我们明天八点出发，好吗？", vi:"Mai mình xuất phát lúc 8 giờ, được không?"},
   {w:["你的词典","借我","用用","行吗"], a:"你的词典借我用用，行吗？", vi:"Cho tôi mượn từ điển dùng chút được không?"}]},
  {t:"C. Đề nghị bằng tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Cuối tuần đi leo núi, thế nào?", a:"周末去爬山，怎么样？"},
-  {q:"Tôi ngồi đây được không?", a:"我坐这儿，可以吗？"}]}],
+  {q:"Cuối tuần đi leo núi, thế nào?", a:"周末去爬山，怎么样？", alt:"周末{我们|}去爬山{，|}{怎么样|好吗|好不好}"},
+  {q:"Tôi ngồi đây được không?", a:"我坐这儿，可以吗？", alt:"我{可以|能}坐{在|}这儿吗/我坐{在|}这儿{可以吗|行吗|好吗}"}]}],
 rel:["二01","二05","一45","二76"]
 };

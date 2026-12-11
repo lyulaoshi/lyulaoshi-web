@@ -22,6 +22,6 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["坐公交车","方便","是","方便，","不过","人太多了"], a:"坐公交车方便是方便，不过人太多了。", vi:"Đi xe buýt tiện thì tiện thật, nhưng đông người quá."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Ngon thì ngon thật, nhưng hơi mặn.", a:"好吃是好吃，就是有点儿咸。/ 好吃是好吃，不过有点儿咸。"}]}],
+  {q:"Ngon thì ngon thật, nhưng hơi mặn.", a:"好吃是好吃，就是有点儿咸。/ 好吃是好吃，不过有点儿咸。", alt:"好吃是好吃{，|}{就是|不过|可是|但是}{有点|有一点}咸"}]}],
 rel:["二65","三77","三80","三66"]
 };

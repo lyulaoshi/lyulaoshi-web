@@ -39,7 +39,7 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["这个","手机","大概","两千","块"], a:"这个手机大概两千块。", vi:"Chiếc điện thoại này khoảng hai nghìn tệ."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Mỗi ngày anh ấy ngủ bảy tám tiếng.", a:"他每天睡七八个小时。"},
-  {q:"Cô ấy khoảng ba mươi tuổi.", a:"她三十岁左右。/ 她大概三十岁。/ 她大约三十岁。"}]}],
+  {q:"Mỗi ngày anh ấy ngủ bảy tám tiếng.", a:"他每天睡七八个小时。", alt:"他每天睡{觉睡|}七八个{小时|钟头}"},
+  {q:"Cô ấy khoảng ba mươi tuổi.", a:"她三十岁左右。/ 她大概三十岁。/ 她大约三十岁。", alt:"她{大概|大约}{有|}三十岁{左右|}"}]}],
 rel:["二73","三18","二72","三12"]
 };

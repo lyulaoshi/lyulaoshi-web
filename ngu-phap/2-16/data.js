@@ -42,8 +42,8 @@ practice:[
   {w:["我们队","又","进了","一个球"], a:"我们队又进了一个球。", vi:"Đội ta lại ghi thêm một bàn."},
   {w:["我","要","重新","写","一遍"], a:"我要重新写一遍。", vi:"Tôi phải viết lại một lượt."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Tôi thường thấy anh ấy ở thư viện.", a:"我经常在图书馆看见他。/ 我经常看见他在图书馆。"},
-  {q:"Sao bạn lại quên nữa rồi?", a:"你怎么又忘了？"},
-  {q:"Chữ này tôi cứ viết sai.", a:"这个字我老（老是）写错。"}]}],
+  {q:"Tôi thường thấy anh ấy ở thư viện.", a:"我经常在图书馆看见他。/ 我经常看见他在图书馆。", alt:"我{常常|经常|常}在图书馆{看见|看到|见到}他/我{常常|经常|常}{看见|看到}他在图书馆"},
+  {q:"Sao bạn lại quên nữa rồi?", a:"你怎么又忘了？", alt:"你{怎么|为什么}又忘{记|}了"},
+  {q:"Chữ này tôi cứ viết sai.", a:"这个字我老（老是）写错。", alt:"这个字我{总是|总|老是|老|一直}写错"}]}],
 rel:["一12","二15","三15","二04"]
 };

@@ -19,6 +19,6 @@ errs:[
 practice:[
  {"t": "A. Chọn đáp án", "sub": "bấm vào đáp án", "type": "choice", "items": [{"q": "这是一种新＿手机。", "vi": "Đây là điện thoại kiểu mới.", "o": ["化", "性", "型"], "a": 2, "why": "新型 = kiểu mới."}, {"q": "经济全球＿是大趋势。", "vi": "Toàn cầu hóa kinh tế là xu thế lớn.", "o": ["化", "式", "性"], "a": 0, "why": "全球化."}]},
  {"t": "B. Sắp xếp thành câu", "sub": "bấm thẻ theo thứ tự", "type": "order", "items": [{"w": ["我", "喜欢", "中式", "家具"], "a": "我喜欢中式家具。", "vi": "Tôi thích đồ gỗ kiểu Trung Quốc."}]},
- {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Chúng ta phải phủ xanh môi trường.", "a": "我们要绿化环境。"}]}],
+ {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Chúng ta phải phủ xanh môi trường.", "a": "我们要绿化环境。", "alt":"我们{要|应该}绿化环境"}]}],
 rel:["三02", "新6.01"]
 };

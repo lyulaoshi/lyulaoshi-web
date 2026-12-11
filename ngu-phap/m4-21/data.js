@@ -32,7 +32,7 @@ practice:[
   {w:["啊，","原来","是","你"], a:"啊，原来是你。", vi:"À, hóa ra là bạn."},
   {w:["嗯，","我","知道","了"], a:"嗯，我知道了。", vi:"Vâng, tôi biết rồi."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"A, tuyết rơi rồi!", a:"啊，下雪了！"},
-  {q:"À, tôi nhớ ra rồi.", a:"啊，我想起来了。"}]}],
+  {q:"A, tuyết rơi rồi!", a:"啊，下雪了！", alt:"啊{，|}下雪了"},
+  {q:"À, tôi nhớ ra rồi.", a:"啊，我想起来了。", alt:"啊{，|}我想起来了"}]}],
 rel:["二34","二36"]
 };

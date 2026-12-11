@@ -26,7 +26,7 @@ practice:[
   {w:["我","不一会儿","就","做完","了"], a:"我不一会儿就做完了。", vi:"Tôi chẳng mấy chốc đã làm xong."},
   {w:["不一会儿","公交车","就","来了"], a:"不一会儿，公交车就来了。", vi:"Một lát sau xe buýt đã đến."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Chẳng mấy chốc trời đã tối.", a:"不一会儿，天就黑了。"},
-  {q:"Anh ấy ăn một lát đã xong.", a:"他不一会儿就吃完了。"}]}],
+  {q:"Chẳng mấy chốc trời đã tối.", a:"不一会儿，天就黑了。", alt:"{不一会儿|一会儿|没多久|不久}{，|}天就{黑|暗}了"},
+  {q:"Anh ấy ăn một lát đã xong.", a:"他不一会儿就吃完了。", alt:"他{不一会儿|一会儿|没多久}就吃完了"}]}],
 rel:["二20","二17","一40","二69"]
 };

@@ -17,6 +17,6 @@ errs:[
 practice:[
  {"t": "A. Chọn đáp án", "sub": "bấm vào đáp án", "type": "choice", "items": [{"q": "请写清楚地址，＿我们寄给您。", "vi": "Ghi rõ địa chỉ để chúng tôi gửi.", "o": ["以免", "不料", "以便"], "a": 2, "why": "Mục đích thuận lợi."}, {"q": "“以便” thường dùng trong:", "vi": "Chọn văn phong.", "o": ["nói đùa với trẻ con", "văn viết, thông báo"], "a": 1, "why": "Trang trọng."}]},
  {"t": "B. Sắp xếp thành câu", "sub": "bấm thẻ theo thứ tự", "type": "order", "items": [{"w": ["他", "提前到了", "会场，", "以便", "做好准备"], "a": "他提前到了会场，以便做好准备。", "vi": "Anh ấy đến sớm để chuẩn bị."}]},
- {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Xin để lại số để chúng tôi liên hệ (dùng 以便).", "a": "请留下电话，以便我们联系您。 / 请留下您的电话，以便我们联系您。"}]}],
+ {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Xin để lại số để chúng tôi liên hệ (dùng 以便).", "a": "请留下电话，以便我们联系您。 / 请留下您的电话，以便我们联系您。", "alt":"请留下{您的|你的|}{电话|号码|电话号码}{，|}以便{我们|}{跟|和|}{您|你}联系"}]}],
 rel:["新4.63", "新5.40", "三72"]
 };

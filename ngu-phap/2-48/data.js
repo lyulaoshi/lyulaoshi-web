@@ -35,7 +35,7 @@ practice:[
   {w:["明天","星期五"], a:"明天星期五。", vi:"Mai thứ Sáu."},
   {w:["我","北京人","今年","二十五岁"], a:"我北京人，今年二十五岁。", vi:"Tôi người Bắc Kinh, năm nay 25 tuổi."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Bây giờ 8 giờ 20.", a:"现在八点二十（分）。"},
-  {q:"Hôm nay không phải thứ Hai.", a:"今天不是星期一。"}]}],
+  {q:"Bây giờ 8 giờ 20.", a:"现在八点二十（分）。", alt:"现在{是|}八点二十{分|}"},
+  {q:"Hôm nay không phải thứ Hai.", a:"今天不是星期一。", alt:"今天不是{周一|礼拜一}"}]}],
 rel:["二54","一36","一25","一44"]
 };

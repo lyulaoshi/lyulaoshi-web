@@ -55,9 +55,9 @@ practice:[
   {w:["这些","书","很","新"], a:"这些书很新。", vi:"Những quyển sách này rất mới."},
   {w:["你","还","要","别的","东西","吗"], a:"你还要别的东西吗？", vi:"Bạn còn cần thứ gì khác không?"}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Đây là điện thoại của ai?", a:"这是谁的手机？"},
-  {q:"Tôi đến đó học.", a:"我去那儿（那里）学习。"},
-  {q:"Món này rất ngon.", a:"这个菜很好吃。"}]},
+  {q:"Đây là điện thoại của ai?", a:"这是谁的手机？", alt:"这{个|部}{手机|电话}是谁的/这是谁的电话"},
+  {q:"Tôi đến đó học.", a:"我去那儿（那里）学习。", alt:"我{去|到}那儿{去|}学{习|}/我要{去|到}那儿学习"},
+  {q:"Món này rất ngon.", a:"这个菜很好吃。", alt:"这{道|个|盘}菜{很|真|非常}{好吃|香}/这{道|个}菜好吃极了"}]},
  {t:"D. Từ bổ sung", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"＿人喜欢喝咖啡，有些人喜欢喝茶。", vi:"Người thích cà phê, người thích trà.", o:["有些", "这么", "多少"], a:0, why:"有些……有些……."},
   {q:"只有小王没来，＿人都到了。", vi:"Chỉ Tiểu Vương chưa đến, những người khác đều đến rồi.", o:["其他", "哪些", "每"], a:0, why:"其他 = còn lại."}]}],

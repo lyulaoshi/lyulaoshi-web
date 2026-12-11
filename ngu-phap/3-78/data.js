@@ -22,7 +22,7 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["他","是","你","哥哥","？"], a:"他是你哥哥？", vi:"Anh ấy là anh trai bạn á?"}]},
  {t:"C. Dịch sang tiếng Trung (không dùng 吗)", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Bạn không đi à?", a:"你不去？"},
-  {q:"Hôm nay thứ Bảy à?", a:"今天是星期六？/ 今天星期六？"}]}],
+  {q:"Bạn không đi à?", a:"你不去？", alt:"你不去{啊|吗}"},
+  {q:"Hôm nay thứ Bảy à?", a:"今天是星期六？/ 今天星期六？", alt:"今天{是|}{星期六|周六}{啊|吗}"}]}],
 rel:["一45","二79","二78","三76"]
 };

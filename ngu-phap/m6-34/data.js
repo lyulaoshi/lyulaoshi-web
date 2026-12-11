@@ -17,6 +17,6 @@ errs:[
 practice:[
  {"t": "A. Chọn đáp án", "sub": "bấm vào đáp án", "type": "choice", "items": [{"q": "迟到了就迟到＿，别紧张。", "vi": "Muộn thì muộn rồi, đừng căng.", "o": ["过", "了", "着呢"], "a": 1, "why": "V了就V了."}, {"q": "卖了就卖了，没有什么好后悔＿。", "vi": "Bán thì bán rồi, có gì mà tiếc.", "o": ["了", "得", "的"], "a": 2, "why": "没什么好V的."}]},
  {"t": "B. Sắp xếp thành câu", "sub": "bấm thẻ theo thứ tự", "type": "order", "items": [{"w": ["输了", "就输了，", "下次", "再来"], "a": "输了就输了，下次再来。", "vi": "Thua thì thôi, lần sau làm lại."}]},
- {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Mất thì mất, có gì to tát.", "a": "丢了就丢了，没什么大不了的。"}]}],
+ {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Mất thì mất, có gì to tát.", "a": "丢了就丢了，没什么大不了的。", "alt":"丢了就丢了{，|}{有什么|没什么}大不了的"}]}],
 rel:["新4.45", "新4.46", "新4.37"]
 };

@@ -18,6 +18,6 @@ errs:[
 practice:[
  {"t": "A. Chọn đáp án", "sub": "bấm vào đáp án", "type": "choice", "items": [{"q": "有钱的人＿幸福。", "vi": "Người có tiền chưa chắc hạnh phúc.", "o": ["未必", "一向", "不禁"], "a": 0, "why": "Chưa chắc."}, {"q": "“未必” gần nghĩa nhất với:", "vi": "Chọn từ gần nghĩa.", "o": ["不一定", "一定不", "从来不"], "a": 0, "why": "未必 = 不一定."}]},
  {"t": "B. Sắp xếp thành câu", "sub": "bấm thẻ theo thứ tự", "type": "order", "items": [{"w": ["贵的东西", "未必", "好"], "a": "贵的东西未必好。", "vi": "Đồ đắt chưa chắc đã tốt."}]},
- {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Anh ấy chưa chắc biết việc này (dùng 未必).", "a": "他未必知道这件事。"}]}],
+ {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Anh ấy chưa chắc biết việc này (dùng 未必).", "a": "他未必知道这件事。", "alt":"他未必{知道|了解}这件事"}]}],
 rel:["二19", "一14", "新6.12"]
 };

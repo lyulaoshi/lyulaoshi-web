@@ -27,6 +27,6 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["除了","唱歌","她","还","喜欢","跳舞"], a:"除了唱歌，她还喜欢跳舞。", vi:"Ngoài hát, cô ấy còn thích nhảy."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Ngoài tôi ra, chị tôi cũng biết tiếng Trung.", a:"除了我（以外），我姐姐也会说中文。/ 除了我，我姐姐也会中文。"}]}],
+  {q:"Ngoài tôi ra, chị tôi cũng biết tiếng Trung.", a:"除了我（以外），我姐姐也会说中文。/ 除了我，我姐姐也会中文。", alt:"除了我{以外|之外|}{，|}我姐姐也{会|懂}{说|}{中文|汉语}"}]}],
 rel:["三28","一10","一13","三30"]
 };

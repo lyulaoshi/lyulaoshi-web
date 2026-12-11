@@ -27,6 +27,6 @@ practice:[
   {w:["日子","一天一天","过去了"], a:"日子一天一天过去了。", vi:"Ngày tháng trôi qua từng ngày."},
   {w:["请大家","一个一个地","说"], a:"请大家一个一个地说。", vi:"Mời mọi người lần lượt từng người nói."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Mẹ dặn đi dặn lại tôi phải chú ý an toàn.", a:"妈妈一遍一遍地告诉我要注意安全。"}]}],
+  {q:"Mẹ dặn đi dặn lại tôi phải chú ý an toàn.", a:"妈妈一遍一遍地告诉我要注意安全。", alt:"妈妈一遍{一遍|又一遍}地{告诉|嘱咐|叮嘱}我{要|}注意安全"}]}],
 rel:["三11","二04","一23","一20"]
 };

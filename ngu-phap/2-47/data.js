@@ -32,7 +32,7 @@ practice:[
   {w:["吃饭","以前","要","洗手"], a:"吃饭以前要洗手。", vi:"Trước khi ăn cơm phải rửa tay."},
   {w:["下课","以后","我","去","图书馆"], a:"下课以后我去图书馆。", vi:"Sau khi tan học tôi đi thư viện."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Trước khi đến Trung Quốc, tôi chưa từng học tiếng Trung.", a:"（在）来中国以前，我没学过中文。"},
-  {q:"Ba ngày sau chúng ta gặp lại.", a:"三天以后我们再见。"}]}],
+  {q:"Trước khi đến Trung Quốc, tôi chưa từng học tiếng Trung.", a:"（在）来中国以前，我没学过中文。", alt:"{在|}{来|到|去}中国{以前|之前|前}{，|}我{从来|}{没|没有}学过{中文|汉语}"},
+  {q:"Ba ngày sau chúng ta gặp lại.", a:"三天以后我们再见。", alt:"三天{以后|之后|后}{我们|咱们}再见{面|}{吧|}"}]}],
 rel:["二21","一28","二62","一44"]
 };

@@ -27,7 +27,7 @@ practice:[
   {w:["你","向","西边","看"], a:"你向西边看。", vi:"Bạn nhìn về phía tây."},
   {w:["他","向","我","走来"], a:"他向我走来。", vi:"Anh ấy đi về phía tôi."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Bọn trẻ chạy về phía cửa.", a:"孩子们向门口跑去。"},
-  {q:"Nhìn về bên phải.", a:"向右看。"}]}],
+  {q:"Bọn trẻ chạy về phía cửa.", a:"孩子们向门口跑去。", alt:"孩子们{向|朝|往}门口跑{过|}去{了|}"},
+  {q:"Nhìn về bên phải.", a:"向右看。", alt:"{向|往|朝}右{边|面|}看"}]}],
 rel:["二22","三24","二50","二24"]
 };

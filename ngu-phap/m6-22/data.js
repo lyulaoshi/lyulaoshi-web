@@ -18,6 +18,6 @@ errs:[
 practice:[
  {"t": "A. Chọn đáp án", "sub": "bấm vào đáp án", "type": "choice", "items": [{"q": "排了两个小时队，好不容易＿轮到我。", "vi": "Xếp hàng hai tiếng mãi mới đến lượt.", "o": ["就", "才", "却是"], "a": 1, "why": "好不容易才."}, {"q": "“好容易” trong 好容易才找到 nghĩa là:", "vi": "Chọn nghĩa.", "o": ["rất dễ dàng", "rất khó mới"], "a": 1, "why": "Cùng nghĩa 好不容易."}]},
  {"t": "B. Sắp xếp thành câu", "sub": "bấm thẻ theo thứ tự", "type": "order", "items": [{"w": ["我", "好不容易", "才", "买到", "票"], "a": "我好不容易才买到票。", "vi": "Tôi mãi mới mua được vé."}]},
- {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Anh ấy khó khăn lắm mới ngủ được.", "a": "他好不容易才睡着。 / 他好容易才睡着。"}]}],
+ {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Anh ấy khó khăn lắm mới ngủ được.", "a": "他好不容易才睡着。 / 他好容易才睡着。", "alt":"他好{不|}容易才{睡着|入睡}{了|}"}]}],
 rel:["二20", "三19", "新6.23"]
 };

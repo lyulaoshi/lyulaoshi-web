@@ -19,6 +19,6 @@ errs:[
 practice:[
  {"t": "A. Chọn đáp án", "sub": "bấm vào đáp án", "type": "choice", "items": [{"q": "价格合适，＿质量，还要看看。", "vi": "Giá hợp lý, còn chất lượng phải xem thêm.", "o": ["由于", "关于是", "至于"], "a": 2, "why": "Chuyển đề tài."}, {"q": "他肯定来，＿几点来，不一定。", "vi": "Chắc anh ấy đến, còn mấy giờ thì chưa chắc.", "o": ["对于说", "至于", "以便"], "a": 1, "why": "至于."}]},
  {"t": "B. Sắp xếp thành câu", "sub": "bấm thẻ theo thứ tự", "type": "order", "items": [{"w": ["至于", "地点，", "以后", "再说"], "a": "至于地点，以后再说。", "vi": "Còn địa điểm để sau."}]},
- {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Anh ấy đi rồi, còn đi đâu thì không ai biết.", "a": "他走了，至于去哪儿了，没人知道。 / 他走了，至于去了哪儿，没人知道。"}]}],
+ {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Anh ấy đi rồi, còn đi đâu thì không ai biết.", "a": "他走了，至于去哪儿了，没人知道。 / 他走了，至于去了哪儿，没人知道。", "alt":"他走了{，|}至于{他|}{去了哪儿|去哪儿了|去哪儿}{，|}{没有人|没人|谁也不|谁都不}知道"}]}],
 rel:["新4.17", "三40", "新6.13"]
 };

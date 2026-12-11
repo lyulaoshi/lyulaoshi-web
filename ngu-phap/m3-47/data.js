@@ -29,7 +29,7 @@ practice:[
   {w:["我的","那","本","新","汉语书"], a:"我的那本新汉语书", vi:"quyển sách tiếng Trung mới đó của tôi"},
   {w:["学校的","那","家","中国","饭店"], a:"学校的那家中国饭店", vi:"nhà hàng Trung Quốc đó của trường"}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"hai người bạn thân này của anh ấy", a:"他的这两个好朋友"},
-  {q:"cái điện thoại mới đó của tôi", a:"我的那个新手机"}]}],
+  {q:"hai người bạn thân này của anh ấy", a:"他的这两个好朋友", alt:"他的这两{个|位}好朋友"},
+  {q:"cái điện thoại mới đó của tôi", a:"我的那个新手机", alt:"我{的|}那{个|部}新{手机|电话}"}]}],
 rel:["一27","三45","二38","一20"]
 };

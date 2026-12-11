@@ -17,6 +17,6 @@ errs:[
 practice:[
  {"t": "A. Chọn đáp án", "sub": "bấm vào đáp án", "type": "choice", "items": [{"q": "凡是他喜欢的，妈妈＿买给他。", "vi": "Hễ nó thích gì mẹ đều mua.", "o": ["都", "才", "却"], "a": 0, "why": "凡是…都."}, {"q": "＿报名的人，都能得到一本书。", "vi": "Ai đăng ký đều được một cuốn sách.", "o": ["除非", "凡是", "要么"], "a": 1, "why": "凡是."}]},
  {"t": "B. Sắp xếp thành câu", "sub": "bấm thẻ theo thứ tự", "type": "order", "items": [{"w": ["凡是", "本校学生", "都", "可以借书"], "a": "凡是本校学生都可以借书。", "vi": "Học sinh trường này đều được mượn sách."}]},
- {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Hễ có thắc mắc đều hỏi tôi được (dùng 凡是).", "a": "凡是有问题，都可以问我。 / 凡是有问题都可以问我。"}]}],
+ {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Hễ có thắc mắc đều hỏi tôi được (dùng 凡是).", "a": "凡是有问题，都可以问我。 / 凡是有问题都可以问我。", "alt":"凡是有{问题|疑问}{的|}{，|}都可以问我"}]}],
 rel:["新4.61", "三08", "新6.44"]
 };

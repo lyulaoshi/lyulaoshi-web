@@ -26,7 +26,7 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["孩子们","朝","老师","跑过去"], a:"孩子们朝老师跑过去。", vi:"Bọn trẻ chạy về phía cô giáo."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Phòng tôi hướng Đông.", a:"我的房间朝东。"},
-  {q:"Anh ấy vẫy tay với tôi.", a:"他朝我挥手。/ 他朝我挥挥手。"}]}],
+  {q:"Phòng tôi hướng Đông.", a:"我的房间朝东。", alt:"我{的|}房间{朝|向}东"},
+  {q:"Anh ấy vẫy tay với tôi.", a:"他朝我挥手。/ 他朝我挥挥手。", alt:"他{朝|对|向}我{挥手|挥挥手|招手}"}]}],
 rel:["二22","二23","三24","一01"]
 };

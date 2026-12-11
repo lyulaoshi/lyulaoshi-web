@@ -19,6 +19,6 @@ errs:[
 practice:[
  {"t": "A. Chọn đáp án", "sub": "bấm vào đáp án", "type": "choice", "items": [{"q": "地上有几＿血。", "vi": "Dưới đất có mấy giọt máu.", "o": ["串", "滴", "扇"], "a": 1, "why": "Giọt → 滴."}, {"q": "他买了一＿葡萄。", "vi": "Anh ấy mua một chùm nho.", "o": ["卷", "串", "枝"], "a": 1, "why": "Chùm → 串."}]},
  {"t": "B. Sắp xếp thành câu", "sub": "bấm thẻ theo thứ tự", "type": "order", "items": [{"w": ["房间里", "有", "两扇", "窗户"], "a": "房间里有两扇窗户。", "vi": "Phòng có hai cánh cửa sổ."}]},
- {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Một giọt nước cũng không được phí.", "a": "一滴水也不能浪费。 / 一滴水都不能浪费。"}]}],
+ {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Một giọt nước cũng không được phí.", "a": "一滴水也不能浪费。 / 一滴水都不能浪费。", "alt":"{连|}一滴水{也|都}{不能|不可以|不许|不应该}浪费"}]}],
 rel:["新5.03", "新4.03", "三09"]
 };

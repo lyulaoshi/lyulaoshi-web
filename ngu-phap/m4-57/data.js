@@ -33,6 +33,6 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["他","连","早饭","都","没吃"], a:"他连早饭都没吃。", vi:"Anh ấy đến bữa sáng cũng chưa ăn."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Ngay cả trẻ con cũng biết việc này.", a:"连小孩子也知道这件事。/ 连小孩子都知道这件事。/ 连孩子都知道这件事。/ 连孩子也知道这件事。"}]}],
+  {q:"Ngay cả trẻ con cũng biết việc này.", a:"连小孩子也知道这件事。/ 连小孩子都知道这件事。/ 连孩子都知道这件事。/ 连孩子也知道这件事。", alt:"{连|就连}{小|}孩{子|}{也|都}知道这件事"}]}],
 rel:["三66","三65","二63"]
 };

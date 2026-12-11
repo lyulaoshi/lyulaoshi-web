@@ -34,7 +34,7 @@ practice:[
   {w:["我","不愿意","去","外地","工作"], a:"我不愿意去外地工作。", vi:"Tôi không muốn đi làm ở nơi khác."},
   {w:["孩子","不愿意","吃药"], a:"孩子不愿意吃药。", vi:"Đứa bé không chịu uống thuốc."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Tôi sẵn lòng giúp bạn.", a:"我愿意帮助你。/ 我愿意帮你。"},
-  {q:"Bạn có muốn học tiếng Trung với tôi không?", a:"你愿意跟我学中文吗？/ 你愿意不愿意跟我学中文？"}]}],
+  {q:"Tôi sẵn lòng giúp bạn.", a:"我愿意帮助你。/ 我愿意帮你。", alt:"我{愿意|很愿意|乐意}帮{助|}你{忙|}"},
+  {q:"Bạn có muốn học tiếng Trung với tôi không?", a:"你愿意跟我学中文吗？/ 你愿意不愿意跟我学中文？", alt:"你{愿不愿意|想不想}{跟|和}我{一起|}学{中文|汉语}/你{愿意|想}{跟|和}我{一起|}学中文吗"}]}],
 rel:["一03","二01","二02","一02"]
 };

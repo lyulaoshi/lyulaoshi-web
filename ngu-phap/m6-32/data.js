@@ -17,6 +17,6 @@ errs:[
 practice:[
  {"t": "A. Chọn đáp án", "sub": "bấm vào đáp án", "type": "choice", "items": [{"q": "看把你急＿！", "vi": "Xem bạn cuống kìa!", "o": ["得", "很", "地很"], "a": 0, "why": "Kết thúc bằng 得."}, {"q": "＿把孩子冷得！", "vi": "Xem đứa bé lạnh kìa!", "o": ["被", "看", "从"], "a": 1, "why": "看把…."}]},
  {"t": "B. Sắp xếp thành câu", "sub": "bấm thẻ theo thứ tự", "type": "order", "items": [{"w": ["看把", "你", "高兴得"], "a": "看把你高兴得。", "vi": "Xem cậu mừng kìa!"}]},
- {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Nhìn bạn mệt kìa (dùng 看把).", "a": "看把你累得！ / 瞧把你累得！"}]}],
+ {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Nhìn bạn mệt kìa (dùng 看把).", "a": "看把你累得！ / 瞧把你累得！", "alt":"{看|瞧}{把你|你}累{得|的}"}]}],
 rel:["新5.28", "三54", "新6.37"]
 };

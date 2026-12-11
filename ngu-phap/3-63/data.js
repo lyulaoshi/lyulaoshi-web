@@ -22,6 +22,6 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["大家","又","唱歌，","又","跳舞"], a:"大家又唱歌，又跳舞。", vi:"Mọi người vừa hát vừa nhảy."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Anh ấy vừa biết hát, vừa biết nhảy.", a:"他又会唱歌，又会跳舞。/ 他又会唱歌又会跳舞。"}]}],
+  {q:"Anh ấy vừa biết hát, vừa biết nhảy.", a:"他又会唱歌，又会跳舞。/ 他又会唱歌又会跳舞。", alt:"他又会唱歌{，|}又会跳舞"}]}],
 rel:["三60","三61","二46","三66"]
 };

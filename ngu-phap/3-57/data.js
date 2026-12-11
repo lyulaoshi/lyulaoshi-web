@@ -28,8 +28,8 @@ practice:[
   {w:["公司","派","我","来","中国","学习"], a:"公司派我来中国学习。", vi:"Công ty cử tôi sang Trung Quốc học."},
   {w:["老师","让","我们","读","课文"], a:"老师让我们读课文。", vi:"Cô bảo chúng tôi đọc bài khóa."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Chuyện này khiến tôi rất vui.", a:"这件事让我很高兴。"},
-  {q:"Mẹ bảo tôi về nước sớm.", a:"妈妈让我早点儿回国。/ 妈妈叫我早点儿回国。"}]},
+  {q:"Chuyện này khiến tôi rất vui.", a:"这件事让我很高兴。", alt:"这件事{情|}{让|使|叫|令}我{很|非常}{高兴|开心}"},
+  {q:"Mẹ bảo tôi về nước sớm.", a:"妈妈让我早点儿回国。/ 妈妈叫我早点儿回国。", alt:"妈妈{让|叫|要}我{早点|早一点}回国"}]},
  {t:"D. Đúng hay sai?", sub:"câu này đúng hay sai — sai thì sửa thế nào?", type:"choice", items:[
   {q:"妈妈让我早点儿回家。", vi:"Mẹ bảo tôi về nhà sớm.", o:["Đúng","Sai"], a:0, why:"让 + người + V."},
   {q:"老师让我们不说话。", vi:"Cô không cho chúng tôi nói chuyện.", o:["Đúng","Sai"], a:1, why:"Phủ định trước 让: 老师不让我们说话。"},
@@ -40,8 +40,8 @@ practice:[
   {q:"Mẹ không cho tôi chơi game.", o:["妈妈不让我玩儿游戏。", "妈妈让我不玩儿游戏。"], a:0, why:"不 đứng trước 让."},
   {q:"Tôi mời bạn uống cà phê.", o:["我请你喝咖啡。", "我请喝咖啡你。"], a:0, why:"请 + người + V."}]},
  {t:"F. Dịch thêm", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Thầy bảo chúng tôi đọc bài khóa.", a:"老师让我们读课文。/ 老师叫我们读课文。"},
-  {q:"Tôi mời anh ấy đến nhà tôi ăn cơm.", a:"我请他来我家吃饭。/ 我请他去我家吃饭。/ 我请他到我家吃饭。"},
-  {q:"Chuyện này làm tôi rất vui.", a:"这件事让我很高兴。/ 这件事让我很开心。"}]}],
+  {q:"Thầy bảo chúng tôi đọc bài khóa.", a:"老师让我们读课文。/ 老师叫我们读课文。", alt:"老师{让|叫|要}我们{读|念}课文"},
+  {q:"Tôi mời anh ấy đến nhà tôi ăn cơm.", a:"我请他来我家吃饭。/ 我请他去我家吃饭。/ 我请他到我家吃饭。", alt:"我请他{来|去|到}我{的|}家吃饭"},
+  {q:"Chuyện này làm tôi rất vui.", a:"这件事让我很高兴。/ 这件事让我很开心。", alt:"这件事{情|}{让|使|叫|令}我{很|非常}{高兴|开心}"}]}],
 rel:["三32","三27","三56","一34"]
 };

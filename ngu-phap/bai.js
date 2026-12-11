@@ -112,6 +112,15 @@ function accepted(a){const out=new Set();
       nx.push(pre+post, pre+opt+post); for(let k=1;k<=Math.min(pre.length,opt.length+1);k++) nx.push(pre.slice(0,pre.length-k)+opt+post);});vs=nx;}
     vs.forEach(x=>out.add(norm(x)));});
   out.delete("");return [...out];}
+// Cách viết nào cũng đúng như nhau (汉语/中文, 那儿/那里, 您/你, 儿 hoá, 20/二十…): quy về một dạng trước khi so
+const DONG=[[/汉语/g,'中文'],[/那里/g,'那儿'],[/这里/g,'这儿'],[/哪里/g,'哪儿'],[/您/g,'你'],[/星期天/g,'星期日'],
+  [/(一下|一点|有点|早点|一会|玩|事|空)儿/g,'$1'],[/(我|你|他|她|我们|你们|他们)的(?=妈|爸|哥|姐|弟|妹|家)/g,'$1']];
+const soHan=n=>{const c='零一二三四五六七八九';n=+n;if(n<10)return c[n];const t=n/10|0,d=n%10;return (t>1?c[t]:'')+'十'+(d?c[d]:'')};
+const gon=s=>DONG.reduce((x,[a,b])=>x.replace(a,b),s).replace(/(?<![\d.])\d{1,2}(?![\d.]|年|月|号|日)/g,soHan);
+// alt = cách nói khác cũng được chấm đúng (không hiện trong đáp án): "/" ngăn các câu, {a|b|} = chọn một (để trống = bỏ được)
+function khopAlt(alt,u){return String(alt||'').split(/\s*\/\s*/).filter(Boolean).some(v=>[x=>x,gon].some(f=>{
+  const re=v.split(/(\{[^{}]*\})/).map(p=>p[0]==="{"?"(?:"+p.slice(1,-1).split("|").map(o=>f(norm(o))).join("|")+")":f(norm(p))).join("");
+  return new RegExp("^"+re+"$").test(f(u));}));}
 function lcsMark(u,a){ // đánh dấu chữ của học sinh không có trong đáp án (theo dãy con chung dài nhất)
   const n=u.length,m=a.length,D=Array.from({length:n+1},()=>new Array(m+1).fill(0));
   for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)D[i][j]=u[i]===a[j]?D[i+1][j+1]+1:Math.max(D[i+1][j],D[i][j+1]);
@@ -123,7 +132,10 @@ function checkTyped(qd,it){
   if(!raw){fb.className="fb no";fb.innerHTML="Em gõ câu trả lời vào ô trước nhé.";return}
   if(!/[\u3400-\u9fff]/.test(raw)){fb.className="fb no";fb.innerHTML="<b>Chưa có chữ Hán.</b> Em bật bộ gõ tiếng Trung (pinyin) rồi gõ lại — nếu đang để Telex thì máy sẽ ra chữ Việt.";return}
   const u=norm(raw), acc=accepted(it.a);
-  if(acc.includes(u)){fb.className="fb ok";fb.innerHTML="<b><svg class=\"lli\" aria-hidden=\"true\"><use href=\"/chung/ic.svg?v=6fb322a0#tick\"/></svg> Chính xác!</b>";inp.classList.add('ok');qd.querySelector('.ans').hidden=false;
+  // câu điền chỗ trống: gõ cả câu đã điền cũng đúng
+  const q=String(it.q||''); if(/＿/.test(q))acc.slice().forEach(a=>acc.push(norm(q.replace(/＿+/,a))));
+  const dung=acc.some(a=>a===u||gon(a)===gon(u)), khac=!dung&&khopAlt(it.alt,u);
+  if(dung||khac){fb.className="fb ok";fb.innerHTML=`<b><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#tick"/></svg> ${khac?"Đúng rồi!":"Chính xác!"}</b>`+(khac?" Em xem thêm đáp án mẫu bên dưới để nhớ cách nói của bài nhé.":"");inp.classList.add('ok');qd.querySelector('.ans').hidden=false;
     const b=qd.querySelector('[data-act=show]');if(b)b.textContent="Ẩn đáp án";return}
   let best={h:esc(u),score:-1};acc.forEach(a=>{const r=lcsMark(u,a);if(r.score>best.score)best=r});
   inp.classList.remove('ok');fb.className="fb no";

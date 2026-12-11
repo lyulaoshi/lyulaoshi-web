@@ -25,7 +25,7 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["桌子上","有","书","本子","什么的"], a:"桌子上有书、本子什么的。", vi:"Trên bàn có sách, vở các thứ."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Cuối tuần tôi xem phim, nghe nhạc các thứ.", a:"周末我看电影、听音乐什么的。"},
-  {q:"Tôi thích táo, chuối các thứ.", a:"我喜欢苹果、香蕉什么的。"}]}],
+  {q:"Cuối tuần tôi xem phim, nghe nhạc các thứ.", a:"周末我看电影、听音乐什么的。", alt:"周末我{看看|看}电影{、|}{听听|听}音乐什么的"},
+  {q:"Tôi thích táo, chuối các thứ.", a:"我喜欢苹果、香蕉什么的。", alt:"我喜欢{吃|}苹果{、|}香蕉什么的"}]}],
 rel:["二35","一04","二37","三07"]
 };

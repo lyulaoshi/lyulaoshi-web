@@ -33,8 +33,8 @@ practice:[
   {w:["学中文","需要","多","练习"], a:"学中文需要多练习。", vi:"Học tiếng Trung cần luyện tập nhiều."},
   {w:["你","需要","什么","帮助","吗"], a:"你需要什么帮助吗？", vi:"Bạn có cần giúp gì không?"}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Việc này không cần bạn làm.", a:"这件事不需要你做。/ 这件事不用你做。"},
-  {q:"Chúng ta cần mua đồ ăn.", a:"我们需要买吃的。"}]},
+  {q:"Việc này không cần bạn làm.", a:"这件事不需要你做。/ 这件事不用你做。", alt:"这件事{情|}{不用|不需要|不必}你{做|}"},
+  {q:"Chúng ta cần mua đồ ăn.", a:"我们需要买吃的。", alt:"我们{需要|要|得}买{一些|点|}{吃的|食物|吃的东西}"}]},
  {t:"D. Từ bổ sung", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"时间不早了，我＿回家了。", vi:"Muộn rồi, tôi phải về.", o:["得", "的", "地"], a:0, why:"得 (děi) = phải."}]}],
 rel:["一03","三03","二02","二19"]

@@ -30,7 +30,7 @@ practice:[
   {w:["校长","亲自","联系","公司"], a:"校长亲自联系公司。", vi:"Hiệu trưởng đích thân liên hệ công ty."},
   {w:["同学们","互相","学习"], a:"同学们互相学习。", vi:"Các bạn học hỏi lẫn nhau."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Việc này tôi phải đích thân làm.", a:"这件事我要亲自做。/ 这件事我要亲自去做。"},
-  {q:"Chúng ta quan tâm lẫn nhau.", a:"我们互相关心。/ 我们相互关心。"}]}],
+  {q:"Việc này tôi phải đích thân làm.", a:"这件事我要亲自做。/ 这件事我要亲自去做。", alt:"这件事{情|}我{要|得|必须}亲自{去|}做/我{要|得|必须}亲自做这件事"},
+  {q:"Chúng ta quan tâm lẫn nhau.", a:"我们互相关心。/ 我们相互关心。", alt:"我们{互相|相互}{关心|关怀}"}]}],
 rel:["一28","三12","二18","二06"]
 };

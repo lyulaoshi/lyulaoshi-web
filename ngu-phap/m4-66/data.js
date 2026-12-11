@@ -33,6 +33,6 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["教室里","有","二十","来","个","学生"], a:"教室里有二十来个学生。", vi:"Trong lớp có khoảng hai mươi học sinh."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Áo này khoảng 300 tệ.", a:"这件衣服大约三百块。/ 这件衣服三百块左右。/ 这件衣服大概三百块。/ 这件衣服大约三百块钱。"}]}],
+  {q:"Áo này khoảng 300 tệ.", a:"这件衣服大约三百块。/ 这件衣服三百块左右。/ 这件衣服大概三百块。/ 这件衣服大约三百块钱。", alt:"这件衣服{大约|大概}{三百块|三百元}{钱|}{左右|}"}]}],
 rel:["三74","二73","新4.67"]
 };

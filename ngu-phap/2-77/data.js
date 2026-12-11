@@ -29,6 +29,6 @@ practice:[
   {w:["书在桌子上","笔","呢"], a:"书在桌子上，笔呢？", vi:"Sách ở trên bàn, còn bút đâu?"}]},
  {t:"C. Hỏi lại bằng 呢", sub:"tự làm rồi xem đáp án", type:"show", items:[
   {q:"我喜欢喝茶。(hỏi bạn)", vi:"Tôi thích uống trà.", a:"我喜欢喝茶，你呢？"},
-  {q:"Mẹ ở nhà. (hỏi về bố)", a:"妈妈在家，爸爸呢？"}]}],
+  {q:"Mẹ ở nhà. (hỏi về bố)", a:"妈妈在家，爸爸呢？", alt:"妈妈在家{，|}爸爸呢"}]}],
 rel:["一22","一45","二79","二78"]
 };

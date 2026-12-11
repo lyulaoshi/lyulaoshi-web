@@ -37,7 +37,7 @@ practice:[
   {w:["这个","西瓜","五斤多"], a:"这个西瓜五斤多。", vi:"Quả dưa hấu này hơn 5 cân."}]},
  {t:"C. Nói bằng tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
   {q:"hơn 50 người · hơn 2 mét", a:"五十多个人 · 两米多"},
-  {q:"Cái áo này hơn 100 tệ.", a:"这件衣服一百多块。"}]},
+  {q:"Cái áo này hơn 100 tệ.", a:"这件衣服一百多块。", alt:"这件衣服{一百多|要一百多}{块|元}{钱|}"}]},
  {t:"D. Từ bổ sung", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"Trong công viên có rất nhiều người.", vi:"Chọn câu đúng.", o:["公园里有好多人。", "公园里有好多的很人。"], a:0, why:"好多 + N."}]},
  {t:"E. Từ bổ sung", sub:"bấm vào đáp án", type:"choice", items:[

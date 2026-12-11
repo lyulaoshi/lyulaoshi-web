@@ -24,7 +24,7 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["中文","一点儿","也","不","简单"], a:"中文一点儿也不简单。", vi:"Tiếng Trung chẳng đơn giản chút nào."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Tôi chẳng đói tí nào.", a:"我一点儿也不饿。/ 我一点儿都不饿。"},
-  {q:"Anh ấy chẳng thay đổi chút nào.", a:"他一点儿也没变。/ 他一点儿都没变。"}]}],
+  {q:"Tôi chẳng đói tí nào.", a:"我一点儿也不饿。/ 我一点儿都不饿。", alt:"我一{点|}{也|都}不饿"},
+  {q:"Anh ấy chẳng thay đổi chút nào.", a:"他一点儿也没变。/ 他一点儿都没变。", alt:"他一{点|}{也|都}{没|没有}变"}]}],
 rel:["三41","二74","三76","三19"]
 };

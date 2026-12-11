@@ -43,8 +43,8 @@ practice:[
   {w:["你","一定","要","相信","自己"], a:"你一定要相信自己。", vi:"Bạn nhất định phải tin vào bản thân."},
   {w:["我","想","听听","别人的","意见"], a:"我想听听别人的意见。", vi:"Tôi muốn nghe ý kiến người khác."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Việc của mình thì tự mình làm.", a:"自己的事自己做。"},
-  {q:"Mai chúng ta đi sở thú, thế nào?", a:"明天咱们去动物园，怎么样？"},
-  {q:"Cái cặp này đẹp, tôi thích màu của nó.", a:"这个书包很好看，我喜欢它的颜色。"}]}],
+  {q:"Việc của mình thì tự mình làm.", a:"自己的事自己做。", alt:"自己的事{情|}{要|应该|}自己做"},
+  {q:"Mai chúng ta đi sở thú, thế nào?", a:"明天咱们去动物园，怎么样？", alt:"明天{我们|咱们}去动物园{吧|}{，|}{怎么样|好吗|好不好}"},
+  {q:"Cái cặp này đẹp, tôi thích màu của nó.", a:"这个书包很好看，我喜欢它的颜色。", alt:"这个书包{很|真}{好看|漂亮}{，|}我喜欢它的颜色/这个包很好看{，|}我喜欢它的颜色"}]}],
 rel:["一05","二07","一10","三08"]
 };

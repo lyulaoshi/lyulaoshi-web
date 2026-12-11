@@ -30,8 +30,8 @@ practice:[
   {w:["即使","失败了，","我们","也","不","后悔"], a:"即使失败了，我们也不后悔。", vi:"Cho dù thất bại, chúng ta cũng không hối tiếc."},
   {w:["就是","你不同意，","我","也","要","试试"], a:"就是你不同意，我也要试试。", vi:"Dù bạn không đồng ý, tôi cũng muốn thử."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Cho dù mai mưa, tôi cũng đi.", a:"即使明天下雨，我也去。/ 就是明天下雨，我也去。/ 即使明天下雨，我也要去。"},
-  {q:"Dù có tiền cũng không nên lãng phí.", a:"即使有钱，也不应该浪费。/ 就是有钱，也不应该浪费。"}]},
+  {q:"Cho dù mai mưa, tôi cũng đi.", a:"即使明天下雨，我也去。/ 就是明天下雨，我也去。/ 即使明天下雨，我也要去。", alt:"{即使|就是|就算|哪怕}明天下雨{，|}我也{要|会|}去"},
+  {q:"Dù có tiền cũng không nên lãng phí.", a:"即使有钱，也不应该浪费。/ 就是有钱，也不应该浪费。", alt:"{即使|就是|就算|哪怕}有钱{，|}也{不应该|不应|不该|不要}浪费"}]},
  {t:"D. Đúng hay sai?", sub:"câu này đúng hay sai — sai thì sửa thế nào?", type:"choice", items:[
   {q:"即使你不说，我也知道。", vi:"Dù bạn không nói tôi cũng biết.", o:["Đúng","Sai"], a:0, why:"即使……也……."},
   {q:"虽然明天很冷，我们也要去。", vi:"Cho dù mai lạnh, chúng ta cũng đi.", o:["Đúng","Sai"], a:1, why:"Ngày mai là giả định: 即使明天很冷，我们也要去。"},

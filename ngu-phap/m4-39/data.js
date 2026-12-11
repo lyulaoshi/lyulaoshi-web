@@ -28,6 +28,6 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["你","做","也得做，","不做","也得","做"], a:"你做也得做，不做也得做。", vi:"Con muốn hay không cũng phải làm."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Cuộc họp này bạn muốn hay không cũng phải đi.", a:"这个会你去也得去，不去也得去。/ 这个会议你去也得去，不去也得去。"}]}],
+  {q:"Cuộc họp này bạn muốn hay không cũng phải đi.", a:"这个会你去也得去，不去也得去。/ 这个会议你去也得去，不去也得去。", alt:"这{个|次}{会|会议}你{想|愿意}{也得|也要|}去{，|}不{想|愿意}也{得|要}去"}]}],
 rel:["新4.44","三04","新4.43"]
 };

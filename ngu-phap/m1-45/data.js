@@ -33,7 +33,7 @@ practice:[
   {w:["房间里","有","两张","桌子"], a:"房间里有两张桌子。", vi:"Trong phòng có hai cái bàn."},
   {w:["我家","后边","是","商店"], a:"我家后边是商店。", vi:"Phía sau nhà tôi là cửa hàng."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Nhà tôi có một con mèo.", a:"我家有一只猫。/ 我家有一个猫。"},
-  {q:"Trên bàn có một cái cốc.", a:"桌子上有一个杯子。"}]}],
+  {q:"Nhà tôi có một con mèo.", a:"我家有一只猫。/ 我家有一个猫。", alt:"我家{里|}{有|养了}一{只|个}猫"},
+  {q:"Trên bàn có một cái cốc.", a:"桌子上有一个杯子。", alt:"桌{子|}上有一{个|只}杯子"}]}],
 rel:["一37","一01","二56","一36"]
 };

@@ -36,8 +36,8 @@ practice:[
   {w:["学生","应该","认真","学习"], a:"学生应该认真学习。", vi:"Học sinh nên chăm chỉ học tập."},
   {w:["你","不应该","这么","晚","回家"], a:"你不应该这么晚回家。", vi:"Con không nên về muộn thế này."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Mai có bài thi, tôi nên ngủ sớm.", a:"明天有考试，我应该早点儿睡觉。"},
-  {q:"Bạn không nên nói như vậy.", a:"你不应该这么说。"},
-  {q:"Chuyện này bạn nên nói với mẹ.", a:"这件事你应该告诉妈妈。"}]}],
+  {q:"Mai có bài thi, tôi nên ngủ sớm.", a:"明天有考试，我应该早点儿睡觉。", alt:"明天{有|要}考试{，|}我{应该|应当|该|要}早{一点|点}{睡觉|睡}"},
+  {q:"Bạn không nên nói như vậy.", a:"你不应该这么说。", alt:"你不{应该|应当|该}{这么|这样|那么|那样}说"},
+  {q:"Chuyện này bạn nên nói với mẹ.", a:"这件事你应该告诉妈妈。", alt:"{这件事|这个事}{，|}你{应该|应当|该}{告诉|跟}妈妈{说|}/你应该告诉妈妈这件事"}]}],
 rel:["二80","二19","二01","一02"]
 };

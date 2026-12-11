@@ -40,7 +40,7 @@ practice:[
   {w:["大家","都","唱起","歌","来了"], a:"大家都唱起歌来了。", vi:"Mọi người đều bắt đầu hát."},
   {w:["请","留下","你的","电话"], a:"请留下你的电话。", vi:"Xin để lại số điện thoại của bạn."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Tôi nhớ ra rồi!", a:"我想起来了！"},
-  {q:"Anh ấy đột nhiên bật cười.", a:"他突然笑起来了。/ 他突然笑了起来。"}]}],
+  {q:"Tôi nhớ ra rồi!", a:"我想起来了！", alt:"我想起来了"},
+  {q:"Anh ấy đột nhiên bật cười.", a:"他突然笑起来了。/ 他突然笑了起来。", alt:"他突然笑{了起来|起来了}/他忽然笑起来了"}]}],
 rel:["二50","三47","三46","三48"]
 };

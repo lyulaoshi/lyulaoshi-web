@@ -24,6 +24,6 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["今天","是","有点儿","冷"], a:"今天是有点儿冷。", vi:"Hôm nay đúng là hơi lạnh."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Món này đúng là ngon thật.", a:"这个菜是很好吃。/ 这个菜是挺好吃的。"}]}],
+  {q:"Món này đúng là ngon thật.", a:"这个菜是很好吃。/ 这个菜是挺好吃的。", alt:"这{个|道}菜{是|确实|的确}{很|挺|真}好吃{的|}"}]}],
 rel:["二74","三68","三76","二60"]
 };

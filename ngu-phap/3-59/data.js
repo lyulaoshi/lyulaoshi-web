@@ -28,8 +28,8 @@ practice:[
   {w:["她","游泳","游","得","很快"], a:"她游泳游得很快。", vi:"Cô ấy bơi rất nhanh."},
   {w:["她","走路","走累","了"], a:"她走路走累了。", vi:"Cô ấy đi bộ đến mệt rồi."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Anh ấy nói tiếng Trung rất lưu loát.", a:"他说中文说得很流利。/ 他中文说得很流利。"},
-  {q:"Tôi đợi bạn cả buổi.", a:"我等你等了半天。"}]},
+  {q:"Anh ấy nói tiếng Trung rất lưu loát.", a:"他说中文说得很流利。/ 他中文说得很流利。", alt:"他{说|讲}{中文|汉语}{说得|讲得}{很|非常}流利/他{的|}{中文|汉语}{说得|讲得}{很|非常}流利"},
+  {q:"Tôi đợi bạn cả buổi.", a:"我等你等了半天。", alt:"我{等了你|等你等了}{半天|好半天}"}]},
  {t:"D. Đúng hay sai?", sub:"câu này đúng hay sai — sai thì sửa thế nào?", type:"choice", items:[
   {q:"他打篮球打得很好。", vi:"Anh ấy chơi bóng rổ rất giỏi.", o:["Đúng","Sai"], a:0, why:"V + O + V得 + Adj."},
   {q:"她说汉语得很流利。", vi:"Cô ấy nói tiếng Trung rất lưu loát.", o:["Đúng","Sai"], a:1, why:"得 phải ngay sau động từ: 她说汉语说得很流利。"},
@@ -40,8 +40,8 @@ practice:[
   {q:"Tôi chơi game đến mệt.", o:["我玩游戏玩累了。", "我玩游戏累了玩。"], a:0, why:"V + O + V + bổ ngữ kết quả."},
   {q:"Anh ấy lái xe rất chậm.", o:["他开车开得很慢。", "他开车很慢得。"], a:0, why:"V + O + V得 + Adj."}]},
  {t:"F. Dịch thêm", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Anh ấy nói tiếng Anh rất lưu loát.", a:"他说英语说得很流利。/ 他英语说得很流利。"},
-  {q:"Tôi học tiếng Trung được ba năm.", a:"我学中文学了三年。/ 我学了三年中文。"},
-  {q:"Cô ấy hát rất hay.", a:"她唱歌唱得很好。/ 她唱歌唱得很好听。/ 她唱得很好。/ 她唱得很好听。"}]}],
+  {q:"Anh ấy nói tiếng Anh rất lưu loát.", a:"他说英语说得很流利。/ 他英语说得很流利。", alt:"他{说|讲}{英语|英文}{说得|讲得}{很|非常}流利/他{的|}{英语|英文}{说得|讲得}{很|非常}流利"},
+  {q:"Tôi học tiếng Trung được ba năm.", a:"我学中文学了三年。/ 我学了三年中文。", alt:"我学{中文|汉语}{已经|}学了三年{了|}/我学了三年{的|}汉语"},
+  {q:"Cô ấy hát rất hay.", a:"她唱歌唱得很好。/ 她唱歌唱得很好听。/ 她唱得很好。/ 她唱得很好听。", alt:"她{唱歌|歌|}唱得{很|非常|真}{好|好听}/她唱歌{很|非常}好听"}]}],
 rel:["二51","二52","二49","三48"]
 };

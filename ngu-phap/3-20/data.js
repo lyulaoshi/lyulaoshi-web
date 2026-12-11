@@ -25,6 +25,6 @@ practice:[
   {w:["这路","公交车","由","北京机场","出发"], a:"这路公交车由北京机场出发。", vi:"Tuyến xe buýt này xuất phát từ sân bay Bắc Kinh."},
   {w:["比赛","由","下午两点","开始"], a:"比赛由下午两点开始。", vi:"Trận đấu bắt đầu từ 2 giờ chiều."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Chuyến bay xuất phát từ Hà Nội.", a:"航班由河内出发。/ 飞机由河内出发。"}]}],
+  {q:"Chuyến bay xuất phát từ Hà Nội.", a:"航班由河内出发。/ 飞机由河内出发。", alt:"{航班|飞机|班机}{从|由}河内{出发|起飞}"}]}],
 rel:["一15","二24","三21","三25"]
 };

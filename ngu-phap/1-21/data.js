@@ -54,8 +54,8 @@ practice:[
   {q:"我没买＿衣服。", vi:"Tôi không mua quần áo.", o:["了", "(không cần)"], a:1, why:"没 + V thì bỏ 了."},
   {q:"你喝＿几杯茶？", vi:"Bạn đã uống mấy cốc trà?", o:["了", "(không cần)"], a:0, why:"Hỏi số lượng đã làm: V + 了 + 几."}]},
  {t:"F. Dịch thêm", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Hôm qua tôi đã mua hai cốc cà phê.", a:"昨天我买了两杯咖啡。/ 我昨天买了两杯咖啡。"},
-  {q:"Tôi không xem bộ phim đó.", a:"我没看那个电影。"},
-  {q:"Bạn đã đọc mấy quyển sách?", a:"你看了几本书？"}]}],
+  {q:"Hôm qua tôi đã mua hai cốc cà phê.", a:"昨天我买了两杯咖啡。/ 我昨天买了两杯咖啡。", alt:"昨天我买了两杯咖啡/我昨天{买了|买}两杯咖啡/昨天我买两杯咖啡"},
+  {q:"Tôi không xem bộ phim đó.", a:"我没看那个电影。", alt:"我没{有|}看{那部|那个|那场}电影/那{部|个}电影我没{有|}看"},
+  {q:"Bạn đã đọc mấy quyển sách?", a:"你看了几本书？", alt:"你{读|看}了{几|多少}本书"}]}],
 rel:["一41","一40","一22","一14"]
 };

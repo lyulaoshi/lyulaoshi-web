@@ -29,7 +29,7 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["在","妈妈","看来，","身体","最重要"], a:"在妈妈看来，身体最重要。", vi:"Theo mẹ thì sức khỏe quan trọng nhất."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Trời tối thế này, xem ra sắp mưa rồi.", a:"天这么黑，看来要下雨了。/ 天这么黑，看来快要下雨了。"},
-  {q:"Theo tôi thì bộ phim này rất hay.", a:"在我看来，这个电影很好看。/ 在我看来，这部电影很好看。/ 在我看来，这个电影很有意思。"}]}],
+  {q:"Trời tối thế này, xem ra sắp mưa rồi.", a:"天这么黑，看来要下雨了。/ 天这么黑，看来快要下雨了。", alt:"天这么黑{，|}看{来|样子}{快|}要下雨了"},
+  {q:"Theo tôi thì bộ phim này rất hay.", a:"在我看来，这个电影很好看。/ 在我看来，这部电影很好看。/ 在我看来，这个电影很有意思。", alt:"{在我看来|我看}{，|}{这个|这部}电影{很|非常}{好看|有意思}"}]}],
 rel:["三35","三36","三40","新3.36"]
 };

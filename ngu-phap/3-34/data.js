@@ -25,6 +25,6 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["这件","衣服","不大不小"], a:"这件衣服不大不小。", vi:"Cái áo này vừa khít."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Thời tiết hôm nay không nóng không lạnh.", a:"今天的天气不冷不热。/ 今天天气不冷不热。"}]}],
+  {q:"Thời tiết hôm nay không nóng không lạnh.", a:"今天的天气不冷不热。/ 今天天气不冷不热。", alt:"今天{的|}天气不冷{也|}不热"}]}],
 rel:["二46","一14","二41","三63"]
 };

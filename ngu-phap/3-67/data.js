@@ -23,6 +23,6 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["不是","太大，","就是","太小"], a:"不是太大，就是太小。", vi:"Không quá to thì quá nhỏ."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Dạo này không mưa thì gió.", a:"最近不是下雨，就是刮风。"}]}],
+  {q:"Dạo này không mưa thì gió.", a:"最近不是下雨，就是刮风。", alt:"最近不是下雨{，|}就是刮风"}]}],
 rel:["二64","三69","三66","三60"]
 };

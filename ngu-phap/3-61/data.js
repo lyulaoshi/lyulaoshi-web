@@ -22,7 +22,7 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["他们","一会儿","唱歌，","一会儿","跳舞"], a:"他们一会儿唱歌，一会儿跳舞。", vi:"Họ lúc thì hát, lúc thì nhảy."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Đứa bé lúc khóc lúc cười.", a:"孩子一会儿哭，一会儿笑。"},
-  {q:"Anh ấy lúc đọc sách, lúc xem điện thoại.", a:"他一会儿看书，一会儿看手机。"}]}],
+  {q:"Đứa bé lúc khóc lúc cười.", a:"孩子一会儿哭，一会儿笑。", alt:"{那个|这个|}{孩子|小孩儿|小孩}一会儿哭{，|}一会儿笑"},
+  {q:"Anh ấy lúc đọc sách, lúc xem điện thoại.", a:"他一会儿看书，一会儿看手机。", alt:"他一会儿看书{，|}一会儿看手机"}]}],
 rel:["三60","三63","三62","二42"]
 };

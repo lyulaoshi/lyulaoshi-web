@@ -35,7 +35,7 @@ practice:[
   {w:["老师","又","耐心地","给我们","讲了","一遍"], a:"老师又耐心地给我们讲了一遍。", vi:"Thầy lại kiên nhẫn giảng cho chúng tôi một lần."},
   {w:["我","昨天","在学校","跟他","见面了"], a:"我昨天在学校跟他见面了。", alt:["昨天我在学校跟他见面了。"], vi:"Hôm qua tôi gặp anh ấy ở trường."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Sáng mai chúng ta cùng xuất phát từ trường.", a:"我们明天上午一起从学校出发。/ 明天上午我们一起从学校出发。"}]},
+  {q:"Sáng mai chúng ta cùng xuất phát từ trường.", a:"我们明天上午一起从学校出发。/ 明天上午我们一起从学校出发。", alt:"{我们|咱们}明天{早上|上午}{一起|}从学校{一起|}出发/明天{早上|上午}{我们|咱们}{一起|}从学校出发"}]},
  {t:"D. Đúng hay sai?", sub:"câu này đúng hay sai — sai thì sửa thế nào?", type:"choice", items:[
   {q:"他已经在北京住了三年。", vi:"Anh ấy đã sống ở Bắc Kinh ba năm.", o:["Đúng","Sai"], a:0, why:"已经 + nơi chốn + V."},
   {q:"我们都昨天很高兴地回家了。", vi:"Hôm qua chúng tôi đều vui vẻ về nhà.", o:["Đúng","Sai"], a:1, why:"我们昨天都很高兴地回家了。"},
@@ -45,6 +45,6 @@ practice:[
   {q:"他＿跟我说了这件事。", vi:"Anh ấy lén nói chuyện này với tôi.", o:["偷偷地","得偷偷","偷偷得很"], a:0, why:"Cách thức + 地 trước cụm 跟我."}]},
  {t:"F. Dịch thêm", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
   {q:"Tôi muốn nói chuyện với bạn ở đây một lát.", a:"我想在这儿跟你聊一会儿。/ 我想在这里跟你聊一会儿。/ 我想在这儿跟你聊聊。"},
-  {q:"Hôm qua anh ấy cũng đến.", a:"他昨天也来了。/ 昨天他也来了。"}]}],
+  {q:"Hôm qua anh ấy cũng đến.", a:"他昨天也来了。/ 昨天他也来了。", alt:"{昨天|}他{昨天|}也{来了|来过}"}]}],
 rel:["一28","一20","二15"]
 };

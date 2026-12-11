@@ -42,8 +42,8 @@ practice:[
   {w:["你","一定","要","去","看看","王老师"], a:"你一定要去看看王老师。", vi:"Bạn nhất định phải đi thăm thầy Vương."},
   {w:["机票","差不多","要","两千块钱"], a:"机票差不多要两千块钱。", vi:"Vé máy bay khoảng 2.000 tệ."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Năm nay có lẽ tôi sẽ sang Trung Quốc.", a:"我今年也许会去中国。"},
-  {q:"Bạn không cần đến.", a:"你不用来。/ 你不必来。"},
-  {q:"Anh ấy hình như không vui lắm.", a:"他好像不太高兴。"}]}],
+  {q:"Năm nay có lẽ tôi sẽ sang Trung Quốc.", a:"我今年也许会去中国。", alt:"{今年|}我{今年|}{也许|可能|大概}{会|要|}{去|到}中国{今年|}"},
+  {q:"Bạn không cần đến.", a:"你不用来。/ 你不必来。", alt:"你{不用|不必|不需要}{过|}来{了|}"},
+  {q:"Anh ấy hình như không vui lắm.", a:"他好像不太高兴。", alt:"他好像{不太|不很|不怎么}{高兴|开心}"}]}],
 rel:["二01","二02","三18","二20"]
 };

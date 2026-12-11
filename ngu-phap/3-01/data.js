@@ -35,7 +35,7 @@ practice:[
   {w:["这是","我","第二次","来","中国"], a:"这是我第二次来中国。", vi:"Đây là lần thứ hai tôi đến Trung Quốc."},
   {w:["老张","是","我的","同事"], a:"老张是我的同事。", vi:"Anh Trương là đồng nghiệp của tôi."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Anh ấy là con cả nhà tôi.", a:"他是我们家的老大。"},
-  {q:"Tiểu Lý, em qua đây một chút.", a:"小李，你过来一下儿。/ 小李，你过来一下。"}]}],
+  {q:"Anh ấy là con cả nhà tôi.", a:"他是我们家的老大。", alt:"他是我们家{的|}{老大|大儿子|长子}"},
+  {q:"Tiểu Lý, em qua đây một chút.", a:"小李，你过来一下儿。/ 小李，你过来一下。", alt:"小李{，|}{你|}{过来|来一下}{一下|}"}]}],
 rel:["二72","三02","一07","一05"]
 };

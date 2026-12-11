@@ -33,7 +33,7 @@ practice:[
   {w:["她","对","顾客","非常","热情"], a:"她对顾客非常热情。", vi:"Cô ấy rất nhiệt tình với khách hàng."},
   {w:["老师","对","我们","很好"], a:"老师对我们很好。", vi:"Thầy cô rất tốt với chúng tôi."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Hút thuốc không tốt cho sức khỏe.", a:"抽烟对身体不好。"},
-  {q:"Chuyện này bạn đã nói với mẹ chưa?", a:"这件事你对妈妈说了吗？"}]}],
+  {q:"Hút thuốc không tốt cho sức khỏe.", a:"抽烟对身体不好。", alt:"{抽烟|吸烟}对{身体|健康}{很|}不好"},
+  {q:"Chuyện này bạn đã nói với mẹ chưa?", a:"这件事你对妈妈说了吗？", alt:"这件事你{对|跟|告诉}妈妈{说|}{了|过}{吗|没有}/你{对|跟}妈妈说{了|过}这件事{吗|没有}"}]}],
 rel:["二26","三40","一17","二27"]
 };

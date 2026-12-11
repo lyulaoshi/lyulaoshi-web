@@ -40,8 +40,8 @@ practice:[
   {w:["他","把","书包","往床上","一扔"], a:"他把书包往床上一扔。", vi:"Nó quăng cặp lên giường."},
   {w:["我","把","钱包","丢","了"], a:"我把钱包丢了。", vi:"Tôi làm mất ví rồi."}]},
  {t:"C. Dịch sang tiếng Trung (dùng 把)", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Bạn cân nhắc việc này một chút.", a:"你把这件事考虑考虑。/ 你把这件事考虑一下。"},
-  {q:"Anh ấy quên mất ngày sinh nhật.", a:"他把生日忘了。"}]},
+  {q:"Bạn cân nhắc việc này một chút.", a:"你把这件事考虑考虑。/ 你把这件事考虑一下。", alt:"你{把|}这件事{考虑考虑|考虑一下}/你{考虑考虑|考虑一下}这件事{吧|}"},
+  {q:"Anh ấy quên mất ngày sinh nhật.", a:"他把生日忘了。", alt:"他忘{了|记了}{自己的|}生日/他把生日忘记了"}]},
  {t:"D. Đúng hay sai?", sub:"câu này đúng hay sai — sai thì sửa thế nào?", type:"choice", items:[
   {q:"请你把窗户擦擦。", vi:"Bạn lau cửa sổ một chút.", o:["Đúng","Sai"], a:0, why:"V重叠 dùng được sau 把."},
   {q:"我把那本书看。", vi:"Tôi đọc quyển sách đó.", o:["Đúng","Sai"], a:1, why:"Động từ đứng trơn: 我把那本书看了一遍。"},
@@ -53,6 +53,6 @@ practice:[
   {q:"他把帽子＿头上一戴。", vi:"Anh ấy đội phắt mũ lên đầu.", o:["往","从","离"], a:0, why:"往 + nơi chốn + 一V."}]},
  {t:"F. Dịch thêm", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
   {q:"Bạn đọc bài khóa hai lần đi (dùng 把).", a:"你把课文读两遍。/ 你把课文读两遍吧。/ 请把课文读两遍。"},
-  {q:"Đừng để đồ lung tung khắp nơi.", a:"别把东西到处乱放。/ 不要把东西到处乱放。"}]}],
+  {q:"Đừng để đồ lung tung khắp nơi.", a:"别把东西到处乱放。/ 不要把东西到处乱放。", alt:"{别|不要}{把|}东西{到处乱|乱}{放|扔|丢}"}]}],
 rel:["三54","三55","二04"]
 };

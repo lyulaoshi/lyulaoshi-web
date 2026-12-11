@@ -19,6 +19,6 @@ errs:[
 practice:[
  {"t": "A. Chọn đáp án", "sub": "bấm vào đáp án", "type": "choice", "items": [{"q": "太远了，＿，不去了。", "vi": "Xa quá, thôi không đi.", "o": ["总算", "算了", "不料"], "a": 1, "why": "Bỏ qua."}, {"q": "“得了” trong 得了，别说了 đọc là:", "vi": "Chọn cách đọc.", "o": ["děi le", "dé le"], "a": 1, "why": "Đọc dé le."}]},
  {"t": "B. Sắp xếp thành câu", "sub": "bấm thẻ theo thứ tự", "type": "order", "items": [{"w": ["不想去", "就", "算了"], "a": "不想去就算了。", "vi": "Không muốn đi thì thôi."}]},
- {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Thôi, đừng giận nữa.", "a": "算了，别生气了。 / 算了吧，别生气了。"}]}],
+ {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Thôi, đừng giận nữa.", "a": "算了，别生气了。 / 算了吧，别生气了。", "alt":"算了{吧|}{，|}{别|不要}{再|}生气了"}]}],
 rel:["新4.40", "新6.23", "二19"]
 };

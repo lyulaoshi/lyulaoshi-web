@@ -24,7 +24,7 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["她","看起来","有点儿","累"], a:"她看起来有点儿累。", vi:"Cô ấy trông có vẻ hơi mệt."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Trông anh ấy có vẻ rất vui.", a:"他看起来很高兴。"},
-  {q:"Trông như sắp mưa rồi.", a:"看起来要下雨了。/ 看起来快要下雨了。"}]}],
+  {q:"Trông anh ấy có vẻ rất vui.", a:"他看起来很高兴。", alt:"他看{起来|上去|样子}{很|挺|非常}{高兴|开心}"},
+  {q:"Trông như sắp mưa rồi.", a:"看起来要下雨了。/ 看起来快要下雨了。", alt:"{看起来|看上去|看样子}{快|就|快要|要}{要|}下雨了"}]}],
 rel:["三36","二19","三47","三18"]
 };

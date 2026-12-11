@@ -27,6 +27,6 @@ practice:[
   {w:["你","看见","那个","跳舞的","女孩儿","了吗"], a:"你看见那个跳舞的女孩儿了吗？", vi:"Bạn có thấy cô bé đang nhảy kia không?"}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
   {q:"quyển sách tôi mua hôm qua", a:"我昨天买的书"},
-  {q:"Người sang Trung Quốc học ngày càng đông.", a:"来中国学习的人越来越多。"}]}],
+  {q:"Người sang Trung Quốc học ngày càng đông.", a:"来中国学习的人越来越多。", alt:"{来|去|到}中国学习的人越来越多{了|}"}]}],
 rel:["一27","一20","三43","三44"]
 };

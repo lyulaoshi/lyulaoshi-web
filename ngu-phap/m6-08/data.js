@@ -19,6 +19,6 @@ errs:[
 practice:[
  {"t": "A. Chọn đáp án", "sub": "bấm vào đáp án", "type": "choice", "items": [{"q": "他＿工作认真，大家都很放心。", "vi": "Anh ấy trước nay làm việc nghiêm túc.", "o": ["一时", "一向", "不时"], "a": 1, "why": "Trước nay."}, {"q": "雨停了，天＿很阴。", "vi": "Mưa tạnh, trời vẫn âm u.", "o": ["一向地", "不时", "仍旧"], "a": 2, "why": "Vẫn."}]},
  {"t": "B. Sắp xếp thành câu", "sub": "bấm thẻ theo thứ tự", "type": "order", "items": [{"w": ["她", "不时", "看看", "手表"], "a": "她不时看看手表。", "vi": "Cô ấy chốc chốc lại xem đồng hồ."}]},
- {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Mười năm rồi, anh ấy vẫn sống ở đây (dùng 仍旧).", "a": "十年过去了，他仍旧住在这儿。 / 十年过去了，他仍旧住在这里。"}]}],
+ {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Mười năm rồi, anh ấy vẫn sống ở đây (dùng 仍旧).", "a": "十年过去了，他仍旧住在这儿。 / 十年过去了，他仍旧住在这里。", "alt":"{已经|}十年了{，|}他{仍旧|还是|仍然|依然}住在{这儿}"}]}],
 rel:["新5.06", "三14", "二15"]
 };

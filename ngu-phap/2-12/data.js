@@ -42,9 +42,9 @@ practice:[
   {w:["我们","休息","十分钟","吧"], a:"我们休息十分钟吧。", vi:"Chúng mình nghỉ 10 phút nhé."},
   {w:["他","病","了","三天"], a:"他病了三天。", vi:"Anh ấy ốm ba ngày."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"năm ngày · ba tuần", a:"五天 · 三周（三个星期）"},
-  {q:"Tôi học tiếng Trung hai năm rồi.", a:"我学中文学了两年了。"},
-  {q:"Anh ấy ở Bắc Kinh một tháng.", a:"他在北京住了一个月。"}]},
+  {q:"năm ngày · ba tuần", a:"五天 · 三周（三个星期）", alt:"五天 · 三{个|}{星期|礼拜|周}"},
+  {q:"Tôi học tiếng Trung hai năm rồi.", a:"我学中文学了两年了。", alt:"我{已经|}学{了|}两年{的|}{中文|汉语}了/我学{中文|汉语}{已经|}两年了"},
+  {q:"Anh ấy ở Bắc Kinh một tháng.", a:"他在北京住了一个月。", alt:"他{在北京|}住了一个月{在北京|}"}]},
  {t:"D. Từ bổ sung", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"我今年二十＿。", vi:"Năm nay tôi 20 tuổi.", o:["岁", "号", "年"], a:0, why:"Tuổi → 岁."}]}],
 rel:["二11","三51","一44","二52"]

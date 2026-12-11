@@ -33,7 +33,7 @@ practice:[
   {w:["我","去","超市","买","东西"], a:"我去超市买东西。", vi:"Tôi đi siêu thị mua đồ."},
   {w:["这个","手机","是","新的"], a:"这个手机是新的。", vi:"Cái điện thoại này là đồ mới."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Tôi thích cái màu đen.", a:"我喜欢黑色的。"},
-  {q:"Chúng tôi đi tàu điện ngầm đến trường.", a:"我们坐地铁去学校。"}]}],
+  {q:"Tôi thích cái màu đen.", a:"我喜欢黑色的。", alt:"我喜欢黑色的{那个|}"},
+  {q:"Chúng tôi đi tàu điện ngầm đến trường.", a:"我们坐地铁去学校。", alt:"我们{坐|乘|乘坐}地铁{去|到}{学校|上学}"}]}],
 rel:["二37","二57","三56","一20"]
 };

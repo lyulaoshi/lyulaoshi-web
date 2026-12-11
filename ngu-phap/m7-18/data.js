@@ -20,6 +20,6 @@ errs:[
 practice:[
  {"t": "A. Chọn đáp án", "sub": "bấm vào đáp án", "type": "choice", "items": [{"q": "虽然停电了，工厂＿生产。", "vi": "Mất điện mà nhà máy vẫn sản xuất.", "o": ["一举", "照样", "专程"], "a": 1, "why": "Vẫn cứ."}, {"q": "他＿从北京赶来参加婚礼。", "vi": "Anh ấy cất công từ Bắc Kinh đến dự cưới.", "o": ["照例", "骤然", "专程"], "a": 2, "why": "Đi riêng vì việc đó."}]},
  {"t": "B. Sắp xếp thành câu", "sub": "bấm thẻ theo thứ tự", "type": "order", "items": [{"w": ["老师", "逐一", "回答", "问题"], "a": "老师逐一回答问题。", "vi": "Thầy trả lời từng câu một."}]},
- {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Ngày lễ cửa hàng vẫn mở như thường (dùng 照常).", "a": "节日期间商店照常营业。"}]}],
+ {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Ngày lễ cửa hàng vẫn mở như thường (dùng 照常).", "a": "节日期间商店照常营业。", "alt":"{我们|}学校实行学分制"}]}],
 rel:["新7.17", "新6.10", "新5.02"]
 };

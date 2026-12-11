@@ -19,6 +19,6 @@ errs:[
 practice:[
  {"t": "A. Chọn đáp án", "sub": "bấm vào đáp án", "type": "choice", "items": [{"q": "＿失败一百次，我也要再试。", "vi": "Dẫu thất bại trăm lần…", "o": ["纵然", "幸亏", "以免"], "a": 0, "why": "纵然…也."}, {"q": "幸亏带了地图，＿就迷路了。", "vi": "May mang bản đồ, không thì lạc.", "o": ["不然", "纵然", "假若"], "a": 0, "why": "幸亏…不然."}]},
  {"t": "B. Sắp xếp thành câu", "sub": "bấm thẻ theo thứ tự", "type": "order", "items": [{"w": ["纵然", "困难再大，", "也不能", "退缩"], "a": "纵然困难再大，也不能退缩。", "vi": "Dẫu khó đến mấy cũng không được chùn bước."}]},
- {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "May phát hiện sớm, không thì hậu quả rất nghiêm trọng.", "a": "幸好发现得早，否则后果很严重。 / 幸亏发现得早，不然后果很严重。"}]}],
+ {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "May phát hiện sớm, không thì hậu quả rất nghiêm trọng.", "a": "幸好发现得早，否则后果很严重。 / 幸亏发现得早，不然后果很严重。", "alt":"与其{在家|}{闲着|呆着}{，|}{不如|宁可|宁愿}出去打工"}]}],
 rel:["新6.45", "新5.38", "新7.23"]
 };

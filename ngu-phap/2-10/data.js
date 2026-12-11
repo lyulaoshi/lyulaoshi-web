@@ -41,8 +41,8 @@ practice:[
   {w:["这条","路","很","长"], a:"这条路很长。", vi:"Con đường này rất dài."},
   {w:["我家","住在","三层"], a:"我家住在三层。", vi:"Nhà tôi ở tầng ba."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"một vị bác sĩ", a:"一位医生"},
-  {q:"hai chiếc áo", a:"两件衣服"},
-  {q:"Tôi viết cho bạn một bức thư.", a:"我给你写了一封信。"}]}],
+  {q:"một vị bác sĩ", a:"一位医生", alt:"一个医生/一位大夫"},
+  {q:"hai chiếc áo", a:"两件衣服", alt:"两件{上衣}"},
+  {q:"Tôi viết cho bạn một bức thư.", a:"我给你写了一封信。", alt:"我给你写{了|}一封信/我写了一封信给你/我给你写封信"}]}],
 rel:["一08","二11","三09","一23"]
 };

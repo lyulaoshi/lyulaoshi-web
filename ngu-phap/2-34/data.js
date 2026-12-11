@@ -37,8 +37,8 @@ practice:[
   {w:["您","是","老师","吧"], a:"您是老师吧？", vi:"Ông là thầy giáo phải không ạ?"},
   {w:["我","是","昨天","来","的"], a:"我是昨天来的。", vi:"Tôi đến hôm qua."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Bạn mệt rồi phải không?", a:"你累了吧？"},
-  {q:"Món này ngon thật đấy!", a:"这个菜真好吃啊！"}]},
+  {q:"Bạn mệt rồi phải không?", a:"你累了吧？", alt:"你累了{是不是|是吗|对吗}"},
+  {q:"Món này ngon thật đấy!", a:"这个菜真好吃啊！", alt:"这{个|道|}菜{真|太}好吃{啊|了}"}]},
  {t:"D. Từ bổ sung", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"别着急，还早＿。", vi:"Đừng vội, còn sớm mà.", o:["呢", "吗", "吧？"], a:0, why:"还……呢."}]}],
 rel:["一22","二79","二60","一35"]

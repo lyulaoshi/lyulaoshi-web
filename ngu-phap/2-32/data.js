@@ -48,8 +48,8 @@ practice:[
   {q:"我没去＿长城。(chưa từng)", vi:"Tôi chưa từng đi Trường Thành.", o:["过", "了"], a:0, why:"没 + V + 过; với 了 thì phải bỏ."},
   {q:"Tôi chưa từng học tiếng Nhật.", o:["我没学过日语。", "我没学日语过。", "我不学过日语。"], a:0, why:"没 + V + 过 + O."}]},
  {t:"F. Dịch thêm", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Tôi từng đến Bắc Kinh hai lần.", a:"我去过两次北京。/ 我去过北京两次。"},
-  {q:"Bạn từng ăn đồ ăn Việt Nam chưa?", a:"你吃过越南菜吗？/ 你吃过越南菜没有？"},
-  {q:"Tôi chưa từng gặp anh ấy.", a:"我没见过他。/ 我没有见过他。"}]}],
+  {q:"Tôi từng đến Bắc Kinh hai lần.", a:"我去过两次北京。/ 我去过北京两次。", alt:"我{曾经|}{去过|到过}{两次北京|北京两次}"},
+  {q:"Bạn từng ăn đồ ăn Việt Nam chưa?", a:"你吃过越南菜吗？/ 你吃过越南菜没有？", alt:"你吃过越南{菜|的菜|饭|料理}{吗|没有}"},
+  {q:"Tôi chưa từng gặp anh ấy.", a:"我没见过他。/ 我没有见过他。", alt:"我{还|从来|}{没|没有}见过他"}]}],
 rel:["二71","一21","二33","二11"]
 };

@@ -32,8 +32,8 @@ practice:[
   {w:["我","比","弟弟","大","两岁"], a:"我比弟弟大两岁。", vi:"Tôi lớn hơn em trai hai tuổi."},
   {w:["今天","凉快","一点儿"], a:"今天凉快一点儿。", vi:"Hôm nay mát hơn một chút."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Chiếc này đắt hơn chiếc kia 50 tệ.", a:"这件比那件贵五十块。"},
-  {q:"Anh ấy cao hơn tôi một chút.", a:"他比我高一点儿。"}]},
+  {q:"Chiếc này đắt hơn chiếc kia 50 tệ.", a:"这件比那件贵五十块。", alt:"这{个|}比那{个|}贵五十{块|元}{钱|}/这件{衣服|}比那件{衣服|}贵五十{块|元}{钱|}"},
+  {q:"Anh ấy cao hơn tôi một chút.", a:"他比我高一点儿。", alt:"他{个子|}比我高{一点|一些}"}]},
  {t:"D. Đúng hay sai?", sub:"câu này đúng hay sai — sai thì sửa thế nào?", type:"choice", items:[
   {q:"他比我高一点儿。", vi:"Anh ấy cao hơn tôi một chút.", o:["Đúng","Sai"], a:0, why:"Adj + 一点儿."},
   {q:"这件比那件五十块贵。", vi:"Chiếc này đắt hơn chiếc kia 50 tệ.", o:["Đúng","Sai"], a:1, why:"Số lượng đứng sau tính từ: 这件比那件贵五十块。"},
@@ -45,8 +45,8 @@ practice:[
   {q:"Hôm nay mát hơn hôm qua một chút.", o:["今天比昨天凉快一点儿。", "今天比昨天一点儿凉快。"], a:0, why:"Adj + 一点儿."},
   {q:"Anh trai cao hơn tôi 10 cm.", o:["哥哥比我高十厘米。", "哥哥比我十厘米高。"], a:0, why:"Adj + số lượng."}]},
  {t:"F. Dịch thêm", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Tôi lớn hơn em gái ba tuổi.", a:"我比妹妹大三岁。"},
-  {q:"Bạn nói chậm một chút được không?", a:"你说慢一点儿，好吗？/ 你说慢一点儿，可以吗？/ 请你说慢一点儿。/ 你说慢一点儿吧。"},
-  {q:"Cái này đắt hơn cái kia 20 tệ.", a:"这个比那个贵二十块。/ 这个比那个贵二十块钱。"}]}],
+  {q:"Tôi lớn hơn em gái ba tuổi.", a:"我比妹妹大三岁。", alt:"我比{我|}妹妹大三岁"},
+  {q:"Bạn nói chậm một chút được không?", a:"你说慢一点儿，好吗？/ 你说慢一点儿，可以吗？/ 请你说慢一点儿。/ 你说慢一点儿吧。", alt:"{请|}{你|}说{得|}慢{一点|点}{儿|}{好吗|好不好|可以吗|行吗|吧|}/{请|}你{慢一点|慢点}说{好吗|吧|}"},
+  {q:"Cái này đắt hơn cái kia 20 tệ.", a:"这个比那个贵二十块。/ 这个比那个贵二十块钱。", alt:"这{个|}比那{个|}贵二十{块|元}{钱|}"}]}],
 rel:["二58","二13","一18","二52"]
 };

@@ -29,6 +29,6 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["我","说什么","也得","把作业","做完"], a:"我说什么也得把作业做完。", vi:"Nói gì tôi cũng phải làm xong bài tập."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Dù sao tôi cũng phải thử.", a:"我怎么也得试试。/ 我怎么着也得试试。/ 我说什么也得试试。/ 我怎么也得试一试。/ 我怎么着也得试一试。"}]}],
+  {q:"Dù sao tôi cũng phải thử.", a:"我怎么也得试试。/ 我怎么着也得试试。/ 我说什么也得试试。/ 我怎么也得试一试。/ 我怎么着也得试一试。", alt:"我{怎么也|怎么都|无论如何|无论如何也|不管怎样都|反正}{得|要}{试试|试一试|试一下}"}]}],
 rel:["新4.39","新4.34","三04"]
 };

@@ -29,6 +29,6 @@ practice:[
   {w:["拿","我","来说，","我","最喜欢","春天"], a:"拿我来说，我最喜欢春天。", vi:"Như tôi thì thích mùa xuân nhất."},
   {w:["拿","四川菜","来说，","就","很辣"], a:"拿四川菜来说，就很辣。", vi:"Như món Tứ Xuyên thì rất cay."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Lấy lớp chúng tôi mà nói, rất nhiều người thích tiếng Trung.", a:"拿我们班来说，很多人喜欢汉语。/ 拿我们班来说，很多人都喜欢汉语。"}]}],
+  {q:"Lấy lớp chúng tôi mà nói, rất nhiều người thích tiếng Trung.", a:"拿我们班来说，很多人喜欢汉语。/ 拿我们班来说，很多人都喜欢汉语。", alt:"拿我们班来说{，|}{有|}很多人{都|}喜欢{中文|汉语}"}]}],
 rel:["三40","新4.30","二25"]
 };

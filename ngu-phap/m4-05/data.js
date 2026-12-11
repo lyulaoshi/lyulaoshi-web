@@ -35,6 +35,6 @@ practice:[
   {w:["这件","稍微","大了","一点儿"], a:"这件稍微大了一点儿。", vi:"Cái này hơi rộng một chút."},
   {w:["大家","对这个结果","十分","满意"], a:"大家对这个结果十分满意。", vi:"Mọi người rất hài lòng với kết quả này."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Tôi thích thể thao, nhất là bơi.", a:"我喜欢运动，尤其是游泳。/ 我喜欢运动，尤其喜欢游泳。"}]}],
+  {q:"Tôi thích thể thao, nhất là bơi.", a:"我喜欢运动，尤其是游泳。/ 我喜欢运动，尤其喜欢游泳。", alt:"我喜欢运动{，|}{尤其|特别}是游泳"}]}],
 rel:["三12","二13","新5.05"]
 };

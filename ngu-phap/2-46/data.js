@@ -30,7 +30,7 @@ practice:[
   {w:["这个","饭馆的菜","又","好吃","又","便宜"], a:"这个饭馆的菜又好吃又便宜。", vi:"Món ở quán này vừa ngon vừa rẻ."},
   {w:["我","又","累","又","饿"], a:"我又累又饿。", vi:"Tôi vừa mệt vừa đói."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Cô ấy vừa thông minh vừa xinh.", a:"她又聪明又漂亮。"},
-  {q:"Cái áo này vừa đắt vừa xấu.", a:"这件衣服又贵又不好看。"}]}],
+  {q:"Cô ấy vừa thông minh vừa xinh.", a:"她又聪明又漂亮。", alt:"她又聪明又{好看|美}/她又漂亮又聪明"},
+  {q:"Cái áo này vừa đắt vừa xấu.", a:"这件衣服又贵又不好看。", alt:"这件衣服又贵又{难看|丑|不漂亮}"}]}],
 rel:["一39","三63","二41","一13"]
 };

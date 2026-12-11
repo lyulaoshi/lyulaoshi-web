@@ -28,7 +28,7 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["我们","怎样","学好","中文"], a:"我们怎样学好中文？", vi:"Chúng ta học giỏi tiếng Trung bằng cách nào?"}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Đến ga tàu đi thế nào?", a:"去火车站怎样走？/ 去火车站怎么走？"},
-  {q:"Bạn quen anh ấy thế nào?", a:"你是怎样认识他的？/ 你是怎么认识他的？/ 你怎样认识他的？"}]}],
+  {q:"Đến ga tàu đi thế nào?", a:"去火车站怎样走？/ 去火车站怎么走？", alt:"{去|到}火车站{怎么|怎样}走"},
+  {q:"Bạn quen anh ấy thế nào?", a:"你是怎样认识他的？/ 你是怎么认识他的？/ 你怎样认识他的？", alt:"你是{怎么|怎样}认识他的"}]}],
 rel:["一46","二05","二76","二60"]
 };

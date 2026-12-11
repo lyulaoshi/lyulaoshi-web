@@ -24,6 +24,6 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["他","因为","这件事","一直","不跟我","说话"], a:"他因为这件事一直不跟我说话。", vi:"Vì chuyện này anh ấy không nói chuyện với tôi suốt."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Do thời gian, hôm nay giảng đến đây.", a:"由于时间关系，今天就讲到这儿。/ 由于时间关系，今天讲到这儿。"}]}],
+  {q:"Do thời gian, hôm nay giảng đến đây.", a:"由于时间关系，今天就讲到这儿。/ 由于时间关系，今天讲到这儿。", alt:"由于时间{的|}关系{，|}今天就{讲|说}到{这儿|这}"}]}],
 rel:["二68","三71","三26","二05"]
 };

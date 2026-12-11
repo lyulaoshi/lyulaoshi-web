@@ -20,6 +20,6 @@ errs:[
 practice:[
  {"t": "A. Chọn đáp án", "sub": "bấm vào đáp án", "type": "choice", "items": [{"q": "等了一个小时，他＿来了。", "vi": "Đợi một tiếng, cuối cùng anh ấy cũng đến.", "o": ["干脆", "总算", "明明"], "a": 1, "why": "Mãi rồi cũng."}, {"q": "这么晚了，你＿住这儿吧。", "vi": "Muộn rồi, bạn ở lại luôn đi.", "o": ["总算", "恰好", "干脆"], "a": 2, "why": "Đề nghị dứt khoát."}]},
  {"t": "B. Sắp xếp thành câu", "sub": "bấm thẻ theo thứ tự", "type": "order", "items": [{"w": ["房租", "倒是", "很便宜"], "a": "房租倒是很便宜。", "vi": "Tiền thuê thì lại rẻ."}]},
- {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Rõ ràng cậu làm hỏng mà còn không nhận.", "a": "明明是你弄坏的，你还不承认。 / 明明是你弄坏的，你还不承认？"}]}],
+ {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Rõ ràng cậu làm hỏng mà còn không nhận.", "a": "明明是你弄坏的，你还不承认。 / 明明是你弄坏的，你还不承认？", "alt":"{明明|分明}是你{弄|搞}坏的{，|}{你|}{还|却}不承认"}]}],
 rel:["新5.11", "新4.12", "三19"]
 };

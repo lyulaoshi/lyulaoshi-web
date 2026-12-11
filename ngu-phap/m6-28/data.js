@@ -17,6 +17,6 @@ errs:[
 practice:[
  {"t": "A. Chọn đáp án", "sub": "bấm vào đáp án", "type": "choice", "items": [{"q": "你怎么怪到我＿来了？", "vi": "Sao đổ lỗi lên đầu tôi?", "o": ["眼里", "头上", "手下"], "a": 1, "why": "到…头上来."}, {"q": "骗子竟然骗＿警察头上来了。", "vi": "Kẻ lừa dám lừa cả cảnh sát.", "o": ["在", "到", "向着"], "a": 1, "why": "V + 到."}]},
  {"t": "B. Sắp xếp thành câu", "sub": "bấm thẻ theo thứ tự", "type": "order", "items": [{"w": ["你", "骗到", "我头上", "来了"], "a": "你骗到我头上来了。", "vi": "Cậu dám lừa cả tôi à!"}]},
- {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Sao lại đổ lỗi lên đầu tôi?", "a": "你怎么怪到我头上来了？"}]}],
+ {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Sao lại đổ lỗi lên đầu tôi?", "a": "你怎么怪到我头上来了？", "alt":"你怎么{把责任|}{怪|赖|推}到我{头上|身上}{来|}了"}]}],
 rel:["三46", "三47", "新6.30"]
 };

@@ -24,7 +24,7 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["他","工作","很努力，","因此","取得了","成功"], a:"他工作很努力，因此取得了成功。", vi:"Anh ấy làm việc chăm chỉ, vì vậy đã thành công."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Trên đường tắc xe, vì vậy tôi đến muộn.", a:"路上堵车，因此我迟到了。/ 由于路上堵车，所以我迟到了。/ 因为路上堵车，所以我迟到了。"}]},
+  {q:"Trên đường tắc xe, vì vậy tôi đến muộn.", a:"路上堵车，因此我迟到了。/ 由于路上堵车，所以我迟到了。/ 因为路上堵车，所以我迟到了。", alt:"{因为|由于}路上堵车{，|}{所以|因此}我迟到了"}]},
  {t:"D. Đúng hay sai?", sub:"câu này đúng hay sai — sai thì sửa thế nào?", type:"choice", items:[
   {q:"由于天气不好，比赛推迟了。", vi:"Do thời tiết xấu nên trận đấu bị hoãn.", o:["Đúng","Sai"], a:0, why:"由于 + nguyên nhân, kết quả."},
   {q:"由于下雨，因为我们没去。", vi:"Do trời mưa nên chúng tôi không đi.", o:["Đúng","Sai"], a:1, why:"Vế kết quả dùng 所以 / 因此: 由于下雨，所以我们没去。"},
@@ -35,8 +35,8 @@ practice:[
   {q:"Tắc đường, vì vậy tôi đến muộn.", o:["路上堵车，因此我迟到了。", "路上堵车，由于我迟到了。"], a:0, why:"Kết quả → 因此."},
   {q:"Vì bài khóa khó nên chúng tôi học hai buổi.", o:["由于课文很难，所以我们学了两次。", "课文很难，由于我们学了两次。"], a:0, why:"由于 + nguyên nhân ở vế đầu."}]},
  {t:"F. Dịch thêm", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Do trời mưa nên trận đấu bị hoãn.", a:"由于下雨，比赛推迟了。/ 由于下雨，所以比赛推迟了。/ 由于下雨，因此比赛推迟了。"},
-  {q:"Anh ấy làm việc chăm chỉ, vì vậy rất thành công.", a:"他工作很努力，因此很成功。/ 他工作很努力，因此非常成功。"},
-  {q:"Do không có thời gian nên tôi không đi.", a:"由于没有时间，所以我没去。/ 由于没有时间，我没去。/ 由于没有时间，因此我没去。/ 由于没时间，所以我没去。/ 由于没时间，我没去。"}]}],
+  {q:"Do trời mưa nên trận đấu bị hoãn.", a:"由于下雨，比赛推迟了。/ 由于下雨，所以比赛推迟了。/ 由于下雨，因此比赛推迟了。", alt:"{由于|因为}下雨{了|}{，|}{所以|因此|}比赛{推迟|延期}了"},
+  {q:"Anh ấy làm việc chăm chỉ, vì vậy rất thành công.", a:"他工作很努力，因此很成功。/ 他工作很努力，因此非常成功。", alt:"他工作{很|非常}努力{，|}{因此|所以}{很|非常}成功"},
+  {q:"Do không có thời gian nên tôi không đi.", a:"由于没有时间，所以我没去。/ 由于没有时间，我没去。/ 由于没有时间，因此我没去。/ 由于没时间，所以我没去。/ 由于没时间，我没去。", alt:"{由于|因为}{我|}没{有|}时间{，|}{所以|因此|}我{没|没有|不}去"}]}],
 rel:["二68","三25","三30","三72"]
 };

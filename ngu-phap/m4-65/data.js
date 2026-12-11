@@ -31,6 +31,6 @@ practice:[
   {w:["天太热了，","不","运动","也","出汗"], a:"天太热了，不运动也出汗。", vi:"Trời nóng quá, không vận động cũng toát mồ hôi."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
   {q:"Bạn không nói cũng được.", a:"你不说也行。/ 你不说也可以。"},
-  {q:"Bạn không mời anh ấy cũng đến.", a:"你不请他也会来。/ 你不请他他也会来。"}]}],
+  {q:"Bạn không mời anh ấy cũng đến.", a:"你不请他也会来。/ 你不请他他也会来。", alt:"你不请{他|}{，|}他也{会|}来"}]}],
 rel:["新4.64","二69","三42"]
 };

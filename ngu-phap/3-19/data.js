@@ -44,7 +44,7 @@ practice:[
   {w:["她","根本","不","相信","我"], a:"她根本不相信我。", vi:"Cô ấy căn bản không tin tôi."},
   {w:["他","终于","通过了","考试"], a:"他终于通过了考试。", vi:"Cuối cùng anh ấy đã qua kỳ thi."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Rốt cuộc bạn có đi không?", a:"你到底去不去？"},
-  {q:"Mai con nhất định phải về sớm đấy.", a:"你明天千万要早点儿回来。"}]}],
+  {q:"Rốt cuộc bạn có đi không?", a:"你到底去不去？", alt:"你{到底|究竟}{去不去|去吗}"},
+  {q:"Mai con nhất định phải về sớm đấy.", a:"你明天千万要早点儿回来。", alt:"{你|}明天{你|}{千万|一定}要{早点|早一点}回{来|家}"}]}],
 rel:["三76","二20","三75","二19"]
 };

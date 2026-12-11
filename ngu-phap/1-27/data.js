@@ -42,8 +42,8 @@ practice:[
   {w:["我","喜欢","干净的","房间"], a:"我喜欢干净的房间。", vi:"Tôi thích căn phòng sạch sẽ."},
   {w:["新","书包","很","好看"], a:"新书包很好看。", vi:"Cặp sách mới rất đẹp."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"điện thoại mới của tôi", a:"我的新手机"},
-  {q:"một người bạn Trung Quốc", a:"一个中国朋友"},
-  {q:"Tôi thích quần áo đẹp.", a:"我喜欢好看的衣服。"}]}],
+  {q:"điện thoại mới của tôi", a:"我的新手机", alt:"我的{一个|}新手机/我的新电话"},
+  {q:"một người bạn Trung Quốc", a:"一个中国朋友", alt:"一位中国朋友/一个中国的朋友"},
+  {q:"Tôi thích quần áo đẹp.", a:"我喜欢好看的衣服。", alt:"我喜欢{好看|漂亮}的衣服/我喜欢漂亮衣服"}]}],
 rel:["一20","一23","三45","一24"]
 };

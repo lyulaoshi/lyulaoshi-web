@@ -31,6 +31,6 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["我","通常","七点","起床"], a:"我通常七点起床。", alt:["通常我七点起床。"], vi:"Thường tôi dậy lúc 7 giờ."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Dạo này tôi cứ ngủ không ngon.", a:"最近我老是睡不好。/ 我最近老是睡不好。"}]}],
+  {q:"Dạo này tôi cứ ngủ không ngon.", a:"最近我老是睡不好。/ 我最近老是睡不好。", alt:"{最近|这几天}{我|}{最近|}{老|总|总是|老是|一直}睡{不好|得不好}"}]}],
 rel:["新4.08","二16","三15"]
 };

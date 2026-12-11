@@ -21,6 +21,6 @@ errs:[
 practice:[
  {"t": "A. Chọn đáp án", "sub": "bấm vào đáp án", "type": "choice", "items": [{"q": "“看完电影，我们去吃饭。” Câu này thuộc loại:", "vi": "Chủ ngữ xuất hiện ở vế sau.", "o": ["蒙后省略", "承前省略", "话题转换"], "a": 0, "why": "Vế đầu bỏ 我们."}, {"q": "＿费用，我们下次再讨论。", "vi": "Còn chi phí thì lần sau bàn.", "o": ["承前", "省略", "至于"], "a": 2, "why": "Chuyển đề tài."}]},
  {"t": "B. Sắp xếp thành câu", "sub": "bấm thẻ theo thứ tự", "type": "order", "items": [{"w": ["说到周末，", "我最想", "去爬山"], "a": "说到周末，我最想去爬山。", "vi": "Nói đến cuối tuần, tôi muốn đi leo núi nhất."}]},
- {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Anh ấy dậy, tắm rồi ra ngoài.", "a": "他起床以后，洗了个澡就出门了。 / 他起床后，洗了个澡就出门了。"}]}],
+ {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Anh ấy dậy, tắm rồi ra ngoài.", "a": "他起床以后，洗了个澡就出门了。 / 他起床后，洗了个澡就出门了。", "alt":"他起{床|}{以后|后|}{，|}{洗了澡|洗了个澡}{就|}出{门|去}了"}]}],
 rel:["新7.56", "新6.14", "新3.47"]
 };

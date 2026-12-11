@@ -25,6 +25,6 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["根据","天气","情况，","我们","明天","不去了"], a:"根据天气情况，我们明天不去了。", vi:"Căn cứ tình hình thời tiết, mai chúng ta không đi nữa."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Theo yêu cầu của trường, học sinh phải đến lớp trước 8 giờ.", a:"根据学校的要求，学生八点以前要到教室。/ 根据学校的要求，学生八点以前要到学校。"}]}],
+  {q:"Theo yêu cầu của trường, học sinh phải đến lớp trước 8 giờ.", a:"根据学校的要求，学生八点以前要到教室。/ 根据学校的要求，学生八点以前要到学校。", alt:"{根据|按照}学校{的|}要求{，|}学生{必须|要|应该}{在|}八点{以前|之前|前}{到教室|到学校}"}]}],
 rel:["三29","三20","新3.33","三26"]
 };

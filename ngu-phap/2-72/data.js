@@ -34,6 +34,6 @@ practice:[
   {w:["我","住在","三楼"], a:"我住在三楼。", vi:"Tôi ở tầng ba."}]},
  {t:"C. Nói bằng tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
   {q:"phòng 205, tòa nhà số 13", a:"13号楼205房间"},
-  {q:"Anh ấy là người đầu tiên đến lớp.", a:"他是第一个到教室的。"}]}],
+  {q:"Anh ấy là người đầu tiên đến lớp.", a:"他是第一个到教室的。", alt:"他是第一个{到|来}{教室|班里}的{人|}/他是第一个{来到|走进}教室的{人|}"}]}],
 rel:["一07","二09","三01","一44"]
 };

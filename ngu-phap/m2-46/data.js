@@ -28,7 +28,7 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["我的","手机","是","新的"], a:"我的手机是新的。", vi:"Điện thoại của tôi là cái mới."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Chỗ sách này là của tôi.", a:"这些书是我的。"},
-  {q:"Mai là thứ Bảy.", a:"明天是星期六。"}]}],
+  {q:"Chỗ sách này là của tôi.", a:"这些书是我的。", alt:"这些书{都|}是我的"},
+  {q:"Mai là thứ Bảy.", a:"明天是星期六。", alt:"明天{是|}{星期六|周六|礼拜六}"}]}],
 rel:["一36","二38","二60","新3.60"]
 };

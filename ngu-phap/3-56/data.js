@@ -30,7 +30,7 @@ practice:[
   {w:["我","来","中国","学习","中文"], a:"我来中国学习中文。", vi:"Tôi sang Trung Quốc học tiếng Trung."},
   {w:["他","笑着","说"], a:"他笑着说。", vi:"Anh ấy cười nói."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Chúng mình đạp xe đi công viên nhé.", a:"我们骑自行车去公园吧。"}]},
+  {q:"Chúng mình đạp xe đi công viên nhé.", a:"我们骑自行车去公园吧。", alt:"{我们|咱们}骑{自行车|车}去公园{吧|}"}]},
  {t:"D. Đúng hay sai?", sub:"câu này đúng hay sai — sai thì sửa thế nào?", type:"choice", items:[
   {q:"我坐飞机去北京。", vi:"Tôi đi Bắc Kinh bằng máy bay.", o:["Đúng","Sai"], a:0, why:"Cách thức (坐飞机) đứng trước."},
   {q:"他去超市买东西。", vi:"Anh ấy đi siêu thị mua đồ.", o:["Đúng","Sai"], a:0, why:"Đi đâu trước, mục đích sau."},
@@ -41,8 +41,8 @@ practice:[
   {q:"Anh ấy đi làm bằng xe đạp.", o:["他骑自行车去上班。", "他去上班骑自行车。"], a:0, why:"Cách thức trước."},
   {q:"Cô ấy đứng nói chuyện.", o:["她站着说话。", "她说话站着。"], a:0, why:"V1着 + V2."}]},
  {t:"F. Dịch thêm", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Tôi đi taxi đến sân bay.", a:"我坐出租车去机场。/ 我打车去机场。"},
-  {q:"Chúng tôi đến Trung Quốc học tiếng Trung.", a:"我们来中国学习中文。/ 我们来中国学中文。/ 我们去中国学习中文。/ 我们去中国学中文。/ 我们来中国学习汉语。/ 我们去中国学习汉语。"},
-  {q:"Anh ấy về nhà ăn cơm.", a:"他回家吃饭。"}]}],
+  {q:"Tôi đi taxi đến sân bay.", a:"我坐出租车去机场。/ 我打车去机场。", alt:"我{坐|打|乘}出租车{去|到}机场/我打的去机场"},
+  {q:"Chúng tôi đến Trung Quốc học tiếng Trung.", a:"我们来中国学习中文。/ 我们来中国学中文。/ 我们去中国学习中文。/ 我们去中国学中文。/ 我们来中国学习汉语。/ 我们去中国学习汉语。", alt:"我们{来|去|到}中国学{习|}{中文|汉语}"},
+  {q:"Anh ấy về nhà ăn cơm.", a:"他回家吃饭。", alt:"他回家{去|}吃饭"}]}],
 rel:["二57","二70","三57","三72"]
 };

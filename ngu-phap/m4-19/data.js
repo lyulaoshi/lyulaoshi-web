@@ -33,6 +33,6 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["既然","决定了，","就","别","后悔"], a:"既然决定了，就别后悔。", vi:"Đã quyết thì đừng hối hận."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Bạn đã không khỏe thì nghỉ sớm đi.", a:"既然你不舒服，就早点儿休息吧。/ 你既然不舒服，就早点儿休息吧。/ 既然你不舒服，就早点休息吧。"}]}],
+  {q:"Bạn đã không khỏe thì nghỉ sớm đi.", a:"既然你不舒服，就早点儿休息吧。/ 你既然不舒服，就早点儿休息吧。/ 既然你不舒服，就早点休息吧。", alt:"{你|}既然{你|}不舒服{，|}就{早点|早一点}{休息|睡}吧"}]}],
 rel:["三30","新4.57","新4.62"]
 };

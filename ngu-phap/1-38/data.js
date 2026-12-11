@@ -52,8 +52,8 @@ practice:[
   {q:"Tôi không cao bằng anh ấy.", o:["我没有他高。", "我比他不高。", "我不有他高。"], a:0, why:"“không … bằng” → 没有 B + Adj."},
   {q:"Tiếng Trung của anh ấy giỏi hơn tôi.", o:["他的中文比我好。", "他的中文比我很好。"], a:0, why:"Không dùng 很."}]},
  {t:"F. Dịch thêm", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Hôm nay nóng hơn hôm qua.", a:"今天比昨天热。"},
-  {q:"Em gái không cao bằng tôi.", a:"妹妹没有我高。"},
-  {q:"Cái này đắt hơn cái kia.", a:"这个比那个贵。"}]}],
+  {q:"Hôm nay nóng hơn hôm qua.", a:"今天比昨天热。", alt:"今天{的天气|}比昨天{还|更|}热"},
+  {q:"Em gái không cao bằng tôi.", a:"妹妹没有我高。", alt:"妹妹{没|没有|不如}我{那么|这么|}高/我妹妹{没有|不如}我高/妹妹{个子|}没有我高"},
+  {q:"Cái này đắt hơn cái kia.", a:"这个比那个贵。", alt:"这个比那个{更|还}贵/这个东西比那个贵"}]}],
 rel:["一18","二58","二59","三58"]
 };

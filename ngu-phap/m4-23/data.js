@@ -33,7 +33,7 @@ practice:[
   {w:["他","做什么事","都","一心一意"], a:"他做什么事都一心一意。", vi:"Anh ấy làm việc gì cũng một lòng một dạ."},
   {w:["我的家乡","有山","有水，","很","漂亮"], a:"我的家乡有山有水，很漂亮。", vi:"Quê tôi có núi có sông, rất đẹp."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Hai chiếc áo này giống hệt nhau.", a:"这两件衣服一模一样。"},
-  {q:"Họ cười cười nói nói đi vào.", a:"他们有说有笑地走了进来。/ 他们有说有笑地走进来了。"}]}],
+  {q:"Hai chiếc áo này giống hệt nhau.", a:"这两件衣服一模一样。", alt:"这两件衣服{一模一样|完全一样|完全相同}"},
+  {q:"Họ cười cười nói nói đi vào.", a:"他们有说有笑地走了进来。/ 他们有说有笑地走进来了。", alt:"他们有说有笑地{走了进来|走进来了|走进来}"}]}],
 rel:["三34","三41","三63"]
 };

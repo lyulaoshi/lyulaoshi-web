@@ -54,7 +54,7 @@ practice:[
   {w:["车站","在","哪里"], a:"车站在哪里？", vi:"Nhà ga ở đâu?"},
   {w:["你","怎么","去","医院"], a:"你怎么去医院？", vi:"Bạn đi bệnh viện bằng cách nào?"}]},
  {t:"C. Đặt câu hỏi cho phần trong 【 】", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"他是【王老师】。", vi:"Anh ấy là 【thầy Vương】.", a:"他是谁？"},
+  {q:"他是【王老师】。", vi:"Anh ấy là 【thầy Vương】.", a:"他是谁？", alt:"他是哪位"},
   {q:"我去【图书馆】。", vi:"Tôi đi 【thư viện】.", a:"你去哪儿？"},
   {q:"我买【三本】书。", vi:"Tôi mua 【ba quyển】 sách.", a:"你买几本书？"},
   {q:"我喜欢【这个】书包。", vi:"Tôi thích cái cặp 【này】.", a:"你喜欢哪个书包？"}]}],

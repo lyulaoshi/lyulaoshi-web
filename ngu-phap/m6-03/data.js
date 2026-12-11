@@ -20,6 +20,6 @@ errs:[
 practice:[
  {"t": "A. Chọn đáp án", "sub": "bấm vào đáp án", "type": "choice", "items": [{"q": "你看＿小李，每天都锻炼。", "vi": "Cậu xem Tiểu Lý người ta ngày nào cũng tập.", "o": ["大家", "人家", "自己"], "a": 1, "why": "人家 + tên."}, {"q": "＿都说好，我也想试试。", "vi": "Người ta đều khen, tôi cũng muốn thử.", "o": ["人家", "本", "此"], "a": 0, "why": "Chỉ người khác."}]},
  {"t": "B. Sắp xếp thành câu", "sub": "bấm thẻ theo thứ tự", "type": "order", "items": [{"w": ["你", "别", "打扰", "人家", "休息"], "a": "你别打扰人家休息。", "vi": "Đừng làm phiền người ta nghỉ ngơi."}]},
- {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Người ta làm được thì chúng ta cũng làm được.", "a": "人家能做到，我们也能做到。 / 人家能做到，我们也能。"}]}],
+ {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Người ta làm được thì chúng ta cũng làm được.", "a": "人家能做到，我们也能做到。 / 人家能做到，我们也能。", "alt":"{别人|人家}能{做到|做}的{，|}我们也能{做到|做}/{别人|人家}做得到{，|}我们也做得到"}]}],
 rel:["二06", "一05", "新6.30"]
 };

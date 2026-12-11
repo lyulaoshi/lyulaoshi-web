@@ -23,6 +23,6 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["都","三天","了，","他","怎么","还没","回来"], a:"都三天了，他怎么还没回来？", vi:"Đã ba ngày rồi, sao anh ấy vẫn chưa về?"}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Muộn thế này rồi, mau ngủ đi.", a:"都这么晚了，快睡吧。"}]}],
+  {q:"Muộn thế này rồi, mau ngủ đi.", a:"都这么晚了，快睡吧。", alt:"都这么晚了{，|}{快|赶快|赶紧}{去|}睡{觉|}吧"}]}],
 rel:["二81","二80","三80","一34"]
 };

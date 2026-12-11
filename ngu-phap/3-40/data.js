@@ -24,6 +24,6 @@ practice:[
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["对","专家","来说","这个问题","很容易","解决"], a:"对专家来说，这个问题很容易解决。", vi:"Đối với chuyên gia, vấn đề này rất dễ giải quyết."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Đối với người Việt, thanh điệu không khó lắm.", a:"对越南人来说，声调不太难。"}]}],
+  {q:"Đối với người Việt, thanh điệu không khó lắm.", a:"对越南人来说，声调不太难。", alt:"对{于|}越南人来{说|讲}{，|}声调不{太|是很|很}难"}]}],
 rel:["二25","一28","三28","三39"]
 };

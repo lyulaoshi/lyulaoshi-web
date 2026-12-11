@@ -30,7 +30,7 @@ practice:[
   {w:["这几天","你","够","辛苦","的"], a:"这几天你够辛苦的。", alt:["你这几天够辛苦的。"], vi:"Mấy hôm nay bạn vất vả thật."},
   {w:["这个","题","够","难","的"], a:"这个题够难的。", vi:"Bài này khó thật."}]},
  {t:"C. Dịch sang tiếng Trung (dùng 够……的)", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Hôm nay nóng thật đấy.", a:"今天够热的。/ 今天天气够热的。"},
-  {q:"Bạn bận ghê!", a:"你够忙的！"}]}],
+  {q:"Hôm nay nóng thật đấy.", a:"今天够热的。/ 今天天气够热的。", alt:"今天{天气|}{真|好}热{啊|}"},
+  {q:"Bạn bận ghê!", a:"你够忙的！", alt:"你{可|真|好}{够|}忙{的|啊}"}]}],
 rel:["一35","三49","三12"]
 };

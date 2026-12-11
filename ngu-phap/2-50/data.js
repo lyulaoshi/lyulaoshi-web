@@ -42,8 +42,8 @@ practice:[
   {w:["妈妈","走上","二楼"], a:"妈妈走上二楼。", vi:"Mẹ đi lên tầng hai."},
   {w:["你","打开","包","让我","看看"], a:"你打开包让我看看。", vi:"Bạn mở túi ra cho tôi xem."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"tự làm rồi xem đáp án", type:"show", items:[
-  {q:"Bố lấy máy tính từ trên xe xuống.", a:"爸爸从车上拿下电脑。"},
-  {q:"Mai tôi mang một chiếc máy ảnh đến.", a:"我明天带一个相机来。"}]},
+  {q:"Bố lấy máy tính từ trên xe xuống.", a:"爸爸从车上拿下电脑。", alt:"爸爸{把电脑从车上拿下来|从车上拿下来电脑|从车上拿下来一台电脑|把电脑从车上拿了下来|从车上把电脑拿下来}{了|}/爸爸从车上拿下{一台|}电脑{来|}"},
+  {q:"Mai tôi mang một chiếc máy ảnh đến.", a:"我明天带一个相机来。", alt:"{我|}明天{我|}{带|拿}{一个|一台|}{相机|照相机}{来|过来}"}]},
  {t:"D. Đúng hay sai?", sub:"câu này đúng hay sai — sai thì sửa thế nào?", type:"choice", items:[
   {q:"他走进来教室了。", vi:"Anh ấy đi vào lớp.", o:["Đúng","Sai"], a:1, why:"Nơi chốn đứng trước 来 / 去: 他走进教室来了。"},
   {q:"请你上来吧。", vi:"Mời bạn lên đây.", o:["Đúng","Sai"], a:0, why:"Về phía người nói → 来."},
@@ -54,8 +54,8 @@ practice:[
   {q:"(Tôi ở trong lớp, nói với bạn ở ngoài) 快进＿！", vi:"Mau vào đây!", o:["来", "去"], a:0, why:"Đi vào chỗ người nói → 来."},
   {q:"(Chúng ta ở trong phòng, nói về anh ấy) 他出＿了。", vi:"Anh ấy ra ngoài rồi.", o:["来", "去"], a:1, why:"Rời xa người nói → 去."}]},
  {t:"F. Dịch thêm", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Anh ấy đi vào lớp rồi.", a:"他走进教室来了。/ 他进教室来了。/ 他走进教室了。/ 他进教室了。"},
-  {q:"Bạn mang từ điển đến chưa?", a:"你带词典来了吗？/ 你带来词典了吗？/ 你带词典来了没有？"},
-  {q:"Mẹ về nhà rồi.", a:"妈妈回家了。/ 妈妈回家去了。/ 妈妈回家来了。"}]}],
+  {q:"Anh ấy đi vào lớp rồi.", a:"他走进教室来了。/ 他进教室来了。/ 他走进教室了。/ 他进教室了。", alt:"他{走|}进{教室}{里|}{来|去}了"},
+  {q:"Bạn mang từ điển đến chưa?", a:"你带词典来了吗？/ 你带来词典了吗？/ 你带词典来了没有？", alt:"你把词典带来了{吗|没有}/你带{词典|字典}来了{吗|没有}"},
+  {q:"Mẹ về nhà rồi.", a:"妈妈回家了。/ 妈妈回家去了。/ 妈妈回家来了。", alt:"妈妈{已经|}回{到|}家{来|去|}了"}]}],
 rel:["三47","二23","一01","二40"]
 };

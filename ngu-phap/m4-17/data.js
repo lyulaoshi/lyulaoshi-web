@@ -33,7 +33,7 @@ practice:[
   {w:["健康","对于","每个人","都","很","重要"], a:"健康对于每个人都很重要。", alt:["对于每个人健康都很重要。"], vi:"Sức khỏe đối với ai cũng quan trọng."},
   {w:["这件事","与","我","没有","关系"], a:"这件事与我没有关系。", vi:"Việc này không liên quan đến tôi."}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[
-  {q:"Đối với vấn đề này, mọi người có cách nhìn khác nhau.", a:"对于这个问题，大家有不同的看法。/ 对这个问题，大家有不同的看法。"},
-  {q:"Việc này không liên quan đến tôi (dùng 与).", a:"这件事与我没有关系。/ 这件事与我无关。"}]}],
+  {q:"Đối với vấn đề này, mọi người có cách nhìn khác nhau.", a:"对于这个问题，大家有不同的看法。/ 对这个问题，大家有不同的看法。", alt:"对{于|}这个问题{，|}大家{有|}{不同|不一样}的看法"},
+  {q:"Việc này không liên quan đến tôi (dùng 与).", a:"这件事与我没有关系。/ 这件事与我无关。", alt:"这件事与我{无关|没有关系|没关系}"}]}],
 rel:["二25","三40","新4.18"]
 };
