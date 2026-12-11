@@ -212,7 +212,7 @@ main .o.chi-dau{min-width:72px;height:52px;padding:6px 14px}
   .p5-chan{display:block;flex:none;margin:0;padding:10px 18px 14px;border-top:1.5px solid var(--line);font-size:12.5px;font-weight:700;color:var(--ink);text-align:left;line-height:20px;white-space:pre-line}
 }
 /* hàng bốn đáp án không xuống dòng */
-main .khoi .ds:has(.hang>.o:nth-child(4)):not(:has(.hang.doc)){grid-template-columns:repeat(auto-fill,minmax(min(100%,640px),1fr))}
+main .khoi .ds:has(.hang>.o:nth-child(4)):not(:has(.hang.doc)){grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr))}
 @media (min-width:601px){main .hang:not(.doc):has(>.o.p){flex-wrap:nowrap}}
 @media (max-width:600px){main .hang>span{flex-basis:100%;min-width:0}main .hang:not(.doc) .o.p{min-width:0;padding:7px 9px;font-size:18px}main .hang{gap:5px}}
 .lls-ve{display:none!important}
@@ -246,6 +246,10 @@ html body header.top{margin-left:0;margin-right:0}
   html header.na-bia .chon{margin-top:4px!important}
 }
 .p5-dau{cursor:pointer;position:relative}.p5-dau p::after{content:"";width:9px;height:9px;margin-left:auto;align-self:center;border-left:2.5px solid var(--pd);border-top:2.5px solid var(--pd);transform:translateY(2px) rotate(45deg);flex:none}.p5-dau:hover p::after{transform:translateY(-1px) rotate(45deg)}.p5-dau:focus-visible{outline:3px solid var(--pc);outline-offset:-3px}
+main .khoi #bai-13 .ds,main .khoi #bai-18 .ds,main .khoi #bai-9 .ds,main .khoi #bai-16 .ds,main .khoi #bai-19 .ds,main .khoi #bai-10 .ds{grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr))}
+@media (min-width:601px){main .khoi #bai-9 .hang:not(.doc) .o.p,main .khoi #bai-18 .hang:not(.doc) .o.p,main .khoi #bai-19 .hang:not(.doc) .o.p,main .khoi #bai-16 .hang:not(.doc) .o.p{min-width:0;padding-left:10px;padding-right:10px}}
+main .khoi #bai-8 .ds,main .khoi #bai-14 .ds{grid-template-columns:repeat(auto-fill,minmax(min(100%,640px),1fr))}
+@media (min-width:601px) and (max-width:1100px){html main .khoi #bai-8 .hang:not(.doc),html main .khoi #bai-14 .hang:not(.doc){flex-wrap:wrap}}
 </style>
 <link rel="stylesheet" href="/chung/dau-trang.css?v=8f80d16d">
 <script src="/chung/ban-day-du.js?v=ad69273e"></script>
