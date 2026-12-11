@@ -583,9 +583,9 @@ window.TD_CHON=function(d){
   let cung='';try{cung=localStorage.getItem('llCung')||''}catch(e){}
   const ci=cung===''?-1:+cung;
   const R=window.TD_CUNG_CAU&&ci>=0&&window.TD_CUNG_CAU[ci];   // đã chọn cung: câu riêng của cung, xoay theo ngày
-  // có cung: cứ 3 ngày thì 1 ngày câu riêng của cung, 2 ngày câu chung — để lâu mới gặp lại câu cũ
+  // có cung: cứ 3 ngày thì 1 ngày câu riêng của cung, 2 ngày câu chung (mỗi cung lấy một câu khác nhau) — để lâu mới gặp lại câu cũ
   const q=Math.floor(k/3),r=mod(k,3);
-  return{cau:!R?C[mod(k,C.length)]:r===0?R[mod(q,R.length)]:C[mod(q*2+r-1,C.length)],cung:ci,mau:ci<0?null:M[mod(k*3+ci,M.length)],chu:ci<0?null:CHU[mod(k*7+ci*11,CHU.length)],mua};
+  return{cau:!R?C[mod(k,C.length)]:r===0?R[mod(q,R.length)]:C[mod(q*2+r-1+ci*15,C.length)],cung:ci,mau:ci<0?null:M[mod(k*3+ci,M.length)],chu:ci<0?null:CHU[mod(k*7+ci*11,CHU.length)],mua};
 };
 // TD_VE(el, ngày): vẽ khối thông điệp cho một ngày bất kỳ (lịch xé gọi lại khi xé sang ngày mai).
 window.TD_VE=function(el,d){
