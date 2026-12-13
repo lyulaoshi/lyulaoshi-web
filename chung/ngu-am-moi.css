@@ -324,3 +324,13 @@ html main .group-title .zh{font-size:20px;line-height:1.4}
 html main table.pinyin-table{table-layout:auto!important}
 html main table.pinyin-table td,html main table.pinyin-table th:not(:first-child){padding-left:2px!important;padding-right:2px!important}
 html main table.pinyin-table .chip,html main table.pinyin-table .pchip{white-space:nowrap;padding-left:7px!important;padding-right:7px!important}
+
+/* ===== điện thoại (14/12/2026): chip Phần 1–5 một dòng, đáp án A/B xếp dọc, hai nút chọn ngang nhau ===== */
+@media (max-width:560px){
+  header.na-bia .chon{display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+  header.na-bia .chon a{white-space:nowrap;font-size:12.5px!important;padding:10px 0!important;text-align:center;min-width:0}
+  main .abRow .abBtns{display:flex!important;flex-direction:column!important;flex:1;min-width:0;gap:8px}
+  main .abRow .abBtns .abBtn{width:100%}
+  main .nlt-chon{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px}
+  main .nlt-chon button{white-space:nowrap}
+}
