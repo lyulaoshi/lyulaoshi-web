@@ -390,6 +390,10 @@ body.nvg-on{overflow:hidden}
 .nvg-ds li.em .nvg-bb{border-color:var(--nv);width:100%}
 .nvg-ds li.xong .nvg-bb{border-color:var(--nv-xong);box-shadow:inset 4px 0 0 var(--nv-xong)}
 .nvg-hz{font:400 21px/1.55 "LyuKai","LXGW WenKai","STKaiti","KaiTi",serif}
+.nvg-tu{font-size:16px;line-height:1.55}.nvg-tu b{display:block;font-size:13px;color:var(--nv-mo)}
+.nvg .nvg-go{display:block;box-sizing:border-box;width:100%;min-width:220px;margin:4px 0 8px;padding:8px 10px;border:1.5px dashed #B9AFC4;border-radius:10px;background:transparent;color:inherit;font:400 19px/1.5 "LyuKai","LXGW WenKai","STKaiti","KaiTi",serif;resize:vertical}
+.nvg .nvg-go::placeholder{font:400 13px/1.5 "Be Vietnam Pro",system-ui,sans-serif;color:var(--nv-mo)}
+.nvg .nvg-go:focus{border-style:solid;border-color:#3B87D6;outline:none}
 .nvg-py,.nvg-vi{display:none!important;font-size:14px;color:var(--nv-mo)}
 .nvg li.hien .nvg-py,.nvg li.hien .nvg-vi{display:block!important}
 .nvg-nut{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
