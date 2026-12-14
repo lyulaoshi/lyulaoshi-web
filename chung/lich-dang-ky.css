@@ -1,0 +1,16 @@
+/* Nút + hộp "Thêm câu mỗi ngày vào lịch điện thoại" (lich-dang-ky.js) */
+.ldk-nut{display:flex;align-items:center;gap:7px;margin:14px auto 0;padding:8px 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:700 13px/1.35 var(--vi);cursor:pointer;max-width:100%}
+.ldk-nut .lli{flex:none;width:16px;height:16px;color:var(--coral)}
+.ldk-nut:hover{border-color:var(--coral)}
+.ldk-nut:focus-visible,.ldk button:focus-visible,.ldk a:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.ldk{width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 40px);padding:18px 20px 20px;border:0;border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 20px 50px rgba(0,0,0,.25);font:500 14px/1.5 var(--vi);overflow:auto}
+.ldk::backdrop{background:rgba(20,22,34,.5)}
+.ldk-dau{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ldk h3{margin:0;font-size:17px} .ldk h3 span{font:400 15px var(--kai);color:var(--muted)}
+.ldk-dong{flex:none;display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:50%;background:var(--ground2);color:var(--ink);cursor:pointer}
+.ldk p{margin:6px 0 0;color:var(--muted)}
+.ldk section{margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px}
+.ldk h4{margin:0 0 4px;font-size:14px}
+.ldk ol{margin:4px 0;padding-left:20px}
+.ldk-chinh{display:inline-flex;align-items:center;gap:6px;margin:4px 0;padding:8px 14px;border-radius:10px;background:var(--coral);color:#fff;font-weight:700;text-decoration:none}
+.ldk-chep{display:block;margin:12px auto 0;border:0;background:none;color:var(--muted);font:600 13px var(--vi);text-decoration:underline;cursor:pointer;word-break:break-all}
