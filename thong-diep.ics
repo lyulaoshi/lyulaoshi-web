@@ -8,16 +8,6 @@ X-WR-TIMEZONE:Asia/Ho_Chi_Minh
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:cau-20261114@lyulaoshi.com
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20261114
-DTEND;VALUE=DATE:20261115
-SUMMARY:有空就回家看看。
-DESCRIPTION:Yǒu kòng jiù huí jiā kànkan.\nRảnh thì về nhà thă
- m một chút nhé.\n\nhttps://lyulaoshi.com/#hom-nay
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:cau-20261115@lyulaoshi.com
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20261115
@@ -7908,6 +7898,16 @@ DTEND;VALUE=DATE:20281214
 SUMMARY:活到老，学到老。
 DESCRIPTION:Huó dào lǎo\, xué dào lǎo.\nSống đến già\, học 
  đến già.\n\nhttps://lyulaoshi.com/#hom-nay
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cau-20281214@lyulaoshi.com
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20281214
+DTEND;VALUE=DATE:20281215
+SUMMARY:种瓜得瓜，种豆得豆。
+DESCRIPTION:Zhòng guā dé guā\, zhòng dòu dé dòu.\nGieo gì gặt n
+ ấy.\n\nhttps://lyulaoshi.com/#hom-nay
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

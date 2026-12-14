@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/chung/nhiem-vu.css?v=31eeb4bc">
 <script>try{const t=localStorage.getItem('cb-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
-@font-face{font-family:"LyuKai";font-display:swap;src:url(kai.woff?v=91921771) format("woff")}
+@font-face{font-family:"LyuKai";font-display:swap;src:url(kai.woff?v=f8191574) format("woff")}
 :root{--kai:"KhViet","LyuKai","STKaiti","KaiTi","Kaiti SC",serif}
 [hidden]{display:none!important}
 .zh,.hz{font-family:var(--kai)}
@@ -86,6 +86,30 @@ body.no-py .py:not(.vgrid .py):not(.dlg .py){display:none}body.no-vi .vi:not(.vg
 .cue .de{display:block;font-family:var(--kai);font-size:1.22em;line-height:1.75;color:var(--ink);font-weight:400}
 .cue .de .ct{display:inline-block;text-decoration:none;border-bottom:1.5px solid currentColor;line-height:1.1;margin:0 2px;max-width:100%;overflow:hidden;white-space:nowrap;vertical-align:baseline}
 .cue .goi{display:block;font-size:.92em;color:var(--ink2);margin-top:2px}
+.lt{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:10px;counter-reset:lt}
+.lt-q{counter-increment:lt;background:var(--ground);border-radius:16px;padding:12px 14px;border:2px solid transparent}
+.lt-q.ok{border-color:var(--mint)}.lt-q.no{border-color:var(--coral)}
+.lt-q .de{display:block;font-family:var(--kai);font-size:21px;line-height:1.7}
+.lt-q .de.nghia{font:600 15px/1.6 var(--vi)}
+.lt-q .ct{display:inline-block;width:4.5em;text-decoration:none;border-bottom:1.5px solid currentColor;line-height:1.1;margin:0 2px}
+.lt-q .de::before{content:counter(lt) ". ";font:700 14px var(--vi);color:var(--muted)}
+.lt-dong{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:46px;border-bottom:2px dashed var(--line);padding:0 0 6px;margin:4px 0 8px}
+.lt-kho{display:flex;flex-wrap:wrap;gap:8px}
+.lt button.m{font-family:var(--kai);font-size:20px;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:4px 12px;min-height:40px;cursor:pointer;max-width:100%}
+.lt button.m:hover{border-color:var(--c)}
+.lt button.m[disabled]{cursor:default;opacity:1;-webkit-text-fill-color:currentColor}
+.lt-kho button.m.da{visibility:hidden}
+.lt-kho button.m.dung{background:var(--mint-s);border-color:var(--mint)}
+.lt-kho button.m.sai{background:var(--coral-s);border-color:var(--coral)}
+.lt-kq{margin-top:8px;font-size:14.5px}
+.lt-kq b{display:block}.lt-q.ok .lt-kq b{color:var(--mint)}.lt-q.no .lt-kq b{color:var(--coral)}
+.lt-kq .hz{display:block;font-family:var(--kai);font-size:20px}
+.lt-kq .py{display:block;color:var(--sky)}.lt-kq .vi{display:block;color:var(--muted)}
+.lt-q.xem{border-color:var(--c)}.lt-q.xem .lt-kq b{color:var(--ink)}
+.lt-mau{display:block;font-size:14px;color:var(--muted);margin:2px 0 8px}.lt-mau span{font-family:var(--kai);font-size:19px;color:var(--ink)}
+.lt textarea{width:100%;box-sizing:border-box;font-family:var(--kai);font-size:21px;line-height:1.6;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 12px;resize:vertical}
+.lt textarea:focus{outline:none;border-color:var(--c)}
+.lt-q .act{margin:8px 0 0}
 .ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;background:var(--cs);border:2px dashed var(--c);border-radius:16px;padding:10px;margin:2px 0}
 .ctl .say{font-weight:800;color:var(--c);margin-right:4px}
 
@@ -839,6 +863,7 @@ html.la-gv #dock{display:none!important}
 #secnav a[href="#ke1"]{--m:var(--coral);--ms:var(--coral-s)}
 #secnav a[href="#ke2"]{--m:var(--coral);--ms:var(--coral-s)}
 #secnav a[href="#mau"]{--m:var(--sky);--ms:var(--sky-s)}
+#secnav a[href="#luyenthem"]{--m:var(--mint);--ms:var(--mint-s)}
 #secnav a[href="#ciyu"]{--m:var(--lav);--ms:var(--lav-s)}
 #secnav a[href="#chieu"]{--m:var(--peach);--ms:var(--peach-s)}
 #secnav a[href="#chuc"]{--m:var(--lav);--ms:var(--lav-s)}
@@ -966,7 +991,7 @@ main .blk .hd h3.tt1.zh,main .blk .hd h3.tt1.zh *{font-family:var(--kai);font-we
   <section class="goals" aria-label="Mục tiêu bài"><h2>Sau bài này em có thể</h2><ol><li><b>Nói mình còn phân vân</b><span class="hz">想是想过，不过拿不定主意 · 我现在走也不是，留也不是</span><small>Nghĩ rồi mà chưa quyết được</small></li><li><b>Nêu hai phương án</b><span class="hz">……吧，……；……吧，……</span><small>Làm thế này thì…, làm thế kia thì…</small></li><li><b>Đặt giả thiết, hỏi vặn</b><span class="hz">要是……，能……吗？ · 要是……，你受得了吗？</span><small>Nếu… thì liệu có được không?</small></li><li><b>Nói về nỗi nhớ quê</b><span class="hz">怎不叫人为你向往 · 我时常时常地想念你</span><small>Đọc lời bài hát, kể điều mình nhớ</small></li></ol></section>
   <div class="secnav" id="secnav" role="navigation" aria-label="Các phần của bài">
     <button type="button" class="snt" id="snT" aria-expanded="false" aria-controls="snPn"><span class="sb" aria-hidden="true"><i></i><i></i><i></i></span><span class="sl">Mục lục</span><span class="sn2" id="snCur" aria-hidden="true"></span></button>
-    <div class="snl" id="snL"><a href="#khoi-dong"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#ten-lua"></use></svg><i>01</i><b>开场</b><small>Khởi động</small></a><a href="#ke1"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#hoi-thoai"></use></svg><i>02</i><b>课文一</b><small>Bài khoá 1</small></a><a href="#ke2"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#tin-nhan"></use></svg><i>03</i><b>课文二</b><small>Bài khoá 2</small></a><a href="#mau"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#manh-ghep"></use></svg><i>04</i><b>句型</b><small>Mẫu câu</small></a><a href="#ciyu"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#o-chu"></use></svg><i>05</i><b>词语练习</b><small>Củng cố từ vựng</small></a><a href="#chieu"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#sao"></use></svg><i>06</i><b>实用招牌句</b><small>Câu tủ</small></a><a href="#chuc"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#den"></use></svg><i>07</i><b>功能项目练习</b><small>Luyện tập các chức năng biểu đạt</small></a><a href="#tonghop"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#but"></use></svg><i>08</i><b>综合练习</b><small>Luyện tập tổng hợp</small></a><a href="#tinhhuong"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#kinh-lup"></use></svg><i>09</i><b>情景练习</b><small>Luyện tập theo tình huống</small></a><a href="#lop"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#nhom-nguoi"></use></svg><i>10</i><b>课堂活动</b><small>Hoạt động trên lớp</small></a><a href="#ghichu"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#sotay"></use></svg><i>11</i><b>自主学习</b><small>Sổ tay của em</small></a>
+    <div class="snl" id="snL"><a href="#khoi-dong"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#ten-lua"></use></svg><i>01</i><b>开场</b><small>Khởi động</small></a><a href="#ke1"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#hoi-thoai"></use></svg><i>02</i><b>课文一</b><small>Bài khoá 1</small></a><a href="#ke2"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#tin-nhan"></use></svg><i>03</i><b>课文二</b><small>Bài khoá 2</small></a><a href="#mau"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#manh-ghep"></use></svg><i>04</i><b>句型</b><small>Mẫu câu</small></a><a href="#luyenthem"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#tick"></use></svg><i>05</i><b>练一练</b><small>Luyện tập thêm</small></a><a href="#ciyu"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#o-chu"></use></svg><i>06</i><b>词语练习</b><small>Củng cố từ vựng</small></a><a href="#chieu"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#sao"></use></svg><i>07</i><b>实用招牌句</b><small>Câu tủ</small></a><a href="#chuc"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#den"></use></svg><i>08</i><b>功能项目练习</b><small>Luyện tập các chức năng biểu đạt</small></a><a href="#tonghop"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#but"></use></svg><i>09</i><b>综合练习</b><small>Luyện tập tổng hợp</small></a><a href="#tinhhuong"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#kinh-lup"></use></svg><i>10</i><b>情景练习</b><small>Luyện tập theo tình huống</small></a><a href="#lop"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#nhom-nguoi"></use></svg><i>11</i><b>课堂活动</b><small>Hoạt động trên lớp</small></a><a href="#ghichu"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#sotay"></use></svg><i>12</i><b>自主学习</b><small>Sổ tay của em</small></a>
   </div><span class="snp" id="snP" aria-hidden="true"></span>
   </div>
   <select id="rate" class="sel" aria-label="Tốc độ đọc" hidden><option value=".7">Chậm</option><option value=".9" selected>Vừa</option><option value="1.05">Nhanh</option><option value="1.3">Rất nhanh</option></select>
@@ -1015,6 +1040,17 @@ main .blk .hd h3.tt1.zh,main .blk .hd h3.tt1.zh *{font-family:var(--kai);font-we
     <h2 class="lab"><span class="zh">句型</span><span class="vn">Mẫu câu</span></h2>
     <p class="lead">Mỗi mẫu có 2 câu ví dụ. Sau đó em nói thử 3 tình huống: đọc gợi ý, tự nói bằng tiếng Trung, ghi âm, rồi mới xem câu gợi ý.</p>
     <article class="pat" id="p1"><header><span class="n">1</span><h3 class="hz"><mark>……吧</mark>，……；<mark>……吧</mark>，……</h3><span class="pvi">làm A thì…, làm B thì… (phân vân giữa hai cách)</span></header><div class="exs"><div class="ex"><span class="hz">住学校吧，宿舍小了点儿；住外边吧，上学又不太方便，我也不知道该怎么办了。</span><button type="button" class="spk" data-say="住学校吧，宿舍小了点儿；住外边吧，上学又不太方便，我也不知道该怎么办了。" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#loa"></use></svg></button><span class="py">zhù xuéxiào ba, sùshè xiǎole diǎnr; zhù wàibian ba, shàngxué yòu bú tài fāngbiàn, wǒ yě bù zhīdào gāi zěnme bàn le.</span><span class="vi">Ở trường ư, ký túc xá hơi nhỏ; ở ngoài ư, đi học lại không tiện lắm, mình cũng không biết làm sao.</span></div><div class="ex"><span class="hz">打电话吧，找不到他；发邮件吧，又怕时间来不及，怎么办呢？</span><button type="button" class="spk" data-say="打电话吧，找不到他；发邮件吧，又怕时间来不及，怎么办呢？" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#loa"></use></svg></button><span class="py">dǎ diànhuà ba, zhǎo bu dào tā; fā yóujiàn ba, yòu pà shíjiān lái bu jí, zěnme bàn ne?</span><span class="vi">Gọi điện thì không tìm được anh ấy; gửi email thì lại sợ không kịp, làm sao đây?</span></div></div><div class="say"><b>Em nói thử:</b><ul><li><span class="cue"><span class="de"><u class="ct">　　　　</u>吧，我不想花那么多钱；不<u class="ct">　　　　</u>吧，又怕再没有这样的机会。</span><span class="goi">Một chiếc điện thoại đang giảm giá</span></span><div class="act"><button type="button" class="btn mini recb" aria-label="Ghi âm"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#mic"></use></svg><span>Ghi âm</span></button><button type="button" class="btn mini rv">Xem câu gợi ý</button></div><div class="ans" hidden><span class="hz">买吧，我不想花那么多钱；不买吧，又怕再没有这样的机会。</span><button type="button" class="spk" data-say="买吧，我不想花那么多钱；不买吧，又怕再没有这样的机会。" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#loa"></use></svg></button><span class="py">mǎi ba, wǒ bù xiǎng huā nàme duō qián; bù mǎi ba, yòu pà zài méiyǒu zhèyàng de jīhuì.</span><span class="vi">Mua ư, mình không muốn tiêu nhiều tiền như vậy; không mua thì lại sợ không còn dịp như thế.</span></div></li><li><span class="cue"><span class="de">继续上学吧，<u class="ct">　　　　</u>；工作吧，<u class="ct">　　　　</u>。</span><span class="goi">Học tiếp hay đi làm</span></span><div class="act"><button type="button" class="btn mini recb" aria-label="Ghi âm"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#mic"></use></svg><span>Ghi âm</span></button><button type="button" class="btn mini rv">Xem câu gợi ý</button></div><div class="ans" hidden><span class="hz">继续上学吧，学费太贵了；工作吧，又觉得自己知识不够。</span><button type="button" class="spk" data-say="继续上学吧，学费太贵了；工作吧，又觉得自己知识不够。" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#loa"></use></svg></button><span class="py">jìxù shàngxué ba, xuéfèi tài guì le; gōngzuò ba, yòu juéde zìjǐ zhīshi bú gòu.</span><span class="vi">Học tiếp ư, học phí đắt quá; đi làm ư, lại thấy kiến thức của mình chưa đủ.</span></div></li><li><span class="cue"><span class="de">吃汉堡包吧，<u class="ct">　　　　</u>；吃中餐吧，<u class="ct">　　　　</u>。</span><span class="goi">Bữa trưa</span></span><div class="act"><button type="button" class="btn mini recb" aria-label="Ghi âm"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#mic"></use></svg><span>Ghi âm</span></button><button type="button" class="btn mini rv">Xem câu gợi ý</button></div><div class="ans" hidden><span class="hz">吃汉堡包吧，太油了；吃中餐吧，又要等很长时间。</span><button type="button" class="spk" data-say="吃汉堡包吧，太油了；吃中餐吧，又要等很长时间。" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#loa"></use></svg></button><span class="py">chī hànbǎobāo ba, tài yóu le; chī zhōngcān ba, yòu yào děng hěn cháng shíjiān.</span><span class="vi">Ăn hamburger thì ngấy quá; ăn cơm Trung thì lại phải chờ lâu.</span></div></li></ul></div></article><article class="pat" id="p2"><header><span class="n">2</span><h3 class="hz">……<mark>也不是</mark>，……<mark>也不是</mark></h3><span class="pvi">làm thế nào cũng dở (tiến thoái lưỡng nan)</span></header><div class="exs"><div class="ex"><span class="hz">妈妈让我回家，太太让我陪她逛街，我现在真是走也不是，不走也不是。</span><button type="button" class="spk" data-say="妈妈让我回家，太太让我陪她逛街，我现在真是走也不是，不走也不是。" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#loa"></use></svg></button><span class="py">māma ràng wǒ huí jiā, tàitai ràng wǒ péi tā guàngjiē, wǒ xiànzài zhēn shì zǒu yě bú shì, bù zǒu yě bú shì.</span><span class="vi">Mẹ bảo mình về nhà, vợ bảo mình đi dạo phố cùng, giờ mình thật sự đi cũng dở, không đi cũng dở.</span></div><div class="ex"><span class="hz">《生活晚报》说苹果皮不能吃，《青年杂志》说苹果皮对人有好处，到底听谁的呢？我吃也不是，不吃也不是。</span><button type="button" class="spk" data-say="《生活晚报》说苹果皮不能吃，《青年杂志》说苹果皮对人有好处，到底听谁的呢？我吃也不是，不吃也不是。" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#loa"></use></svg></button><span class="py">“Shēnghuó Wǎnbào” shuō píngguǒpí bù néng chī, “Qīngnián Zázhì” shuō píngguǒpí duì rén yǒu hǎochù, dàodǐ tīng shéi de ne? wǒ chī yě bú shì, bù chī yě bú shì.</span><span class="vi">Báo «Sinh hoạt Buổi chiều» nói vỏ táo không ăn được, tạp chí «Thanh niên» nói vỏ táo có lợi, rốt cuộc nghe ai đây? Mình ăn cũng dở, không ăn cũng dở.</span></div></div><div class="say"><b>Em nói thử:</b><ul><li><span class="cue"><span class="de">我本来不太喜欢这件衣服，可售货员太热情了，<u class="ct">　　　　</u>。</span><span class="goi">Mua áo vì nhân viên bán hàng quá nhiệt tình</span></span><div class="act"><button type="button" class="btn mini recb" aria-label="Ghi âm"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#mic"></use></svg><span>Ghi âm</span></button><button type="button" class="btn mini rv">Xem câu gợi ý</button></div><div class="ans" hidden><span class="hz">我本来不太喜欢这件衣服，可售货员太热情了，我买也不是，不买也不是。</span><button type="button" class="spk" data-say="我本来不太喜欢这件衣服，可售货员太热情了，我买也不是，不买也不是。" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#loa"></use></svg></button><span class="py">wǒ běnlái bú tài xǐhuan zhè jiàn yīfu, kě shòuhuòyuán tài rèqíng le, wǒ mǎi yě bú shì, bù mǎi yě bú shì.</span><span class="vi">Mình vốn không thích chiếc áo này lắm, mà nhân viên bán hàng nhiệt tình quá, mua cũng dở, không mua cũng dở.</span></div></li><li><span class="cue"><span class="de"><u class="ct">　　　　</u>，去也不是，不去也不是。</span><span class="goi">Đám cưới bạn trùng ngày thi</span></span><div class="act"><button type="button" class="btn mini recb" aria-label="Ghi âm"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#mic"></use></svg><span>Ghi âm</span></button><button type="button" class="btn mini rv">Xem câu gợi ý</button></div><div class="ans" hidden><span class="hz">朋友的婚礼和我的考试在同一天，去也不是，不去也不是。</span><button type="button" class="spk" data-say="朋友的婚礼和我的考试在同一天，去也不是，不去也不是。" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#loa"></use></svg></button><span class="py">péngyou de hūnlǐ hé wǒ de kǎoshì zài tóng yì tiān, qù yě bú shì, bú qù yě bú shì.</span><span class="vi">Đám cưới của bạn và kỳ thi của mình cùng một ngày, đi cũng dở, không đi cũng dở.</span></div></li><li><span class="cue"><span class="de">他敲门的时候，我还没起床呢，<u class="ct">　　　　</u>。</span><span class="goi">Có người gõ cửa lúc bạn chưa dậy</span></span><div class="act"><button type="button" class="btn mini recb" aria-label="Ghi âm"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#mic"></use></svg><span>Ghi âm</span></button><button type="button" class="btn mini rv">Xem câu gợi ý</button></div><div class="ans" hidden><span class="hz">他敲门的时候，我还没起床呢，起床也不是，不起床也不是。</span><button type="button" class="spk" data-say="他敲门的时候，我还没起床呢，起床也不是，不起床也不是。" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#loa"></use></svg></button><span class="py">tā qiāo mén de shíhou, wǒ hái méi qǐchuáng ne, qǐchuáng yě bú shì, bù qǐchuáng yě bú shì.</span><span class="vi">Lúc anh ấy gõ cửa mình còn chưa dậy, dậy cũng dở, không dậy cũng dở.</span></div></li></ul></div></article><article class="pat" id="p3"><header><span class="n">3</span><h3 class="hz"><mark>叫</mark></h3><span class="pvi">bị… (khẩu ngữ, như 被) · 叫人……: khiến người ta…</span></header><div class="exs"><div class="ex"><span class="hz">昨天没写作业，叫老师批评了。</span><button type="button" class="spk" data-say="昨天没写作业，叫老师批评了。" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#loa"></use></svg></button><span class="py">zuótiān méi xiě zuòyè, jiào lǎoshī pīpíng le.</span><span class="vi">Hôm qua không làm bài tập, bị thầy phê bình.</span></div><div class="ex"><span class="hz">书都叫他卖光了。</span><button type="button" class="spk" data-say="书都叫他卖光了。" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#loa"></use></svg></button><span class="py">shū dōu jiào tā màiguāng le.</span><span class="vi">Sách bị anh ta bán hết sạch rồi.</span></div></div><div class="say"><b>Em nói thử:</b><ul><li><span class="cue"><span class="de"><u class="ct">　　　　</u>叫我打扫干净了。</span><span class="goi">Dọn phòng</span></span><div class="act"><button type="button" class="btn mini recb" aria-label="Ghi âm"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#mic"></use></svg><span>Ghi âm</span></button><button type="button" class="btn mini rv">Xem câu gợi ý</button></div><div class="ans" hidden><span class="hz">房间叫我打扫干净了。</span><button type="button" class="spk" data-say="房间叫我打扫干净了。" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#loa"></use></svg></button><span class="py">fángjiān jiào wǒ dǎsǎo gānjìng le.</span><span class="vi">Phòng bị mình dọn sạch sẽ rồi.</span></div></li><li><span class="cue"><span class="de">A：我的书呢？<br>B：你的书<u class="ct">　　　　</u>。</span></span><div class="act"><button type="button" class="btn mini recb" aria-label="Ghi âm"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#mic"></use></svg><span>Ghi âm</span></button><button type="button" class="btn mini rv">Xem câu gợi ý</button></div><div class="ans" hidden><span class="hz">你的书叫小王借走了。</span><button type="button" class="spk" data-say="你的书叫小王借走了。" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#loa"></use></svg></button><span class="py">nǐ de shū jiào Xiǎo Wáng jièzǒu le.</span><span class="vi">Sách của bạn bị Tiểu Vương mượn đi rồi.</span></div></li><li><span class="cue"><span class="de">A：老王，你怎么不抽烟了？<br>B：我爱人昨天生气了，<u class="ct">　　　　</u>。</span></span><div class="act"><button type="button" class="btn mini recb" aria-label="Ghi âm"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#mic"></use></svg><span>Ghi âm</span></button><button type="button" class="btn mini rv">Xem câu gợi ý</button></div><div class="ans" hidden><span class="hz">我爱人昨天生气了，烟都叫她扔了。</span><button type="button" class="spk" data-say="我爱人昨天生气了，烟都叫她扔了。" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#loa"></use></svg></button><span class="py">wǒ àiren zuótiān shēngqì le, yān dōu jiào tā rēng le.</span><span class="vi">Hôm qua vợ mình giận rồi, thuốc bị bà ấy vứt hết.</span></div></li></ul></div></article><article class="pat" id="p4"><header><span class="n">4</span><h3 class="hz"><mark>时常</mark></h3><span class="pvi">thường, hay (thường xuyên)</span></header><div class="exs"><div class="ex"><span class="hz">我们俩是好朋友，时常互相打电话。</span><button type="button" class="spk" data-say="我们俩是好朋友，时常互相打电话。" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#loa"></use></svg></button><span class="py">wǒmen liǎ shì hǎo péngyou, shícháng hùxiāng dǎ diànhuà.</span><span class="vi">Hai đứa mình là bạn thân, thường gọi điện cho nhau.</span></div><div class="ex"><span class="hz">上学的时候，我时常跟朋友去看电影，后来就很少看了。</span><button type="button" class="spk" data-say="上学的时候，我时常跟朋友去看电影，后来就很少看了。" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#loa"></use></svg></button><span class="py">shàngxué de shíhou, wǒ shícháng gēn péngyou qù kàn diànyǐng, hòulái jiù hěn shǎo kàn le.</span><span class="vi">Hồi đi học mình hay đi xem phim với bạn, sau này thì rất ít xem.</span></div></div><div class="say"><b>Em nói thử:</b><ul><li><span class="cue"><span class="de"><u class="ct">　　　　</u>，什么新闻他都知道。</span><span class="goi">Nói về người rất rành tin tức</span></span><div class="act"><button type="button" class="btn mini recb" aria-label="Ghi âm"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#mic"></use></svg><span>Ghi âm</span></button><button type="button" class="btn mini rv">Xem câu gợi ý</button></div><div class="ans" hidden><span class="hz">他时常看报纸，什么新闻他都知道。</span><button type="button" class="spk" data-say="他时常看报纸，什么新闻他都知道。" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#loa"></use></svg></button><span class="py">tā shícháng kàn bàozhǐ, shénme xīnwén tā dōu zhīdào.</span><span class="vi">Anh ấy hay đọc báo nên tin gì anh ấy cũng biết.</span></div></li><li><span class="cue"><span class="de">我妈不爱做饭，<u class="ct">　　　　</u>。</span></span><div class="act"><button type="button" class="btn mini recb" aria-label="Ghi âm"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#mic"></use></svg><span>Ghi âm</span></button><button type="button" class="btn mini rv">Xem câu gợi ý</button></div><div class="ans" hidden><span class="hz">我妈不爱做饭，我们时常去饭馆吃饭。</span><button type="button" class="spk" data-say="我妈不爱做饭，我们时常去饭馆吃饭。" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#loa"></use></svg></button><span class="py">wǒ mā bú ài zuòfàn, wǒmen shícháng qù fànguǎn chīfàn.</span><span class="vi">Mẹ mình không thích nấu ăn, nhà mình hay đi ăn tiệm.</span></div></li><li><span class="cue"><span class="de">我们俩在同一所学校上学，<u class="ct">　　　　</u>。</span></span><div class="act"><button type="button" class="btn mini recb" aria-label="Ghi âm"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#mic"></use></svg><span>Ghi âm</span></button><button type="button" class="btn mini rv">Xem câu gợi ý</button></div><div class="ans" hidden><span class="hz">我们俩在同一所学校上学，时常在食堂碰到。</span><button type="button" class="spk" data-say="我们俩在同一所学校上学，时常在食堂碰到。" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#loa"></use></svg></button><span class="py">wǒmen liǎ zài tóng yì suǒ xuéxiào shàngxué, shícháng zài shítáng pèngdào.</span><span class="vi">Hai đứa mình học cùng trường, hay gặp nhau ở căn tin.</span></div></li></ul></div></article>
+  </section>
+
+  <section class="blk c-mint" id="luyenthem">
+    <h2 class="lab"><span class="zh">练一练</span><span class="vn">Luyện tập thêm</span></h2>
+    <p class="lead"><b>1. 连词成句.</b> Bấm các mảnh theo đúng thứ tự để thành câu. Bấm vào mảnh đã xếp để lấy ra.</p>
+    <ol class="lt" id="ltXep"></ol>
+    <p class="lead" style="margin-top:22px"><b>2. 选一选.</b> Chọn vế hợp nghĩa nhất để điền vào chỗ trống.</p>
+    <ol class="lt" id="ltChon"></ol>
+    <p class="lead" style="margin-top:22px"><b>3. 翻译.</b> Dịch sang tiếng Trung, dùng mẫu câu ghi dưới mỗi câu. Gõ xong mới xem được câu mẫu.</p>
+    <ol class="lt" id="ltDich"></ol>
+    <div class="act"><button type="button" class="btn sec" id="ltLai">Làm lại</button><span class="res" id="ltRes"></span></div>
   </section>
 
   <section class="blk c-lav cy" id="ciyu">
@@ -1441,11 +1477,91 @@ $$('.clz').forEach(box=>{
   map.forEach((a,id)=>{const s=document.getElementById(id);if(s)io.observe(s)});
 })();
 
+/* ---- bài tập thêm của mẫu câu: xếp câu + chọn vế ---- */
+const LTM={"xep": [{"m": ["买吧，", "太贵了；", "不买吧，", "我又", "很喜欢"], "them": [], "py": "Mǎi ba, tài guì le; bù mǎi ba, wǒ yòu hěn xǐhuan.", "vi": "Mua thì đắt quá; không mua thì mình lại rất thích."}, {"m": ["他请我吃饭，", "我", "去也不是，", "不去", "也不是"], "them": [], "py": "Tā qǐng wǒ chīfàn, wǒ qù yě bú shì, bú qù yě bú shì.", "vi": "Anh ấy mời mình ăn cơm, mình đi cũng dở, không đi cũng dở."}, {"m": ["我的自行车", "叫", "弟弟", "骑走了"], "them": [], "py": "Wǒ de zìxíngchē jiào dìdi qízǒu le.", "vi": "Xe đạp của mình bị em trai đi mất rồi."}, {"m": ["周末的时候，", "我", "时常", "去图书馆", "看书"], "them": [], "py": "Zhōumò de shíhou, wǒ shícháng qù túshūguǎn kàn shū.", "vi": "Cuối tuần mình thường đến thư viện đọc sách."}], "chon": [{"q": "回家吧，怕耽误学习；不回家吧，______。", "o": ["又很想爸爸妈妈", "就可以见到爸爸妈妈了", "学习很轻松"], "py": "Huí jiā ba, pà dānwu xuéxí; bù huí jiā ba, yòu hěn xiǎng bàba māma.", "vi": "Về nhà thì sợ lỡ việc học; không về thì lại rất nhớ bố mẹ."}, {"q": "两个朋友让我说谁对，我说也不是，______。", "o": ["不说也不是", "说也可以", "不想不说"], "py": "Liǎng ge péngyou ràng wǒ shuō shéi duì, wǒ shuō yě bú shì, bù shuō yě bú shì.", "vi": "Hai người bạn bắt mình nói ai đúng, mình nói cũng dở, không nói cũng dở."}, {"q": "我的蛋糕叫______了。", "o": ["妹妹吃", "吃妹妹", "妹妹被吃"], "py": "Wǒ de dàngāo jiào mèimei chī le.", "vi": "Bánh của mình bị em gái ăn mất rồi."}, {"q": "他很喜欢运动，周末时常______。", "o": ["跟朋友去打球", "从来不出门", "只去过一次"], "py": "Tā hěn xǐhuan yùndòng, zhōumò shícháng gēn péngyou qù dǎ qiú.", "vi": "Anh ấy rất thích thể thao, cuối tuần thường đi chơi bóng với bạn."}], "dich": [{"vi": "Đi thì xa quá; không đi thì lại sợ bạn ấy giận.", "mau": "……吧，……；……吧，……", "can": "吧.*吧", "hz": ["去吧，太远了；不去吧，又怕他生气。", "去吧，太远了；不去吧，又怕她生气。", "去吧，太远了；不去吧，又怕朋友生气。"], "py": "Qù ba, tài yuǎn le; bú qù ba, yòu pà tā shēngqì."}, {"vi": "Bạn ấy tặng quà cho mình, mình nhận cũng không được, không nhận cũng không được.", "mau": "……也不是，……也不是", "can": "也不是.*也不是", "hz": ["他送我礼物，我收也不是，不收也不是。", "她送我礼物，我收也不是，不收也不是。", "他送给我礼物，我收也不是，不收也不是。", "她送给我礼物，我收也不是，不收也不是。"], "py": "Tā sòng wǒ lǐwù, wǒ shōu yě bú shì, bù shōu yě bú shì."}, {"vi": "Cái cốc của mình bị em trai làm vỡ rồi.", "mau": "叫", "can": "叫", "hz": ["我的杯子叫弟弟打破了。", "我的杯子叫弟弟打碎了。", "我的杯子叫我弟弟打破了。", "我的杯子叫我弟弟打碎了。"], "py": "Wǒ de bēizi jiào dìdi dǎpò le."}, {"vi": "Hồi nhỏ mình thường chơi ở đó.", "mau": "时常", "can": "时常", "hz": ["小时候我时常在那儿玩儿。", "我小时候时常在那儿玩儿。", "小时候我时常去那儿玩儿。", "我小时候时常去那儿玩儿。"], "py": "Xiǎoshíhou wǒ shícháng zài nàr wánr."}]};
+(function(){
+  const xao=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const tao=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+  const nut=x=>{const b=tao('button','m',x);b.type='button';return b};
+  const res=$('#ltRes');let dung=0,xong=0;const tong=LTM.xep.length+LTM.chon.length;
+  function ket(li,ok,hz,d,tl){
+    li.classList.add(ok?'ok':'no');
+    const k=tao('div','lt-kq');k.append(tao('b','',ok?'Đúng rồi!':'Chưa đúng. Câu đúng:'),tao('span','hz',hz),tao('span','py',d.py),tao('span','vi',d.vi));li.append(k);
+    xong++;if(ok)dung++;res.textContent=xong<tong?'':'Đúng '+dung+'/'+tong+' câu.';
+    mark(li.dataset.nv,{dung:ok,tl});
+  }
+  function dungXep(d){
+    const li=tao('li','lt-q'),de=tao('span','de nghia',d.vi),dong=tao('div','lt-dong'),kho=tao('div','lt-kho');
+    li.append(de,dong,kho);
+    const cau=ix=>ix.map(i=>d.m[i]).join('')+'。';
+    const dungs=[d.m.map((_,i)=>i),...d.them].map(cau);
+    let thu=xao(d.m.map((_,i)=>i));if(dungs.includes(cau(thu)))thu.reverse();
+    const chon=[];
+    thu.forEach(i=>{
+      const b=nut(d.m[i]);kho.append(b);
+      b.onclick=()=>{
+        if(b.classList.contains('da')||li.matches('.ok,.no'))return;
+        b.classList.add('da');chon.push(i);
+        const r=nut(d.m[i]);dong.append(r);
+        r.onclick=()=>{if(li.matches('.ok,.no'))return;chon.splice(chon.indexOf(i),1);r.remove();b.classList.remove('da')};
+        if(chon.length===d.m.length){
+          const c=cau(chon),ok=dungs.includes(c);
+          $$('button',dong).forEach(x=>x.disabled=true);kho.remove();
+          ket(li,ok,ok?c:dungs[0],d,c);
+        }
+      };
+    });
+    return li;
+  }
+  function dungChon(d){
+    const li=tao('li','lt-q'),kho=tao('div','lt-kho');
+    const de=tao('span','de'),p=d.q.split('______');de.append(p[0],tao('u','ct'),p[1]);li.append(de,kho);
+    xao(d.o).forEach(o=>{
+      const b=nut(o);kho.append(b);
+      b.onclick=()=>{
+        if(li.matches('.ok,.no'))return;
+        const ok=o===d.o[0];b.classList.add(ok?'dung':'sai');
+        $$('button',kho).forEach(x=>{x.disabled=true;if(x.textContent===d.o[0])x.classList.add('dung')});
+        ket(li,ok,d.q.replace('______',d.o[0]),d,o);
+      };
+    });
+    return li;
+  }
+  function dungDich(d){
+    const li=tao('li','lt-q'),mau=tao('span','lt-mau','Dùng mẫu: '),o=tao('textarea'),act=tao('div','act'),b=nut('Xem câu mẫu'),nhac=tao('span','res');
+    mau.append(tao('span','',d.mau));o.rows=2;o.lang='zh-CN';o.placeholder='Gõ câu tiếng Trung…';o.setAttribute('aria-label','Câu dịch của em');
+    b.className='btn mini';act.append(b,nhac);li.append(tao('span','de nghia',d.vi),mau,o,act);
+    const gon=x=>x.replace(/[^\u4e00-\u9fff]/g,'').replace(/一点/g,'点').replace(/点儿/g,'点').replace(/那里/g,'那儿').replace(/那儿个/g,'那个').replace(/玩儿/g,'玩');
+    b.onclick=()=>{
+      const tl=o.value.trim();
+      if(gon(tl).length<4){nhac.textContent='Em gõ câu tiếng Trung trước đã.';return}
+      const khop=d.hz.some(h=>gon(h)===gon(tl));
+      li.classList.add(khop?'ok':'xem');o.readOnly=true;act.remove();
+      const k=tao('div','lt-kq');
+      k.append(tao('b','',khop?'Đúng rồi!':new RegExp(d.can).test(gon(tl))?'Khác câu mẫu, em so lại nhé:':'Câu của em chưa dùng đúng mẫu. Câu mẫu:'),tao('span','hz',d.hz[0]),tao('span','py',d.py));
+      li.append(k);mark(li.dataset.nv,{dung:khop?true:null,tl});
+    };
+    return li;
+  }
+  function ve(){
+    dung=0;xong=0;res.textContent='';
+    const giu=$$('#luyenthem .lt-q').map(x=>x.dataset.nv);
+    $('#ltXep').replaceChildren(...LTM.xep.map(dungXep));
+    $('#ltChon').replaceChildren(...LTM.chon.map(dungChon));
+    $('#ltDich').replaceChildren(...LTM.dich.map(dungDich));
+    $$('#luyenthem .lt-q').forEach((x,i)=>{if(giu[i])x.dataset.nv=giu[i]});
+  }
+  ve();
+  $('#ltLai').onclick=ve;
+  if(window.NV&&NV.dangLam)$('#ltLai').hidden=true;
+})();
+
 /* ---- đăng ký các mục tính tiến độ / nhiệm vụ ---- */
 $$('.fill').forEach((f,i)=>reg('f'+(i+1),f,'Điền chỗ trống '+(i+1)));
 $$('.dlg').forEach(d=>reg(d.id,d,d.classList.contains('doan')?'Nghe cả đoạn văn':'Đóng vai '+d.id.replace('d','bài hội thoại ')));
 $$('.pat .say li,.sc').forEach((el,i)=>reg('s'+(i+1),el,'Nói thử '+(i+1)+': '+($('.cue',el)?$('.cue',el).textContent.slice(0,40):$('h3',el).textContent.slice(0,40))));
 reg('zq',$('#zq'),'Chọn câu tủ');
+$$('#luyenthem .lt-q').forEach((el,i)=>reg('lt'+(i+1),el,'Bài tập mẫu câu '+(i+1)));
 if(NVON)$('#dock').hidden=true;
 upd();
 if(NVON&&window.NV._.nhiem().v==='noi'){   // giao bài nói: đóng vai bài khoá

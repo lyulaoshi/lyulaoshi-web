@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/chung/nhiem-vu.css?v=31eeb4bc">
 <script>try{const t=localStorage.getItem('cb-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
-@font-face{font-family:"LyuKai";font-display:swap;src:url(kai.woff?v=1834bf75) format("woff")}
+@font-face{font-family:"LyuKai";font-display:swap;src:url(kai.woff?v=dc78c6fd) format("woff")}
 :root{--kai:"KhViet","LyuKai","STKaiti","KaiTi","Kaiti SC",serif}
 [hidden]{display:none!important}
 .zh,.hz{font-family:var(--kai)}
@@ -86,6 +86,30 @@ body.no-py .py:not(.vgrid .py):not(.dlg .py){display:none}body.no-vi .vi:not(.vg
 .cue .de{display:block;font-family:var(--kai);font-size:1.22em;line-height:1.75;color:var(--ink);font-weight:400}
 .cue .de .ct{display:inline-block;text-decoration:none;border-bottom:1.5px solid currentColor;line-height:1.1;margin:0 2px;max-width:100%;overflow:hidden;white-space:nowrap;vertical-align:baseline}
 .cue .goi{display:block;font-size:.92em;color:var(--ink2);margin-top:2px}
+.lt{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:10px;counter-reset:lt}
+.lt-q{counter-increment:lt;background:var(--ground);border-radius:16px;padding:12px 14px;border:2px solid transparent}
+.lt-q.ok{border-color:var(--mint)}.lt-q.no{border-color:var(--coral)}
+.lt-q .de{display:block;font-family:var(--kai);font-size:21px;line-height:1.7}
+.lt-q .de.nghia{font:600 15px/1.6 var(--vi)}
+.lt-q .ct{display:inline-block;width:4.5em;text-decoration:none;border-bottom:1.5px solid currentColor;line-height:1.1;margin:0 2px}
+.lt-q .de::before{content:counter(lt) ". ";font:700 14px var(--vi);color:var(--muted)}
+.lt-dong{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:46px;border-bottom:2px dashed var(--line);padding:0 0 6px;margin:4px 0 8px}
+.lt-kho{display:flex;flex-wrap:wrap;gap:8px}
+.lt button.m{font-family:var(--kai);font-size:20px;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:4px 12px;min-height:40px;cursor:pointer;max-width:100%}
+.lt button.m:hover{border-color:var(--c)}
+.lt button.m[disabled]{cursor:default;opacity:1;-webkit-text-fill-color:currentColor}
+.lt-kho button.m.da{visibility:hidden}
+.lt-kho button.m.dung{background:var(--mint-s);border-color:var(--mint)}
+.lt-kho button.m.sai{background:var(--coral-s);border-color:var(--coral)}
+.lt-kq{margin-top:8px;font-size:14.5px}
+.lt-kq b{display:block}.lt-q.ok .lt-kq b{color:var(--mint)}.lt-q.no .lt-kq b{color:var(--coral)}
+.lt-kq .hz{display:block;font-family:var(--kai);font-size:20px}
+.lt-kq .py{display:block;color:var(--sky)}.lt-kq .vi{display:block;color:var(--muted)}
+.lt-q.xem{border-color:var(--c)}.lt-q.xem .lt-kq b{color:var(--ink)}
+.lt-mau{display:block;font-size:14px;color:var(--muted);margin:2px 0 8px}.lt-mau span{font-family:var(--kai);font-size:19px;color:var(--ink)}
+.lt textarea{width:100%;box-sizing:border-box;font-family:var(--kai);font-size:21px;line-height:1.6;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 12px;resize:vertical}
+.lt textarea:focus{outline:none;border-color:var(--c)}
+.lt-q .act{margin:8px 0 0}
 .ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;background:var(--cs);border:2px dashed var(--c);border-radius:16px;padding:10px;margin:2px 0}
 .ctl .say{font-weight:800;color:var(--c);margin-right:4px}
 
@@ -839,6 +863,7 @@ html.la-gv #dock{display:none!important}
 #secnav a[href="#ke1"]{--m:var(--coral);--ms:var(--coral-s)}
 #secnav a[href="#ke2"]{--m:var(--coral);--ms:var(--coral-s)}
 #secnav a[href="#mau"]{--m:var(--sky);--ms:var(--sky-s)}
+#secnav a[href="#luyenthem"]{--m:var(--mint);--ms:var(--mint-s)}
 #secnav a[href="#ciyu"]{--m:var(--lav);--ms:var(--lav-s)}
 #secnav a[href="#chieu"]{--m:var(--peach);--ms:var(--peach-s)}
 #secnav a[href="#chuc"]{--m:var(--lav);--ms:var(--lav-s)}
@@ -964,7 +989,7 @@ main .blk .hd h3.tt1.zh,main .blk .hd h3.tt1.zh *{font-family:var(--kai);font-we
   <section class="goals" aria-label="Mục tiêu bài"><h2>Sau bài này em có thể</h2><ol><li><b>Hỏi và nói quê quán</b><span class="hz">你是哪儿的人呀？ · 你们家乡什么样啊？</span><small>Ở đâu, lớn nhỏ, khí hậu ra sao</small></li><li><b>Giới thiệu một nơi</b><span class="hz">位于…… · 出…… · ……发达，是……中心</span><small>Vị trí, sản vật, thế mạnh</small></li><li><b>Nêu nhận xét</b><span class="hz">算是 · 说实在的 · 可以说</span><small>Đánh giá vừa phải, nói thật lòng</small></li><li><b>Gộp các trường hợp</b><span class="hz">……也好，……也罢，都……</span><small>Dù thế nào thì kết quả vẫn vậy</small></li></ol></section>
   <div class="secnav" id="secnav" role="navigation" aria-label="Các phần của bài">
     <button type="button" class="snt" id="snT" aria-expanded="false" aria-controls="snPn"><span class="sb" aria-hidden="true"><i></i><i></i><i></i></span><span class="sl">Mục lục</span><span class="sn2" id="snCur" aria-hidden="true"></span></button>
-    <div class="snl" id="snL"><a href="#khoi-dong"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#ten-lua"></use></svg><i>01</i><b>开场</b><small>Khởi động</small></a><a href="#ke1"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#hoi-thoai"></use></svg><i>02</i><b>课文一</b><small>Bài khoá 1</small></a><a href="#ke2"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#tin-nhan"></use></svg><i>03</i><b>课文二</b><small>Bài khoá 2</small></a><a href="#mau"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#manh-ghep"></use></svg><i>04</i><b>句型</b><small>Mẫu câu</small></a><a href="#ciyu"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#o-chu"></use></svg><i>05</i><b>词语练习</b><small>Củng cố từ vựng</small></a><a href="#chieu"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#sao"></use></svg><i>06</i><b>实用招牌句</b><small>Câu tủ</small></a><a href="#chuc"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#den"></use></svg><i>07</i><b>功能项目练习</b><small>Luyện tập các chức năng biểu đạt</small></a><a href="#tonghop"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#but"></use></svg><i>08</i><b>综合练习</b><small>Luyện tập tổng hợp</small></a><a href="#tinhhuong"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#kinh-lup"></use></svg><i>09</i><b>情景练习</b><small>Luyện tập theo tình huống</small></a><a href="#lop"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#nhom-nguoi"></use></svg><i>10</i><b>课堂活动</b><small>Hoạt động trên lớp</small></a><a href="#ghichu"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#sotay"></use></svg><i>11</i><b>自主学习</b><small>Sổ tay của em</small></a>
+    <div class="snl" id="snL"><a href="#khoi-dong"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#ten-lua"></use></svg><i>01</i><b>开场</b><small>Khởi động</small></a><a href="#ke1"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#hoi-thoai"></use></svg><i>02</i><b>课文一</b><small>Bài khoá 1</small></a><a href="#ke2"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#tin-nhan"></use></svg><i>03</i><b>课文二</b><small>Bài khoá 2</small></a><a href="#mau"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#manh-ghep"></use></svg><i>04</i><b>句型</b><small>Mẫu câu</small></a><a href="#luyenthem"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#tick"></use></svg><i>05</i><b>练一练</b><small>Luyện tập thêm</small></a><a href="#ciyu"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#o-chu"></use></svg><i>06</i><b>词语练习</b><small>Củng cố từ vựng</small></a><a href="#chieu"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#sao"></use></svg><i>07</i><b>实用招牌句</b><small>Câu tủ</small></a><a href="#chuc"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#den"></use></svg><i>08</i><b>功能项目练习</b><small>Luyện tập các chức năng biểu đạt</small></a><a href="#tonghop"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#but"></use></svg><i>09</i><b>综合练习</b><small>Luyện tập tổng hợp</small></a><a href="#tinhhuong"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#kinh-lup"></use></svg><i>10</i><b>情景练习</b><small>Luyện tập theo tình huống</small></a><a href="#lop"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#nhom-nguoi"></use></svg><i>11</i><b>课堂活动</b><small>Hoạt động trên lớp</small></a><a href="#ghichu"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#sotay"></use></svg><i>12</i><b>自主学习</b><small>Sổ tay của em</small></a>
   </div><span class="snp" id="snP" aria-hidden="true"></span>
   </div>
   <select id="rate" class="sel" aria-label="Tốc độ đọc" hidden><option value=".7">Chậm</option><option value=".9" selected>Vừa</option><option value="1.05">Nhanh</option><option value="1.3">Rất nhanh</option></select>
@@ -1013,6 +1038,17 @@ main .blk .hd h3.tt1.zh,main .blk .hd h3.tt1.zh *{font-family:var(--kai);font-we
     <h2 class="lab"><span class="zh">句型</span><span class="vn">Mẫu câu</span></h2>
     <p class="lead">Mỗi mẫu có 2 câu ví dụ. Sau đó em nói thử 3 tình huống: đọc gợi ý, tự nói bằng tiếng Trung, ghi âm, rồi mới xem câu gợi ý.</p>
     <article class="pat" id="p1"><header><span class="n">1</span><h3 class="hz"><mark>算是</mark>……</h3><span class="pvi">coi là…, được xem là…</span></header><div class="exs"><div class="ex"><span class="hz">来北京旅游的人都要尝尝北京烤鸭，烤鸭可以算是北京最有名的菜。</span><button type="button" class="spk" data-say="来北京旅游的人都要尝尝北京烤鸭，烤鸭可以算是北京最有名的菜。" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#loa"></use></svg></button><span class="py">lái Běijīng lǚyóu de rén dōu yào chángchang Běijīng kǎoyā, kǎoyā kěyǐ suànshì Běijīng zuì yǒumíng de cài.</span><span class="vi">Ai đến Bắc Kinh du lịch cũng phải nếm vịt quay, vịt quay có thể coi là món nổi tiếng nhất Bắc Kinh.</span></div><div class="ex"><span class="hz">我们俩小学就是同学，上的又是同一所大学，真可以算是多年的老朋友了。</span><button type="button" class="spk" data-say="我们俩小学就是同学，上的又是同一所大学，真可以算是多年的老朋友了。" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#loa"></use></svg></button><span class="py">wǒmen liǎ xiǎoxué jiù shì tóngxué, shàng de yòu shì tóng yì suǒ dàxué, zhēn kěyǐ suànshì duō nián de lǎo péngyou le.</span><span class="vi">Hai đứa mình học chung từ tiểu học, lại vào cùng một đại học, đúng là bạn lâu năm.</span></div></div><div class="say"><b>Em nói thử:</b><ul><li><span class="cue"><span class="de"><u class="ct">　　　　</u>，可以算是半个中国人了。</span><span class="goi">Nói về một người rất rành Trung Quốc</span></span><div class="act"><button type="button" class="btn mini recb" aria-label="Ghi âm"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#mic"></use></svg><span>Ghi âm</span></button><button type="button" class="btn mini rv">Xem câu gợi ý</button></div><div class="ans" hidden><span class="hz">他在中国生活了十年，可以算是半个中国人了。</span><button type="button" class="spk" data-say="他在中国生活了十年，可以算是半个中国人了。" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#loa"></use></svg></button><span class="py">tā zài Zhōngguó shēnghuóle shí nián, kěyǐ suànshì bàn ge Zhōngguórén le.</span><span class="vi">Anh ấy sống ở Trung Quốc mười năm, coi như nửa người Trung Quốc rồi.</span></div></li><li><span class="cue"><span class="de">我比较了一下周围几家商店的物价，这家商店<u class="ct">　　　　</u>。</span><span class="goi">So giá vài cửa hàng</span></span><div class="act"><button type="button" class="btn mini recb" aria-label="Ghi âm"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#mic"></use></svg><span>Ghi âm</span></button><button type="button" class="btn mini rv">Xem câu gợi ý</button></div><div class="ans" hidden><span class="hz">我比较了一下周围几家商店的物价，这家商店算是最便宜的。</span><button type="button" class="spk" data-say="我比较了一下周围几家商店的物价，这家商店算是最便宜的。" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#loa"></use></svg></button><span class="py">wǒ bǐjiàole yíxià zhōuwéi jǐ jiā shāngdiàn de wùjià, zhè jiā shāngdiàn suànshì zuì piányi de.</span><span class="vi">Mình so giá mấy tiệm quanh đây, tiệm này coi là rẻ nhất.</span></div></li><li><span class="cue"><span class="de">约翰会说五门外语，会打篮球，会骑马，门门功课都是A，<u class="ct">　　　　</u>。</span><span class="goi">Khen John: nói năm ngoại ngữ, chơi bóng rổ, cưỡi ngựa, môn nào cũng điểm A</span></span><div class="act"><button type="button" class="btn mini recb" aria-label="Ghi âm"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#mic"></use></svg><span>Ghi âm</span></button><button type="button" class="btn mini rv">Xem câu gợi ý</button></div><div class="ans" hidden><span class="hz">约翰会说五门外语，会打篮球，会骑马，门门功课都是A，真可以算是个天才了。</span><button type="button" class="spk" data-say="约翰会说五门外语，会打篮球，会骑马，门门功课都是A，真可以算是个天才了。" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#loa"></use></svg></button><span class="py">Yuēhàn huì shuō wǔ mén wàiyǔ, huì dǎ lánqiú, huì qí mǎ, ménmén gōngkè dōu shì A, zhēn kěyǐ suànshì ge tiāncái le.</span><span class="vi">John nói năm ngoại ngữ, chơi bóng rổ, cưỡi ngựa, môn nào cũng A, đúng là thiên tài.</span></div></li></ul></div></article><article class="pat" id="p2"><header><span class="n">2</span><h3 class="hz">……<mark>也好 / 罢</mark>，……<mark>也罢</mark>，<mark>都 / 总</mark>……</h3><span class="pvi">dù … hay … thì cũng … (cũng dùng ……也好，……也好)</span></header><div class="exs"><div class="ex"><span class="hz">衣服新也好，旧也好，穿在她身上都一样好看。</span><button type="button" class="spk" data-say="衣服新也好，旧也好，穿在她身上都一样好看。" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#loa"></use></svg></button><span class="py">yīfu xīn yě hǎo, jiù yě hǎo, chuān zài tā shēn shang dōu yíyàng hǎokàn.</span><span class="vi">Quần áo mới hay cũ, mặc lên người cô ấy đều đẹp như nhau.</span></div><div class="ex"><span class="hz">你漂亮也罢，难看也罢，我都喜欢。</span><button type="button" class="spk" data-say="你漂亮也罢，难看也罢，我都喜欢。" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#loa"></use></svg></button><span class="py">nǐ piàoliang yěbà, nánkàn yěbà, wǒ dōu xǐhuan.</span><span class="vi">Em đẹp hay xấu, anh đều thích.</span></div></div><div class="say"><b>Em nói thử:</b><ul><li><span class="cue"><span class="de">你同意也好，反对也罢，<u class="ct">　　　　</u>。</span><span class="goi">Đã quyết rồi</span></span><div class="act"><button type="button" class="btn mini recb" aria-label="Ghi âm"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#mic"></use></svg><span>Ghi âm</span></button><button type="button" class="btn mini rv">Xem câu gợi ý</button></div><div class="ans" hidden><span class="hz">你同意也好，反对也罢，我都要去。</span><button type="button" class="spk" data-say="你同意也好，反对也罢，我都要去。" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#loa"></use></svg></button><span class="py">nǐ tóngyì yě hǎo, fǎnduì yěbà, wǒ dōu yào qù.</span><span class="vi">Bạn đồng ý hay phản đối, mình vẫn đi.</span></div></li><li><span class="cue"><span class="de"><u class="ct">　　　　</u>，妈妈总说喜欢。</span><span class="goi">Quà con tặng</span></span><div class="act"><button type="button" class="btn mini recb" aria-label="Ghi âm"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#mic"></use></svg><span>Ghi âm</span></button><button type="button" class="btn mini rv">Xem câu gợi ý</button></div><div class="ans" hidden><span class="hz">我送的礼物贵也好，便宜也罢，妈妈总说喜欢。</span><button type="button" class="spk" data-say="我送的礼物贵也好，便宜也罢，妈妈总说喜欢。" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#loa"></use></svg></button><span class="py">wǒ sòng de lǐwù guì yě hǎo, piányi yěbà, māma zǒng shuō xǐhuan.</span><span class="vi">Quà mình tặng đắt hay rẻ, mẹ luôn bảo thích.</span></div></li><li><span class="cue"><span class="de"><u class="ct">　　　　</u>，我都不会同意。</span><span class="goi">Chuyện bỏ học</span></span><div class="act"><button type="button" class="btn mini recb" aria-label="Ghi âm"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#mic"></use></svg><span>Ghi âm</span></button><button type="button" class="btn mini rv">Xem câu gợi ý</button></div><div class="ans" hidden><span class="hz">你生气也罢，不生气也罢，我都不会同意。</span><button type="button" class="spk" data-say="你生气也罢，不生气也罢，我都不会同意。" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#loa"></use></svg></button><span class="py">nǐ shēngqì yěbà, bù shēngqì yěbà, wǒ dōu bú huì tóngyì.</span><span class="vi">Bạn giận hay không, mình cũng không đồng ý.</span></div></li></ul></div><div class="glinks"><a href="../../ngu-phap/m7-36/"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#sach"></use></svg><span class="bt"><b>Học thêm tại Hộp Ngữ pháp</b><small>X也好，Y也罢 · dù … hay …</small></span></a></div></article><article class="pat" id="p3"><header><span class="n">3</span><h3 class="hz"><mark>说实在的</mark>，……</h3><span class="pvi">nói thật là…, thật lòng mà nói…</span></header><div class="exs"><div class="ex"><span class="hz">聪明当然好，不过，说实在的，我觉得诚实更重要。</span><button type="button" class="spk" data-say="聪明当然好，不过，说实在的，我觉得诚实更重要。" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#loa"></use></svg></button><span class="py">cōngmíng dāngrán hǎo, búguò, shuō shízài de, wǒ juéde chéngshí gèng zhòngyào.</span><span class="vi">Thông minh dĩ nhiên tốt, nhưng nói thật, mình thấy trung thực quan trọng hơn.</span></div><div class="ex"><span class="hz">北京烤鸭好吃是好吃，不过，说实在的，有点儿油腻。</span><button type="button" class="spk" data-say="北京烤鸭好吃是好吃，不过，说实在的，有点儿油腻。" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#loa"></use></svg></button><span class="py">Běijīng kǎoyā hǎochī shì hǎochī, búguò, shuō shízài de, yǒudiǎnr yóunì.</span><span class="vi">Vịt quay Bắc Kinh ngon thì ngon, nhưng nói thật, hơi ngấy.</span></div></div><div class="say"><b>Em nói thử:</b><ul><li><span class="cue"><span class="de"><u class="ct">　　　　</u>，说实在的，这次考试并不难。</span></span><div class="act"><button type="button" class="btn mini recb" aria-label="Ghi âm"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#mic"></use></svg><span>Ghi âm</span></button><button type="button" class="btn mini rv">Xem câu gợi ý</button></div><div class="ans" hidden><span class="hz">大家都很紧张，说实在的，这次考试并不难。</span><button type="button" class="spk" data-say="大家都很紧张，说实在的，这次考试并不难。" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#loa"></use></svg></button><span class="py">dàjiā dōu hěn jǐnzhāng, shuō shízài de, zhè cì kǎoshì bìng bù nán.</span><span class="vi">Ai cũng căng, chứ nói thật, kỳ thi này không khó.</span></div></li><li><span class="cue"><span class="de">虽然别人不喜欢他，不过，<u class="ct">　　　　</u>。</span></span><div class="act"><button type="button" class="btn mini recb" aria-label="Ghi âm"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#mic"></use></svg><span>Ghi âm</span></button><button type="button" class="btn mini rv">Xem câu gợi ý</button></div><div class="ans" hidden><span class="hz">虽然别人不喜欢他，不过，说实在的，我觉得他人很好。</span><button type="button" class="spk" data-say="虽然别人不喜欢他，不过，说实在的，我觉得他人很好。" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#loa"></use></svg></button><span class="py">suīrán biérén bù xǐhuan tā, búguò, shuō shízài de, wǒ juéde tā rén hěn hǎo.</span><span class="vi">Tuy người khác không ưa anh ấy, nhưng nói thật, mình thấy anh ấy tốt.</span></div></li><li><span class="cue"><span class="de">这套房子位置是挺好的，不过，<u class="ct">　　　　</u>。</span></span><div class="act"><button type="button" class="btn mini recb" aria-label="Ghi âm"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#mic"></use></svg><span>Ghi âm</span></button><button type="button" class="btn mini rv">Xem câu gợi ý</button></div><div class="ans" hidden><span class="hz">这套房子位置是挺好的，不过，说实在的，房租太贵了。</span><button type="button" class="spk" data-say="这套房子位置是挺好的，不过，说实在的，房租太贵了。" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#loa"></use></svg></button><span class="py">zhè tào fángzi wèizhì shì tǐng hǎo de, búguò, shuō shízài de, fángzū tài guì le.</span><span class="vi">Căn này vị trí đẹp thật, nhưng nói thật, tiền thuê đắt quá.</span></div></li></ul></div></article><article class="pat" id="p4"><header><span class="n">4</span><h3 class="hz"><mark>可以说</mark>，……</h3><span class="pvi">có thể nói là… (đưa ra nhận định tổng kết)</span></header><div class="exs"><div class="ex"><span class="hz">很多韩国人都喜欢做泡菜，吃泡菜，可以说，泡菜是韩国人最重要的菜。</span><button type="button" class="spk" data-say="很多韩国人都喜欢做泡菜，吃泡菜，可以说，泡菜是韩国人最重要的菜。" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#loa"></use></svg></button><span class="py">hěn duō Hánguórén dōu xǐhuan zuò pàocài, chī pàocài, kěyǐ shuō, pàocài shì Hánguórén zuì zhòngyào de cài.</span><span class="vi">Nhiều người Hàn thích làm và ăn kim chi, có thể nói kim chi là món quan trọng nhất của họ.</span></div><div class="ex"><span class="hz">爸爸吃饭也看书，走路也看书，可以说，书就是他的全部生活。</span><button type="button" class="spk" data-say="爸爸吃饭也看书，走路也看书，可以说，书就是他的全部生活。" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#loa"></use></svg></button><span class="py">bàba chīfàn yě kàn shū, zǒulù yě kàn shū, kěyǐ shuō, shū jiù shì tā de quánbù shēnghuó.</span><span class="vi">Bố ăn cũng đọc, đi đường cũng đọc, có thể nói sách là cả cuộc sống của bố.</span></div></div><div class="say"><b>Em nói thử:</b><ul><li><span class="cue"><span class="de"><u class="ct">　　　　</u>，可以说，他根本不关心别人。</span></span><div class="act"><button type="button" class="btn mini recb" aria-label="Ghi âm"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#mic"></use></svg><span>Ghi âm</span></button><button type="button" class="btn mini rv">Xem câu gợi ý</button></div><div class="ans" hidden><span class="hz">他从来不问别人的事，可以说，他根本不关心别人。</span><button type="button" class="spk" data-say="他从来不问别人的事，可以说，他根本不关心别人。" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#loa"></use></svg></button><span class="py">tā cónglái bú wèn biérén de shì, kěyǐ shuō, tā gēnběn bù guānxīn biérén.</span><span class="vi">Anh ta chẳng bao giờ hỏi chuyện ai, có thể nói là không hề quan tâm người khác.</span></div></li><li><span class="cue"><span class="de">虽然我是扬州人，但是我在北京长大，在北京上学、工作，<u class="ct">　　　　</u>。</span><span class="goi">Người Dương Châu nhưng lớn lên, học và làm ở Bắc Kinh</span></span><div class="act"><button type="button" class="btn mini recb" aria-label="Ghi âm"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#mic"></use></svg><span>Ghi âm</span></button><button type="button" class="btn mini rv">Xem câu gợi ý</button></div><div class="ans" hidden><span class="hz">虽然我是扬州人，但是我在北京长大，在北京上学、工作，可以说，我也是半个北京人了。</span><button type="button" class="spk" data-say="虽然我是扬州人，但是我在北京长大，在北京上学、工作，可以说，我也是半个北京人了。" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#loa"></use></svg></button><span class="py">suīrán wǒ shì Yángzhōurén, dànshì wǒ zài Běijīng zhǎngdà, zài Běijīng shàngxué, gōngzuò, kěyǐ shuō, wǒ yě shì bàn ge Běijīngrén le.</span><span class="vi">Tuy mình người Dương Châu nhưng lớn lên, học và làm ở Bắc Kinh, có thể nói cũng là nửa người Bắc Kinh.</span></div></li><li><span class="cue"><span class="de">这家饭馆不光广东菜做得特别好，四川菜、湖北菜也做得好，<u class="ct">　　　　</u>。</span><span class="goi">Quán ăn nấu ngon cả món Quảng Đông, Tứ Xuyên, Hồ Bắc</span></span><div class="act"><button type="button" class="btn mini recb" aria-label="Ghi âm"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#mic"></use></svg><span>Ghi âm</span></button><button type="button" class="btn mini rv">Xem câu gợi ý</button></div><div class="ans" hidden><span class="hz">这家饭馆不光广东菜做得特别好，四川菜、湖北菜也做得好，可以说，什么菜都好吃。</span><button type="button" class="spk" data-say="这家饭馆不光广东菜做得特别好，四川菜、湖北菜也做得好，可以说，什么菜都好吃。" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#loa"></use></svg></button><span class="py">zhè jiā fànguǎn bùguāng Guǎngdōng cài zuò de tèbié hǎo, Sìchuān cài, Húběi cài yě zuò de hǎo, kěyǐ shuō, shénme cài dōu hǎochī.</span><span class="vi">Quán này không chỉ món Quảng Đông ngon, món Tứ Xuyên, Hồ Bắc cũng ngon, có thể nói món nào cũng ngon.</span></div></li></ul></div></article>
+  </section>
+
+  <section class="blk c-mint" id="luyenthem">
+    <h2 class="lab"><span class="zh">练一练</span><span class="vn">Luyện tập thêm</span></h2>
+    <p class="lead"><b>1. 连词成句.</b> Bấm các mảnh theo đúng thứ tự để thành câu. Bấm vào mảnh đã xếp để lấy ra.</p>
+    <ol class="lt" id="ltXep"></ol>
+    <p class="lead" style="margin-top:22px"><b>2. 选一选.</b> Chọn vế hợp nghĩa nhất để điền vào chỗ trống.</p>
+    <ol class="lt" id="ltChon"></ol>
+    <p class="lead" style="margin-top:22px"><b>3. 翻译.</b> Dịch sang tiếng Trung, dùng mẫu câu ghi dưới mỗi câu. Gõ xong mới xem được câu mẫu.</p>
+    <ol class="lt" id="ltDich"></ol>
+    <div class="act"><button type="button" class="btn sec" id="ltLai">Làm lại</button><span class="res" id="ltRes"></span></div>
   </section>
 
   <section class="blk c-lav cy" id="ciyu">
@@ -1427,11 +1463,91 @@ $$('.clz').forEach(box=>{
   map.forEach((a,id)=>{const s=document.getElementById(id);if(s)io.observe(s)});
 })();
 
+/* ---- bài tập thêm của mẫu câu: xếp câu + chọn vế ---- */
+const LTM={"xep": [{"m": ["他", "在北京住了十年，", "可以算是", "半个", "北京人了"], "them": [], "py": "Tā zài Běijīng zhùle shí nián, kěyǐ suàn shì bàn ge Běijīngrén le.", "vi": "Anh ấy sống ở Bắc Kinh mười năm, có thể coi là nửa người Bắc Kinh rồi."}, {"m": ["你", "去也好，", "不去也好，", "都", "跟我没关系"], "them": [[0, 2, 1, 3, 4]], "py": "Nǐ qù yě hǎo, bú qù yě hǎo, dōu gēn wǒ méi guānxi.", "vi": "Bạn đi cũng được, không đi cũng được, đều không liên quan đến mình."}, {"m": ["说实在的，", "我", "不太喜欢", "这个", "地方"], "them": [], "py": "Shuō shízài de, wǒ bú tài xǐhuan zhège dìfang.", "vi": "Nói thật, mình không thích chỗ này lắm."}, {"m": ["他很爱看球赛，", "可以说，", "足球", "就是", "他的生命"], "them": [], "py": "Tā hěn ài kàn qiúsài, kěyǐ shuō, zúqiú jiù shì tā de shēngmìng.", "vi": "Anh ấy rất mê xem bóng, có thể nói bóng đá là mạng sống của anh ấy."}], "chon": [{"q": "我们认识十几年了，可以算是______。", "o": ["老朋友了", "陌生人了", "第一次见面"], "py": "Wǒmen rènshi shí jǐ nián le, kěyǐ suàn shì lǎo péngyou le.", "vi": "Chúng mình quen nhau hơn mười năm, có thể coi là bạn cũ rồi."}, {"q": "天气好也罢，不好也罢，他每天______。", "o": ["都去跑步", "有时候跑步", "天气好才跑步"], "py": "Tiānqì hǎo yě bà, bù hǎo yě bà, tā měi tiān dōu qù pǎobù.", "vi": "Trời đẹp hay xấu, ngày nào anh ấy cũng đi chạy bộ."}, {"q": "这件衣服很漂亮，不过，说实在的，______。", "o": ["价钱太贵了", "一点儿也不漂亮", "我从来没见过"], "py": "Zhè jiàn yīfu hěn piàoliang, búguò, shuō shízài de, jiàqián tài guì le.", "vi": "Cái áo này rất đẹp, nhưng nói thật thì giá đắt quá."}, {"q": "他每天除了学习还是学习，可以说，______。", "o": ["学习就是他的全部生活", "他一点儿也不爱学习", "他没时间学习"], "py": "Tā měi tiān chúle xuéxí háishi xuéxí, kěyǐ shuō, xuéxí jiù shì tā de quánbù shēnghuó.", "vi": "Ngày nào anh ấy cũng chỉ học, có thể nói việc học là toàn bộ cuộc sống của anh ấy."}], "dich": [{"vi": "Đây có thể coi là món ngon nhất ở quê mình.", "mau": "算是……", "can": "算是", "hz": ["这可以算是我们家乡最好吃的菜。", "这可以算是我家乡最好吃的菜。", "这可以算是我们老家最好吃的菜。", "这算是我们家乡最好吃的菜。"], "py": "Zhè kěyǐ suàn shì wǒmen jiāxiāng zuì hǎochī de cài."}, {"vi": "Bạn đồng ý cũng được, không đồng ý cũng được, mình đều phải đi.", "mau": "……也好，……也好，都……", "can": "也(好|罢).*也(好|罢)", "hz": ["你同意也好，不同意也好，我都要去。", "你同意也罢，不同意也罢，我都要去。", "你同意也好，不同意也好，我都得去。", "你同意也罢，不同意也罢，我都得去。"], "py": "Nǐ tóngyì yě hǎo, bù tóngyì yě hǎo, wǒ dōu yào qù."}, {"vi": "Nói thật, mình hơi nhớ nhà.", "mau": "说实在的，……", "can": "说实在", "hz": ["说实在的，我有点儿想家。", "说实在的，我有些想家。"], "py": "Shuō shízài de, wǒ yǒudiǎnr xiǎng jiā."}, {"vi": "Có thể nói, trà là đồ uống người Trung Quốc thích nhất.", "mau": "可以说，……", "can": "可以说", "hz": ["可以说，茶是中国人最喜欢的饮料。", "可以说，茶是中国人最爱喝的饮料。", "可以说，茶是中国人最爱的饮料。"], "py": "Kěyǐ shuō, chá shì Zhōngguórén zuì xǐhuan de yǐnliào."}]};
+(function(){
+  const xao=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const tao=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+  const nut=x=>{const b=tao('button','m',x);b.type='button';return b};
+  const res=$('#ltRes');let dung=0,xong=0;const tong=LTM.xep.length+LTM.chon.length;
+  function ket(li,ok,hz,d,tl){
+    li.classList.add(ok?'ok':'no');
+    const k=tao('div','lt-kq');k.append(tao('b','',ok?'Đúng rồi!':'Chưa đúng. Câu đúng:'),tao('span','hz',hz),tao('span','py',d.py),tao('span','vi',d.vi));li.append(k);
+    xong++;if(ok)dung++;res.textContent=xong<tong?'':'Đúng '+dung+'/'+tong+' câu.';
+    mark(li.dataset.nv,{dung:ok,tl});
+  }
+  function dungXep(d){
+    const li=tao('li','lt-q'),de=tao('span','de nghia',d.vi),dong=tao('div','lt-dong'),kho=tao('div','lt-kho');
+    li.append(de,dong,kho);
+    const cau=ix=>ix.map(i=>d.m[i]).join('')+'。';
+    const dungs=[d.m.map((_,i)=>i),...d.them].map(cau);
+    let thu=xao(d.m.map((_,i)=>i));if(dungs.includes(cau(thu)))thu.reverse();
+    const chon=[];
+    thu.forEach(i=>{
+      const b=nut(d.m[i]);kho.append(b);
+      b.onclick=()=>{
+        if(b.classList.contains('da')||li.matches('.ok,.no'))return;
+        b.classList.add('da');chon.push(i);
+        const r=nut(d.m[i]);dong.append(r);
+        r.onclick=()=>{if(li.matches('.ok,.no'))return;chon.splice(chon.indexOf(i),1);r.remove();b.classList.remove('da')};
+        if(chon.length===d.m.length){
+          const c=cau(chon),ok=dungs.includes(c);
+          $$('button',dong).forEach(x=>x.disabled=true);kho.remove();
+          ket(li,ok,ok?c:dungs[0],d,c);
+        }
+      };
+    });
+    return li;
+  }
+  function dungChon(d){
+    const li=tao('li','lt-q'),kho=tao('div','lt-kho');
+    const de=tao('span','de'),p=d.q.split('______');de.append(p[0],tao('u','ct'),p[1]);li.append(de,kho);
+    xao(d.o).forEach(o=>{
+      const b=nut(o);kho.append(b);
+      b.onclick=()=>{
+        if(li.matches('.ok,.no'))return;
+        const ok=o===d.o[0];b.classList.add(ok?'dung':'sai');
+        $$('button',kho).forEach(x=>{x.disabled=true;if(x.textContent===d.o[0])x.classList.add('dung')});
+        ket(li,ok,d.q.replace('______',d.o[0]),d,o);
+      };
+    });
+    return li;
+  }
+  function dungDich(d){
+    const li=tao('li','lt-q'),mau=tao('span','lt-mau','Dùng mẫu: '),o=tao('textarea'),act=tao('div','act'),b=nut('Xem câu mẫu'),nhac=tao('span','res');
+    mau.append(tao('span','',d.mau));o.rows=2;o.lang='zh-CN';o.placeholder='Gõ câu tiếng Trung…';o.setAttribute('aria-label','Câu dịch của em');
+    b.className='btn mini';act.append(b,nhac);li.append(tao('span','de nghia',d.vi),mau,o,act);
+    const gon=x=>x.replace(/[^\u4e00-\u9fff]/g,'').replace(/一点/g,'点').replace(/点儿/g,'点').replace(/那里/g,'那儿').replace(/那儿个/g,'那个').replace(/玩儿/g,'玩');
+    b.onclick=()=>{
+      const tl=o.value.trim();
+      if(gon(tl).length<4){nhac.textContent='Em gõ câu tiếng Trung trước đã.';return}
+      const khop=d.hz.some(h=>gon(h)===gon(tl));
+      li.classList.add(khop?'ok':'xem');o.readOnly=true;act.remove();
+      const k=tao('div','lt-kq');
+      k.append(tao('b','',khop?'Đúng rồi!':new RegExp(d.can).test(gon(tl))?'Khác câu mẫu, em so lại nhé:':'Câu của em chưa dùng đúng mẫu. Câu mẫu:'),tao('span','hz',d.hz[0]),tao('span','py',d.py));
+      li.append(k);mark(li.dataset.nv,{dung:khop?true:null,tl});
+    };
+    return li;
+  }
+  function ve(){
+    dung=0;xong=0;res.textContent='';
+    const giu=$$('#luyenthem .lt-q').map(x=>x.dataset.nv);
+    $('#ltXep').replaceChildren(...LTM.xep.map(dungXep));
+    $('#ltChon').replaceChildren(...LTM.chon.map(dungChon));
+    $('#ltDich').replaceChildren(...LTM.dich.map(dungDich));
+    $$('#luyenthem .lt-q').forEach((x,i)=>{if(giu[i])x.dataset.nv=giu[i]});
+  }
+  ve();
+  $('#ltLai').onclick=ve;
+  if(window.NV&&NV.dangLam)$('#ltLai').hidden=true;
+})();
+
 /* ---- đăng ký các mục tính tiến độ / nhiệm vụ ---- */
 $$('.fill').forEach((f,i)=>reg('f'+(i+1),f,'Điền chỗ trống '+(i+1)));
 $$('.dlg').forEach(d=>reg(d.id,d,d.classList.contains('doan')?'Nghe cả đoạn văn':'Đóng vai '+d.id.replace('d','bài hội thoại ')));
 $$('.pat .say li,.sc').forEach((el,i)=>reg('s'+(i+1),el,'Nói thử '+(i+1)+': '+($('.cue',el)?$('.cue',el).textContent.slice(0,40):$('h3',el).textContent.slice(0,40))));
 reg('zq',$('#zq'),'Chọn câu tủ');
+$$('#luyenthem .lt-q').forEach((el,i)=>reg('lt'+(i+1),el,'Bài tập mẫu câu '+(i+1)));
 if(NVON)$('#dock').hidden=true;
 upd();
 if(NVON&&window.NV._.nhiem().v==='noi'){   // giao bài nói: đóng vai bài khoá
