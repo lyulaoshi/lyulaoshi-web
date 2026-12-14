@@ -190,9 +190,11 @@
   function ghiAm(layDs){return function(ds,ghi){
     var co_=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
     if(!co_){var c0=el('div','cau rong','Trình duyệt này chưa ghi âm được. Em mở trang bằng Safari hoặc Chrome nhé.');ds.appendChild(c0);return}
+    var gom=[];
     layDs().forEach(function(w){
       var laCau=Array.isArray(w),tu=laCau?w[1]:w.replace(' ',''),c=cau(ds,laCau?{cau:w}:[w]),url=null,may2=new Audio(),h=el('div','hang'),xong=false;
       c.than.appendChild(el('div',laCau?'py cau-py':'py',laCau?tu:py(tu)));if(laCau)c.than.appendChild(el('div','giai',w[0]+' · '+w[2]));
+      var muc={mau:laCau?{f:w[3],tu:w[4],den:w[5]}:{f:W[tu]||T[tu]||S[tu]},blob:null};gom.push(muc);
       var thu=o('','thu',function(){
         if(dangThu&&dangThu.state==='recording'){var minh=dangThu===thu.rec;dungThu();if(minh)return}
         luot++;may.pause();may2.pause();c.giai.textContent='';
@@ -200,7 +202,7 @@
           var rec=new MediaRecorder(st),manh=[];thu.rec=rec;dangThu=rec;
           rec.ondataavailable=function(e){if(e.data.size)manh.push(e.data)};
           rec.onstop=function(){st.getTracks().forEach(function(x){x.stop()});clearTimeout(rec.hen);nutIc(thu,'mic','Ghi lại');thu.classList.remove('dang-thu');
-            if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob(manh,{type:rec.mimeType}));nghe.disabled=so.disabled=false;
+            if(url)URL.revokeObjectURL(url);muc.blob=new Blob(manh,{type:rec.mimeType});url=URL.createObjectURL(muc.blob);nghe.disabled=so.disabled=false;
             if(!xong){xong=true;ghi(true)}};
           rec.start();nutIc(thu,'dung','Dừng');thu.classList.add('dang-thu');rec.hen=setTimeout(function(){if(rec.state==='recording')rec.stop()},laCau?12000:6000);
         }).catch(function(){c.giai.textContent='Chưa dùng được micro. Em bấm "Cho phép" khi trình duyệt hỏi, hoặc kiểm tra quyền micro của trang.'});
@@ -211,7 +213,8 @@
       var so=o('','',function(){may2.pause();var id=luot+1,sau=function(){if(id===luot)setTimeout(function(){if(id===luot){may2.src=url;may2.play()}},350)};
         if(laCau)phatCau(w,null,sau);else{phat([w]);may.onended=sau}});
       nutIc(so,'lai','Đối chiếu');
-      nghe.disabled=so.disabled=true;[thu,nghe,so].forEach(function(b){h.appendChild(b)});c.than.appendChild(h);c.xep()})}}
+      nghe.disabled=so.disabled=true;[thu,nghe,so].forEach(function(b){h.appendChild(b)});c.than.appendChild(h);c.xep()});
+    if(window.NA_CLIP&&!window.NV.dangLam){var la=Array.isArray(layDs()[0]);NA_CLIP.khung(ds,'Ngữ âm Phần 5 · Đọc '+(la?'câu':'từ')+' và ghi âm','ngu-am-phan-5-'+(la?'cau':'tu'),function(){return gom})}}}
   /* ---------- cụm từ và câu ---------- */
   function cumTu(ds,ghi){
     var kho=BA3.concat(NUA,BU);
@@ -317,7 +320,7 @@
    {zh:'听句子',vi:'Nghe câu, chọn câu',mo:'Nghe cả câu rồi chọn câu pinyin đúng.',lam:chonCau},
    {zh:'句中填音节',vi:'Điền âm tiết trong câu',mo:'Nghe câu, chọn âm tiết còn thiếu ở chỗ gạch.',lam:dienCau},
    {zh:'句中标声调',vi:'Đánh thanh điệu trong câu',mo:'Nghe câu, chọn thanh cho âm tiết được gạch dưới.',lam:thanhCau},
-   {nhom:'F · Luyện nói',zh:'录音对比',vi:'Đọc từ, ghi âm và đối chiếu',mo:'Nghe mẫu (loa), bấm Ghi âm rồi đọc, sau đó bấm Đối chiếu để nghe mẫu và giọng mình liền nhau. Bản ghi chỉ nằm trên máy em, không gửi đi đâu.',so:8,dem:'Đã ghi ',lam:ghiAm(function(){return tron(HAI).slice(0,5).concat(tron(BA3).slice(0,2),tron(NHE).slice(0,1))})},
+   {nhom:'F · Luyện nói',zh:'录音对比',vi:'Đọc từ, ghi âm và đối chiếu',mo:'Nghe mẫu (loa), bấm Ghi âm rồi đọc, sau đó bấm Đối chiếu để nghe mẫu và giọng mình liền nhau. Bản ghi chỉ nằm trên máy em; muốn gửi cho giảng viên thì dùng khung ở cuối bài.',so:8,dem:'Đã ghi ',lam:ghiAm(function(){return tron(HAI).slice(0,5).concat(tron(BA3).slice(0,2),tron(NHE).slice(0,1))})},
    {zh:'句子跟读',vi:'Đọc câu, ghi âm và đối chiếu',mo:'Nghe cả câu theo băng bài khoá, bấm Ghi âm rồi đọc, sau đó bấm Đối chiếu để so ngữ điệu và nhịp ngắt.',so:8,dem:'Đã ghi ',lam:ghiAm(function(){return tron(DAI).slice(0,8)})}
   ];
   var goc=document.getElementById('cac-bai');
