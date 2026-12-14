@@ -86,6 +86,8 @@ body.no-py .py:not(.vgrid .py):not(.dlg .py){display:none}body.no-vi .vi:not(.vg
 .cue .de{display:block;font-family:var(--kai);font-size:1.22em;line-height:1.75;color:var(--ink);font-weight:400}
 .cue .de .ct{display:inline-block;text-decoration:none;border-bottom:1.5px solid currentColor;line-height:1.1;margin:0 2px;max-width:100%;overflow:hidden;white-space:nowrap;vertical-align:baseline}
 .cue .goi{display:block;font-size:.92em;color:var(--ink2);margin-top:2px}
+html.nv-them main>:not(#luyenthem){display:none!important}
+html.nv-them #luyenthem{margin-top:16px}
 .lt{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:10px;counter-reset:lt}
 .lt-q{counter-increment:lt;background:var(--ground);border-radius:16px;padding:12px 14px;border:2px solid transparent}
 .lt-q.ok{border-color:var(--mint)}.lt-q.no{border-color:var(--coral)}
@@ -1548,15 +1550,18 @@ $$('.fill').forEach((f,i)=>reg('f'+(i+1),f,'Điền chỗ trống '+(i+1)));
 $$('.dlg').forEach(d=>reg(d.id,d,'Đóng vai '+d.id.replace('d','bài hội thoại ')));
 $$('.pat .say li,.sc').forEach((el,i)=>reg('s'+(i+1),el,'Nói thử '+(i+1)+': '+($('.cue',el)?$('.cue',el).textContent.slice(0,40):$('h3',el).textContent.slice(0,40))));
 reg('zq',$('#zq'),'Chọn câu tủ');
-$$('#luyenthem .lt-q').forEach((el,i)=>reg('lt'+(i+1),el,'Bài tập mẫu câu '+(i+1)));
+$$('#luyenthem .lt-q').forEach((el,i)=>{const o=el.parentNode.id,so=[...el.parentNode.children].indexOf(el)+1,de=[...$('.de',el).childNodes].map(x=>x.nodeName==='U'?'……':x.textContent).join('');
+  reg('lt'+(i+1),el,o==='ltDich'?'Dịch '+so+': '+de:o==='ltXep'?'Ghép câu '+so+': '+de:'Chọn vế '+so+': '+de)});
 if(NVON)$('#dock').hidden=true;
 upd();
 if(NVON&&window.NV._.nhiem().v==='noi'){   // giao bài nói: đóng vai bài khoá
   window.NVNOI={say:(t,sex)=>{stopAll();return say(t,sex)},stop:stopAll,co:t=>!!(KSEG[t]||KSEG[khoa(t)])};
   const s=document.createElement('script');s.src='/chung/nhiem-vu-noi.js?v=156fc7bc';document.head.append(s);
 }else if(NVON&&REG.length){
-  const secs=$$('.blk').map(el=>({el,name:($('.lab .zh',el)||{}).textContent||'Phần'}));
-  NV.bat({title:document.title.split(/\s[–|]\s/)[0].trim(),sections:secs,items:REG.map(r=>({id:r.id,el:r.el,label:r.label}))});
+  const them=window.NV._.nhiem().v==='them';   // giao riêng mục Luyện tập thêm: giấu các phần khác
+  if(them)document.documentElement.classList.add('nv-them');
+  const secs=$$(them?'#luyenthem':'.blk').map(el=>({el,name:($('.lab .zh',el)||{}).textContent||'Phần'}));
+  NV.bat({title:document.title.split(/\s[–|]\s/)[0].trim()+(them?' · Luyện tập thêm':''),sections:secs,items:REG.filter(r=>!them||r.id.startsWith('lt')).map(r=>({id:r.id,el:r.el,label:r.label}))});
 }
 })();
 
