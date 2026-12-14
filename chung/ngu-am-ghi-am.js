@@ -110,11 +110,14 @@
     var W=(window.NA_TIENG||{}).w||{};   // bảng tiếng nạp sau tệp này
     var muc=document.getElementById('bai-tap'),h=document.querySelector('header[data-p]');
     var N=+((h&&h.dataset.p)||(location.pathname.match(/phan-(\d)\//)||[])[1]);
-    if(!muc||!TU[N]||/[?&]nv=/.test(location.search))return;   // đang làm bài giao thì không chen thêm
+    if(!muc||!TU[N])return;
+    var soBai=[].filter.call(muc.children,function(x){return x.classList.contains('card')}).length+1;
+    var giao=window.NV&&NV.dangLam?NV._.nhiem():null;   // làm bài giao: chỉ hiện khi bài này được giao
+    if(/[?&]nv=/.test(location.search)&&!(giao&&giao.v==='am14'&&giao.b&&giao.b.indexOf(soBai)>=0))return;
     var ds=TU[N].split('|').map(function(s){var i=s.indexOf(' '),hz=s.slice(0,i),py=s.slice(i+1),f=W[hz]||W[py.replace(/ /g,'').toLowerCase()];return f?{hz:hz,py:py,mau:{f:f},blob:null}:null}).filter(Boolean);
     var roi=amRoi(N),amDs=[];
     if(!ds.length)return;
-    var so=[].filter.call(muc.children,function(x){return x.classList.contains('card')}).length+1;
+    var so=soBai;
     var c=el('div','card');c.id='ghi-am';
     var h3=el('h3');h3.innerHTML=ic('mic')+' <span></span>';h3.lastChild.textContent='Bài '+so+' — Đọc theo, ghi âm và so sánh';c.appendChild(h3);
     c.appendChild(el('p','na-ga-mo','Nút loa: nghe mẫu. Nút micro: ghi âm giọng mình. Nút mũi tên vòng: đối chiếu, nghe mẫu rồi giọng mình liền nhau. Ghi lại bao nhiêu lần cũng được.'));
@@ -138,7 +141,7 @@
           var rec=new MediaRecorder(s),manh=[],hen;dang={rec:rec,nut:ghi};
           rec.ondataavailable=function(e){if(e.data.size)manh.push(e.data)};
           rec.onstop=function(){s.getTracks().forEach(function(t){t.stop()});clearTimeout(hen);dang=null;doi(ghi,'mic','Ghi lại');ghi.classList.remove('dang');
-            if(!manh.length)return;x.blob=new Blob(manh,{type:rec.mimeType});if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(x.blob);so2.disabled=false};
+            if(!manh.length)return;x.blob=new Blob(manh,{type:rec.mimeType});if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(x.blob);so2.disabled=false;d.dataset.ghi='1'};
           rec.start();doi(ghi,'dung','Dừng');ghi.classList.add('dang');hen=setTimeout(function(){if(rec.state==='recording')rec.stop()},6000);
         }).catch(function(){ghi.disabled=false;loi.hidden=false;loi.textContent='Chưa dùng được micro. Bạn bấm "Cho phép" khi trình duyệt hỏi, hoặc kiểm tra quyền micro của trang.'});
       },'ghi');
