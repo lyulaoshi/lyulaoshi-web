@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/chung/nhiem-vu.css?v=31eeb4bc">
 <script>try{const t=localStorage.getItem('cb-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
-@font-face{font-family:"LyuKai";font-display:swap;src:url(kai.woff?v=f8191574) format("woff")}
+@font-face{font-family:"LyuKai";font-display:swap;src:url(kai.woff?v=35610ad5) format("woff")}
 :root{--kai:"KhViet","LyuKai","STKaiti","KaiTi","Kaiti SC",serif}
 [hidden]{display:none!important}
 .zh,.hz{font-family:var(--kai)}
@@ -1533,7 +1533,11 @@ const LTM={"xep": [{"m": ["买吧，", "太贵了；", "不买吧，", "我又",
     const li=tao('li','lt-q'),mau=tao('span','lt-mau','Dùng mẫu: '),o=tao('textarea'),act=tao('div','act'),b=nut('Xem câu mẫu'),nhac=tao('span','res');
     mau.append(tao('span','',d.mau));o.rows=2;o.lang='zh-CN';o.placeholder='Gõ câu tiếng Trung…';o.setAttribute('aria-label','Câu dịch của em');
     b.className='btn mini';act.append(b,nhac);li.append(tao('span','de nghia',d.vi),mau,o,act);
-    const gon=x=>x.replace(/[^\u4e00-\u9fff]/g,'').replace(/一点/g,'点').replace(/点儿/g,'点').replace(/那里/g,'那儿').replace(/那儿个/g,'那个').replace(/玩儿/g,'玩');
+    const gon=x=>x.replace(/[^一-鿿]/g,'')   /* cách viết tương đương đều được nhận (cô yêu cầu 15/12) */
+      .replace(/([问看听想读写玩试找等尝聊])一?\1/g,'$1').replace(/一下儿?/g,'')
+      .replace(/一点/g,'点').replace(/点儿/g,'点').replace(/有些/g,'有点').replace(/玩儿/g,'玩')
+      .replace(/([那哪这])里/g,'$1儿').replace(/那儿个/g,'那个').replace(/[她它]/g,'他').replace(/中文/g,'汉语')
+      .replace(/刚到/g,'刚来').replace(/同班同学/g,'同学').replace(/你的同学/g,'同学');
     b.onclick=()=>{
       const tl=o.value.trim();
       if(gon(tl).length<4){nhac.textContent='Em gõ câu tiếng Trung trước đã.';return}
