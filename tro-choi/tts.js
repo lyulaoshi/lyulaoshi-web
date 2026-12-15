@@ -10,6 +10,10 @@
   else{const s=document.createElement('script');s.src=src;s.dataset.giongAm='';document.head.appendChild(s)}
 })();
 window.TTS=(function(){
+  // Trò không cần nghe mới chơi được (cô bảo bỏ 15/12/2026): không nút loa, không tự đọc. Muốn bật lại trò nào thì xoá tên khỏi danh sách.
+  // Không ghi ở đây = trò có nghe: nghe-am thanh-dieu bong-bay ran-san-chu tim-tu tap-hoa keo-co dap-ruoi bingo
+  if(new RegExp('/tro-choi/(vuot-ai|xep-cau|tra-loi|dien-cho|dich-cau|tim-loi|dau-trum|mat-that|lat-the|noi-the|noi-tu|noi-tu-may|non-ky-dieu|xep-hop|doan-tu|do-chu|ghep-bo|dap-chuot|bay-chu|mua-chu|nho-chu|viet-chu)(/|$)').test(location.pathname))
+    return{ready:()=>false,co:()=>false,can:()=>false,say(){},stop(){},btn:()=>''};
   const ok='speechSynthesis' in window;
   // chữ đa âm: nếu từ chỉ có 1 chữ này thì máy dễ đọc nhầm âm → không đọc
   const POLY='长行了得觉乐还重为和发都好只中地的教数调种背便差处当倒更干空累难片强少相应着转传分几假间将降结卡看量落没冲参藏称乘答担弹恶划会济奇系血要载曾朝兴';
