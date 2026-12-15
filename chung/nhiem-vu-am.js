@@ -4,7 +4,7 @@
 // Mã nộp cùng dạng NV1 nên trang Thu bài đọc được. Khung màn hình dùng lại .nvn.gd-don của nhiem-vu.css.
 (function(){
 const N=window.NV,NHIEM=N&&N._.nhiem();if(!NHIEM||NHIEM.v!=='am'||document.querySelector('.nvn'))return;
-const {hop,esc,ic,ngay,iso,b64,bam,mau}=N._,chep=N.chep;
+const {hop,esc,ic,ngay,iso,nenMa,bam,mau}=N._,chep=N.chep;
 const ten=document.title.split(/\s[–|]\s/)[0].trim();
 const lay=f=>{try{return f()}catch(e){return undefined}};
 const V=lay(()=>VAUD)||{},W=lay(()=>W1)||[];
@@ -121,7 +121,7 @@ function xong(){
   const d=S.kq.filter(k=>k.d).length,sai=DE.map((it,i)=>[it,S.kq[i]]).filter(([,k])=>!k.d);
   if(!S.ma){
     const o={i:NHIEM.i,b:location.pathname,t:('Ngữ âm & từ mới · '+ten).slice(0,70),n:S.ten,k:NHIEM.l||'',h:NHIEM.h||'',d:Date.now(),s:S.giay,c:d,m:DE.length,p:0,q:DE.length,a:S.lan,x:sai.slice(0,15).map(([it,k])=>[it.nhan.slice(0,50),k.t.slice(0,60),0])};
-    const p=b64(o);S.ma='NV1.'+p+'.'+bam(p);S.nopLuc=o.d;luu();
+    const p=nenMa(o);S.ma='NV1.'+p+'.'+bam(p);S.nopLuc=o.d;luu();
   }
   const tre=NHIEM.h&&iso(new Date(S.nopLuc))>NHIEM.h;
   const bang=PHAN.map((t,p)=>{const c=DE.map((it,i)=>[it,i]).filter(([it])=>it.p===p);return c.length?[t+(p===1?' ('+TEN_CAP+')':''),c.filter(([,i])=>S.kq[i].d).length,c.length]:null}).filter(Boolean);

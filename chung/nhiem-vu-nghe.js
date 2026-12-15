@@ -8,7 +8,7 @@
 (function(){
 const N=window.NV,NHIEM=N&&N._.nhiem();if(!NHIEM||(NHIEM.v!=='nghe'&&NHIEM.v!=='dich')||document.querySelector('.nvn'))return;
 const DICH=NHIEM.v==='dich',LOAI=DICH?'Dịch Việt – Trung':'Nghe viết';
-const {hop,esc,ic,ngay,iso,b64,bam,nguonNghe,mau}=N._,chep=N.chep;
+const {hop,esc,ic,ngay,iso,nenMa,bam,nguonNghe,mau}=N._,chep=N.chep;
 const nguon=nguonNghe();
 const ten=document.title.split(/\s[–|]\s/)[0].trim();
 if(!nguon){hop(`<h2>Chưa mở được bài ${LOAI.toLowerCase()}</h2><p>Bài này chưa có dữ liệu cho phần này. Em báo lại cho thầy cô nhé.</p>`,'cong');return}
@@ -141,7 +141,7 @@ function maNop(){
   if(!S.ma){
     const x=DE.map((it,i)=>[it,S.kq[i]]).filter(([,k])=>!k.d).slice(0,15).map(([it,k])=>[((it.loai==='tu'?'Từ: ':'Câu: ')+it.a).slice(0,50),k.t.slice(0,60),0]);
     const o={i:NHIEM.i,b:location.pathname,t:(LOAI+' · '+ten).slice(0,70),n:S.ten,k:NHIEM.l||'',h:NHIEM.h||'',d:Date.now(),s:S.giay,c:d,m:DE.length,p:0,q:DE.length,a:S.lan,x};
-    const p=b64(o);S.ma='NV1.'+p+'.'+bam(p);S.nopLuc=o.d;luu();
+    const p=nenMa(o);S.ma='NV1.'+p+'.'+bam(p);S.nopLuc=o.d;luu();
     if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'nop-nghe-viet',event:true});
   }
   return d;

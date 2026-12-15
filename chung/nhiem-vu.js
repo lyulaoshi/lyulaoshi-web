@@ -4,8 +4,32 @@
 // Dùng ở: bài ngữ pháp (bai.js gọi NV.bat) · bài giáo trình khung slide (tự nhận #deck; build_site.py gắn script khi ghép).
 window.NV=(function(){
 const P=new URLSearchParams(location.search).get('nv');
-const b64=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-const un64=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));
+const b64j=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const un64j=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));
+/* LINK GIAO BÀI NGẮN (15/12/2026): "~i_abc12.l_HSK1A.h~261220" thay cho base64 của JSON.
+   Mỗi mục = khoá + dấu loại + giá trị: _ chữ · - số nguyên · ~ ngày YYMMDD · , dãy số nối bằng -.
+   Chữ lạ đổi thành -mã- (mã base36). Cái gì không vừa khuôn (số âm, lồng nhau…) thì quay về base64 cũ; mã cũ vẫn mở được. */
+const nenLink=o=>{
+  if(!o||typeof o!=='object'||Array.isArray(o))return null;const r=[];
+  for(const k of Object.keys(o)){const v=o[k];if(!/^[A-Za-z0-9]+$/.test(k))return null;if(v===undefined)continue;
+    if(typeof v==='string'){const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(v);
+      if(m&&m[1].slice(0,2)==='20')r.push(k+'~'+m[1].slice(2)+m[2]+m[3]);
+      else r.push(k+'_'+[...v].map(c=>/[A-Za-z0-9]/.test(c)?c:'-'+c.codePointAt(0).toString(36)+'-').join(''))}
+    else if(Number.isInteger(v)&&v>=0)r.push(k+'-'+v);
+    else if(Array.isArray(v)&&v.every(x=>Number.isInteger(x)&&x>=0))r.push(k+','+v.join('-'));
+    else return null}
+  return '~'+r.join('.')};
+const giaiLink=s=>{const o={};
+  s.slice(1).split('.').forEach(e=>{if(!e)return;const m=/^([A-Za-z0-9]+)([_~,-])(.*)$/.exec(e);if(!m)throw 0;const [,k,t,v]=m;
+    o[k]=t==='_'?v.replace(/-([0-9a-z]+)-/g,(_,c)=>String.fromCodePoint(parseInt(c,36))):t==='-'?+v:t===','?(v?v.split('-').map(Number):[]):'20'+v.slice(0,2)+'-'+v.slice(2,4)+'-'+v.slice(4,6)});
+  return o};
+const sapKhoa=o=>JSON.stringify(Object.keys(o).sort().map(k=>[k,o[k]]));
+const b64=o=>{try{const c=nenLink(o);if(c&&sapKhoa(giaiLink(c))===sapKhoa(JSON.parse(JSON.stringify(o))))return c}catch(e){}return b64j(o)};
+/* MÃ NỘP BÀI NGẮN: mảng không khoá ["2",i,b,t,n,k,h,d(base36),s,c,m,p,q,a,x] thay cho đối tượng JSON; un64 tự bung lại về đối tượng cũ. */
+const nenMa=o=>{const x=(o.x||[]).slice(0,10).map(q=>[String(q[0]).slice(0,24),String(q[1]).slice(0,40),q[2]]);
+  return b64j(['2',o.i,o.b,String(o.t||'').slice(0,60),o.n,o.k||'',o.h||'',(+o.d).toString(36),o.s,o.c,o.m,o.p,o.q,o.a,x])};
+const bungMa=v=>Array.isArray(v)?(v[0]==='2'?{i:v[1],b:v[2],t:v[3],n:v[4],k:v[5],h:v[6],d:parseInt(v[7],36),s:v[8],c:v[9],m:v[10],p:v[11],q:v[12],a:v[13],x:v[14]||[]}:null):v;
+const un64=s=>s[0]==='~'?giaiLink(s):bungMa(un64j(s));
 const bam=s=>{let h=2166136261;for(const c of 'lyulaoshi-nv|'+s){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return (h>>>0).toString(36).padStart(7,'0')};
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ic=n=>`<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#${n}"/></svg>`;
@@ -90,7 +114,7 @@ function nop(){
     const cham=CFG.items.filter(it=>S.it[it.id].d!==null),dung=cham.filter(it=>S.it[it.id].d===1).length;
     const xem=CFG.items.filter(it=>S.it[it.id].d!==1&&S.it[it.id].t).slice(0,15).map(it=>[it.label.slice(0,50),S.it[it.id].t,S.it[it.id].d===0?0:1]);   // 0 = sai / chưa khớp, 1 = câu tự viết
     const o={i:NHIEM.i,b:location.pathname,t:CFG.title.slice(0,70),n:S.ten,k:NHIEM.l||'',h:NHIEM.h||'',d:Date.now(),s:S.giay,c:dung,m:cham.length,p:CFG.sections.length,q:CFG.items.length,a:S.lan,x:xem};
-    const p=b64(o);S.ma='NV1.'+p+'.'+bam(p);S.nopLuc=o.d;S.kq=[dung,cham.length];luu();ve();
+    const p=nenMa(o);S.ma='NV1.'+p+'.'+bam(p);S.nopLuc=o.d;S.kq=[dung,cham.length];luu();ve();
     if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'nop-nhiem-vu',event:true});
   }
   const tre=NHIEM.h&&iso(new Date(S.nopLuc))>NHIEM.h;
@@ -158,8 +182,8 @@ function khungSlide(){
   const slides=[...deck.querySelectorAll(':scope > section.slide')];if(!slides.length)return;
   const tenBai=document.title.split(/\s[–|]\s/)[0].trim();
   if(!NHIEM)return;
-  if(NHIEM.v==='am'){const s=document.createElement('script');s.src='/chung/nhiem-vu-am.js?v=9edef5d7';document.head.append(s);return}   // giao riêng ngữ âm & từ mới
-  if(NHIEM.v==='nghe'||NHIEM.v==='dich'){const s=document.createElement('script');s.src='/chung/nhiem-vu-nghe.js?v=42802046';document.head.append(s);return}   // giao riêng nghe viết / dịch Việt – Trung
+  if(NHIEM.v==='am'){const s=document.createElement('script');s.src='/chung/nhiem-vu-am.js?v=c515be29';document.head.append(s);return}   // giao riêng ngữ âm & từ mới
+  if(NHIEM.v==='nghe'||NHIEM.v==='dich'){const s=document.createElement('script');s.src='/chung/nhiem-vu-nghe.js?v=6f5422f3';document.head.append(s);return}   // giao riêng nghe viết / dịch Việt – Trung
   const cuon=document.getElementById('mScroll');if(cuon&&cuon.getAttribute('aria-pressed')!=='true')cuon.click();   // nhiệm vụ: đọc kiểu cuộn
   const ten=s=>{const h=s.querySelector('h1,h2');return (h?h.textContent:'').trim().slice(0,40)||'Trang '+(slides.indexOf(s)+1)};
   const items=[];let n=0;
@@ -191,5 +215,5 @@ function khungSlide(){
   items.forEach(it=>{if(it.o&&S&&S.it[it.id])it.o.value=S.it[it.id].t||''});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',khungSlide);else setTimeout(khungSlide,0);
-return {dangLam:!!NHIEM,laCo,bat,ghi,daLam:id=>!!S&&daLam(id),chep,loiRieng,_:{hop,esc,ic,ngay,iso,b64,un64,bam,mau,nguonNghe,nguonAm,nhiem:()=>NHIEM}};
+return {dangLam:!!NHIEM,laCo,bat,ghi,daLam:id=>!!S&&daLam(id),chep,loiRieng,_:{hop,esc,ic,ngay,iso,b64,un64,nenMa,bam,mau,nguonNghe,nguonAm,nhiem:()=>NHIEM}};
 })();
