@@ -26,9 +26,9 @@ const giaiLink=s=>{const o={};
 const sapKhoa=o=>JSON.stringify(Object.keys(o).sort().map(k=>[k,o[k]]));
 const b64=o=>{try{const c=nenLink(o);if(c&&sapKhoa(giaiLink(c))===sapKhoa(JSON.parse(JSON.stringify(o))))return c}catch(e){}return b64j(o)};
 /* MÃ NỘP BÀI NGẮN: mảng không khoá ["2",i,b,t,n,k,h,d(base36),s,c,m,p,q,a,x] thay cho đối tượng JSON; un64 tự bung lại về đối tượng cũ. */
-const nenMa=o=>{const x=(o.x||[]).slice(0,10).map(q=>[String(q[0]).slice(0,24),String(q[1]).slice(0,40),q[2]]);
-  return b64j(['2',o.i,o.b,String(o.t||'').slice(0,60),o.n,o.k||'',o.h||'',(+o.d).toString(36),o.s,o.c,o.m,o.p,o.q,o.a,x])};
-const bungMa=v=>Array.isArray(v)?(v[0]==='2'?{i:v[1],b:v[2],t:v[3],n:v[4],k:v[5],h:v[6],d:parseInt(v[7],36),s:v[8],c:v[9],m:v[10],p:v[11],q:v[12],a:v[13],x:v[14]||[]}:null):v;
+const nenMa=(o,gen)=>{const x=(o.x||[]).slice(0,8).map(q=>[typeof q[0]==='number'?q[0]:String(q[0]).slice(0,24),String(q[1]).slice(0,30),q[2]]);
+  return b64j(['2',o.i,String(o.b).replace(/^\//,''),gen?'':String(o.t||'').slice(0,40),o.n,o.k||'',/^20(\d\d)-(\d\d)-(\d\d)$/.test(o.h||'')?o.h.slice(2).replace(/-/g,''):(o.h||''),(+o.d).toString(36),o.s,o.c,o.m,o.p,o.q,o.a,x])};
+const bungMa=v=>Array.isArray(v)?(v[0]==='2'?{i:v[1],b:v[2][0]==='/'?v[2]:'/'+v[2],t:v[3],n:v[4],k:v[5],h:/^\d{6}$/.test(v[6])?'20'+v[6].slice(0,2)+'-'+v[6].slice(2,4)+'-'+v[6].slice(4):v[6],d:parseInt(v[7],36),s:v[8],c:v[9],m:v[10],p:v[11],q:v[12],a:v[13],x:v[14]||[]}:null):v;
 const un64=s=>s[0]==='~'?giaiLink(s):bungMa(un64j(s));
 const bam=s=>{let h=2166136261;for(const c of 'lyulaoshi-nv|'+s){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return (h>>>0).toString(36).padStart(7,'0')};
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -112,9 +112,9 @@ function nop(){
   if(conThieu())return;
   if(!S.ma){
     const cham=CFG.items.filter(it=>S.it[it.id].d!==null),dung=cham.filter(it=>S.it[it.id].d===1).length;
-    const xem=CFG.items.filter(it=>S.it[it.id].d!==1&&S.it[it.id].t).slice(0,15).map(it=>[it.label.slice(0,50),S.it[it.id].t,S.it[it.id].d===0?0:1]);   // 0 = sai / chưa khớp, 1 = câu tự viết
+    const xem=CFG.items.filter(it=>S.it[it.id].d!==1&&S.it[it.id].t).slice(0,15).map(it=>[CFG.items.indexOf(it)+1,S.it[it.id].t,S.it[it.id].d===0?0:1]);   // 0 = sai / chưa khớp, 1 = câu tự viết
     const o={i:NHIEM.i,b:location.pathname,t:CFG.title.slice(0,70),n:S.ten,k:NHIEM.l||'',h:NHIEM.h||'',d:Date.now(),s:S.giay,c:dung,m:cham.length,p:CFG.sections.length,q:CFG.items.length,a:S.lan,x:xem};
-    const p=nenMa(o);S.ma='NV1.'+p+'.'+bam(p);S.nopLuc=o.d;S.kq=[dung,cham.length];luu();ve();
+    const p=nenMa(o,true);S.ma='NV1.'+p+'.'+bam(p);S.nopLuc=o.d;S.kq=[dung,cham.length];luu();ve();
     if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'nop-nhiem-vu',event:true});
   }
   const tre=NHIEM.h&&iso(new Date(S.nopLuc))>NHIEM.h;
