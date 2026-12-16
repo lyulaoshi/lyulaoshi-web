@@ -75,10 +75,13 @@ async function chep(text,btn){let ok=false;try{await navigator.clipboard.writeTe
 // ---------- HỌC VIÊN: làm nhiệm vụ ----------
 // cau = {title, sections:[{el,name}], items:[{id,el,label}]}; khung bài gọi NV.ghi(id,{xong,dung,tl}) mỗi khi học viên làm một câu
 let S=null,CFG=null,KEY='',dock=null;
-const luu=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let khongLuu=false;   // máy chặn lưu / đầy bộ nhớ: phải báo, không thì học viên làm xong mới biết mất bài
+const luu=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));khongLuu=false}catch(e){khongLuu=true}
+  const t=dock&&dock.querySelector('.nv-ten');if(t)t.textContent=khongLuu?'⚠ Máy không lưu được bài, đừng đóng trang':S.ten};
 function ghi(id,r){if(!S)return;const o=S.it[id]||(S.it[id]={x:0,d:null,t:''});
   if(o.d===null&&r.dung!==null&&r.dung!==undefined)o.d=r.dung?1:0;     // chỉ tính kết quả LẦN ĐẦU
   if(r.tl!==undefined&&(!o.x||o.d!==1))o.t=String(r.tl).slice(0,60);
+  if(r.v!==undefined)o.v=r.v;                     // câu trả lời mới nhất, để mở lại trang thì hiện lại
   if(r.xong)o.x=1;luu();ve()}
 const daDoc=i=>!!S.doc[i], daLam=id=>!!(S.it[id]&&S.it[id].x);
 function ve(){if(!dock)return;
@@ -87,7 +90,8 @@ function ve(){if(!dock)return;
   const du=nd===CFG.sections.length&&nl===CFG.items.length;
   dock.querySelector('#nvD').textContent=nd+'/'+CFG.sections.length;dock.querySelector('#nvL').textContent=nl+'/'+CFG.items.length;
   dock.querySelector('.nv-thanh i').style.width=((nd+nl)/(CFG.sections.length+CFG.items.length)*100)+'%';
-  const b=dock.querySelector('#nvNop');b.classList.toggle('san',du);b.innerHTML=ic(du?'gui':'khoa')+(S.ma?' Xem mã':' Nộp bài')}
+  const b=dock.querySelector('#nvNop');b.classList.toggle('san',du);const thieu=[CFG.items.length-nl?`${CFG.items.length-nl} câu`:'',CFG.sections.length-nd?`${CFG.sections.length-nd} phần`:''].filter(Boolean).join(', ');
+  b.innerHTML=ic(du?'gui':'khoa')+(S.ma?' Xem mã':du?' Nộp bài':' Còn '+thieu)}
 // đọc: một phần được tính khi đã nhìn thấy tới cuối phần VÀ dừng ở đó đủ lâu (theo độ dài chữ)
 function nhip(){
   if(!S||document.hidden||document.querySelector('.nv-nen'))return;
@@ -186,21 +190,28 @@ function khungSlide(){
   if(NHIEM.v==='nghe'||NHIEM.v==='dich'){const s=document.createElement('script');s.src='/chung/nhiem-vu-nghe.js?v=6f5422f3';document.head.append(s);return}   // giao riêng nghe viết / dịch Việt – Trung
   const cuon=document.getElementById('mScroll');if(cuon&&cuon.getAttribute('aria-pressed')!=='true')cuon.click();   // nhiệm vụ: đọc kiểu cuộn
   const ten=s=>{const h=s.querySelector('h1,h2');return (h?h.textContent:'').trim().slice(0,40)||'Trang '+(slides.indexOf(s)+1)};
+  // nhiều trang không tự tô đáp án đã bấm: tô viền để học viên biết mình đã chọn (không báo đúng / sai)
+  const kieu=document.createElement('style');kieu.textContent='.opt.nv-chon-r,.slot.nv-chon-r{outline:3px solid #3B87D6;outline-offset:1px}';document.head.append(kieu);
   const items=[];let n=0;
   const them=(el,s,loai)=>{const it={id:'k'+(++n),el,label:ten(s)+' · câu '+(items.filter(x=>x.s===s).length+1),s,loai};items.push(it);return it};
   slides.forEach(s=>{
-    s.querySelectorAll('.opts,.pos').forEach(g=>{const it=them(g.closest('.qi,.q')||g,s,'chon');
-      g.addEventListener('click',e=>{const o=e.target.closest('.opt,.slot');if(o)ghi(it.id,{xong:true,dung:o.hasAttribute('data-ok'),tl:o.textContent.trim()})})});
-    s.querySelectorAll('input.fill').forEach(f=>{const it=them(f.closest('.blank')||f,s,'dien');const a=f.dataset.a||'';
-      const nhan=()=>{const v=f.value.trim();if(!v)return;const g=x=>x.replace(/[\s。，、！？!?,.：:；;“”"'（）()]/g,'');ghi(it.id,{xong:true,dung:/…/.test(a)||!a?null:g(v)===g(a),tl:v})};
+    s.querySelectorAll('.opts,.pos').forEach(g=>{const it=them(g.closest('.qi,.q')||g,s,'chon');it.g=g;
+      g.addEventListener('click',e=>{const o=e.target.closest('.opt,.slot');if(o){g.querySelectorAll('.opt,.slot').forEach(x=>x.classList.toggle('nv-chon-r',x===o));ghi(it.id,{xong:true,dung:o.hasAttribute('data-ok'),tl:o.textContent.trim(),v:[...g.querySelectorAll('.opt,.slot')].indexOf(o)})}})});
+    s.querySelectorAll('input.fill').forEach(f=>{const it=them(f.closest('.blank')||f,s,'dien');it.f=f;const a=f.dataset.a||'';
+      const nhan=()=>{const v=f.value.trim();if(!v)return;const g=x=>x.replace(/[\s。，、！？!?,.：:；;“”"'（）()]/g,'');ghi(it.id,{xong:true,dung:/…/.test(a)||!a?null:g(v)===g(a),tl:v,v})};
+      // ghi ngay khi đang gõ (chưa chấm), phòng khi đóng trang trước lúc rời ô
+      f.addEventListener('input',e=>{const v=f.value.trim();if(v&&!e.isComposing)ghi(it.id,{xong:true,dung:null,tl:v,v})});
+      f.addEventListener('compositionend',()=>{const v=f.value.trim();if(v)ghi(it.id,{xong:true,dung:null,tl:v,v})});
       f.addEventListener('change',nhan);f.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)nhan()})});
     // bài tự luận (chỉ có đáp án gợi ý): thêm ô trả lời, viết xong mới xem được đáp án
     s.querySelectorAll('.ansrow').forEach(row=>{const nhom=[];   // đúng nhóm mà khung bài gắn nút đáp án: các khối liền trước có đáp án
       for(let p=row.previousElementSibling;p&&!p.matches('.ansrow,h2.t');p=p.previousElementSibling){if(p.matches('.tip'))continue;if(!p.matches('.ans,.ansblk,[data-ok]')&&!p.querySelector('.ans,.ansblk,[data-ok]'))break;nhom.push(p)}
       const co=nhom.some(x=>x.matches('.opts,.pos')||x.querySelector('.opts,.pos,input.fill'));const btn=row.querySelector('.ansbtn');if(!btn)return;
       let cua=items.filter(it=>nhom.some(x=>x===it.el||x.contains(it.el)));
+      // hoạt động nói theo nhóm (四人一组…): làm trên lớp, không bắt viết; vẫn giữ số thứ tự câu để bài làm dở không bị lệch
+      if(!co&&/\/301\/on-tap-4\//.test(location.pathname)&&/人一组/.test(ten(s))){n++;return}
       if(!co){const t=document.createElement('textarea');t.className='nv-tl';t.rows=3;t.placeholder='Viết câu trả lời của em cho phần này rồi mới xem được đáp án…';t.setAttribute('aria-label','Câu trả lời của em');row.before(t);
-        const it=them(t,s,'viet');cua=[it];t.addEventListener('input',()=>{const v=t.value.trim();if(v.length>=2){ghi(it.id,{xong:true,dung:null,tl:v})}});it.o=t}
+        const it=them(t,s,'viet');cua=[it];t.addEventListener('input',()=>{const v=t.value.trim();if(v.length>=2){ghi(it.id,{xong:true,dung:null,tl:v,v:v.slice(0,2000)})}});it.o=t}
       btn.addEventListener('click',e=>{if(!coGV&&cua.some(it=>!daLam(it.id))){e.stopImmediatePropagation();e.preventDefault();row.dataset.bao='Làm xong phần này rồi mới xem đáp án nhé.';setTimeout(()=>delete row.dataset.bao,2500)}},true)});
   });
   // nút xem đáp án ngoài khung câu hỏi (nghe – viết từ, nghe – viết bài khoá, gợi ý): gõ chữ Hán rồi mới mở được
@@ -212,7 +223,12 @@ function khungSlide(){
     e.stopImmediatePropagation();e.preventDefault();const cu=b.parentNode.querySelector(':scope > .nv-bao');if(cu)cu.remove();
     const s=document.createElement('span');s.className='nv-bao';s.setAttribute('role','status');s.textContent=loi;b.parentNode.appendChild(s);setTimeout(()=>s.remove(),3000);return}},true);
   bat({title:tenBai,sections:slides.map(s=>({el:s,name:ten(s)})),items});
-  items.forEach(it=>{if(it.o&&S&&S.it[it.id])it.o.value=S.it[it.id].t||''});
+  // mở lại trang: hiện lại câu đã chọn, đã điền (bài làm trước 16/12/2026 chưa lưu v thì dò theo t)
+  if(S)items.forEach(it=>{const r=S.it[it.id];if(!r)return;
+    if(it.g){const ds=[...it.g.querySelectorAll('.opt,.slot')];let o=ds[r.v];
+      if(!o){const k=r.d===1?ds.filter(x=>x.hasAttribute('data-ok')):ds.filter(x=>r.t&&x.textContent.trim().slice(0,60)===r.t);if(k.length===1)o=k[0]}
+      if(o)o.click()}
+    else{const o=it.f||it.o;if(o)o.value=r.v!==undefined?r.v:r.t||''}});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',khungSlide);else setTimeout(khungSlide,0);
 return {dangLam:!!NHIEM,laCo,bat,ghi,daLam:id=>!!S&&daLam(id),chep,loiRieng,_:{hop,esc,ic,ngay,iso,b64,un64,nenMa,bam,mau,nguonNghe,nguonAm,nhiem:()=>NHIEM}};
