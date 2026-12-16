@@ -695,6 +695,9 @@ const css=`<style>
 .quiz .opt{flex:0 1 230px;min-width:0;white-space:nowrap;font-size:clamp(34px,3.7vw,54px);line-height:1.3;padding:.4em .2em;border:3px solid color-mix(in srgb,var(--c) 40%,var(--line));border-radius:26px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
 .quiz .opt:hover{border-color:var(--c)}
 @media (max-width:600px){.quiz .topts{gap:10px}.quiz .opt{flex:0 0 calc(50% - 5px)}}
+.quiz .opt.opt-thanh{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:clamp(24px,2.6vw,36px);padding:.35em .2em}
+.opt-thanh svg{width:min(88px,50%);height:auto;fill:none;stroke:var(--tc);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.opt-thanh.right svg,.opt-thanh.wrong svg{stroke:currentColor}
 .quiz .opt.right{background:var(--green-s);border-color:var(--green);color:var(--green)}
 .quiz .opt.wrong{background:var(--coral-s);border-color:var(--coral);color:var(--coral)}
 .quiz .score{font-size:clamp(19px,1.9vw,27px);font-weight:700;color:var(--ink);min-height:1.5em;line-height:1.5}
@@ -1280,7 +1283,11 @@ setTimeout(()=>{
     if(mode==="tone"){let k;do{k=pick(tones)}while(q&&k===q.key);key=k;show=k.slice(2);ok="Thanh "+toneOf(show);opts=["Thanh 1","Thanh 2","Thanh 3","Thanh 4"];}
     else{let k;do{k=pick(nasal)}while(q&&k===q.key);key=k;show=k.slice(2);ok=show;opts=[show,doi(show)].sort();}
     q={key,ok,show};
-    opts.forEach(t=>{const o=document.createElement("button");o.className="opt";o.textContent=t;
+    opts.forEach(t=>{const o=document.createElement("button");o.className="opt";
+      const mt=/^Thanh ([1-4])$/.exec(t);   /* thanh điệu: vẽ đường nét to, mỗi thanh một màu */
+      if(mt){const k=+mt[1];o.classList.add("opt-thanh");o.style.setProperty("--tc",["#E0545F","#2E9E73","#3B87D6","#7C6BD6"][k-1]);
+        o.innerHTML='<svg viewBox="0 0 40 32" aria-hidden="true"><path d="'+["M5 8H35","M6 26L34 6","M6 14L15 26L35 6","M7 5L33 27"][k-1]+'"/></svg><span></span>';o.lastChild.textContent=t}
+      else o.textContent=t;
       o.onclick=()=>{if(done)return;done=true;const right=t===q.ok;o.classList.add(right?"right":"wrong");
         if(!right)[...box.children].find(x=>x.textContent===q.ok).classList.add("right");
         run=right?run+1:0;msg.textContent=(right?"Đúng! ":"Chưa đúng. ")+"Âm vừa nghe: "+q.show+" · Đúng liền "+run+" câu";btn.textContent="Câu tiếp";};

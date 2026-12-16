@@ -16,7 +16,7 @@
     return i<0?a:a.slice(0,i)+(a[i]+DT[k-1]).normalize('NFC')+a.slice(i+1);
   }
   /* chỉ vẽ dấu thanh, không kèm chữ: nét to, rõ hơn ký tự ˉ ˊ ˇ ˋ */
-  var DAU=['M6 16H34','M8 25L32 7','M6 9L20 24L34 9','M8 7L32 25'];
+  var DAU=['M6 16H34','M8 25L32 7','M5 11L15 24L35 7','M8 7L32 25'];
   function veDau(b,i){b.innerHTML='<svg class="dau" viewBox="0 0 40 32" aria-hidden="true"><path d="'+DAU[i]+'"/></svg>';b.setAttribute('aria-label','Thanh '+(i+1))}
   var AAA=['1','2','3','4'];
   var may=new Audio(),luot=0,nut=null;

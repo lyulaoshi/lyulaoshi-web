@@ -62,6 +62,9 @@
    +'.nlt-chon{display:flex;flex-wrap:wrap;gap:8px}'
    +'.nlt-chon button,.nlt-xem button{font:700 16px/1.2 "Be Vietnam Pro",system-ui,sans-serif;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer}'
    +'.nlt-py .nlt-chon button,.nlt-xem button{font-family:PinyinViet,"Be Vietnam Pro",sans-serif;font-size:21px;padding:5px 16px}'
+   +'.nlt-chon button.nlt-thanh{display:inline-flex;align-items:center;gap:7px;padding:6px 14px 6px 10px;font-size:17px}'
+   +'.nlt-thanh svg{width:38px;height:30px;flex:none;fill:none;stroke:var(--tc);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}'
+   +'.nlt-thanh.dung svg{stroke:#1C8A5F}.nlt-thanh.sai svg{stroke:var(--coral-deep,#C0434E)}'
    +'.nlt-chon button:disabled{cursor:default;opacity:.55}'
    +'.nlt-chon button.dung{opacity:1;border-color:#1C8A5F;color:#1C8A5F;box-shadow:0 0 0 2px #1C8A5F}'
    +'.nlt-chon button.sai{opacity:1;border-color:var(--coral-deep,#C0434E);color:var(--coral-deep,#C0434E);text-decoration:line-through}'
@@ -104,7 +107,12 @@
         xem.appendChild(document.createTextNode(q.xem.length>1?'Nghe so:':'Âm đó là:'));
         q.xem.forEach(function(a){var n=document.createElement('button');n.type='button';n.textContent=a.chu;n.onclick=function(){phat([a])};xem.appendChild(n)});
       }
-      function nut(hop,t,bam){var b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=bam;hop.appendChild(b);return b}
+      function nut(hop,t,bam){var b=document.createElement('button');b.type='button';b.onclick=bam;
+        var m=/^Thanh ([1-4])/.exec(t);
+        if(m){var k=+m[1];b.className='nlt-thanh';b.style.setProperty('--tc',['#E0545F','#2E9E73','#3B87D6','#7C6BD6'][k-1]);   /* vẽ đường nét thanh điệu thay cho dấu nhỏ */
+          b.innerHTML='<svg viewBox="0 0 40 32" aria-hidden="true"><path d="'+['M5 8H35','M6 26L34 6','M6 14L15 26L35 6','M7 5L33 27'][k-1]+'"/></svg><span></span>';b.lastChild.textContent='Thanh '+k;b.setAttribute('aria-label','Thanh '+k)}
+        else b.textContent=t;
+        hop.appendChild(b);return b}
       function cham(hop,dungSo,chonSo){var l=hop.querySelectorAll('button');[].forEach.call(l,function(x,j){x.disabled=true;x.classList.remove('dang-chon');if(j===dungSo)x.classList.add('dung')});if(chonSo!==dungSo)l[chonSo].classList.add('sai')}
       if(q.hang){ var da=[], hop=[];
         q.hang.forEach(function(h,r){

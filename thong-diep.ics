@@ -8,17 +8,6 @@ X-WR-TIMEZONE:Asia/Ho_Chi_Minh
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:cau-20261115@lyulaoshi.com
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20261115
-DTEND;VALUE=DATE:20261116
-SUMMARY:把烦恼写下来，然后放下它。
-DESCRIPTION:Bǎ fánnǎo xiě xiàlai\, ránhòu fàngxià tā.\nViết n
- ỗi buồn phiền ra rồi buông nó xuống.\n\nhttps://lyulaoshi.com
- /#hom-nay
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:cau-20261116@lyulaoshi.com
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20261116
@@ -7908,6 +7897,17 @@ DTEND;VALUE=DATE:20281215
 SUMMARY:种瓜得瓜，种豆得豆。
 DESCRIPTION:Zhòng guā dé guā\, zhòng dòu dé dòu.\nGieo gì gặt n
  ấy.\n\nhttps://lyulaoshi.com/#hom-nay
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cau-20281215@lyulaoshi.com
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20281215
+DTEND;VALUE=DATE:20281216
+SUMMARY:饭后百步走，活到九十九。
+DESCRIPTION:Fàn hòu bǎi bù zǒu\, huó dào jiǔshíjiǔ.\nĂn xong đ
+ i trăm bước\, sống tới chín mươi chín.\n\nhttps://lyulaoshi.c
+ om/#hom-nay
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR
