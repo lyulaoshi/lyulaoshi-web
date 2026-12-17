@@ -1,4 +1,4 @@
-// Vượt ải 闯关 — đề ôn 发展汉语 (初级综合 II Bài 1–8, 中级综合 I Bài 1–8). CHỜ CÔ DUYỆT.
+// Vượt ải 闯关 — đề ôn 发展汉语 (初级综合 II Bài 1–8, 中级综合 I Bài 1–9). CHỜ CÔ DUYỆT.
 // Câu xếp / dịch lấy từ các bài bổ sung (补二 连词成句, 补三 翻译, 补四/补五) và hội thoại 试一试 trong bài giảng; đáp án nhiễu + lời giải thích do Claude soạn nháp.
 // Sơ cấp 3–8 và Trung cấp 2–6 (30/11/2026): ngữ pháp, câu xếp / dịch theo bài giảng; câu trả lời, đáp án nhiễu, lời giải thích do Claude soạn nháp.
 // Khuôn dữ liệu giống de-tttc.js. Điểm ngữ pháp `tu` = từ vựng và cấu trúc của phần bài bổ sung (补一).
@@ -268,6 +268,39 @@ B('fazhan-sc2',8,'旧梦','Giấc mơ xưa',{
   T('t2','Tiếng Hán của tôi không giỏi bằng của anh ấy.','我的汉语|没有|他的|好','比|很','Wǒ de Hànyǔ méiyǒu tā de hǎo.','bi'),
   T('t3','Bắc Kinh mát hơn Thượng Hải nhiều.','北京|比|上海|凉快|多了','很|一些','Běijīng bǐ Shànghǎi liángkuai duō le.','shuliang'),
   T('t4','Hôm qua ấm hơn hôm kia, hôm nay còn ấm hơn nữa.','昨天|比|前天|暖和|，|今天|比|昨天|还|暖和','很|太','Zuótiān bǐ qiántiān nuǎnhuo, jīntiān bǐ zuótiān hái nuǎnhuo.','geng',1)
+]),
+
+B('fazhan-sc2',9,'爱的教育','Giáo dục bằng tình yêu',{
+  rang:{zh:'让 / 叫 + 人 + V',vi:'Câu kiêm ngữ 让/叫',huy:'Bảo đâu làm đó',ct:'A + 让/叫 + B + V: A bảo / để B làm gì. Phủ định: 不让、没让 (không phải 让不).',s:39},
+  tebieshi:{zh:'……，特别是……',vi:'Đặc biệt là',huy:'Điểm mặt chỉ tên',ct:'Nói ý chung trước, sau đó 特别是 + một đối tượng nổi bật nhất trong số đó.',s:40},
+  buru:{zh:'A 不如 B (+ Adj)',vi:'A không bằng B',huy:'Thua một bậc',ct:'A 不如 B + Adj: A không bằng B; không thêm 很、非常 trước tính từ.',s:41},
+  you:{zh:'A 有 B 这么/那么 + Adj',vi:'A bằng B',huy:'Ngang tài ngang sức',ct:'A 有 B + 这么/那么 + Adj: A đạt mức như B. Phủ định: A 没有 B 那么 + Adj.',s:42}
+},[
+  S('s1','老师|让|每个人|在纸上|写|一个数字','Lǎoshī ràng měi ge rén zài zhǐ shang xiě yí ge shùzì.','Cô giáo bảo mỗi người viết một con số lên giấy.','rang'),
+  S('s2','妈妈|不让|我|一个人|去','Māma bú ràng wǒ yí ge rén qù.','Mẹ không cho tôi đi một mình.','rang'),
+  S('s3','大家|都|很喜欢|她|，|特别是|男同学','Dàjiā dōu hěn xǐhuan tā, tèbié shì nán tóngxué.','Mọi người đều rất thích cô ấy, đặc biệt là các bạn nam.','tebieshi'),
+  S('s4','我的汉语|不如|他|好','Wǒ de Hànyǔ bùrú tā hǎo.','Tiếng Hán của tôi không giỏi bằng anh ấy.','buru'),
+  S('s5','坐公共汽车|不如|骑自行车|快','Zuò gōnggòng qìchē bùrú qí zìxíngchē kuài.','Đi xe buýt không nhanh bằng đi xe đạp.','buru'),
+  S('s6','现在|谁|有|我|这么|幸福','Xiànzài shéi yǒu wǒ zhème xìngfú?','Bây giờ ai hạnh phúc được như tôi?','you')
+],[
+  H('h1','Péngyou 朋友','你怎么不去看电影？','妈妈不让我去。|我妈妈不让我去。',['妈妈让不我去。~不 đứng trước 让: 不让.','妈妈不让去我。~Mẫu: 让 + người + V.'],'rang'),
+  H('h2','Lǎoshī 老师','你喜欢吃水果吗？','喜欢，特别是苹果。',['喜欢，是特别苹果。~Đúng thứ tự là 特别是.','特别是喜欢，苹果。~特别是 đứng ở vế sau, trước đối tượng được nhấn mạnh.'],'tebieshi'),
+  H('h3','Péngyou 朋友','你和你哥哥谁跑得快？','我跑得不如哥哥快。|我不如哥哥跑得快。',['我跑得不如快哥哥。~Tính từ đứng cuối: 不如 + B + Adj.','我比不如哥哥快。~Không dùng 比 cùng 不如.'],'buru'),
+  H('h4','Péngyou 朋友','你的汉语跟他一样好吗？','我的汉语不如他好。|我的汉语没有他好。',['我的汉语不如好他。~Mẫu: A 不如 B + Adj.','我的汉语不如他很好。~Câu so sánh không dùng 很.'],'buru'),
+  H('h5','Péngyou 朋友','你弟弟多高了？','他已经有我这么高了。',['他已经有这么我高了。~Mẫu: 有 + B + 这么 + Adj.','他已经有我这么很高了。~Không thêm 很 trước tính từ.'],'you'),
+  H('h6','Péngyou 朋友','北京的冬天冷吗？','冷，可是没有哈尔滨那么冷。',['冷，可是没有那么哈尔滨冷。~那么 đứng sau B, trước tính từ.','冷，可是不有哈尔滨那么冷。~Phủ định của 有 là 没有.'],'you')
+],[
+  D('d1','医生_他多休息。','让|被|把|给','让 + người + V: bảo ai làm gì.','rang'),
+  D('d2','我们班的同学都很努力，_是安娜。','特别|非常|最|很','特别是: nhấn mạnh một người trong số đó.','tebieshi'),
+  D('d3','我的汉字写得_你好看。','不如|很|太|最','不如 + B + Adj: không bằng B.','buru'),
+  D('d4','他已经有爸爸_高了。','那么|多么|什么|怎么','有 + B + 那么/这么 + Adj: bằng B.','you'),
+  D('d5','这个房间_那个房间大。','没有|不|别|很','Phủ định của 有……那么: 没有 + B + Adj.','you'),
+  D('d6','这件事_我很感动。','让|被|把|从','让 + người + cảm xúc: khiến ai thấy thế nào.','rang')
+],[
+  T('t1','Mẹ không cho tôi xem tivi.','妈妈|不让|我|看电视','被|把','Māma bú ràng wǒ kàn diànshì.','rang'),
+  T('t2','Tôi thích hoa quả, đặc biệt là táo.','我|喜欢|水果|，|特别是|苹果','最|很','Wǒ xǐhuan shuǐguǒ, tèbié shì píngguǒ.','tebieshi'),
+  T('t3','Tôi hát không hay bằng cô ấy.','我|唱得|不如|她|好','比|很','Wǒ chàng de bùrú tā hǎo.','buru'),
+  T('t4','Em trai đã cao bằng tôi, nhưng vẫn chưa cao bằng anh trai.','弟弟|已经|有|我|这么|高|了|，|可是|还|没有|哥哥|那么|高','比|很','Dìdi yǐjīng yǒu wǒ zhème gāo le, kěshì hái méiyǒu gēge nàme gāo.','you',1)
 ]),
 
 B('fazhan-tc1',1,'北京的四季','Bốn mùa Bắc Kinh',{
@@ -574,6 +607,40 @@ B('fazhan-tc2',1,'故事二则','Hai câu chuyện',{
   T('t2','Anh ấy xoá rồi lại viết, viết rồi lại xoá.','他|删了又写|，|写了又删','删又了写|再写','Tā shānle yòu xiě, xiěle yòu shān.','vleyou'),
   T('t3','Bạn muốn đi đâu thì đi đó.','你|爱去哪儿|就去哪儿','爱哪儿去|才去哪儿','Nǐ ài qù nǎr jiù qù nǎr.','aizenme'),
   T('t4','Mưa thì mưa thôi, chúng ta vẫn đi.','下雨|就下雨呗|，|我们|还是去','下雨了吗|但是','Xiàyǔ jiù xiàyǔ bei, wǒmen háishi qù.','jiubei',1)
+]),
+
+B('fazhan-tc1',9,'生物钟','Đồng hồ sinh học',{
+  mei:{zh:'每……就／都……',vi:'Cứ mỗi … lại …',huy:'Đều như đồng hồ',ct:'每 + động từ / cụm động từ，就 / 都 + kết quả: việc lặp lại đều đặn.',s:67},
+  nadang:{zh:'拿A当B',vi:'Coi A là B',huy:'Nhầm mà vui',ct:'S + 拿 + A + 当 + B = coi A như B; phủ định 拿A不当B.',s:68},
+  weideshi:{zh:'……，为的是……',vi:'… là để …',huy:'Có mục đích',ct:'Vế trước nêu việc làm，为的是 + mục đích.',s:69},
+  shenzhi:{zh:'甚至',vi:'Thậm chí',huy:'Nhấn tới cùng',ct:'A、B，甚至 + C + 都 / 也……: C là ví dụ nổi bật nhất.',s:70},
+  fanshi:{zh:'凡是……，都……',vi:'Phàm … đều …',huy:'Không ngoại lệ',ct:'凡是 + phạm vi，都 + …; đứng trước chủ ngữ.',s:71},
+  tu:{zh:'补充词语',vi:'Từ vựng bài bổ sung',huy:'Giỏi từ vựng',ct:'Ôn từ vựng và cấu trúc trong phần bài bổ sung.',s:84}
+},[
+  S('s1','我们|每过十分钟|就|休息一会儿','Wǒmen měi guò shí fēnzhōng jiù xiūxi yíhuìr.','Cứ mười phút chúng tôi lại nghỉ một lát.','mei'),
+  S('s2','我|一直|拿|中国|当|自己的第二故乡','Wǒ yìzhí ná Zhōngguó dàng zìjǐ de dì-èr gùxiāng.','Tôi luôn coi Trung Quốc là quê hương thứ hai.','nadang'),
+  S('s3','他每天走路上学|，|为的是|锻炼身体','Tā měi tiān zǒulù shàngxué, wèi de shì duànliàn shēntǐ.','Anh ấy đi bộ đến trường mỗi ngày là để rèn luyện sức khỏe.','weideshi'),
+  S('s4','他忙得|甚至|没有时间|吃饭','Tā máng de shènzhì méiyǒu shíjiān chīfàn.','Anh ấy bận đến mức không có cả thời gian ăn cơm.','shenzhi'),
+  S('s5','凡是|学过的生词|，|他|都会用','Fánshì xué guo de shēngcí, tā dōu huì yòng.','Phàm là từ mới đã học, anh ấy đều biết dùng.','fanshi'),
+  S('s6','睡眠|不足|会|影响|人的情绪','Shuìmián bùzú huì yǐngxiǎng rén de qíngxù.','Thiếu ngủ sẽ ảnh hưởng đến tâm trạng.','tu')
+],[
+  H('h1','Péngyou 朋友','你们多久休息一次？','我们每过一个小时，就休息十分钟。',['我们过每一个小时，就休息十分钟。~每 đứng trước 过.','我们每过一个小时，十分钟就休息。~Vế sau: 就 + động từ.'],'mei'),
+  H('h2','Péngyou 朋友','你觉得这个老师怎么样？','她很好，拿我们当自己的孩子。',['她很好，拿我们当成自己孩子的。~Mẫu: 拿A当B, không thêm 的 ở cuối.','她很好，当我们拿自己的孩子。~Thứ tự: 拿 trước 当.'],'nadang'),
+  H('h3','Péngyou 朋友','你为什么学汉语？','我想去中国工作，为的是多了解中国文化。',['我想去中国工作，为的是为了解中国文化。~为的是 đã mang nghĩa mục đích, không thêm 为了.','我为的是想去中国工作，多了解中国文化。~为的是 đứng ở vế sau.'],'weideshi'),
+  H('h4','Péngyou 朋友','你妹妹怕动物吗？','怕，猫、狗，甚至小鸟她都怕。',['怕，猫、狗，小鸟甚至她都怕。~甚至 đứng trước ví dụ nổi bật nhất.','怕，甚至猫、狗，小鸟她都怕。~甚至 nêu mục cuối, không đứng đầu cả dãy.'],'shenzhi'),
+  H('h5','Péngyou 朋友','哪些人可以参加晚会？','凡是这个学校的学生，都可以参加。',['这个学校的学生凡是，都可以参加。~凡是 đứng trước phạm vi.','凡是这个学校的学生，可以参加。~Vế sau thường có 都.'],'fanshi')
+],[
+  D('d1','公共汽车_过十分钟就来一辆。','每|凡|甚|总','每……就…….','mei'),
+  D('d2','她们姐妹太像了，我常常_姐姐当妹妹。','拿|被|把到|对','拿A当B.','nadang'),
+  D('d3','我不让你玩儿游戏，为的_让你好好儿复习。','是|要|有|了','……，为的是…….','weideshi'),
+  D('d4','他很爱运动，足球、篮球，_游泳他都喜欢。','甚至|因为|可是|如果','甚至: thậm chí.','shenzhi'),
+  D('d5','_是来过北京的人，都想去长城。','凡|每|只|总','凡是……，都…….','fanshi'),
+  D('d6','熬夜对健康没有好处，容易让人_。','衰老|报时|开放|捉','衰老: già yếu.','tu')
+],[
+  T('t1','Cứ đến cuối tuần, chúng tôi đều đi leo núi.','每到|周末|，|我们|都去爬山','凡是|甚至','Měi dào zhōumò, wǒmen dōu qù páshān.','mei'),
+  T('t2','Tôi luôn coi cô ấy như em gái ruột.','我|一直|拿|她|当|亲妹妹','把|为的是','Wǒ yìzhí ná tā dàng qīn mèimei.','nadang'),
+  T('t3','Anh ấy dậy sớm mỗi ngày là để rèn luyện sức khỏe.','他|每天早起|，|为的是|锻炼身体','甚至|凡是','Tā měi tiān zǎoqǐ, wèi de shì duànliàn shēntǐ.','weideshi'),
+  T('t4','Hễ là người từng đến đây đều thích nơi này.','凡是|来过这里的人|，|都|喜欢这个地方','每|甚至','Fánshì láiguo zhèlǐ de rén, dōu xǐhuan zhège dìfang.','fanshi',1)
 ])
 
 ]);
