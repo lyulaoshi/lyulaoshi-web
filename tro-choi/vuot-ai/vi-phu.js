@@ -432,6 +432,18 @@ window.VA_VI=Object.assign(window.VA_VI||{},{
 'fazhan-tc1-bai-9.h3':'Sao bạn học tiếng Trung?|Tôi muốn sang Trung Quốc làm việc, để hiểu thêm văn hóa Trung Quốc.',
 'fazhan-tc1-bai-9.h4':'Em gái bạn có sợ động vật không?|Sợ, mèo, chó, thậm chí chim nhỏ cũng sợ.',
 'fazhan-tc1-bai-9.h5':'Ai được tham dự buổi tối?|Hễ là học sinh trường này đều được tham dự.',
+// ---- fazhan-tc1-bai-10
+'fazhan-tc1-bai-10.d1':'Rõ ràng bạn đang lừa cô ấy mà!',
+'fazhan-tc1-bai-10.d2':'Vì lý do an toàn, ở đây không cho đỗ xe.',
+'fazhan-tc1-bai-10.d3':'Sở dĩ tôi thích uống cà phê là vì nó làm tôi tỉnh táo.',
+'fazhan-tc1-bai-10.d4':'Xe đạp của tôi bị bạn mượn mất rồi.',
+'fazhan-tc1-bai-10.d5':'Chữ này cứ viết như thế, còn vì sao thì tôi cũng không biết.',
+'fazhan-tc1-bai-10.d6':'Học tiếng Trung phải thường xuyên thực hành, chỉ học mà không luyện thì không được.',
+'fazhan-tc1-bai-10.h1':'Sao anh ấy lại đến muộn nữa rồi?|Rõ ràng anh ấy biết tám giờ họp, sao còn đến muộn?',
+'fazhan-tc1-bai-10.h2':'Vì sao bạn đưa cô ấy đến bệnh viện?|Vì quan tâm đến cô ấy nên tôi đưa cô ấy đi bệnh viện.',
+'fazhan-tc1-bai-10.h3':'Sao bạn chọn trường này?|Sở dĩ tôi chọn trường này là vì thầy cô rất tốt.',
+'fazhan-tc1-bai-10.h4':'Cái cốc của bạn sao rồi?|Cái cốc bị em trai làm vỡ rồi.',
+'fazhan-tc1-bai-10.h5':'Ngày mai chúng ta đi đâu và đi bằng gì?|Quyết định đi đâu trước, còn đi bằng gì thì tính sau.',
 // ---- fazhan-tc2-bai-1
 'fazhan-tc2-bai-1.d1':"Việc làm được tôi đã làm hết, còn lại trông cả vào bạn.",
 'fazhan-tc2-bai-1.d2':"Chữ này tôi viết rồi lại tẩy, tẩy rồi lại viết.",

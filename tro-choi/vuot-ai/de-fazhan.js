@@ -1,4 +1,4 @@
-// Vượt ải 闯关 — đề ôn 发展汉语 (初级综合 II Bài 1–8, 中级综合 I Bài 1–9). CHỜ CÔ DUYỆT.
+// Vượt ải 闯关 — đề ôn 发展汉语 (初级综合 II Bài 1–8, 中级综合 I Bài 1–10). CHỜ CÔ DUYỆT.
 // Câu xếp / dịch lấy từ các bài bổ sung (补二 连词成句, 补三 翻译, 补四/补五) và hội thoại 试一试 trong bài giảng; đáp án nhiễu + lời giải thích do Claude soạn nháp.
 // Sơ cấp 3–8 và Trung cấp 2–6 (30/11/2026): ngữ pháp, câu xếp / dịch theo bài giảng; câu trả lời, đáp án nhiễu, lời giải thích do Claude soạn nháp.
 // Khuôn dữ liệu giống de-tttc.js. Điểm ngữ pháp `tu` = từ vựng và cấu trúc của phần bài bổ sung (补一).
@@ -641,6 +641,40 @@ B('fazhan-tc1',9,'生物钟','Đồng hồ sinh học',{
   T('t2','Tôi luôn coi cô ấy như em gái ruột.','我|一直|拿|她|当|亲妹妹','把|为的是','Wǒ yìzhí ná tā dàng qīn mèimei.','nadang'),
   T('t3','Anh ấy dậy sớm mỗi ngày là để rèn luyện sức khỏe.','他|每天早起|，|为的是|锻炼身体','甚至|凡是','Tā měi tiān zǎoqǐ, wèi de shì duànliàn shēntǐ.','weideshi'),
   T('t4','Hễ là người từng đến đây đều thích nơi này.','凡是|来过这里的人|，|都|喜欢这个地方','每|甚至','Fánshì láiguo zhèlǐ de rén, dōu xǐhuan zhège dìfang.','fanshi',1)
+]),
+
+B('fazhan-tc1',10,'给咖啡加点儿盐','Cho thêm chút muối vào cà phê',{
+  mingming:{zh:'明明',vi:'Rõ ràng là …',huy:'Biết rõ mà vẫn …',ct:'明明 + động từ / 是…，vế sau thường nêu điều trái ngược hoặc khó hiểu: 明明……，可是 / 怎么……',s:46},
+  chuyu:{zh:'出于……',vi:'Vì, xuất phát từ …',huy:'Lý do trang trọng',ct:'出于 + lý do (对…的关心 / …考虑)，+ hành động; thường dùng trong văn viết.',s:47},
+  zhisuoyi:{zh:'之所以……，是因为……',vi:'Sở dĩ … là vì …',huy:'Kết quả trước, nguyên nhân sau',ct:'之所以 + kết quả，是因为 + nguyên nhân: nhấn mạnh nguyên nhân.',s:48},
+  gei:{zh:'被／让／叫……给+VP',vi:'Câu bị động thêm 给',huy:'Thêm 给 cho khẩu ngữ',ct:'受事 + 被 / 让 / 叫 + 施事 + 给 + động từ + thành phần khác.',s:49},
+  zhiyu:{zh:'至于',vi:'Còn về …',huy:'Chuyển chủ đề',ct:'Nói xong một nội dung, dùng 至于 + chủ đề liên quan để chuyển sang việc khác.',s:50},
+  tu:{zh:'补充词语',vi:'Từ vựng bài bổ sung',huy:'Giỏi từ vựng',ct:'Ôn từ vựng và cấu trúc trong phần bài bổ sung.',s:64}
+},[
+  S('s1','你|明明|知道答案|，|为什么|不告诉我','Nǐ míngmíng zhīdào dá’àn, wèi shénme bú gàosu wǒ?','Rõ ràng bạn biết đáp án, sao không nói cho tôi?','mingming'),
+  S('s2','出于|对她的关心|，|他|去医院看望了她','Chūyú duì tā de guānxīn, tā qù yīyuàn kànwàng le tā.','Vì quan tâm đến cô ấy, anh đã đến bệnh viện thăm cô.','chuyu'),
+  S('s3','我|之所以|学汉语|，|是因为|想去中国工作','Wǒ zhīsuǒyǐ xué Hànyǔ, shì yīnwèi xiǎng qù Zhōngguó gōngzuò.','Sở dĩ tôi học tiếng Trung là vì muốn đến Trung Quốc làm việc.','zhisuoyi'),
+  S('s4','我的自行车|让|弟弟|给|借走了','Wǒ de zìxíngchē ràng dìdi gěi jièzǒu le.','Xe đạp của tôi bị em trai mượn mất rồi.','gei'),
+  S('s5','我们|先决定去不去|，|至于|怎么去|，|以后再说','Wǒmen xiān juédìng qù bu qù, zhìyú zěnme qù, yǐhòu zàishuō.','Chúng ta quyết định đi hay không trước, còn đi thế nào thì tính sau.','zhiyu'),
+  S('s6','两国之间的往来|越来越|频繁','Liǎng guó zhījiān de wǎnglái yuè lái yuè pínfán.','Sự qua lại giữa hai nước ngày càng thường xuyên.','tu')
+],[
+  H('h1','Péngyou 朋友','他怎么又迟到了？','他明明知道八点开会，怎么还迟到呢？',['他明明知道八点开会，所以怎么还迟到呢？~Vế sau là câu hỏi trái ngược, không dùng 所以.','他知道明明八点开会，怎么还迟到呢？~明明 đứng trước động từ 知道.'],'mingming'),
+  H('h2','Péngyou 朋友','你为什么送她去医院？','出于对她的关心，我送她去医院。',['因为出于对她的关心，我送她去医院。~出于 đã có nghĩa “vì”, không thêm 因为.','出于她的关心，我送她去医院。~Phải là 出于对她的关心.'],'chuyu'),
+  H('h3','Péngyou 朋友','你为什么选这个学校？','我之所以选这个学校，是因为老师很好。',['我因为选这个学校，之所以老师很好。~Kết quả sau 之所以, nguyên nhân sau 是因为.','我之所以选这个学校，因为老师很好。~Vế sau cần có 是因为.'],'zhisuoyi'),
+  H('h4','Péngyou 朋友','你的杯子怎么了？','杯子叫弟弟给打碎了。',['杯子给弟弟叫打碎了。~Thứ tự: 叫 + người + 给 + động từ.','杯子叫弟弟打给碎了。~给 đứng trước động từ.'],'gei'),
+  H('h5','Péngyou 朋友','我们明天去哪儿，怎么去？','先决定去哪儿，至于怎么去，以后再说。',['至于先决定去哪儿，怎么去，以后再说。~至于 dẫn chủ đề thứ hai, không đứng đầu câu.','先决定去哪儿，至于，怎么去以后再说。~至于 phải liền với chủ đề phía sau.'],'zhiyu')
+],[
+  D('d1','你_是在欺骗她啊！','明明|已经|正好|大概','明明: rõ ràng là.','mingming'),
+  D('d2','_安全考虑，这里不让停车。','出于|对于|关于|终于','出于……考虑: vì lý do ….','chuyu'),
+  D('d3','我_喜欢喝咖啡，是因为它让我清醒。','之所以|因为|所以|虽然','之所以……，是因为……','zhisuoyi'),
+  D('d4','我的自行车让同学_借走了。','给|把|被|对','让……给+VP','gei'),
+  D('d5','这个字就该这样写，_为什么，我也不知道。','至于|关于|对于|由于','至于: còn về.','zhiyu'),
+  D('d6','学汉语要经常_，光学不练不行。','实践|频繁|贫穷|勇敢','实践: thực hành.','tu')
+],[
+  T('t1','Rõ ràng anh ấy biết, sao còn hỏi tôi?','他|明明|知道|，|为什么|还问我','已经|所以','Tā míngmíng zhīdào, wèi shénme hái wèn wǒ?','mingming'),
+  T('t2','Vì tôn trọng họ, anh ấy không hỏi thêm.','出于|对他们的尊重|，|他|没有再问','因为|由于','Chūyú duì tāmen de zūnzhòng, tā méiyǒu zài wèn.','chuyu'),
+  T('t3','Sở dĩ cô ấy khóc là vì quá cảm động.','她|之所以|哭|，|是因为|太感动了','所以|虽然','Tā zhīsuǒyǐ kū, shì yīnwèi tài gǎndòng le.','zhisuoyi'),
+  T('t4','Điện thoại của tôi bị em gái làm rơi hỏng rồi.','我的手机|被|妹妹|给|摔坏了','把|对','Wǒ de shǒujī bèi mèimei gěi shuāihuài le.','gei',1)
 ])
 
 ]);
