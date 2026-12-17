@@ -8,16 +8,6 @@ X-WR-TIMEZONE:Asia/Ho_Chi_Minh
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:cau-20261116@lyulaoshi.com
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20261116
-DTEND;VALUE=DATE:20261117
-SUMMARY:你不用跟所有人一样。
-DESCRIPTION:Nǐ búyòng gēn suǒyǒu rén yíyàng.\nBạn không cần 
- phải giống mọi người.\n\nhttps://lyulaoshi.com/#hom-nay
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:cau-20261117@lyulaoshi.com
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20261117
@@ -7908,6 +7898,16 @@ SUMMARY:饭后百步走，活到九十九。
 DESCRIPTION:Fàn hòu bǎi bù zǒu\, huó dào jiǔshíjiǔ.\nĂn xong đ
  i trăm bước\, sống tới chín mươi chín.\n\nhttps://lyulaoshi.c
  om/#hom-nay
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cau-20281216@lyulaoshi.com
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20281216
+DTEND;VALUE=DATE:20281217
+SUMMARY:一方有难，八方支援。
+DESCRIPTION:Yì fāng yǒu nàn\, bā fāng zhīyuán.\nMột nơi gặp n
+ ạn\, tám phương giúp sức.\n\nhttps://lyulaoshi.com/#hom-nay
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

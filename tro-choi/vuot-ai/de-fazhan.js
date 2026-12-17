@@ -1,4 +1,4 @@
-// Vượt ải 闯关 — đề ôn 发展汉语 (初级综合 II Bài 1–8, 中级综合 I Bài 1–6). CHỜ CÔ DUYỆT.
+// Vượt ải 闯关 — đề ôn 发展汉语 (初级综合 II Bài 1–8, 中级综合 I Bài 1–8). CHỜ CÔ DUYỆT.
 // Câu xếp / dịch lấy từ các bài bổ sung (补二 连词成句, 补三 翻译, 补四/补五) và hội thoại 试一试 trong bài giảng; đáp án nhiễu + lời giải thích do Claude soạn nháp.
 // Sơ cấp 3–8 và Trung cấp 2–6 (30/11/2026): ngữ pháp, câu xếp / dịch theo bài giảng; câu trả lời, đáp án nhiễu, lời giải thích do Claude soạn nháp.
 // Khuôn dữ liệu giống de-tttc.js. Điểm ngữ pháp `tu` = từ vựng và cấu trúc của phần bài bổ sung (补一).
@@ -11,7 +11,8 @@ const B=(mon,n,zh,vi,gr,sap,hoi,dien,dich)=>({id:mon+'-bai-'+n,mon,n,zh,vi:'Bài
 
 window.VA_SACH=(window.VA_SACH||[]).concat([
   {id:'fazhan-sc2',zh:'发展汉语 初级综合 II',vi:'Phát triển Hán ngữ, Sơ cấp II'},
-  {id:'fazhan-tc1',zh:'发展汉语 中级综合 I',vi:'Phát triển Hán ngữ, Trung cấp I'}
+  {id:'fazhan-tc1',zh:'发展汉语 中级综合 I',vi:'Phát triển Hán ngữ, Trung cấp I'},
+  {id:'fazhan-tc2',zh:'发展汉语 中级综合 II',vi:'Phát triển Hán ngữ, Trung cấp II'}
 ]);
 window.VA_BAI=(window.VA_BAI||[]).concat([
 
@@ -471,6 +472,108 @@ B('fazhan-tc1',6,'电梯里的1分27秒','1 phút 27 giây trong thang máy',{
   T('t2','Không gì quan trọng hơn sức khỏe.','没有比|健康|更|重要的了','很|最','Méiyǒu bǐ jiànkāng gèng zhòngyào de le.','meiyoubi'),
   T('t3','Tôi thà đi bộ còn hơn chen xe buýt.','我|宁可|走路|，|也不|挤公交车','幸亏|也要','Wǒ nìngkě zǒulù, yě bù jǐ gōngjiāochē.','ningke'),
   T('t4','Nghĩ đi nghĩ lại, tôi vẫn quyết định học tiếng Trung.','想来想去|，|我|还是|决定|学汉语','想着想着|尤其','Xiǎng lái xiǎng qù, wǒ háishi juédìng xué Hànyǔ.','laiqu',1)
+]),
+
+B('fazhan-tc1',7,'我在中国学“大方”','Tôi học cách “hào phóng” ở Trung Quốc',{
+  fanzheng:{zh:'反正',vi:'Dù sao, đằng nào cũng',huy:'Chắc như đinh',ct:'反正 + lý do / kết quả không đổi; vế trước thường có 无论、不管.',s:58},
+  weier:{zh:'因为……而…… / 为……而……',vi:'Vì … mà …',huy:'Rõ nguyên do',ct:'S + 为 / 因为 + nguyên nhân, mục đích + 而 + hành động, kết quả.',s:59},
+  jiusuan:{zh:'就算……，也……',vi:'Dù cho … cũng …',huy:'Không lay chuyển',ct:'就算 + giả định，S + 也 + kết quả không đổi.',s:60},
+  yaoburan:{zh:'要不然',vi:'Nếu không thì',huy:'Lo xa',ct:'Việc nên làm，要不然 + kết quả không hay.',s:61},
+  tu:{zh:'补充词语',vi:'Từ vựng bài bổ sung',huy:'Giỏi từ vựng',ct:'Ôn từ vựng và cấu trúc trong phần bài bổ sung.',s:74}
+},[
+  S('s1','反正|我今天没事|，|我陪你去吧','Fǎnzhèng wǒ jīntiān méi shì, wǒ péi nǐ qù ba.','Đằng nào hôm nay tôi cũng rảnh, để tôi đi cùng bạn.','fanzheng'),
+  S('s2','他|为|学好汉语|而|来中国','Tā wèi xuéhǎo Hànyǔ ér lái Zhōngguó.','Anh ấy đến Trung Quốc để học tốt tiếng Hán.','weier'),
+  S('s3','就算|工作很忙|，|我|也|要给父母打电话','Jiùsuàn gōngzuò hěn máng, wǒ yě yào gěi fùmǔ dǎ diànhuà.','Dù công việc bận, tôi cũng phải gọi điện cho bố mẹ.','jiusuan'),
+  S('s4','快走吧|，|要不然|我们|就迟到了','Kuài zǒu ba, yàobùrán wǒmen jiù chídào le.','Đi nhanh đi, không thì chúng ta muộn mất.','yaoburan'),
+  S('s5','他们|正|抢着|付钱','Tāmen zhèng qiǎngzhe fù qián.','Họ đang giành nhau trả tiền.','tu'),
+  S('s6','新郎新娘|给客人们|敬酒','Xīnláng xīnniáng gěi kèrénmen jìngjiǔ.','Cô dâu chú rể mời rượu khách.','tu')
+],[
+  H('h1','Péngyou 朋友','外面下雨了，我们还去吗？','去吧，反正我们有伞。',['去吧，我们反正有伞吗。~Câu khẳng định nêu lý do, không thêm 吗.','去吧，有反正我们伞。~反正 đứng trước cả cụm “chủ ngữ + vị ngữ”.'],'fanzheng'),
+  H('h2','Péngyou 朋友','你为什么每天这么早起床？','我为锻炼身体而早起。',['我而锻炼身体为早起。~Thứ tự là 为……而…….','我早起而为锻炼身体。~Mục đích đứng sau 为, hành động đứng sau 而.'],'weier'),
+  H('h3','Péngyou 朋友','这件衣服很贵，你还买吗？','就算很贵，我也要买。',['就算很贵，也我要买。~也 đứng sau chủ ngữ.','虽然就很贵，我算也要买。~就算 là một từ, không tách.'],'jiusuan'),
+  H('h4','Māma 妈妈','今天天气很冷，我穿这件可以吗？','多穿点儿吧，要不然会感冒的。',['多穿点儿吧，虽然会感冒的。~Nêu hậu quả dùng 要不然, không dùng 虽然.','要不然多穿点儿吧，会感冒的。~要不然 đứng trước hậu quả.'],'yaoburan'),
+  H('h5','Péngyou 朋友','谢谢你请我吃饭，下次我请你。','别客气，朋友之间不用在乎这些。',['别客气，朋友之间不用在这些乎。~在乎 là một từ, không tách.','别客气，朋友之间在乎不用这些。~不用 đứng trước động từ.'],'tu')
+],[
+  D('d1','_你去不去，反正我是要去的。','不管|就算|因为|要不然','不管……反正……: dù thế nào thì cũng vậy.','fanzheng'),
+  D('d2','他为实现自己的理想_努力工作。','而|却|才|就','为……而…….','weier'),
+  D('d3','就算你不告诉我，别人_会跟我说的。','也|就|才|却','就算……，也…….','jiusuan'),
+  D('d4','谢谢你提醒我，_我早把这件事忘了。','要不然|就算|反正|因为','要不然: nếu không thì.','yaoburan'),
+  D('d5','中国人很爱_，请客时总是抢着付钱。','面子|环境|物价|收入','爱面子: trọng thể diện.','tu'),
+  D('d6','送礼物以前，别忘了把_撕下来。','价签|贺卡|护身符|花招','价签: tem giá.','tu')
+],[
+  T('t1','Đằng nào cũng còn sớm, chúng ta đi bộ đi.','反正|时间还早|，|我们|走路去吧','就算|因为','Fǎnzhèng shíjiān hái zǎo, wǒmen zǒulù qù ba.','fanzheng'),
+  T('t2','Tôi còn mừng vì giá cả ở Trung Quốc thấp.','我|还|因为|中国的物价低|而|感到惊喜','所以|但是','Wǒ hái yīnwèi Zhōngguó de wùjià dī ér gǎndào jīngxǐ.','weier'),
+  T('t3','Dù anh ấy rất có năng lực cũng không có bạn.','就算|他|很有能力|，|也|没有朋友','反正|要不然','Jiùsuàn tā hěn yǒu nénglì, yě méiyǒu péngyou.','jiusuan'),
+  T('t4','Bạn nên mặc áo bông, không thì sẽ cảm đấy.','你应该穿棉衣|，|要不然|会感冒的','就算|而','Nǐ yīnggāi chuān miányī, yàobùrán huì gǎnmào de.','yaoburan',1)
+]),
+
+B('fazhan-tc1',8,'天使之笔','Ngòi bút thiên thần',{
+  yaome:{zh:'要么……，要么……',vi:'Hoặc … hoặc …',huy:'Chọn một trong hai',ct:'要么 + lựa chọn A，要么 + lựa chọn B.',s:62},
+  hebi:{zh:'何必……（呢）',vi:'Cần gì phải …',huy:'Nhẹ lòng',ct:'S + 何必 + động từ / tính từ +（呢）？ Ý là không cần thiết.',s:63},
+  jianzhi:{zh:'简直',vi:'Quả thực là',huy:'Nhấn hết cỡ',ct:'简直 + 像… / 是… / tính từ + mức độ cao; giọng phóng đại.',s:64},
+  guaibude:{zh:'怪不得',vi:'Thảo nào',huy:'Hiểu ra rồi',ct:'怪不得 + kết quả，原来 + nguyên nhân.',s:65},
+  chayidianr:{zh:'差（一）点儿',vi:'Suýt nữa',huy:'Thoát trong gang tấc',ct:'Việc không mong muốn: 差点儿（没）+ V đều là chưa xảy ra.',s:66},
+  tu:{zh:'补充词语',vi:'Từ vựng bài bổ sung',huy:'Giỏi từ vựng',ct:'Ôn từ vựng và cấu trúc trong phần bài bổ sung.',s:79}
+},[
+  S('s1','周末我|要么|在家看书|，|要么|去公园散步','Zhōumò wǒ yàome zài jiā kàn shū, yàome qù gōngyuán sànbù.','Cuối tuần tôi hoặc ở nhà đọc sách, hoặc ra công viên đi dạo.','yaome'),
+  S('s2','为了一点儿小事|，|何必|生这么大的气呢','Wèile yìdiǎnr xiǎo shì, hébì shēng zhème dà de qì ne?','Vì chút chuyện nhỏ, cần gì giận đến thế?','hebi'),
+  S('s3','这里的风景|简直|像|一幅画','Zhèlǐ de fēngjǐng jiǎnzhí xiàng yì fú huà.','Phong cảnh ở đây quả thực như một bức tranh.','jianzhi'),
+  S('s4','怪不得|他没来上课|，|原来|他病了','Guàibude tā méi lái shàngkè, yuánlái tā bìng le.','Thảo nào anh ấy không đi học, hóa ra bị ốm.','guaibude'),
+  S('s5','路太滑了|，|我|差点儿|摔倒','Lù tài huá le, wǒ chàdiǎnr shuāidǎo.','Đường trơn quá, tôi suýt ngã.','chayidianr'),
+  S('s6','她的诗|吸引了|很多读者','Tā de shī xīyǐnle hěn duō dúzhě.','Thơ của cô ấy đã thu hút nhiều độc giả.','tu')
+],[
+  H('h1','Péngyou 朋友','这个暑假你打算做什么？','要么去旅游，要么在家学汉语。',['要么去旅游，或者要么在家学汉语。~Không dùng 或者 cùng 要么.','去要么旅游，在家要么学汉语。~要么 đứng trước mỗi lựa chọn.'],'yaome'),
+  H('h2','Péngyou 朋友','他不想来聚会，我再打个电话请他吧？','他不想来就算了，何必一再请他呢？',['他不想来就算了，何必不请他呢？~何必 đi với việc cho là không cần làm.','他不想来就算了，一再何必请他呢？~何必 đứng trước 一再.'],'hebi'),
+  H('h3','Péngyou 朋友','你觉得汉字难不难？','刚开始学的时候，简直像天书一样。',['刚开始学的时候，像简直天书一样。~简直 đứng trước 像.','刚开始学的时候，天书简直一样像。~Mẫu: 简直像……一样.'],'jianzhi'),
+  H('h4','Péngyou 朋友','小王在中国住过五年。','怪不得他汉语说得这么好。',['怪不得他在中国住过五年。~Sau 怪不得 là điều trước đó thấy lạ, không lặp lại nguyên nhân.','他汉语怪不得说得这么好吗。~怪不得 đứng đầu câu, không thêm 吗.'],'guaibude'),
+  H('h5','Māma 妈妈','你怎么现在才到？','路上堵车，我差点儿没赶上火车，还好赶上了。',['路上堵车，我差点儿赶上火车，还好赶上了。~差点儿 + 赶上 (việc mong muốn, khẳng định) nghĩa là KHÔNG kịp.','路上堵车，我没差点儿赶上火车。~差点儿 đứng trước 没.'],'chayidianr')
+],[
+  D('d1','我们_坐飞机去，要么坐火车去。','要么|何必|简直|忍不住','要么……，要么…….','yaome'),
+  D('d2','大方一点儿嘛，_那么小气呢？','何必|要么|简直|怪不得','何必: cần gì phải.','hebi'),
+  D('d3','这儿夏天热得_让人受不了。','简直|何必|反复|随便','简直: quả thực là.','jianzhi'),
+  D('d4','_他今天没有精神，原来昨天晚上他一夜没睡。','怪不得|要么|何必|差点儿','怪不得……原来…….','guaibude'),
+  D('d5','昨天我_了，翻来翻去睡不着。','失眠|兴奋|掌握|废除','失眠: mất ngủ.','tu'),
+  D('d6','学了三年，他已经_了两千多个汉字。','掌握|开设|拨通|比喻','掌握: nắm vững.','tu')
+],[
+  T('t1','Bạn đến hoặc tôi đi, cuối tuần chúng ta gặp nhau.','要么你来|，|要么我去|，|我们周末见面','何必|还是','Yàome nǐ lái, yàome wǒ qù, wǒmen zhōumò jiànmiàn.','yaome'),
+  T('t2','Cần gì keo kiệt như thế?','何必|那么|小气|呢','简直|要么','Hébì nàme xiǎoqi ne?','hebi'),
+  T('t3','Thảo nào trời lạnh thế, hóa ra tuyết rơi rồi.','怪不得|这么冷|，|原来|下雪了','何必|虽然','Guàibude zhème lěng, yuánlái xià xuě le.','guaibude'),
+  T('t4','Cô ấy đẹp quá, quả thực như minh tinh.','她太漂亮了|，|简直|像|电影明星','何必|要么','Tā tài piàoliang le, jiǎnzhí xiàng diànyǐng míngxīng.','jianzhi',1)
+]),
+
+B('fazhan-tc2',1,'故事二则','Hai câu chuyện',{
+  kanwode:{zh:'（就/全）看N的了/吧',vi:'Trông cả vào N',huy:'Gánh được cả đội',ct:'（就/全）+ 看 + người + 的了 / 的吧: mọi hi vọng đặt vào người đó.',s:61},
+  vleyou:{zh:'V₁了（又）V₂，V₂了（又）V₁',vi:'Hết … lại …',huy:'Làm đi làm lại',ct:'V₁了（又）V₂，V₂了（又）V₁: hai động tác thay phiên lặp lại.',s:62},
+  nishuo:{zh:'你V你的，我V我的',vi:'Việc ai nấy làm',huy:'Ai lo việc nấy',ct:'S₁ + V₁ + S₁的，S₂ + V₂ + S₂的: mỗi người làm việc của mình, không ai theo ai.',s:63},
+  jiubei:{zh:'V（了）就V（了）呗',vi:'… thì … thôi',huy:'Chẳng sao cả',ct:'V/Adj（了）就 + V/Adj（了）+ 呗: chấp nhận, không coi là chuyện lớn.',s:64},
+  aizenme:{zh:'爱怎么V就怎么V',vi:'Muốn … thế nào thì …',huy:'Tuỳ ý bạn',ct:'爱 + đại từ nghi vấn + V + 就 + đại từ nghi vấn + V: tuỳ ý người đó.',s:65},
+  shi:{zh:'是（肯定）',vi:'Đúng là …',huy:'Chắc như đinh',ct:'S + 是 + V / Adj: đọc nhấn 是 để khẳng định chắc chắn.',s:66},
+  tu:{zh:'补充词语',vi:'Từ vựng bài này',huy:'Giỏi từ vựng',ct:'Ôn từ vựng và cấu trúc của bài.',s:79}
+},[
+  S('s1','这次比赛|能不能赢|，|就看|你的了','Zhè cì bǐsài néng bu néng yíng, jiù kàn nǐ de le.','Trận này thắng được hay không là trông vào bạn.','kanwode'),
+  S('s2','这封信|她|看了又看|，|舍不得放下','Zhè fēng xìn tā kànle yòu kàn, shěbude fàngxià.','Bức thư này cô ấy đọc đi đọc lại, không nỡ đặt xuống.','vleyou'),
+  S('s3','妈妈在旁边|说妈妈的|，|他|玩他的','Māma zài pángbiān shuō māma de, tā wán tā de.','Mẹ đứng bên cứ nói, cậu ấy cứ chơi.','nishuo'),
+  S('s4','下雨|就下雨呗|，|我们|打车去','Xiàyǔ jiù xiàyǔ bei, wǒmen dǎchē qù.','Mưa thì mưa thôi, chúng ta đi taxi.','jiubei'),
+  S('s5','这是你的房间|，|你|爱怎么布置|就怎么布置','Zhè shì nǐ de fángjiān, nǐ ài zěnme bùzhì jiù zěnme bùzhì.','Đây là phòng của con, con muốn bày thế nào thì bày.','aizenme'),
+  S('s6','我|是|不知道|这件事','Wǒ shì bù zhīdào zhè jiàn shì.','Tôi đúng là không biết chuyện này.','shi')
+],[
+  H('h1','Péngyou 朋友','这次比赛我们能赢吗？','能不能赢，就看你的了！',['能不能赢，看就你的了！~就 đứng trước 看.','能不能赢，就看了你的。~Mẫu: 就看 + người + 的了, 了 ở cuối câu.'],'kanwode'),
+  H('h2','Péngyou 朋友','那件衣服你买了吗？','没有。我试了又脱，脱了又试，还是没买。',['没有。我又试了脱，又脱了试，还是没买。~Mẫu: V₁了又V₂，V₂了又V₁.','没有。我试又了脱，脱又了试，还是没买。~了 đứng ngay sau động từ, trước 又.'],'vleyou'),
+  H('h3','Māma 妈妈','你跟他说了那么多，他听了吗？','没有，我说我的，他玩他的。',['没有，我说的我，他玩的他。~Mẫu: S + V + S的.','没有，我说他的，他玩我的。~Ai làm việc nấy: 我说我的，他玩他的.'],'nishuo'),
+  H('h4','Péngyou 朋友','要是他不同意，怎么办？','不同意就不同意呗，我们自己做。',['不同意就呗不同意，我们自己做。~呗 đứng cuối vế.','不同意就不同意吗，我们自己做。~Ý “chẳng sao” dùng 呗, không dùng 吗.'],'jiubei'),
+  H('h5','Érzi 儿子','周末我想睡到中午，可以吗？','你爱睡到几点就睡到几点。',['你爱就睡到几点睡到几点。~就 đứng giữa hai vế.','你爱睡到几点就起到几点。~Hai vế lặp cùng một động từ.'],'aizenme')
+],[
+  D('d1','我能做的都做了，剩下的就看你_了。','的|得|地|过','看 + người + 的了.','kanwode'),
+  D('d2','这个字我写了_擦，擦了又写。','又|再|也|才','V₁了又V₂，V₂了又V₁.','vleyou'),
+  D('d3','你说你的，他干他_。','的|了|吧|呢','Hai vế cùng dạng “S + V + S的”.','nishuo'),
+  D('d4','贵就贵_，质量好就行。','呗|吗|把|被','就……呗: chẳng sao.','jiubei'),
+  D('d5','小男孩儿一脸_的笑容。','灿烂|轻易|丝毫|随手','灿烂: rạng rỡ.','tu'),
+  D('d6','这个机会很难得，你要好好儿_。','珍惜|计较|怀疑|失去','珍惜: trân trọng.','tu')
+],[
+  T('t1','Việc này trông cả vào bạn đấy.','这件事|就|看|你的了','你的吗|才','Zhè jiàn shì jiù kàn nǐ de le.','kanwode'),
+  T('t2','Anh ấy xoá rồi lại viết, viết rồi lại xoá.','他|删了又写|，|写了又删','删又了写|再写','Tā shānle yòu xiě, xiěle yòu shān.','vleyou'),
+  T('t3','Bạn muốn đi đâu thì đi đó.','你|爱去哪儿|就去哪儿','爱哪儿去|才去哪儿','Nǐ ài qù nǎr jiù qù nǎr.','aizenme'),
+  T('t4','Mưa thì mưa thôi, chúng ta vẫn đi.','下雨|就下雨呗|，|我们|还是去','下雨了吗|但是','Xiàyǔ jiù xiàyǔ bei, wǒmen háishi qù.','jiubei',1)
 ])
 
 ]);
