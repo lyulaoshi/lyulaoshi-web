@@ -711,6 +711,7 @@ input.fill.f-near{background:var(--butter-s);border-bottom:2px solid var(--butte
 .ans .alts{display:block;font-size:.9em;font-weight:500;opacity:.9;margin-top:2px}
 </style>
 <style>@media (max-width:600px){.seal .sn{display:none}}</style>
+<style>/*fz-chuthich*/.say sup,.hzt sup,.cn{display:inline-grid;place-items:center;min-width:1.5em;height:1.5em;box-sizing:border-box;border:1.6px solid #E0545F;border-radius:50%;background:#FDE6E7;color:#B83040;font:800 .5em/1 'Be Vietnam Pro',sans-serif;vertical-align:.7em;margin:0 .25em 0 .12em;padding:0}.cn{font-size:.8em;vertical-align:middle;margin:0}</style>
 <!-- Bìa bài 1 cột trên điện thoại, do tools/build_site.py gắn khi ghép -->
 <style>@media (max-width:820px){.cover[style]{grid-template-columns:1fr!important}.cover .orbit{width:min(320px,92%)}}</style>
 <!-- Ô bài tập + bảng từ co vừa điện thoại, do tools/build_site.py gắn khi ghép -->
@@ -2766,13 +2767,13 @@ const qi=(no,body)=>`<div class="qi"><span class="no">${no}</span>${body}</div>`
 const ansblk=(t)=>`<div class="ansblk"><b>Đáp án / gợi ý:</b> ${t}</div>`;
 
 function vocabTable(W,S,start,pref="w"){
-  let r=W.map((x,i)=>`<tr class="go" data-go="${pref}-${x.w}"><td class="n">${start+i}</td><td class="hz"><span class="hzt">${x.w}</span>${(typeof VAUD!=="undefined"&&VAUD[x.w])?`<button class="sayb" data-w="${x.w}" aria-label="Nghe phát âm">🔊</button>`:""}</td><td class="py">${x.py}</td><td class="hv">${x.hv}</td><td class="wpos">${x.posv}</td><td class="vcol">${x.vi}</td><td><span class="lv">${x.lv}</span></td></tr>`+
-   [].concat(x.sub||[]).map(s=>`<tr class="go" data-go="${pref}-${x.w}"><td></td><td class="hz"><span class="hzt">${s.w}</span>${(typeof VAUD!=="undefined"&&VAUD[s.w])?`<button class="sayb" data-w="${s.w}" aria-label="Nghe phát âm">🔊</button>`:""}</td><td class="py">${s.py}</td><td class="hv">${s.hv}</td><td class="wpos">${s.posv}</td><td class="vcol">${s.vi}</td><td><span class="lv">${s.lv}</span></td></tr>`).join("")).join("");
+  let r=W.map((x,i)=>`<tr class="go" data-go="${pref}-${x.w}"><td class="n">${start+i}</td><td class="hz"><span class="hzt">${x.w}</span>${(typeof VAUD!=="undefined"&&VAUD[x.w])?`<button class="sayb" data-w="${x.w}" aria-label="Nghe phát âm"><svg class="ico-loa" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" stroke="none"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>`:""}</td><td class="py">${x.py}</td><td class="hv">${x.hv}</td><td class="wpos">${x.posv}</td><td class="vcol">${x.vi}</td><td><span class="lv">${x.lv}</span></td></tr>`+
+   [].concat(x.sub||[]).map(s=>`<tr class="go" data-go="${pref}-${x.w}"><td></td><td class="hz"><span class="hzt">${s.w}</span>${(typeof VAUD!=="undefined"&&VAUD[s.w])?`<button class="sayb" data-w="${s.w}" aria-label="Nghe phát âm"><svg class="ico-loa" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" stroke="none"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>`:""}</td><td class="py">${s.py}</td><td class="hv">${s.hv}</td><td class="wpos">${s.posv}</td><td class="vcol">${s.vi}</td><td><span class="lv">${s.lv}</span></td></tr>`).join("")).join("");
   return `<div class="tw"><table class="vtab"><thead><tr><th>#</th><th>Từ</th><th>Pinyin</th><th>Hán Việt</th><th>Loại</th><th>Nghĩa</th><th>Cấp</th></tr></thead><tbody>${r}</tbody></table></div>`;
 }
 function specialTable(S){
   if(!S.length)return "";
-  return `<div class="tw"><table class="vtab stab"><thead><tr><th>#</th><th>Từ đặc biệt 特例词</th><th>Pinyin</th><th>Hán Việt</th><th>Loại</th><th>Nghĩa</th></tr></thead><tbody>${S.map((x,i)=>`<tr><td class="n">${i+1}</td><td class="hz"><span class="hzt">${x.w}</span>${(typeof VAUD!=="undefined"&&VAUD[x.w])?`<button class="sayb" data-w="${x.w}" aria-label="Nghe phát âm">🔊</button>`:""}</td><td class="py">${x.py}</td><td class="hv">${x.hv}</td><td class="wpos">danh từ riêng</td><td>${x.vi}</td></tr>`).join("")}</tbody></table></div>`;
+  return `<div class="tw"><table class="vtab stab"><thead><tr><th>#</th><th>Từ đặc biệt 特例词</th><th>Pinyin</th><th>Hán Việt</th><th>Loại</th><th>Nghĩa</th></tr></thead><tbody>${S.map((x,i)=>`<tr><td class="n">${i+1}</td><td class="hz"><span class="hzt">${x.w}</span>${(typeof VAUD!=="undefined"&&VAUD[x.w])?`<button class="sayb" data-w="${x.w}" aria-label="Nghe phát âm"><svg class="ico-loa" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" stroke="none"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>`:""}</td><td class="py">${x.py}</td><td class="hv">${x.hv}</td><td class="wpos">danh từ riêng</td><td>${x.vi}</td></tr>`).join("")}</tbody></table></div>`;
 }
 function charPanel(c,hidden){
   const d=CH[c];
@@ -2794,11 +2795,11 @@ function wordSlide(x,i,start){
   <div class="wc">
    <div class="wh">
     <div class="wbox${[...x.w].length<=2?" inl":""}"><div class="w hzt${[...x.w].length>2?" len3":""}"${[...x.w].length>4?' style="font-size:clamp(44px,4.6vw,72px);letter-spacing:0"':''}>${x.w}</div>
-    <div class="wpy"><span class="py">${x.py}</span>${(typeof VAUD!=="undefined"&&VAUD[x.w])?`<button class="sayb" data-w="${x.w}" aria-label="Nghe phát âm">🔊</button>`:""}</div></div>
+    <div class="wpy"><span class="py">${x.py}</span>${(typeof VAUD!=="undefined"&&VAUD[x.w])?`<button class="sayb" data-w="${x.w}" aria-label="Nghe phát âm"><svg class="ico-loa" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" stroke="none"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>`:""}</div></div>
     <div class="row"><span class="pill b">${x.posv}</span><span class="hvw">Hán Việt: ${x.hv}</span><span class="lv" title="Cấp độ">${x.lv}</span></div>
     <div class="mean">${x.vi}</div>
     ${x.d?`<div class="zhdef rv rv2" data-s="0" tabindex="0" role="button" aria-label="Bấm để hiện nghĩa Việt"><span class="k">解释</span><span class="hzt">${x.d[0]}</span><span class="vi">${x.d[1]}</span></div>`:""}
-    ${[].concat(x.sub||[]).map(s=>`<div class="row"><span class="pill o">Tách ra</span><span class="zh" style="font-size:22px">${s.w}</span><span class="py">${s.py}</span>${(typeof VAUD!=="undefined"&&VAUD[s.w])?`<button class="sayb" data-w="${s.w}" aria-label="Nghe phát âm">🔊</button>`:""}<span>(${s.posv}) ${s.vi}</span></div>`).join("")}
+    ${[].concat(x.sub||[]).map(s=>`<div class="row"><span class="pill o">Tách ra</span><span class="zh" style="font-size:22px">${s.w}</span><span class="py">${s.py}</span>${(typeof VAUD!=="undefined"&&VAUD[s.w])?`<button class="sayb" data-w="${s.w}" aria-label="Nghe phát âm"><svg class="ico-loa" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" stroke="none"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>`:""}<span>(${s.posv}) ${s.vi}</span></div>`).join("")}
     ${x.note?`<div class="note">${x.note}</div>`:""}
     ${useOnly(x)}
    </div>
@@ -2830,7 +2831,7 @@ function useBox(x,left){
    ${x.tr?`<div class="box wtr"><h3>✍ Tập dịch Việt → Trung</h3>${x.tr.map((t,i)=>`<div class="q">${qi((i+1)+".",`<span class="vi trvi">${t[0]}</span>${Bo(t[1],"wide",t.slice(2))}`)}</div>`).join("")}</div>`:""}
   </div>`;
 }
-const ttsb=(t)=>`<button class="sayb" data-tts="${t.replace(/<[^>]+>/g,"").replace(/"/g,"")}" aria-label="Nghe">🔊</button>`;
+const ttsb=(t)=>`<button class="sayb" data-tts="${t.replace(/<[^>]+>/g,"").replace(/"/g,"")}" aria-label="Nghe"><svg class="ico-loa" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" stroke="none"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>`;
 function story(D){return `<div class="dlg">${D.map(r=>`<div class="dl"><div class="who ${SPK[r[0]]||""}">${r[0]}<span class="py">${r[1]}</span></div><div class="say"><span class="hzt">${r[2]}${segb(D1.indexOf(r))}</span><span class="py">${r[3]}</span><span class="vi">${r[4]}</span></div></div>`).join("")}</div>`;}
 
 const Bo=(a,cls="wide",alts=[])=>{let h=B(a,cls).replace('<input class="fill"','<input class="fill" data-open="1"'+(alts.length?` data-alt="${alts.join("||")}"`:""));
@@ -2855,7 +2856,7 @@ function fmHTML(f){
   }).join('<span class="fp">+</span>');
 }
 
-const segb=(i)=>(typeof SEG!=="undefined"&&SEG.k1&&SEG.k1[i])?`<button class="sayb" data-seg="${i}" aria-label="Nghe câu này">🔊</button>`:"";
+const segb=(i)=>(typeof SEG!=="undefined"&&SEG.k1&&SEG.k1[i])?`<button class="sayb" data-seg="${i}" aria-label="Nghe câu này"><svg class="ico-loa" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" stroke="none"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>`:"";
 
 /* ---- khối màu thành phần câu ---- */
 const BLBL={s:"S",adv:"状语",key:"",o:"O",v:"V",c:"C",p:""};
@@ -2931,12 +2932,12 @@ function introSlide(o){
  <div class="grid g3">${o.boxes.map(b=>`<div class="box"><h3>${b[0]}</h3>${b[1]}</div>`).join("")}</div></div>`;
 }
 const QB=(items)=>`<div class="box"><h3>思考题 · Câu hỏi hiểu bài</h3><div class="q">${items.map(i=>qi(i[0]+".",`<span class="zh">${i[1]}</span><span class="hint">${i[2]}</span>`)).join("")}</div>${ansblk(items.map(i=>`<b>${i[0]}.</b> ${i[3]}`).join("<br>"))}</div>`;
-const readSlide=(l1,rows,qs,ctx)=>`<div class="inner">${lab("课文",l1,"blue")}${tbar()}<p class="tip">${(typeof SEG!=="undefined"&&SEG.k1&&SEG.k1.length)?"Bấm 🔊 cạnh mỗi câu để nghe audio gốc của giáo trình. ":""}Dùng nút “Hiển thị” để che chữ Hán / pinyin / tiếng Việt khi luyện đọc.</p>
+const readSlide=(l1,rows,qs,ctx)=>`<div class="inner">${lab("课文",l1,"blue")}${tbar()}<p class="tip">${(typeof SEG!=="undefined"&&SEG.k1&&SEG.k1.length)?"Bấm nút loa cạnh mỗi câu để nghe audio gốc của giáo trình. ":""}Dùng nút “Hiển thị” để che chữ Hán / pinyin / tiếng Việt khi luyện đọc.</p>
  ${ctx?`<div class="ctx"><span class="vi">${ctx}</span></div>`:""}${story(rows)}${qs&&qs.length?QB(qs):""}</div>`;
 function notesSlide(rows,title){
  return `<div class="inner">${lab("注释",title||"Chú thích (theo sách)","ochre")}
  <div class="tw"><table class="ntab"><thead><tr><th>#</th><th>Mục</th><th>Pinyin</th><th>Giải thích</th></tr></thead><tbody>
- ${rows.map(r=>`<tr><td>${r[0]}</td><td class="hz">${r[1]}</td><td class="py">${r[2]}</td><td>${r[3]}</td></tr>`).join("")}
+ ${rows.map(r=>`<tr><td><span class="cn">${r[0]}</span></td><td class="hz">${r[1]}</td><td class="py">${r[2]}</td><td>${r[3]}</td></tr>`).join("")}
  </tbody></table></div></div>`;
 }
 function bkDictSlide(){
@@ -3025,7 +3026,7 @@ add("课文 Bài khóa","课文（一）第一天 Ngày thứ nhất",readSlide(
  [3,"第二个顾客为什么也没买？","Vì sao người khách thứ hai cũng không mua?",`${zhx("因为他是四川人，不怕辣，就怕不辣，可是女孩儿说辣椒是甜的。")} Ông là người Tứ Xuyên, chỉ sợ ớt không cay, mà cô bé lại nói ớt ngọt.`],
  [4,"女孩儿第一天为什么一个辣椒也没卖出去？","Vì sao ngày đầu cô bé không bán được quả ớt nào?",`${zhx("因为她没有经验，只带了一种辣椒，顾客喜欢的味道不一样。")} Vì cô thiếu kinh nghiệm, chỉ mang một loại ớt, mà mỗi khách thích một vị.`],
  [5,"女孩儿想不通什么？","Cô bé nghĩ không thông điều gì?",`${zhx("这么好的辣椒，为什么会卖不出去。")} Ớt ngon thế này, sao lại bán không được.`]
-],"Bài đọc kể chuyện bốn ngày bán ớt — bấm 🔊 từng câu để nghe, chú ý mỗi người khách là người ở đâu."));
+],"Bài đọc kể chuyện bốn ngày bán ớt — bấm nút loa từng câu để nghe, chú ý mỗi người khách là người ở đâu."));
 add("课文 Bài khóa","课文（二）第二天 Ngày thứ hai",readSlide("Bài đọc · Phần 2: Ngày thứ hai",D1.slice(12,17),[
  [6,"第二天，女孩儿的生意好点儿了吗？为什么？","Ngày thứ hai, việc buôn bán có khá hơn không? Vì sao?",`${zhx("好点儿了。因为她带了辣的和甜的两种辣椒，上海人和四川人都买了。")} Khá hơn, vì cô mang cả ớt cay lẫn ớt ngọt.`],
  [7,"北京人为什么没买女孩儿的辣椒呢？","Vì sao người Bắc Kinh không mua?",`${zhx("因为他想买既不辣也不甜的青椒。")} Vì ông muốn mua ớt xanh không cay cũng không ngọt.`]
@@ -3045,7 +3046,7 @@ add("课文 Bài khóa","听写课文 Nghe – viết bài khóa",bkDictSlide(),
 /* ---------- 生词 ---------- */
 vocabSlides(W1,S1);
 add("生词 Từ mới","专名 Tên riêng",`<div class="inner">${lab("专名","Tên riêng · Proper Names","blue")}
- <p class="tip">Hai tỉnh xuất hiện trong bài: khách <b>四川</b> thích ăn cay, khách <b>山东</b> muốn ớt vừa cay vừa ngọt vừa thơm. Bấm 🔊 để nghe.</p>
+ <p class="tip">Hai tỉnh xuất hiện trong bài: khách <b>四川</b> thích ăn cay, khách <b>山东</b> muốn ớt vừa cay vừa ngọt vừa thơm. Bấm nút loa để nghe.</p>
  ${specialTable(S1)}
  <div class="tiles">${[...new Set(S1.map(s=>s.w).join(""))].map(c=>`<div class="tile" data-ch="${c}"><div class="slot-svg"></div><div><span class="cz">${c}</span> <span class="py">${CH[c].py}</span> · <i>${CH[c].hv}</i></div><small>Bộ <b class="zh">${CH[c].r}</b> · ${CH[c].rn}</small><div class="czrow tcz">${czHTML(c)}</div></div>`).join("")}</div>
  <div class="box"><h3>Ngoài bài · Khẩu vị các vùng</h3><p class="zh" style="font-size:22px">南甜、北咸、东辣、西酸</p><p class="vi">Câu nói vui về khẩu vị Trung Quốc: miền Nam thích ngọt, miền Bắc thích mặn, miền Đông thích cay, miền Tây thích chua (chỉ là cách nói khái quát, mỗi nơi vẫn có món riêng).</p></div></div>`,"s-tenrieng");
