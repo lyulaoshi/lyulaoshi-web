@@ -77,7 +77,7 @@
 
   var so=[].filter.call(muc.querySelectorAll('h3'),function(x){return /Bài \d/.test(x.textContent)}).length+1;
   var the=document.createElement('div'); the.className='card';
-  the.innerHTML='<h3><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#tai-nghe"></use></svg> Bài '+so+' — Luyện tai: phân biệt âm</h3>'
+  the.innerHTML='<h3><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=0292ee5e#tai-nghe"></use></svg> Bài '+so+' — Luyện tai: phân biệt âm</h3>'
     +'<p style="font-size:15px;color:var(--muted)">Bấm loa để nghe (nghe lại bao nhiêu lần cũng được), rồi chọn. Mỗi lần "Đổi đề" sẽ ra câu khác.</p>'
     +'<div class="nlt-ds"></div><div class="quizBtns" style="justify-content:flex-start"><button type="button" class="btn btn-outline">↺ Đổi đề</button></div>'
     +'<div class="scoreLine">Kết quả: <b>0</b> / 20 câu đúng</div>';
@@ -98,7 +98,7 @@
     soan().forEach(function(q){
       if(q.loai!==truoc){truoc=q.loai;var td=document.createElement('p');td.className='nlt-nhom';td.textContent=NHOM[q.loai];ds.appendChild(td)}
       var el=document.createElement('div'); el.className='nlt-cau'+(q.py?' nlt-py':'');
-      el.innerHTML='<button type="button" class="nlt-nghe" aria-label="Nghe"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#loa"></use></svg></button><p class="nlt-hoi"></p><div class="nlt-chon"></div><div class="nlt-xem"></div>';
+      el.innerHTML='<button type="button" class="nlt-nghe" aria-label="Nghe"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=0292ee5e#loa"></use></svg></button><p class="nlt-hoi"></p><div class="nlt-chon"></div><div class="nlt-xem"></div>';
       el.querySelector('.nlt-hoi').textContent=HOI[q.loai];
       var nghe=el.querySelector('.nlt-nghe'), chon=el.querySelector('.nlt-chon'), xem=el.querySelector('.nlt-xem');
       nghe.onclick=function(){phat(q.phat,nghe)};

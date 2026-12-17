@@ -2,7 +2,7 @@
 (function(){
 const ve=document.querySelector('.lichve');if(!ve)return;
 const DC='lyulaoshi.com/thong-diep.ics';
-const ic=n=>'<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#'+n+'"></use></svg>';
+const ic=n=>'<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=0292ee5e#'+n+'"></use></svg>';
 const ua=navigator.userAgent;
 const ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const android=/Android/i.test(ua);

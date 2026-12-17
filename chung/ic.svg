@@ -80,6 +80,7 @@
 <symbol id="mu" viewBox="0 0 24 24"><path d="M2 9l10-4.5L22 9l-10 4.5zM6.5 11v5c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-5M21 9v5"/></symbol>
 <symbol id="lich" viewBox="0 0 24 24"><path d="M6 5.5h12a2 2 0 0 1 2 2v11a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2zM4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol>
 <symbol id="tv" viewBox="0 0 24 24"><path d="M5 6.5h14a2 2 0 0 1 2 2v8.5a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-8.5a2 2 0 0 1 2 -2zM8.5 2.5 12 6l3.5-3.5"/></symbol>
+<symbol id="khoa-mem" viewBox="0 0 24 24"><path d="M9.0 10.5h6.0a4.5 4.5 0 0 1 4.5 4.5v1.0a4.5 4.5 0 0 1 -4.5 4.5h-6.0a4.5 4.5 0 0 1 -4.5 -4.5v-1.0a4.5 4.5 0 0 1 4.5 -4.5z" fill="currentColor" fill-opacity=".22" stroke="none"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5M9.0 10.5h6.0a4.5 4.5 0 0 1 4.5 4.5v1.0a4.5 4.5 0 0 1 -4.5 4.5h-6.0a4.5 4.5 0 0 1 -4.5 -4.5v-1.0a4.5 4.5 0 0 1 4.5 -4.5z"/><path d="M10.8 15.2a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0z" fill="currentColor" stroke="none"/><path d="M12 16v1.6"/></symbol>
 <symbol id="khoa" viewBox="0 0 24 24"><path d="M7.5 10.5h9.0a2.5 2.5 0 0 1 2.5 2.5v5.5a2.5 2.5 0 0 1 -2.5 2.5h-9.0a2.5 2.5 0 0 1 -2.5 -2.5v-5.5a2.5 2.5 0 0 1 2.5 -2.5zM8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/></symbol>
 <symbol id="dien-thoai" viewBox="0 0 24 24"><path d="M9.0 2.5h6.0a2.5 2.5 0 0 1 2.5 2.5v14.0a2.5 2.5 0 0 1 -2.5 2.5h-6.0a2.5 2.5 0 0 1 -2.5 -2.5v-14.0a2.5 2.5 0 0 1 2.5 -2.5zM10.5 18h3"/></symbol>
 <symbol id="tin-nhan" viewBox="0 0 24 24"><path d="M4.5 5h15a1 1 0 0 1 1 1v9.5a1 1 0 0 1-1 1H9.5L5 20v-3.5h-.5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></symbol>

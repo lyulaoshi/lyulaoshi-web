@@ -82,6 +82,8 @@ p{margin:0}
 .cv[aria-pressed="true"] .fc{box-shadow:0 0 0 2px var(--ground),0 0 0 4px var(--c),inset 0 1px 0 rgba(255,255,255,.25),8px 16px 22px rgba(43,46,69,.26)}
 .cv:not([aria-pressed="true"]) .dv{display:none}
 .cv.c-sky{--c:var(--sky)}.cv.c-mint{--c:var(--mint)}.cv.c-lav{--c:var(--lav)}.cv.c-peach{--c:var(--peach)}.cv.c-rose{--c:var(--rose)}.cv.c-indigo{--c:var(--indigo)}.cv.c-teal{--c:var(--teal)}.cv.c-gold{--c:var(--gold)}.cv.c-brown{--c:var(--brown)}.cv.c-olive{--c:var(--olive)}.cv.c-wine{--c:var(--wine)}.cv.c-plum{--c:var(--plum)}
+.cv .kh{position:absolute;top:10px;right:12px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;color:var(--c);box-shadow:0 1px 5px rgba(0,0,0,.3);z-index:2}.cv .kh .lli{width:16px;height:16px}
+.khoa-nd{display:flex;align-items:center;gap:8px;margin:10px 0 0;padding:9px 13px;border-radius:12px;background:rgba(255,255,255,.22);font-size:13.5px;line-height:1.45}.khoa-nd .lli{flex:none;width:18px;height:18px}
 .cv .seal{align-self:flex-start;width:26px;height:26px;display:grid;place-items:center;font-family:var(--kai);font-size:16px;line-height:1;color:#fff;background:#C0303B;border-radius:4px;
   box-shadow:inset 0 0 0 1.5px #C0303B,inset 0 0 0 2.5px rgba(255,255,255,.8),0 1px 2px rgba(0,0,0,.25);transform:rotate(-4deg)}
 .cv .ttl{display:block;background:var(--paper);color:#2B2E45;font-family:var(--kai);font-size:25px;line-height:1.25;letter-spacing:.05em;padding:12px 9px 10px;-webkit-text-stroke:.5px #2B2E45;border-top:4px solid var(--c);border-radius:2px;text-wrap:balance;overflow-wrap:anywhere;
@@ -274,13 +276,13 @@ footer{padding:18px 0 32px;margin-top:32px;color:var(--muted);font-size:13px;bor
 
 <script src="/chung/cap-nhat.js?v=8f68aa7e" defer></script>
 <script src="sach.js?v=bf9770a1"></script>
-<script src="bai-co.js?v=dcbf86a6"></script><!-- tools/build_site.py tạo khi ghép: bài nào đã có trên web -->
+<script src="bai-co.js?v=54a1f9b1"></script><!-- tools/build_site.py tạo khi ghép: bài nào đã có trên web -->
 <script src="../tro-choi/vuot-ai/co-de.js?v=7"></script>
 <script src="../tu-vung/bai-data.js"></script>
 <script src="../ngu-phap/bai-data.js"></script>
 <script>
 const SITE="../";
-const BOOKS=window.GT_SACH||[],CO=window.GT_CO||{},DIRS=window.GT_DIR||{};
+const BOOKS=window.GT_SACH||[],CO=window.GT_CO||{},DIRS=window.GT_DIR||{},KHOA=window.GT_KHOA||[];
 const LV={"一":1,"二":2,"三":3,"四":4},HAS_NP={1:1,2:1,3:1};   // 语法盒 hiện có bài HSK 1–3
 BOOKS.forEach(B=>{
   // bài đã có: theo bai-co.js; chưa có file đó (xem bản gốc chưa ghép) thì coi bài có tên Việt là đã có
@@ -332,8 +334,8 @@ function covers(){
     return `<button type="button" class="cv ${B.c}" data-id="${B.id}" aria-pressed="${B.id===cur}" aria-controls="pn" aria-label="${esc(B.zh)} · ${esc(B.vi)}${L&&L.b===B.id?` · đang học dở Bài ${L.n}`:""}">
       <span class="bk"><span class="fc"><span class="dv" aria-hidden="true"></span>
       ${L&&L.b===B.id?`<span class="rb" title="Đang học dở Bài ${L.n}"></span>`:""}
-      <span class="seal">${B.seal}</span><span class="ttl">${esc(B.spine).replace("|","<br>")}${B.en?`<em class="en">${esc(B.en)}</em>`:""}<small>${esc(B.vi)}</small></span>
-      <span class="meta"><b>${range(B)}</b>${tot?`<span class="pr"><i style="width:${pct}%"></i></span><small>${n.length}/${tot} bài đã lên web</small>`:`<small>${n.length} bài đã lên web</small>`}</span></span><span class="pg"></span></span></button>`}).join("");
+      <span class="seal">${B.seal}</span>${KHOA.includes(B.id)?'<span class="kh" title="Đã dạy xong, đã khoá"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=0292ee5e#khoa-mem"/></svg></span>':""}<span class="ttl">${esc(B.spine).replace("|","<br>")}${B.en?`<em class="en">${esc(B.en)}</em>`:""}<small>${esc(B.vi)}</small></span>
+      <span class="meta"><b>${range(B)}</b>${tot?`<small>${n.length}/${tot} bài đã lên web</small>`:`<small>${n.length} bài đã lên web</small>`}</span></span><span class="pg"></span></span></button>`}).join("");
   $("#ke").querySelectorAll(".cv").forEach(b=>b.onclick=()=>choose(b.dataset.id,true));
   centerCover();
 }
@@ -361,7 +363,7 @@ function panel(){
   const B=book(),P=$("#pn");if(!B)return;
   P.className="pn "+B.c;
   const pickable=nums(B).filter(n=>wc(B,n));
-  P.innerHTML=`<div class="pn-h"><span class="wm" aria-hidden="true">${B.seal}</span><p class="no">Đang xem</p><h2>${esc(B.zh)}</h2><p class="vi">${esc(B.vi)}</p>${facts(B)}</div>
+  P.innerHTML=`<div class="pn-h"><span class="wm" aria-hidden="true">${B.seal}</span><p class="no">Đang xem</p><h2>${esc(B.zh)}</h2><p class="vi">${esc(B.vi)}</p>${KHOA.includes(B.id)?'<p class="khoa-nd"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=0292ee5e#khoa-mem"/></svg>Lớp đã học xong cuốn này nên sách được khoá lại. Muốn ôn lại, bạn nhắn cô Phương nhé!</p>':""}${facts(B)}</div>
     <div class="tb"><label class="search"><span>找</span><input id="q" type="search" placeholder="Tìm bài: 了, 换钱, sinh nhật…" value="${esc(q)}" aria-label="Tìm bài trong cuốn này"></label>
       ${pickable.length>1?`<p class="hint"><b>Ôn gộp:</b> tích ô tròn đầu mỗi bài để ôn nhiều bài cùng lúc.</p><button type="button" class="btn" id="pkAll"></button>`:""}</div>
     <div id="lessons"></div>`;
@@ -457,7 +459,7 @@ if(hashBook()&&((performance.getEntriesByType("navigation")[0]||{}).type||"navig
 addEventListener("pageshow",e=>{if(e.persisted){covers();panel();bar();resume()}});
 (function(){const r=document.documentElement,b=$("#themeBtn");
  const cur=()=>r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
- const paint=()=>{b.innerHTML='<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#'+(cur()==='dark'?'mattroi':'trang')+'"/></svg>'};paint();
+ const paint=()=>{b.innerHTML='<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=0292ee5e#'+(cur()==='dark'?'mattroi':'trang')+'"/></svg>'};paint();
  b.addEventListener('click',()=>{r.dataset.theme=cur()==='dark'?'light':'dark';try{localStorage.setItem('cb-theme',r.dataset.theme)}catch(e){};paint()});})();
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>

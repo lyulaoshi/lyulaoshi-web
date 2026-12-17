@@ -507,7 +507,7 @@ main :is(#consonantCards,#vowelCards,#thanh-mau)>.consonantCard .vocabChip .mn{f
   <aside class="sidebar">
     <div class="sbScroll">
       <div class="sbGroup">
-        <a class="sbParent" href="#thanh-mau"><span class="ic"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=6fb322a0#o-chu></use></svg></span> 1. Thanh mẫu j q x
+        <a class="sbParent" href="#thanh-mau"><span class="ic"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=0292ee5e#o-chu></use></svg></span> 1. Thanh mẫu j q x
           <button class="sbToggle collapsed" id="sbToggleTm">▾</button>
         </a>
         <div class="sbChildren collapsed" id="sbChildrenTm">
@@ -517,7 +517,7 @@ main :is(#consonantCards,#vowelCards,#thanh-mau)>.consonantCard .vocabChip .mn{f
         </div>
       </div>
       <div class="sbGroup">
-        <a class="sbParent" href="#van-mau-1"><span class="ic"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=6fb322a0#o-chu></use></svg></span> 2. Vận mẫu nhóm i
+        <a class="sbParent" href="#van-mau-1"><span class="ic"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=0292ee5e#o-chu></use></svg></span> 2. Vận mẫu nhóm i
           <button class="sbToggle collapsed" id="sbToggleVm1">▾</button>
         </a>
         <div class="sbChildren collapsed" id="sbChildrenVm1">
@@ -528,7 +528,7 @@ main :is(#consonantCards,#vowelCards,#thanh-mau)>.consonantCard .vocabChip .mn{f
         </div>
       </div>
       <div class="sbGroup">
-        <a class="sbParent" href="#van-mau-2"><span class="ic"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=6fb322a0#o-chu></use></svg></span> 3. Vận mẫu nhóm ü
+        <a class="sbParent" href="#van-mau-2"><span class="ic"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=0292ee5e#o-chu></use></svg></span> 3. Vận mẫu nhóm ü
           <button class="sbToggle collapsed" id="sbToggleVm2">▾</button>
         </a>
         <div class="sbChildren collapsed" id="sbChildrenVm2">
@@ -540,10 +540,10 @@ main :is(#consonantCards,#vowelCards,#thanh-mau)>.consonantCard .vocabChip .mn{f
         <a class="sbParent" href="#cach-am"><span class="ic">＇</span> 4. Dấu cách âm</a>
       </div>
       <div class="sbGroup">
-        <a class="sbParent" href="#bang-luyen-tap"><span class="ic"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=6fb322a0#o-chu></use></svg></span> 5. Bảng luyện tập</a>
+        <a class="sbParent" href="#bang-luyen-tap"><span class="ic"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=0292ee5e#o-chu></use></svg></span> 5. Bảng luyện tập</a>
       </div>
       <div class="sbGroup">
-        <a class="sbParent" href="#bai-tap"><span class="ic"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=6fb322a0#but></use></svg></span> 6. Bài tập
+        <a class="sbParent" href="#bai-tap"><span class="ic"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=0292ee5e#but></use></svg></span> 6. Bài tập
           <button class="sbToggle collapsed" id="sbToggleBt">▾</button>
         </a>
         <div class="sbChildren collapsed" id="sbChildrenBt">
@@ -870,7 +870,7 @@ main :is(#consonantCards,#vowelCards,#thanh-mau)>.consonantCard .vocabChip .mn{f
 
       <div class="card" id="bt-1">
         <h3>Bài 1 — Hãy chọn ra chữ, từ, câu mà bạn nghe được</h3>
-        <p class="vi">Nghe (nút <svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=6fb322a0#loa></use></svg>) rồi bấm chọn A hoặc B theo đúng âm nghe được.</p>
+        <p class="vi">Nghe (nút <svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=0292ee5e#loa></use></svg>) rồi bấm chọn A hoặc B theo đúng âm nghe được.</p>
         <div id="ab1Wrap"></div>
         <div class="scoreBar" id="ab1Score">Điểm: 0/0</div>
         <button class="resetBtn" onclick="resetAB1()">Làm lại</button>
@@ -1299,7 +1299,7 @@ renderTable('wrap4', CONS_TABLE4, CATS_ALL, SYL_TABLE4, COLOR_ALL);
   wrap.innerHTML = AB1_ITEMS.map((pair,i)=>`
     <div class="abRow">
       <span class="tfIdx">${i+1}.</span>
-      <button class="miniPlay" onclick="playClip('bai1_${i+1}', this)" title="Nghe"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=6fb322a0#loa></use></svg></button>
+      <button class="miniPlay" onclick="playClip('bai1_${i+1}', this)" title="Nghe"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=0292ee5e#loa></use></svg></button>
       <button class="abBtn" data-i="${i}" data-v="A" onclick="pickAB(${i},'A',this)">A. ${pair[0]}</button>
       <button class="abBtn" data-i="${i}" data-v="B" onclick="pickAB(${i},'B',this)">B. ${pair[1]}</button>
     </div>`).join('');
@@ -1334,7 +1334,7 @@ function renderToneFill(){
     const sylDisp = item.syl.join(' ');
     return `<div class="tfRow">
       <span class="tfIdx">${idx+1}.</span>
-      <button class="miniPlay" onclick="playClip('bai2_${idx+1}', this)" title="Nghe"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=6fb322a0#loa></use></svg></button>
+      <button class="miniPlay" onclick="playClip('bai2_${idx+1}', this)" title="Nghe"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=0292ee5e#loa></use></svg></button>
       <div class="tfTop">
         <span class="tfSyl">${sylDisp}</span>
         <input class="tfInput" id="tfIn${idx}" placeholder="vd: han4yu3">
@@ -1464,7 +1464,7 @@ document.getElementById('fullscreenBtn').addEventListener('click', ()=>{
 });
 </script>
 <script>(function(){var r=document.documentElement,b=document.getElementById('naNen');
-function ve(){b.innerHTML='<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#'+(r.dataset.theme==='dark'?'mattroi':'trang')+'"></use></svg>'}ve();
+function ve(){b.innerHTML='<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=0292ee5e#'+(r.dataset.theme==='dark'?'mattroi':'trang')+'"></use></svg>'}ve();
 b.onclick=function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('cb-theme',r.dataset.theme)}catch(e){}ve()}})();</script>
 <style id="na-ml">
 .na-ml-dau,.na-ten b{display:none}

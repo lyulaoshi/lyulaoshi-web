@@ -2,7 +2,7 @@
 (function(){
   var r=document.documentElement,tb=document.getElementById('themeBtn');
   function cur(){return r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
-  function son(){tb.innerHTML='<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#'+(cur()==='dark'?'mattroi':'trang')+'"></use></svg>'} son();
+  function son(){tb.innerHTML='<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=0292ee5e#'+(cur()==='dark'?'mattroi':'trang')+'"></use></svg>'} son();
   tb.onclick=function(){r.dataset.theme=cur()==='dark'?'light':'dark';try{localStorage.setItem('cb-theme',r.dataset.theme)}catch(e){}son()};
   var W=(window.NA_TIENG||{}).w||{};
   function tron(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=a[i];a[i]=a[j];a[j]=t}return a}
@@ -35,10 +35,10 @@
     may.ontimeupdate=function(){if(id===luot&&may.currentTime>=q[5]){may.pause();xong()}};
     var p=may.play(); if(p)p.catch(function(){if(b)b.classList.remove('dang')});
   }
-  function ic(ten){return '<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#'+ten+'"></use></svg>'}
+  function ic(ten){return '<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=0292ee5e#'+ten+'"></use></svg>'}
   function nutIc(b,ten,chu){b.innerHTML=ic(ten);b.appendChild(document.createTextNode(' '+chu))}
   function el(tag,cls,chu){var e=document.createElement(tag);if(cls)e.className=cls;if(chu!=null)e.textContent=chu;return e}
-  function loa(tu){var b=el('button','nghe');b.type='button';b.setAttribute('aria-label','Nghe');b.innerHTML='<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#loa"></use></svg>';b.onclick=function(){if(tu&&tu.cau)phatCau(tu.cau,b);else phat(tu,b)};return b}
+  function loa(tu){var b=el('button','nghe');b.type='button';b.setAttribute('aria-label','Nghe');b.innerHTML='<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=0292ee5e#loa"></use></svg>';b.onclick=function(){if(tu&&tu.cau)phatCau(tu.cau,b);else phat(tu,b)};return b}
   function o(chu,cls,bam){var b=el('button','o'+(cls?' '+cls:''),chu);b.type='button';b.onclick=bam;return b}
   function giai(g,html){g.innerHTML=html}
   /* một hàng lựa chọn: bấm là chấm ngay */
@@ -384,7 +384,7 @@
   function moNhom(nh){[].forEach.call(cuon.children,function(x){x.classList.toggle('mo',x===nh);x.classList.toggle('on',x===nh)})}
   KHOI.forEach(function(k){if(!k.ds.bai.length){k.hidden=true;return}
     var m=MAU[k.id],nh=el('div','p5-nhom'),a=el('a','p5-ten'),con=el('div','p5-con');nh.setAttribute('data-k',k.id);nh.style.setProperty('--m',m[1]);a.href='#'+k.id;
-    a.innerHTML='<span class="p5-ic"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#'+m[2]+'"></use></svg></span><span class="p5-chu"><b lang="zh"></b><small></small></span><em aria-hidden="true">▾</em>';
+    a.innerHTML='<span class="p5-ic"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=0292ee5e#'+m[2]+'"></use></svg></span><span class="p5-chu"><b lang="zh"></b><small></small></span><em aria-hidden="true">▾</em>';
     a.querySelector('b').textContent=m[0];a.querySelector('small').textContent=k.ds.ten.replace(/^[A-E] · /,'');
     a.onclick=function(e){e.preventDefault();if(e.target.tagName==='EM'){nh.classList.toggle('mo');return}moNhom(nh);k.moNgay();k.scrollIntoView({behavior:'smooth'})};
     k.ds.bai.forEach(function(x){var l=el('a','p5-bai',x.n+'. '+x.vi);l.href='#bai-'+x.n;l.setAttribute('data-n',x.n);

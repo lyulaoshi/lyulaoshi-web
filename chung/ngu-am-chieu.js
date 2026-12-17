@@ -29,7 +29,7 @@
       if(t.dataset.nac)return;t.dataset.nac=1;
       var h=t.closest('.group-block')||t.parentElement,s=h.previousElementSibling,ten='Bảng luyện tập';
       var tt=t.closest('section');var hd=tt&&tt.querySelector('h2,h3');if(hd)ten=hd.textContent.trim().slice(0,60);
-      var b=document.createElement('button');b.type='button';b.className='nac-nut';b.title='Phóng to bảng';b.setAttribute('aria-label','Phóng to bảng');b.innerHTML='<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#phong-to"></use></svg>';
+      var b=document.createElement('button');b.type='button';b.className='nac-nut';b.title='Phóng to bảng';b.setAttribute('aria-label','Phóng to bảng');b.innerHTML='<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=0292ee5e#phong-to"></use></svg>';
       b.onclick=function(){mo(t,ten)};
       t.parentNode.insertBefore(b,t);
     });
@@ -84,7 +84,7 @@ setTimeout(g,800);setTimeout(g,2500)})();
     var d=document.createElement('span');d.className='nac-dieu';
     d.innerHTML='<button class="iconBtn" id="nacTruoc" type="button" title="Mục trước (←)">‹</button><span id="nacTen"></span><button class="iconBtn" id="nacSau" type="button" title="Mục sau (→)">›</button>';
     var b=document.createElement('button');b.type='button';b.id='nacChieu';b.className='iconBtn nac-chieu-nut';b.setAttribute('aria-label','Chiếu lớp');
-    function bieu(on){b.innerHTML='<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#'+(on?'sai':'tv')+'"></use></svg>';b.title=on?'Thoát chiếu lớp (P)':'Chiếu lớp (P): chữ to, ẩn mục lục, ← → đổi mục'}
+    function bieu(on){b.innerHTML='<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=0292ee5e#'+(on?'sai':'tv')+'"></use></svg>';b.title=on?'Thoát chiếu lớp (P)':'Chiếu lớp (P): chữ to, ẩn mục lục, ← → đổi mục'}
     new MutationObserver(function(){bieu(R.classList.contains(K))}).observe(R,{attributes:true,attributeFilter:['class']});bieu(R.classList.contains(K));b.setAttribute('aria-pressed','false');
     tb.insertBefore(b,tb.firstChild);tb.insertBefore(d,b.nextSibling);
     b.onclick=function(){bat(!R.classList.contains(K))};

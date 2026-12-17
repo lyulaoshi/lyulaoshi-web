@@ -3,7 +3,7 @@
    Ghi âm chỉ nằm trên máy người học cho tới khi tự bấm gửi. Clip = tiếng mẫu + giọng người học, từng từ một, gộp thành một tệp WAV. */
 (function(){
   var HZ=16000;
-  function ic(t){return '<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=6fb322a0#'+t+'"></use></svg>'}
+  function ic(t){return '<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=0292ee5e#'+t+'"></use></svg>'}
   function el(t,c,chu){var e=document.createElement(t);if(c)e.className=c;if(chu!=null)e.textContent=chu;return e}
   function nut(icon,chu,lam,cls){var b=el('button','na-ga-nut'+(cls?' '+cls:''));b.type='button';b.innerHTML=ic(icon)+'<span></span>';b.lastChild.textContent=chu;b.title=chu;if(lam)b.addEventListener('click',lam);return b}
   function doi(b,icon,chu){b.innerHTML=ic(icon)+'<span></span>';b.lastChild.textContent=chu;b.title=chu}
