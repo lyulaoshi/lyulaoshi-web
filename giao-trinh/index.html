@@ -363,7 +363,7 @@ function panel(){
   const B=book(),P=$("#pn");if(!B)return;
   P.className="pn "+B.c;
   const pickable=nums(B).filter(n=>wc(B,n));
-  P.innerHTML=`<div class="pn-h"><span class="wm" aria-hidden="true">${B.seal}</span><p class="no">Đang xem</p><h2>${esc(B.zh)}</h2><p class="vi">${esc(B.vi)}</p>${KHOA.includes(B.id)?'<p class="khoa-nd"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=0292ee5e#khoa-mem"/></svg>Lớp đã học xong cuốn này nên sách được khoá lại. Muốn ôn lại, bạn nhắn cô Phương nhé!</p>':""}${facts(B)}</div>
+  P.innerHTML=`<div class="pn-h"><span class="wm" aria-hidden="true">${B.seal}</span><p class="no">Đang xem</p><h2>${esc(B.zh)}</h2><p class="vi">${esc(B.vi)}</p>${KHOA.includes(B.id)?'<p class="khoa-nd"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=0292ee5e#khoa-mem"/></svg>Cuốn này đã được cất vào tủ rồi nè. Cần ôn lại thì bạn nhắn cô Phương nhé!</p>':""}${facts(B)}</div>
     <div class="tb"><label class="search"><span>找</span><input id="q" type="search" placeholder="Tìm bài: 了, 换钱, sinh nhật…" value="${esc(q)}" aria-label="Tìm bài trong cuốn này"></label>
       ${pickable.length>1?`<p class="hint"><b>Ôn gộp:</b> tích ô tròn đầu mỗi bài để ôn nhiều bài cùng lúc.</p><button type="button" class="btn" id="pkAll"></button>`:""}</div>
     <div id="lessons"></div>`;
