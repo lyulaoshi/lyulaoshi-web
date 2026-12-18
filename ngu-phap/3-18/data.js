@@ -26,7 +26,7 @@ errs:[
  {bad:"他不会大概来。", good:"他大概不会来。", why:"大概 đứng trước 不."}],
 practice:[
  {t:"A. Chọn từ đúng", sub:"bấm vào đáp án", type:"choice", items:[
-  {q:"天这么阴，＿＿要下雨。", vi:"Trời âm u thế này, ＿＿ sắp mưa.", o:["大概","恐怕"], a:0, why:"Phỏng đoán trung tính."},
+  {q:"天这么阴，＿＿要下雨。", vi:"Trời âm u thế này, ＿＿ sắp mưa.", o:["大概","难道"], a:0, why:"Phỏng đoán → 大概; 难道 dùng để hỏi vặn."},
   {q:"明天＿＿是好天气，我们去爬山吧。", vi:"Mai ＿＿ trời đẹp, chúng mình đi leo núi nhé.", o:["大概","恐怕"], a:0, why:"Tin tốt không dùng 恐怕."},
   {q:"Anh ấy có lẽ sẽ không đến.", o:["他不会大概来。","他大概不会来。"], a:1, why:"大概 + 不会."}]},
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[

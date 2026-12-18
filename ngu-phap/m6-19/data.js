@@ -16,7 +16,7 @@ errs:[
  {"bad": "你是学生嘛？（muốn hỏi）", "good": "你是学生吗？", "why": "Hỏi dùng 吗, không dùng 嘛."},
  {"bad": "下啦雪！", "good": "下雪啦！", "why": "啦 đứng cuối câu."}],
 practice:[
- {"t": "A. Chọn đáp án", "sub": "bấm vào đáp án", "type": "choice", "items": [{"q": "他还小＿，你别怪他。", "vi": "Nó còn nhỏ mà, đừng trách.", "o": ["吗", "嘛", "呢？"], "a": 1, "why": "Hiển nhiên → 嘛."}, {"q": "我们赢＿！", "vi": "Chúng ta thắng rồi!", "o": ["吗", "吧？", "啦"], "a": 2, "why": "Reo vui."}]},
+ {"t": "A. Chọn đáp án", "sub": "bấm vào đáp án", "type": "choice", "items": [{"q": "他还小＿，你别怪他。", "vi": "Nó còn nhỏ mà, đừng trách.", "o": ["吗", "嘛", "过"], "a": 1, "why": "Hiển nhiên → 嘛."}, {"q": "我们赢＿！", "vi": "Chúng ta thắng rồi!", "o": ["吗", "吧？", "啦"], "a": 2, "why": "Reo vui."}]},
  {"t": "B. Sắp xếp thành câu", "sub": "bấm thẻ theo thứ tự", "type": "order", "items": [{"w": ["陪我", "去嘛"], "a": "陪我去嘛。", "vi": "Đi với mình đi mà."}]},
  {"t": "C. Dịch sang tiếng Trung", "sub": "gõ chữ Hán rồi bấm Kiểm tra", "type": "show", "items": [{"q": "Tuyết rơi rồi kìa (dùng 啦)!", "a": "下雪啦！"}]}],
 rel:["新4.21", "二34", "一22"]

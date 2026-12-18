@@ -37,7 +37,7 @@ practice:[
   {q:"ngày 10 tháng 7", o:["十号七月","七月十号","七十月号"], a:1, why:"Tháng trước ngày."},
   {q:"2 giờ", o:["二点","两点","二时"], a:1, why:"两点."},
   {q:"3:05", o:["三点五","三点零五","三零五点"], a:1, why:"零五."},
-  {q:"8 giờ kém 2 phút", o:["差两分八点","八点差两分钟了","两分差八点"], a:0, why:"差 + phút + giờ."}]},
+  {q:"8 giờ kém 2 phút", o:["差两分八点","八点两分差","两分差八点"], a:0, why:"差 + phút + giờ."}]},
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["我们","上午","九点","上课"], a:"我们上午九点上课。", vi:"Chúng tôi vào học lúc 9 giờ sáng."},
   {w:["今天","几月","几号"], a:"今天几月几号？", vi:"Hôm nay ngày mấy tháng mấy?"},

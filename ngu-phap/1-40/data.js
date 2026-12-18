@@ -45,7 +45,7 @@ practice:[
   {w:["他","不","喝","咖啡","了"], a:"他不喝咖啡了。", vi:"Anh ấy không uống cà phê nữa."}]},
  {t:"C. Đổi sang phủ định", sub:"tự làm rồi xem đáp án", type:"show", items:[
   {ask:"Phủ định", q:"他吃早饭了。", vi:"Anh ấy ăn sáng rồi.", a:"他没吃早饭。"},
-  {ask:"Phủ định", q:"雨小了。", vi:"Mưa nhỏ rồi.", a:"雨没小。"},
+  {ask:"Phủ định", q:"天黑了。", vi:"Trời tối rồi.", a:"天还没黑。"},
   {ask:"Hỏi", q:"你吃饭了。", vi:"Bạn ăn cơm rồi.", a:"你吃饭了吗？/ 你吃饭了没有？"}]},
  {t:"D. Đúng hay sai?", sub:"câu này đúng hay sai — sai thì sửa thế nào?", type:"choice", items:[
   {q:"天冷了。", vi:"Trời lạnh rồi.", o:["Đúng","Sai"], a:0, why:"Tính từ + 了: có thay đổi."},

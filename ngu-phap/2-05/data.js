@@ -33,8 +33,8 @@ practice:[
  {t:"A. Chọn từ để hỏi đúng", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"你学了＿＿中文？——两年。", vi:"Bạn học tiếng Trung ＿＿? — Hai năm.", o:["多久","为什么","怎样"], a:0, why:"Hỏi thời lượng."},
   {q:"你＿＿不高兴？——因为考试没考好。", vi:"＿＿ bạn không vui? — Vì thi không tốt.", o:["怎么样","为什么","多久"], a:1, why:"Hỏi lý do."},
-  {q:"北京的天气＿＿？——很好。", vi:"Thời tiết Bắc Kinh ＿＿? — Rất đẹp.", o:["怎样","为什么","怎么样"], a:2, why:"Hỏi tình hình."},
-  {q:"这个菜＿＿做？", vi:"Món này nấu ＿＿?", o:["怎样","多久","怎么样"], a:0, why:"Hỏi cách làm."}]},
+  {q:"北京的天气＿＿？——很好。", vi:"Thời tiết Bắc Kinh ＿＿? — Rất đẹp.", o:["多久","为什么","怎么样"], a:2, why:"Hỏi tình hình."},
+  {q:"这个菜＿＿做？", vi:"Món này nấu ＿＿?", o:["怎样","多久","什么"], a:0, why:"Hỏi cách làm."}]},
  {t:"B. Sắp xếp thành câu hỏi", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["你","为什么","不","去","上课"], a:"你为什么不去上课？", vi:"Sao bạn không đi học?"},
   {w:["爸爸的","身体","怎么样"], a:"爸爸的身体怎么样？", vi:"Sức khỏe của bố thế nào?"},

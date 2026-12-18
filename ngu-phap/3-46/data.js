@@ -29,7 +29,7 @@ practice:[
  {t:"A. Chọn bổ ngữ đúng", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"他终于买＿火车票了。", vi:"Cuối cùng anh ấy đã mua ＿ vé tàu.", o:["到","住","走"], a:0, why:"Đạt được → 到."},
   {q:"请记＿这个号码。", vi:"Hãy nhớ ＿ số này.", o:["到","住","走"], a:1, why:"Giữ lại → 住."},
-  {q:"那本书他拿＿了。", vi:"Quyển sách đó anh ấy mang ＿ rồi.", o:["到","住","走"], a:2, why:"Rời đi → 走."}]},
+  {q:"那本书他拿＿了。", vi:"Quyển sách đó anh ấy mang ＿ rồi.", o:["完","见","走"], a:2, why:"Rời đi → 走."}]},
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["他","终于","买到","火车票","了"], a:"他终于买到火车票了。", vi:"Cuối cùng anh ấy đã mua được vé tàu."},
   {w:["我","没","找到","他"], a:"我没找到他。", vi:"Tôi không tìm thấy anh ấy."}]},

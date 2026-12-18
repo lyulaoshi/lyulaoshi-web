@@ -29,7 +29,7 @@ practice:[
  {t:"A. Chọn câu đúng", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"Tôi nghe không hiểu.", o:["我不听懂。","我听不懂。","我听懂不。"], a:1, why:"V不C."},
   {q:"Nhiều thế này tôi ăn không hết.", o:["这么多，我吃不完。","这么多，我不吃完。"], a:0, why:"V不C."},
-  {q:"Mai tôi ốm, không lên lớp được.", o:["明天我上不了课。","明天我不上了课。"], a:0, why:"V不了."}]},
+  {q:"Tôi ốm rồi, mai không lên lớp được.", o:["我病了，明天上不了课。","我病了，明天不上了课。"], a:0, why:"Ốm nên không đủ điều kiện đi học → V不了: 上不了课."}]},
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["老师的话","我","都","听得懂"], a:"老师的话我都听得懂。", vi:"Lời thầy tôi đều nghe hiểu được."},
   {w:["这件衣服","洗不干净","了"], a:"这件衣服洗不干净了。", vi:"Chiếc áo này giặt không sạch được nữa."}]},

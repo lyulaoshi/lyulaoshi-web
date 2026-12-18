@@ -28,7 +28,7 @@ practice:[
  {t:"A. Chọn từ để hỏi đúng", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"你＿＿回国？——下个月。", vi:"Bạn ＿＿ về nước? — Tháng sau.", o:["什么时候","为什么","怎样"], a:0, why:"Thời gian."},
   {q:"你喜欢＿＿的电影？——有意思的。", vi:"Bạn thích phim ＿＿? — Phim thú vị.", o:["什么样","怎么样","为什么"], a:0, why:"Kiểu loại."},
-  {q:"明天天气＿＿？——很好。", vi:"Thời tiết ngày mai ＿＿? — Rất đẹp.", o:["怎样","怎么样","什么样"], a:1, why:"Tình hình."},
+  {q:"明天天气＿＿？——很好。", vi:"Thời tiết ngày mai ＿＿? — Rất đẹp.", o:["为什么","怎么样","什么样"], a:1, why:"Tình hình."},
   {q:"你＿＿学中文？——因为我喜欢中国。", vi:"＿＿ bạn học tiếng Trung? — Vì tôi thích Trung Quốc.", o:["为什么","什么时候","怎样"], a:0, why:"Lý do."}]},
  {t:"B. Sắp xếp thành câu hỏi", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["你们","什么时候","见面"], a:"你们什么时候见面？", vi:"Khi nào các bạn gặp nhau?"},
