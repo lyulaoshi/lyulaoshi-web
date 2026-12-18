@@ -31,7 +31,7 @@ ex:[
 errs:[
  {bad:"两个年", good:"两年", why:"年 không có 个."},
  {bad:"三个天", good:"三天", why:"天 không có 个."},
- {bad:"两小时（thiếu 个 khi nói）", good:"两个小时", why:"小时 thường cần 个."},
+ {bad:"二个小时", good:"两个小时", why:"Trước lượng từ dùng 两, không dùng 二."},
  {bad:"我十分钟等了。", good:"我等了十分钟。", why:"Thời lượng sau động từ."}],
 practice:[
  {t:"A. Chọn cách nói đúng", sub:"bấm vào đáp án", type:"choice", items:[

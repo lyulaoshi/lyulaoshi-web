@@ -13,7 +13,7 @@ cmp:[
  {"vn": "Tạm cứ tin anh một lần.", "zh": "我[姑且]相信你一次。", "py": "Wǒ gūqiě xiāngxìn nǐ yí cì.", "ok": true, "why": "姑且 = tạm thời cứ."}],
 ex:[
  ["大会下月举行，[届时]将邀请各国代表。", "Dàhuì xià yuè jǔxíng, jièshí jiāng yāoqǐng gè guó dàibiǎo.", "Đại hội tổ chức tháng sau, khi đó sẽ mời đại biểu các nước."],
- ["从此，两人[就此]分手。", "Cóngcǐ, liǎng rén jiùcǐ fēnshǒu.", "Từ đó hai người chia tay."]],
+ ["两人[就此]分手。", "Liǎng rén jiùcǐ fēnshǒu.", "Từ đó hai người chia tay."]],
 errs:[
  {"bad": "昨天届时他没来。", "good": "昨天他没来。", "why": "届时 nói thời điểm trong tương lai."},
  {"bad": "他历来昨天迟到。", "good": "他昨天迟到了。", "why": "历来 nói việc xưa nay."}],

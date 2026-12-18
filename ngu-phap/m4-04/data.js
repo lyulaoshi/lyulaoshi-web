@@ -7,7 +7,7 @@ goals:[
  "Dùng <b>趟</b> cho một chuyến đi về."],
 intro:"Ba lượng từ này đứng <b>sau động từ</b> để đếm lần làm: 去一趟 (đi một chuyến).",
 rules:[
- {t:"V + (了) + số + 场", sub:"（1）场 chǎng", fx:[["V",""],["数 + 场",null],["danh từ",""]], mean:"Trận đấu, buổi phim, cơn mưa, cơn bệnh.",
+ {t:"V + (了) + số + 场", sub:"（1）场 chǎng / cháng", fx:[["V",""],["数 + 场",null],["danh từ",""]], mean:"Trận đấu, buổi phim, cơn mưa, cơn bệnh.",
   ex:[["昨天{1|下了}{2|一场}{3|大雨}。","Zuótiān xiàle yì cháng dà yǔ.","Hôm qua mưa một trận to."],
       ["我们{1|看了}{2|一场}{3|电影}。","Wǒmen kànle yì chǎng diànyǐng.","Chúng tôi xem một suất phim."]]},
  {t:"V + (了) + số + 顿", sub:"（2）顿", fx:[["V",""],["数 + 顿",null],["danh từ",""]], mean:"Bữa ăn; trận mắng, trận đòn.",

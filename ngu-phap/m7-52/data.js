@@ -6,7 +6,7 @@ goals:[
  "Dùng <b>……，更不用说……了</b>."],
 rules:[
  {"t": "A + 尚且 + V，(更) 何况 + B", "fx": [["A", ""], ["尚且", null], ["V", ""], ["，", ""], ["何况", null], ["B", ""]], "mean": "A còn …, huống chi B.", "ex": [["{1|大人}{2|尚且}{3|做不到}，{4|何况}{5|孩子}？", "Dàrén shàngqiě zuò bu dào, hékuàng háizi?", "Người lớn còn không làm được, huống chi trẻ con?"]]},
- {"t": "A + …，更不用说 + B + 了", "fx": [["A 的情况", ""], ["，", ""], ["更不用说", null], ["B", ""], ["了", null]], "mean": "…, nói gì đến B.", "ex": [["{1|走路都要一个小时}，{2|更不用说}{3|堵车}{4|了}。", "Zǒulù dōu yào yí gè xiǎoshí, gèng búyòng shuō dǔchē le.", "Đi bộ đã mất một tiếng, nói gì lúc tắc xe."]]}],
+ {"t": "A + …，更不用说 + B + 了", "fx": [["A 的情况", ""], ["，", ""], ["更不用说", null], ["B", ""], ["了", null]], "mean": "…, nói gì đến B.", "ex": [["{1|开车都要一个小时}，{2|更不用说}{3|走路}{4|了}。", "Kāichē dōu yào yí gè xiǎoshí, gèng búyòng shuō zǒulù le.", "Đi ô tô còn mất một tiếng, nói gì đi bộ."]]}],
 cmp:[
  {"vn": "Huống hồ là tôi", "zh": "[何况]是我", "py": "hékuàng shì wǒ", "ok": true, "why": "何况 = huống hồ."}],
 ex:[

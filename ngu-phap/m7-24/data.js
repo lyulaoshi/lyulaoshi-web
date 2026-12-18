@@ -7,7 +7,7 @@ goals:[
 rules:[
  {"t": "A + 乃 + B", "fx": [["A", ""], ["乃", null], ["B", ""]], "mean": "A chính là B.", "ex": [["{1|失败}{2|乃}{3|成功之母}。", "Shībài nǎi chénggōng zhī mǔ.", "Thất bại là mẹ thành công."], ["{1|诚信}{2|乃}{3|立身之本}。", "Chéngxìn nǎi lìshēn zhī běn.", "Thành tín là gốc làm người."], ["{1|这}{2|乃}{3|常见现象}。", "Zhè nǎi chángjiàn xiànxiàng.", "Đây là hiện tượng thường gặp."]]}],
 cmp:[
- {"vn": "Có chí thì nên (câu cổ)", "zh": "有志者[乃]成", "py": "yǒuzhìzhě nǎi chéng", "ok": true, "why": "乃 còn nghĩa “bèn, mới”."}],
+ {"vn": "Thời gian chính là sự sống.", "zh": "时间[乃]生命。", "py": "Shíjiān nǎi shēngmìng.", "ok": true, "why": "乃 = 就是, hay gặp trong câu châm ngôn."}],
 ex:[
  ["此[乃]人之常情。", "Cǐ nǎi rén zhī chángqíng.", "Đó là lẽ thường tình."],
  ["健康[乃]幸福的基础。", "Jiànkāng nǎi xìngfú de jīchǔ.", "Sức khỏe là nền tảng hạnh phúc."]],

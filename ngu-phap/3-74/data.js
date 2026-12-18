@@ -16,7 +16,7 @@ rules:[
       ["{1|十五六}{2|岁}","shíwǔ liù suì","mười lăm mười sáu tuổi","等级标准"],
       ["{1|七八十}{2|个人}","qī bāshí ge rén","bảy tám chục người","等级标准"],
       ["{1|五六百}{2|块钱}","wǔ liùbǎi kuài qián","năm sáu trăm tệ","等级标准"]]},
- {cap:[4], t:"Số / thời điểm + 左右 / 前后", sub:"（3）", fx:[["số / thời điểm",""],["左右 / 前后",null]], mean:"左右: sau số lượng, giờ giấc. 前后: sau mốc thời gian (ngày lễ, sự kiện).",
+ {cap:[4], t:"Số / thời điểm + 左右 / 前后", sub:"（3）", fx:[["số / thời điểm",""],["左右 / 前后",null]], mean:"左右: sau số lượng, giờ giấc. 前后: sau mốc thời gian (giờ, ngày lễ, sự kiện), không đi sau số lượng.",
   ex:[["{1|三十岁}{2|左右}","sānshí suì zuǒyòu","khoảng ba mươi tuổi","等级标准"],
       ["{1|八点}{2|左右}","bā diǎn zuǒyòu","khoảng tám giờ","等级标准"],
       ["{1|春节}{2|前后}","Chūnjié qiánhòu","khoảng dịp Tết","等级标准"],
@@ -30,7 +30,7 @@ ex:[
 errs:[
  {bad:"左右八点", good:"八点左右", why:"左右 đứng sau số."},
  {bad:"四三个人", good:"三四个人", why:"Số nhỏ trước, số lớn sau."},
- {bad:"八点前后", good:"八点左右", why:"Giờ giấc dùng 左右; 前后 dùng với ngày lễ, sự kiện."}],
+ {bad:"两千块前后", good:"两千块左右", why:"前后 chỉ đi với mốc thời gian; tiền, số lượng dùng 左右."}],
 practice:[
  {t:"A. Chọn câu đúng", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"khoảng tám giờ", o:["左右八点","八点左右"], a:1, why:"左右 sau số."},

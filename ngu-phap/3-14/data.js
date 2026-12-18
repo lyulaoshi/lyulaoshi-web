@@ -30,7 +30,7 @@ ex:[
 errs:[
  {bad:"他从来喝酒。（ý: chưa bao giờ）", good:"他从来不喝酒。", why:"从来 thường đi với 不 / 没."},
  {bad:"你连忙走吧！", good:"你赶快走吧！", why:"连忙 chỉ kể việc đã xảy ra, không dùng để giục."},
- {bad:"我曾经学了一年中文。", good:"我曾经学过一年中文。", why:"曾经 thường đi với 过."}],
+ {bad:"我曾经学一年过中文。", good:"我曾经学过一年中文。", why:"过 đứng ngay sau động từ, trước số lượng."}],
 practice:[
  {t:"A. Chọn từ đúng", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"他＿＿不喝酒。(xưa nay)", vi:"Anh ấy ＿＿ không uống rượu.", o:["从来","连忙","赶快"], a:0, why:"从来不."},

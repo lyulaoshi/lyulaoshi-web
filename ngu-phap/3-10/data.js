@@ -21,7 +21,7 @@ ex:[
  ["我只喝了一[口]咖啡。","Wǒ zhǐ hē le yì kǒu kāfēi.","Tôi chỉ uống một ngụm cà phê."],
  ["他看了一[眼]手机。","Tā kàn le yì yǎn shǒujī.","Anh ấy liếc nhìn điện thoại một cái."]],
 errs:[
- {bad:"我一口喝了。", good:"我喝了一口。", why:"Số lần sau động từ."},
+ {bad:"我喝一口了咖啡。", good:"我喝了一口咖啡。", why:"了 đứng ngay sau động từ, rồi mới đến số lượng."},
  {bad:"他看了一眼我。", good:"他看了我一眼。", why:"Tân ngữ là đại từ chỉ người đứng trước 一眼."}],
 practice:[
  {t:"A. Chọn lượng từ đúng", sub:"bấm vào đáp án", type:"choice", items:[

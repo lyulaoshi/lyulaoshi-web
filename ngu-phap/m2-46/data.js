@@ -3,7 +3,7 @@ window.NP_LESSON={
 code:"新2.46", title:"“是”字句2：表示说明或特征", vi:"Câu chữ 是 2 — nói rõ, nêu đặc điểm", tag:"句子的类型 · 特殊句型",
 goals:[
  "Dùng 是 để <b>nói rõ đặc điểm</b> của người / vật: 他是大眼睛, 这件衣服是红的.",
- "Dùng 是 để <b>giải thích tình huống</b>: 今天是晴天, 我是坐飞机来的 (không phải).",
+ "Dùng 是 để <b>giải thích tình huống</b>: 今天是晴天.",
  "Phân biệt với 是 1 (A là B — cùng loại)."],
 intro:"是字句1 nói <b>A là B</b> (我是学生). Ở HSK 2, 是 còn dùng để <b>nêu đặc điểm, nói rõ</b> — tiếng Việt thường không dịch ra chữ “là”.",
 rules:[

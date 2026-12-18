@@ -7,7 +7,7 @@ goals:[
 rules:[
  {"t": "除 + A + 外，都 / 还 …", "fx": [["除", null], ["A", ""], ["外", null], ["，", ""], ["phần còn lại", ""]], "mean": "Trừ A ra (都) · ngoài A còn (还, 也).", "ex": [["{1|除}{2|周一}{3|外}，{4|图书馆每天开放}。", "Chú zhōuyī wài, túshūguǎn měi tiān kāifàng.", "Trừ thứ Hai, thư viện mở hằng ngày."], ["{1|除}{2|工资}{3|外}，{4|公司还提供住房}。", "Chú gōngzī wài, gōngsī hái tígōng zhùfáng.", "Ngoài lương, công ty còn cấp chỗ ở."]]}],
 cmp:[
- {"vn": "Vé người lớn, trẻ em miễn phí (trừ người lớn đều miễn phí).", "zh": "[除]成人[外]，儿童都免费。", "py": "Chú chéngrén wài, értóng dōu miǎnfèi.", "ok": true, "why": "除……外 gọn hơn 除了……以外."}],
+ {"vn": "Trừ người lớn, những người khác đều miễn phí.", "zh": "[除]成人[外]，其他人都免费。", "py": "Chú chéngrén wài, qítā rén dōu miǎnfèi.", "ok": true, "why": "除……外 gọn hơn 除了……以外."}],
 ex:[
  ["[除]他之[外]，大家都同意。", "Chú tā zhī wài, dàjiā dōu tóngyì.", "Ngoài anh ấy, mọi người đều đồng ý."],
  ["本店[除]春节[外]全年营业。", "Běn diàn chú Chūnjié wài quánnián yíngyè.", "Quán mở cả năm, trừ Tết."]],

@@ -15,7 +15,7 @@ ex:[
  ["[话是这么说]，可我还是担心。", "Huà shì zhème shuō, kě wǒ háishi dānxīn.", "Nói vậy thôi, tôi vẫn lo."],
  ["“她唱得真好。”“[可不]！”", "“Tā chàng de zhēn hǎo.” “Kě bù!”", "“Cô ấy hát hay thật.” “Đúng thế!”"]],
 errs:[
- {"bad": "换话句说。", "good": "换句话说。", "why": "一句话 → 换句话说."},
+ {"bad": "换话句说。", "good": "换句话说。", "why": "Cụm cố định: 换句话说."},
  {"bad": "“真冷。”“可不是！”（muốn phản đối）", "good": "“真冷。”“我不觉得冷。”", "why": "可不是 là tán thành, không phải phủ định."}],
 practice:[
  {"t": "A. Chọn đáp án", "sub": "bấm vào đáp án", "type": "choice", "items": [{"q": "“这家店很贵。”“＿，一碗面要五十块！”", "vi": "“Quán này đắt.” “Chứ còn gì!”", "o": ["退一步说", "可不是嘛", "反过来"], "a": 1, "why": "Tán thành."}, {"q": "他迟到不对，＿，你也不该骂他。", "vi": "…nói đi cũng phải nói lại, bạn không nên mắng.", "o": ["换句话", "还别", "话又说回来"], "a": 2, "why": "Chuyển góc nhìn."}]},

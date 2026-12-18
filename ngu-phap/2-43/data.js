@@ -17,7 +17,7 @@ ex:[
  ["桌子上有书、本子[什么的]。","Zhuōzi shang yǒu shū, běnzi shénmede.","Trên bàn có sách, vở các thứ."]],
 errs:[
  {bad:"什么的水果、面包", good:"水果、面包什么的", why:"什么的 đứng sau danh sách."},
- {bad:"我买了水果、面包什么的吗？", good:"你买了什么？", why:"什么的 không dùng để hỏi."}],
+ {bad:"我买了什么的。", good:"我买了水果什么的。", why:"什么的 phải đứng sau ít nhất một ví dụ."}],
 practice:[
  {t:"A. Chọn câu đúng", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"Tôi mua hoa quả, bánh mì các thứ.", o:["我买了什么的水果、面包。","我买了水果、面包什么的。","我什么的买了水果、面包。"], a:1, why:"… 什么的."},
