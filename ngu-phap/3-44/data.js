@@ -18,11 +18,11 @@ ex:[
  ["我觉得[中文很有意思]。","Wǒ juéde Zhōngwén hěn yǒu yìsi.","Tôi thấy tiếng Trung rất thú vị."],
  ["我知道[他明天不来]。","Wǒ zhīdào tā míngtiān bù lái.","Tôi biết mai anh ấy không đến."]],
 errs:[
- {bad:"我觉得是他说得对。", good:"我觉得他说得对。", why:"Không dịch “là / rằng” thành 是."},
+ {bad:"我他说得对觉得。", good:"我觉得他说得对。", why:"觉得 đứng sau chủ ngữ, trước cả mệnh đề."},
  {bad:"我打算上海去。", good:"我打算去上海。", why:"Cụm động từ giữ trật tự V + O."}],
 practice:[
  {t:"A. Chọn câu đúng", sub:"bấm vào đáp án", type:"choice", items:[
-  {q:"Tôi nghĩ anh ấy nói đúng.", o:["我觉得是他说得对。","我觉得他说得对。"], a:1, why:"Không có 是."}]},
+  {q:"Tôi nghĩ anh ấy nói đúng.", o:["我他说得对觉得。","我觉得他说得对。"], a:1, why:"觉得 + mệnh đề."}]},
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["老师","希望","大家","都能","取得","好成绩"], a:"老师希望大家都能取得好成绩。", vi:"Thầy cô hy vọng mọi người đều đạt thành tích tốt."},
   {w:["我","打算","去","上海"], a:"我打算去上海。", vi:"Tôi định đi Thượng Hải."}]},

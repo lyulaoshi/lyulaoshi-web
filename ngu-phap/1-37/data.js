@@ -35,7 +35,7 @@ practice:[
  {t:"A. Chọn câu đúng", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"Tôi không có anh trai.", o:["我不有哥哥。","我没有哥哥。","我有不哥哥。"], a:1, why:"没有."},
   {q:"Trong phòng có hai cái bàn.", o:["房间里有两张桌子。","两张桌子有房间里。","房间有里两张桌子。"], a:0, why:"Nơi chốn + 有 + N."},
-  {q:"Một tuần có bảy ngày.", o:["一个星期是七天。","一个星期在七天。","一个星期有七天。"], a:2, why:"有."},
+  {q:"Một tuần có bảy ngày.", o:["一个星期七天有。","一个星期在七天。","一个星期有七天。"], a:2, why:"有."},
   {q:"Bạn có sách tiếng Trung không?", o:["你有没有中文书吗？","你有中文书吗？","你中文书有吗？"], a:1, why:"有 + N + 吗."}]},
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["我","有","很多","书"], a:"我有很多书。", vi:"Tôi có rất nhiều sách."},

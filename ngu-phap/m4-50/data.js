@@ -34,7 +34,7 @@ practice:[
  {t:"A. Chọn câu đúng", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"Bạn dọn phòng một chút đi.", o:["你把房间收拾。","你把房间收拾收拾。","你收拾把房间收拾。"], a:1, why:"V重叠."},
   {q:"Tôi đọc bài khóa ba lần.", o:["我把课文读了三遍。","我把课文三遍读了。"], a:0, why:"V + số lần."},
-  {q:"Đừng để đồ lung tung.", o:["别把东西乱放。","把别东西乱放。","别把东西放乱。"], a:0, why:"别 + 把 + O + 乱 + V."}]},
+  {q:"Đừng để đồ lung tung.", o:["别把东西乱放。","把别东西乱放。","别把乱东西放。"], a:0, why:"别 + 把 + O + 乱 + V."}]},
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["经理","把","会议","推迟了","一个小时"], a:"经理把会议推迟了一个小时。", vi:"Giám đốc hoãn cuộc họp một tiếng."},
   {w:["他","把","书包","往床上","一扔"], a:"他把书包往床上一扔。", vi:"Nó quăng cặp lên giường."},

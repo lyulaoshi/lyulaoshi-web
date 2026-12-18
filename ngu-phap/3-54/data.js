@@ -43,7 +43,7 @@ practice:[
   {q:"我把作业做。", vi:"Tôi làm bài tập.", o:["Đúng","Sai"], a:1, why:"Sau động từ cần thành phần khác: 我把作业做完了。"},
   {q:"请把窗户打开。", vi:"Làm ơn mở cửa sổ ra.", o:["Đúng","Sai"], a:0, why:"把 + O + V + bổ ngữ."},
   {q:"我没把钱包带来。", vi:"Tôi không mang ví đến.", o:["Đúng","Sai"], a:0, why:"没 đứng trước 把."},
-  {q:"他把一本书放在桌子上。", vi:"Anh ấy đặt một quyển sách lên bàn.", o:["Đúng","Sai"], a:1, why:"Tân ngữ sau 把 thường là vật đã xác định: 他把那本书放在桌子上。/ 他把书放在桌子上。"}]},
+  {q:"他放把书在桌子上。", vi:"Anh ấy đặt sách lên bàn.", o:["Đúng","Sai"], a:1, why:"把 + tân ngữ đứng trước động từ: 他把书放在桌子上。"}]},
  {t:"E. Điền vào chỗ trống", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"你把衣服放＿哪儿了？", vi:"Bạn để quần áo ở đâu rồi?", o:["在", "给", "了"], a:0, why:"放在 + nơi chốn."},
   {q:"我把这本书送＿你。", vi:"Tôi tặng bạn quyển sách này.", o:["给", "在", "好"], a:0, why:"送给 + người."},

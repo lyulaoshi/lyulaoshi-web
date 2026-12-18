@@ -27,7 +27,7 @@ errs:[
  {bad:"你去哪儿吗？", good:"你去哪儿？", why:"Có từ để hỏi không dùng 吗."},
  {bad:"你去不去吗？", good:"你去不去？/ 你去吗？", why:"V不V không dùng 吗."},
  {bad:"吗你是学生？", good:"你是学生吗？", why:"吗 ở cuối câu."},
- {bad:"你很忙吗？", good:"你忙吗？", why:"Câu hỏi với tính từ thường bỏ 很."}],
+ {bad:"你忙很吗？", good:"你忙吗？", why:"很 không đứng sau tính từ; hỏi: S + tính từ + 吗."}],
 practice:[
  {t:"A. Chọn câu đúng", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"Bạn là học sinh à?", o:["吗你是学生？","你是学生吗？","你吗是学生？"], a:1, why:"Câu + 吗."},

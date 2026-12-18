@@ -12,15 +12,15 @@ rules:[
       ["{1|他}{2|喝了酒}{3|就}{4|会脸红}。","Tā hē le jiǔ jiù huì liǎn hóng.","Anh ấy hễ uống rượu là đỏ mặt.","等级标准"]]}],
 notes:[{t:"Nói về tương lai", html:"Mẫu này cũng dùng cho việc chưa xảy ra: <span class='zh'>明天我吃了早饭就走。</span> (Mai ăn sáng xong tôi đi luôn.)"}],
 cmp:[
- {vn:"Ăn cơm xong tôi đi ngay.", zh:"我吃[了]饭[就]走。", py:"Wǒ chī le fàn jiù zǒu.", ok:true, why:"Không nói <svg class='lli no' aria-hidden='true'><use href='/chung/ic.svg?v=0292ee5e#sai'/></svg> 我吃饭了就走 — 了 đứng sau động từ."}],
+ {vn:"Ăn cơm xong tôi đi ngay.", zh:"我吃[了]饭[就]走。", py:"Wǒ chī le fàn jiù zǒu.", ok:true, why:"Xong việc 1 là làm ngay việc 2: V + 了 + O + 就 + V."}],
 ex:[
  ["我到[了]北京[就]给你打电话。","Wǒ dào le Běijīng jiù gěi nǐ dǎ diànhuà.","Tôi đến Bắc Kinh là gọi điện cho bạn ngay."]],
 errs:[
- {bad:"他下课了就去图书馆。", good:"他下了课就去图书馆。", why:"了 đứng ngay sau động từ 下, trước tân ngữ."},
+ {bad:"他下课就了去图书馆。", good:"他下了课就去图书馆。", why:"了 đi với động từ 下, không đặt sau 就."},
  {bad:"他下了课去就图书馆。", good:"他下了课就去图书馆。", why:"就 đứng trước động từ thứ hai."}],
 practice:[
  {t:"A. Chọn câu đúng", sub:"bấm vào đáp án", type:"choice", items:[
-  {q:"Ăn cơm xong tôi đi ngay.", o:["我吃了饭就走。","我吃饭了就走。","我吃了饭走就。"], a:0, why:"V了O 就 V."}]},
+  {q:"Ăn cơm xong tôi đi ngay.", o:["我吃了饭就走。","我吃就了饭走。","我吃了饭走就。"], a:0, why:"V了O 就 V."}]},
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["他","下了","课","就","去","图书馆"], a:"他下了课就去图书馆。", vi:"Tan học là anh ấy đi thư viện."},
   {w:["他","喝了","酒","就","会","脸红"], a:"他喝了酒就会脸红。", vi:"Anh ấy hễ uống rượu là đỏ mặt."}]},

@@ -22,11 +22,11 @@ ex:[
 errs:[
  {bad:"一碗大的米饭", good:"一大碗米饭", why:"Muốn nói “một bát to” thì đặt 大 trước lượng từ 碗."},
  {bad:"他喝了一杯满水。", good:"他喝了一满杯水。", why:"满 đứng trước lượng từ 杯."},
- {bad:"我睡了整一天。", good:"我睡了一整天。", why:"Số từ + 整 + lượng từ."}],
+ {bad:"我睡了一天整。", good:"我睡了一整天。", why:"Số từ + 整 + lượng từ."}],
 practice:[
  {t:"A. Chọn câu đúng", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"Anh ấy ăn một bát cơm to.", o:["他吃了一大碗米饭。","他吃了一碗大的米饭。","他吃了大一碗米饭。"], a:0, why:"Số + 大 + lượng từ + N."},
-  {q:"Tôi đợi cả một buổi sáng.", o:["我等了整一个上午。","我等了一整个上午。"], a:1, why:"一 + 整 + 个."}]},
+  {q:"Tôi đợi cả một buổi sáng.", o:["我等了一上午整个。","我等了一整个上午。"], a:1, why:"一 + 整 + 个."}]},
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["妈妈","买了","一","大","包","东西"], a:"妈妈买了一大包东西。", vi:"Mẹ mua một túi to đồ."},
   {w:["我","昨天","睡了","一","整","天"], a:"我昨天睡了一整天。", alt:["昨天我睡了一整天。"], vi:"Hôm qua tôi ngủ cả ngày."}]},

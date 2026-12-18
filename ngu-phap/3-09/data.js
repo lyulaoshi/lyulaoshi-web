@@ -50,7 +50,7 @@ errs:[
  {bad:"一对鞋（ý thông thường）", good:"一双鞋", why:"Giày, tất, đũa dùng 双."}],
 practice:[
  {t:"A. Chọn lượng từ đúng", sub:"bấm vào đáp án", type:"choice", items:[
-  {q:"一＿＿椅子", vi:"một ＿＿ ghế", o:["把","张","支"], a:0, why:"Ghế có tay tựa → 把."},
+  {q:"一＿＿椅子", vi:"một ＿＿ ghế", o:["把","本","支"], a:0, why:"Ghế có tay tựa → 把."},
   {q:"两＿＿电影票", vi:"hai ＿＿ vé xem phim", o:["支","张","台"], a:1, why:"Vật phẳng → 张."},
   {q:"一＿＿球鞋", vi:"một ＿＿ giày thể thao", o:["双","只","群"], a:0, why:"Đôi → 双."},
   {q:"三＿＿鸡", vi:"ba ＿＿ gà", o:["只","把","种"], a:0, why:"Con vật → 只."},

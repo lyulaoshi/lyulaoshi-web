@@ -35,7 +35,7 @@ errs:[
 practice:[
  {t:"A. Chọn cách nói đúng", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"ngày 10 tháng 7", o:["十号七月","七月十号","七十月号"], a:1, why:"Tháng trước ngày."},
-  {q:"2 giờ", o:["二点","两点","二时"], a:1, why:"两点."},
+  {q:"2 giờ", o:["二点","两点","两分"], a:1, why:"两点."},
   {q:"3:05", o:["三点五","三点零五","三零五点"], a:1, why:"零五."},
   {q:"8 giờ kém 2 phút", o:["差两分八点","八点两分差","两分差八点"], a:0, why:"差 + phút + giờ."}]},
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[

@@ -20,11 +20,11 @@ ex:[
  ["这件事你[不必]告诉他。","Zhè jiàn shì nǐ búbì gàosu tā.","Chuyện này bạn không cần nói với anh ấy."]],
 errs:[
  {bad:"你没用来接我。", good:"你不用来接我。", why:"“không cần” là 不用 (búyòng); 没用 (méiyòng) nghĩa là “vô dụng”."},
- {bad:"不用你来接我。", good:"你不用来接我。", why:"不用 đứng sau chủ ngữ, trước động từ."},
+ {bad:"你用不来接我。", good:"你不用来接我。", why:"不用 đi liền nhau, đứng trước động từ."},
  {bad:"你不用去！（ý: cấm, nguy hiểm）", good:"你别去！", why:"Cấm, khuyên ngăn → 别; 不用 chỉ là “không cần”."}],
 practice:[
  {t:"A. Chọn câu đúng", sub:"bấm vào đáp án", type:"choice", items:[
-  {q:"Bạn không cần đến đón tôi.", o:["不用你来接我。","你不用来接我。"], a:1, why:"S + 不用 + V."},
+  {q:"Bạn không cần đến đón tôi.", o:["你用不来接我。","你不用来接我。"], a:1, why:"S + 不用 + V."},
   {q:"Đừng đi, bên ngoài mưa to lắm!", o:["别去，外面雨很大！","不用去，外面雨很大！"], a:0, why:"Khuyên ngăn → 别."},
   {q:"——谢谢！——＿＿谢。", vi:"— Cảm ơn! — Không có gì.", o:["不用","不要"], a:0, why:"不用谢 = không có gì."}]},
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[

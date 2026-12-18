@@ -31,7 +31,7 @@ errs:[
 practice:[
  {t:"A. Chọn câu đúng", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"Trong thẻ chỉ có 200 tệ.", o:["卡里有二百块钱只。","卡里只有二百块钱。","只卡里有二百块钱。"], a:1, why:"只 + V."},
-  {q:"Các bạn đến đủ cả rồi.", o:["同学们全来了。","全同学们来了。","同学们来全了。"], a:0, why:"S + 全 + V."},
+  {q:"Các bạn đến đủ cả rồi.", o:["同学们全来了。","全同学们来了。","同学们全了来。"], a:0, why:"S + 全 + V."},
   {q:"Tổng cộng bao nhiêu tiền?", o:["多少钱一共？","一共多少钱？","一共钱多少？"], a:1, why:"一共 + 多少钱."}]},
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["我们班","一共","有","二十人"], a:"我们班一共有二十人。", vi:"Lớp chúng tôi tổng cộng có 20 người."},

@@ -25,14 +25,14 @@ ex:[
  ["上课的时候[不可以]玩儿手机。","Shàng kè de shíhou bù kěyǐ wánr shǒujī.","Trong giờ học không được chơi điện thoại."],
  ["他[可能]不知道这件事。","Tā kěnéng bù zhīdào zhè jiàn shì.","Có lẽ anh ấy không biết chuyện này."]],
 errs:[
- {bad:"我进来可以吗？", good:"我可以进来吗？", why:"可以 đứng trước động từ."},
+ {bad:"可以我进来吗？", good:"我可以进来吗？", why:"可以 đứng trước động từ."},
  {bad:"他出去了可能。", good:"他可能出去了。", why:"可能 không đứng cuối câu."},
  {bad:"这儿没可以停车。", good:"这儿不可以停车。", why:"Phủ định bằng 不."},
  {bad:"我可以说中文。（ý: biết nói）", good:"我会说中文。", why:"Kỹ năng đã học dùng 会."}],
 practice:[
  {t:"A. Chọn câu đúng", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"Có lẽ mai trời mưa.", o:["明天下雨可能。","明天可能下雨。","可能下雨明天吗。"], a:1, why:"可能 + V."},
-  {q:"Em vào được không ạ?", o:["我进来可以吗？","我可以进来吗？","我可以进来不吗？"], a:1, why:"可以 + V + 吗."},
+  {q:"Em vào được không ạ?", o:["可以我进来吗？","我可以进来吗？","我可以进来不吗？"], a:1, why:"可以 + V + 吗."},
   {q:"Ở đây không được đỗ xe.", o:["这儿不可以停车。","这儿没可以停车。","这儿停车不可以了。"], a:0, why:"不可以."},
   {q:"Tôi biết lái xe.", o:["我可以开车。","我可能开车。","我会开车。"], a:2, why:"Kỹ năng → 会."}]},
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[

@@ -48,7 +48,7 @@ practice:[
  {t:"A. Chọn câu đúng", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"Cái cặp này rất đẹp.", o:["书包这个很好看。","这个书包很好看。","这书包个很好看。"], a:1, why:"这 + lượng từ + N."},
   {q:"Những quyển sách kia rất mới.", o:["那些书很新。","那些本书很新。","书那些很新。"], a:0, why:"那些 + N."},
-  {q:"Bạn ngồi đây nhé.", o:["你坐这。","你坐这儿。","你这儿坐。"], a:1, why:"Nơi chốn: 这儿 / 这里."},
+  {q:"Bạn ngồi đây nhé.", o:["这儿坐你。","你坐这儿。","你这儿坐。"], a:1, why:"Nơi chốn: 这儿 / 这里."},
   {q:"Có bạn đang ngủ, có bạn đang đọc sách.", o:["有的同学在睡觉，有的同学在看书。","有同学在睡觉，有同学看书的。","别的同学在睡觉，有的同学在看书。"], a:0, why:"有的…，有的…"}]},
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["她","喜欢","那个","书包"], a:"她喜欢那个书包。", vi:"Cô ấy thích cái cặp kia."},

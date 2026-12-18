@@ -25,7 +25,7 @@ ex:[
 errs:[
  {bad:"我每天上课都。", good:"我每天都上课。", why:"都 đứng trước động từ."},
  {bad:"每人个都有爱好。", good:"每个人都有爱好。", why:"每 + lượng từ + N."},
- {bad:"任何人知道。", good:"任何人都不知道。/ 谁都不知道。", why:"任何 thường đi với 都 / 也."}],
+ {bad:"任何人知道。", good:"任何人都知道。/ 谁都知道。", why:"任何 thường đi với 都 / 也."}],
 practice:[
  {t:"A. Chọn câu đúng", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"Chủ nhật nào tôi cũng đi leo núi.", o:["我每个星期天都去爬山。","我都每个星期天去爬山。","我每个星期天去爬山都。"], a:0, why:"每……都 + V."},

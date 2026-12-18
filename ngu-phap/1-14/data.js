@@ -55,7 +55,7 @@ practice:[
   {q:"他没是中国人。", vi:"(ý: Anh ấy không phải người Trung Quốc.)", bad:true, a:"他不是中国人。"},
   {q:"昨天我没去了商店。", vi:"(ý: Hôm qua tôi không đi cửa hàng.)", bad:true, a:"昨天我没去商店。"}]},
  {t:"D. Đúng hay sai?", sub:"câu này đúng hay sai — sai thì sửa thế nào?", type:"choice", items:[
-  {q:"我昨天不去学校。", vi:"Hôm qua tôi không đến trường.", o:["Đúng","Sai"], a:1, why:"Việc đã qua dùng 没: 我昨天没去学校。"},
+  {q:"我昨天没去了学校。", vi:"Hôm qua tôi không đến trường.", o:["Đúng","Sai"], a:1, why:"Việc đã qua dùng 没: 我昨天没去学校。"},
   {q:"他没是老师。", vi:"Anh ấy không phải giáo viên.", o:["Đúng","Sai"], a:1, why:"是 chỉ phủ định bằng 不: 他不是老师。"},
   {q:"我不喜欢吃辣的。", vi:"Tôi không thích ăn cay.", o:["Đúng","Sai"], a:0, why:"Sở thích → 不."},
   {q:"你别说话了。", vi:"Bạn đừng nói nữa.", o:["Đúng","Sai"], a:0, why:"别 + V: khuyên ngăn."}]},

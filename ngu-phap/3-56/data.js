@@ -35,7 +35,7 @@ practice:[
   {q:"我坐飞机去北京。", vi:"Tôi đi Bắc Kinh bằng máy bay.", o:["Đúng","Sai"], a:0, why:"Cách thức (坐飞机) đứng trước."},
   {q:"他去超市买东西。", vi:"Anh ấy đi siêu thị mua đồ.", o:["Đúng","Sai"], a:0, why:"Đi đâu trước, mục đích sau."},
   {q:"他买东西去超市。", vi:"Anh ấy đi siêu thị mua đồ.", o:["Đúng","Sai"], a:1, why:"他去超市买东西。"},
-  {q:"她笑说：“没事儿。”", vi:"Cô ấy cười nói: “Không sao.”", o:["Đúng","Sai"], a:1, why:"Cách thức dùng V着: 她笑着说：“没事儿。”"}]},
+  {q:"她说着笑：“没事儿。”", vi:"Cô ấy cười nói: “Không sao.”", o:["Đúng","Sai"], a:1, why:"Cách thức dùng V着: 她笑着说：“没事儿。”"}]},
  {t:"E. Chọn câu đúng", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"Tôi đến thư viện mượn sách.", o:["我去图书馆借书。", "我借书去图书馆。"], a:0, why:"Đi đâu + làm gì."},
   {q:"Anh ấy đi làm bằng xe đạp.", o:["他骑自行车去上班。", "他去上班骑自行车。"], a:0, why:"Cách thức trước."},

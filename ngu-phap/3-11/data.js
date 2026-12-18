@@ -20,7 +20,7 @@ ex:[
  ["这些衣服[件件]都很漂亮。","Zhèxiē yīfu jiànjiàn dōu hěn piàoliang.","Chỗ quần áo này chiếc nào cũng đẹp."],
  ["过春节的时候，[家家]都很热闹。","Guò Chūnjié de shíhou, jiājiā dōu hěn rènao.","Dịp Tết, nhà nào cũng rộn ràng."]],
 errs:[
- {bad:"我喜欢天天。", good:"我天天都很高兴。", why:"AA không làm tân ngữ; đứng trước động từ."},
+ {bad:"我很高兴天天。", good:"我天天都很高兴。", why:"AA đứng trước động từ / tính từ, không đứng cuối câu."},
  {bad:"他天天来都。", good:"他天天都来。", why:"都 đứng trước động từ."}],
 practice:[
  {t:"A. Chọn câu đúng", sub:"bấm vào đáp án", type:"choice", items:[

@@ -23,7 +23,7 @@ errs:[
 practice:[
  {t:"A. Chọn đáp án", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"很多东西都贵了。＿蔬菜来说，贵了不少。", vi:"Nhiều thứ đắt lên. Lấy rau mà nói, đắt lên khá nhiều.", o:["拿","对","把"], a:0, why:"拿……来说 nêu ví dụ."},
-  {q:"＿我来说，汉语的发音很难。", vi:"Đối với tôi, phát âm tiếng Trung rất khó.", o:["对","拿","给"], a:0, why:"Đối với ai → 对……来说."},
+  {q:"＿我来说，汉语的发音很难。", vi:"Đối với tôi, phát âm tiếng Trung rất khó.", o:["对","把","给"], a:0, why:"Đối với ai → 对……来说."},
   {q:"Lấy lớp tôi làm ví dụ:", o:["拿我们班来说","拿来说我们班","我们班拿来说"], a:0, why:"拿 + X + 来说."}]},
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["拿","我","来说，","我","最喜欢","春天"], a:"拿我来说，我最喜欢春天。", vi:"Như tôi thì thích mùa xuân nhất."},

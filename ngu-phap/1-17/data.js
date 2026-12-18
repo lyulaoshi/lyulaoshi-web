@@ -31,7 +31,7 @@ practice:[
  {t:"A. Chọn câu đúng", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"Tôi nói chuyện với anh ấy.", o:["我说话跟他。","我跟他说话。","跟他我说话。"], a:1, why:"跟 + người + V."},
   {q:"Bạn đi cùng ai?", o:["你和谁一起去？","你去一起和谁？","你一起去和谁？"], a:0, why:"和谁一起 + V."},
-  {q:"Tôi không đi Trung Quốc cùng chị.", o:["我和姐姐没一起去中国。","我没和姐姐一起去中国。","我和姐姐一起没去中国。"], a:1, why:"没 + 和 + người."}]},
+  {q:"Tôi không đi Trung Quốc cùng chị.", o:["我没和一起姐姐去中国。","我没和姐姐一起去中国。","我和姐姐一起没去中国。"], a:1, why:"没 + 和 + người."}]},
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["他","跟","老师","请假","了"], a:"他跟老师请假了。", vi:"Anh ấy đã xin phép nghỉ với thầy."},
   {w:["我","常","跟","朋友","一起","打球"], a:"我常跟朋友一起打球。", vi:"Tôi thường chơi bóng với bạn."},

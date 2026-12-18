@@ -14,7 +14,7 @@ cmp:[
 ex:[
  ["[为了]找工作，他去了上海。","Wèile zhǎo gōngzuò, tā qù le Shànghǎi.","Để tìm việc, anh ấy đã đến Thượng Hải."]],
 errs:[
- {bad:"他每天运动为了保持健康。", good:"为了保持健康，他每天运动。/ 他每天运动是为了保持健康。", why:"Đặt 为了 đầu câu; nếu để mục đích ở sau thì dùng 是为了."},
+ {bad:"他每天运动因为保持健康。", good:"为了保持健康，他每天运动。/ 他每天运动是为了保持健康。", why:"Mục đích dùng 为了, không dùng 因为; để mục đích ở sau thì dùng 是为了."},
  {bad:"为了身体不好，他每天运动。", good:"因为身体不好，他每天运动。", why:"为了 nêu mục đích, không nêu nguyên nhân."}],
 practice:[
  {t:"A. Chọn câu đúng", sub:"bấm vào đáp án", type:"choice", items:[

@@ -39,7 +39,7 @@ practice:[
   {q:"他不但会说汉语，而且说得很好。", vi:"Anh ấy không những biết nói tiếng Trung mà còn nói rất giỏi.", o:["Đúng","Sai"], a:0, why:"Cùng chủ ngữ: S + 不但……，而且……"},
   {q:"不但他会唱歌，而且会跳舞。", vi:"Anh ấy không những biết hát mà còn biết nhảy.", o:["Đúng","Sai"], a:1, why:"Cùng chủ ngữ → 不但 sau chủ ngữ: 他不但会唱歌，而且会跳舞。"},
   {q:"昨天很冷，今天更冷了。", vi:"Hôm qua lạnh, hôm nay còn lạnh hơn.", o:["Đúng","Sai"], a:0, why:"更 + Adj: tăng thêm."},
-  {q:"这个菜不但好吃，而且很贵。", vi:"Món này không những ngon mà còn đắt.", o:["Đúng","Sai"], a:1, why:"Hai vế phải cùng chiều (cùng tốt hoặc cùng xấu): 这个菜不但好吃，而且很便宜。"}]},
+  {q:"这个菜不但好吃，但是很便宜。", vi:"Món này không những ngon mà còn rẻ.", o:["Đúng","Sai"], a:1, why:"不但 đi với 而且, không đi với 但是: 这个菜不但好吃，而且很便宜。"}]},
  {t:"E. Chọn câu đúng", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"Anh ấy không những thông minh mà còn chăm chỉ.", o:["他不但聪明，而且很努力。", "不但他聪明，而且很努力。"], a:0, why:"Cùng chủ ngữ → 不但 sau chủ ngữ."},
   {q:"Không những tôi mà các bạn cũng thích cô ấy.", o:["不但我喜欢她，而且同学们也喜欢她。", "我不但喜欢她，而且同学们也喜欢她。"], a:0, why:"Khác chủ ngữ → 不但 trước chủ ngữ."},

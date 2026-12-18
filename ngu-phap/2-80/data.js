@@ -17,11 +17,11 @@ ex:[
  ["你[该]吃药[了]。","Nǐ gāi chī yào le.","Đến giờ bạn uống thuốc rồi."],
  ["天黑了，我们[该]走[了]。","Tiān hēi le, wǒmen gāi zǒu le.","Trời tối rồi, chúng ta nên đi thôi."]],
 errs:[
- {bad:"十一点了，该睡觉。", good:"十一点了，该睡觉了。", why:"Khung cần 了 cuối câu."},
+ {bad:"十一点了，该了睡觉。", good:"十一点了，该睡觉了。", why:"Khung cần 了 cuối câu."},
  {bad:"我复习生词该了。", good:"我该复习生词了。", why:"该 đứng trước động từ."}],
 practice:[
  {t:"A. Chọn câu đúng", sub:"bấm vào đáp án", type:"choice", items:[
-  {q:"11 giờ rồi, đi ngủ thôi.", o:["十一点了，该睡觉。","十一点了，该睡觉了。","十一点了，睡觉该了。"], a:1, why:"该……了."},
+  {q:"11 giờ rồi, đi ngủ thôi.", o:["十一点了，该了睡觉。","十一点了，该睡觉了。","十一点了，睡觉该了。"], a:1, why:"该……了."},
   {q:"Đến giờ uống thuốc rồi.", o:["你该吃药了。","你吃药该了。","你该了吃药。"], a:0, why:"该 + V + 了."}]},
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["十一点了","该","睡觉","了"], a:"十一点了，该睡觉了。", vi:"11 giờ rồi, đến lúc đi ngủ."},

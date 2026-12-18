@@ -28,7 +28,7 @@ practice:[
  {t:"A. Chọn câu đúng", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"Trên bàn có một quyển sách.", o:["在桌子上有一本书。","桌子上有一本书。","一本书有桌子上。"], a:1, why:"Nơi chốn + 有 + vật."},
   {q:"Phía trước trường là bệnh viện.", o:["学校前边是医院。","学校前边医院是。"], a:0, why:"Nơi chốn + 是 + danh từ."},
-  {q:"Trong lớp có rất nhiều học sinh.", o:["教室有很多学生。","教室里有很多学生。"], a:1, why:"Cần 里 chỉ nơi chốn."}]},
+  {q:"Trong lớp có rất nhiều học sinh.", o:["很多学生有教室里。","教室里有很多学生。"], a:1, why:"Nơi chốn đứng đầu câu: 教室里 + 有 + người."}]},
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["房间里","有","两张","桌子"], a:"房间里有两张桌子。", vi:"Trong phòng có hai cái bàn."},
   {w:["我家","后边","是","商店"], a:"我家后边是商店。", vi:"Phía sau nhà tôi là cửa hàng."}]},

@@ -13,7 +13,7 @@ rules:[
  {t:"Phủ định: S + 不 + Adj", sub:"否定", fx:[["Chủ ngữ",""],["不",null],["Tính từ",""]], mean:"Không cần 很; 不太 + Adj = không … lắm.",
   ex:[["{1|今天}{2|不}{3|冷}。","Jīntiān bù lěng.","Hôm nay không lạnh."],
       ["{1|中文}{2|不}太{3|难}。","Zhōngwén bú tài nán.","Tiếng Trung không khó lắm."]]},
- {t:"Câu hỏi", sub:"疑问", fx:[["S + Adj",""],["吗？",null],["/ S + Adj不Adj？",null]], mean:"Câu hỏi không dùng 很.",
+ {t:"Câu hỏi", sub:"疑问", fx:[["S + Adj",""],["吗？",null],["/ S + Adj不Adj？",null]], mean:"Câu hỏi thường không thêm 很 (thêm 很 là hỏi “có … lắm không”).",
   ex:[["{1|你忙}{2|吗}？","Nǐ máng ma?","Bạn có bận không?"],
       ["{1|这个菜}{3|好吃不好吃}？","Zhège cài hǎochī bu hǎochī?","Món này có ngon không?"]]}],
 cmp:[
@@ -27,13 +27,13 @@ ex:[
 errs:[
  {bad:"房间是干净。", good:"房间很干净。", why:"Không dùng 是 trước tính từ."},
  {bad:"我是很忙。", good:"我很忙。", why:"Không dùng 是."},
- {bad:"你很忙吗？", good:"你忙吗？", why:"Câu hỏi 吗 thường bỏ 很."},
+ {bad:"你忙很吗？", good:"你忙吗？", why:"Không đặt 很 sau tính từ để hỏi."},
  {bad:"今天不很冷。（ý: không lạnh lắm）", good:"今天不太冷。", why:"“không … lắm” = 不太."}],
 practice:[
  {t:"A. Chọn câu đúng", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"Tôi rất bận.", o:["我是很忙。","我很忙。","我忙很。"], a:1, why:"S + 很 + Adj."},
   {q:"Hôm nay không lạnh.", o:["今天不冷。","今天不是冷。","今天冷不。"], a:0, why:"不 + Adj."},
-  {q:"Bạn có bận không?", o:["你很忙吗？","你是忙吗？","你忙吗？"], a:2, why:"Adj + 吗."},
+  {q:"Bạn có bận không?", o:["你忙很吗？","你是忙吗？","你忙吗？"], a:2, why:"Adj + 吗."},
   {q:"Món này có ngon không?", o:["这个菜好吃不好吃？","这个菜好吃不好吃吗？","这个菜是好吃吗？"], a:0, why:"Adj不Adj."}]},
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["房间","很","干净"], a:"房间很干净。", vi:"Căn phòng rất sạch."},

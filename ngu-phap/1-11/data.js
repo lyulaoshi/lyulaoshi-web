@@ -33,7 +33,7 @@ errs:[
  {bad:"医生来马上。", good:"医生马上来。", why:"马上 đứng trước động từ."},
  {bad:"我说先。", good:"我先说。", why:"先 đứng trước động từ."},
  {bad:"他正在唱歌了。", good:"他正在唱歌（呢）。", why:"Câu “đang” không dùng 了."},
- {bad:"他正吃饭。", good:"他正吃饭呢。", why:"正 + động từ thường cần 呢 ở cuối."},
+ {bad:"他正吃饭了。", good:"他正吃饭呢。", why:"正 + động từ thường cần 呢 ở cuối."},
  {bad:"我不在看电视。", good:"我没在看电视。", why:"Phủ định “đang” dùng 没."}],
 practice:[
  {t:"A. Chọn câu đúng", sub:"bấm vào đáp án", type:"choice", items:[

@@ -29,13 +29,13 @@ ex:[
  ["我[正]想给你打电话[呢]。","Wǒ zhèng xiǎng gěi nǐ dǎ diànhuà ne.","Tôi đang định gọi điện cho bạn đấy."]],
 errs:[
  {bad:"他正在打电话了。", good:"他正在打电话（呢）。", why:"Câu “đang” không dùng 了."},
- {bad:"他正打电话。", good:"他正打电话呢。", why:"正 thường cần 呢."},
+ {bad:"他打电话正呢。", good:"他正打电话呢。", why:"正 đứng trước động từ, 呢 ở cuối câu."},
  {bad:"我不在看电视。", good:"我没在看电视。", why:"Phủ định dùng 没."},
  {bad:"我在看电视在。", good:"我在看电视。", why:"在 chỉ đứng trước động từ."}],
 practice:[
  {t:"A. Chọn câu đúng", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"Bên ngoài đang mưa.", o:["外边正在下雨。","外边下雨正在。","外边正在下雨了。"], a:0, why:"正在 + V."},
-  {q:"Anh ấy đang gọi điện.", o:["他正打电话。","他正打电话呢。","他打电话正呢。"], a:1, why:"正…呢."},
+  {q:"Anh ấy đang gọi điện.", o:["他正打电话了。","他正打电话呢。","他打电话正呢。"], a:1, why:"正…呢."},
   {q:"Tôi không đang xem ti vi.", o:["我不在看电视。","我没在看电视。","我在不看电视。"], a:1, why:"没在."}]},
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["孩子","正在","睡觉"], a:"孩子正在睡觉。", vi:"Con đang ngủ."},

@@ -16,10 +16,10 @@ ex:[
  ["今天[是]有点儿冷。","Jīntiān shì yǒudiǎnr lěng.","Hôm nay đúng là hơi lạnh."],
  ["他[是]来过，不过又走了。","Tā shì lái guo, búguò yòu zǒu le.","Anh ấy đúng là có đến, nhưng lại đi rồi."]],
 errs:[
- {bad:"这个菜很是好吃。（ý: đúng là ngon）", good:"这个菜是很好吃。", why:"是 đứng trước 很."}],
+ {bad:"这个菜很好是吃。（ý: đúng là ngon）", good:"这个菜是很好吃。", why:"是 đứng trước 很."}],
 practice:[
  {t:"A. Chọn câu đúng", sub:"bấm vào đáp án", type:"choice", items:[
-  {q:"Tôi đồng ý, bộ phim đó quả thật rất hay.", o:["我同意，那电影是很有意思。","我同意，那电影很是有意思。"], a:0, why:"是 + 很 + Adj."},
+  {q:"Tôi đồng ý, bộ phim đó quả thật rất hay.", o:["我同意，那电影是很有意思。","我同意，那电影很有是意思。"], a:0, why:"是 + 很 + Adj."},
   {q:"“他是很负责” khác “他很负责” thế nào?", vi:"Anh ấy đúng là rất có trách nhiệm / Anh ấy rất có trách nhiệm.", o:["Có 是: xác nhận, đồng tình (“đúng là”).","Có 是: nghĩa phủ định."], a:0, why:"是 nhấn mạnh khẳng định."}]},
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["今天","是","有点儿","冷"], a:"今天是有点儿冷。", vi:"Hôm nay đúng là hơi lạnh."}]},

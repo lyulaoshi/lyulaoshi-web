@@ -30,13 +30,13 @@ ex:[
 errs:[
  {bad:"我们见面在哪儿？", good:"我们在哪儿见面？", why:"在哪儿 đứng trước động từ."},
  {bad:"你做什么星期天？", good:"你星期天做什么？", why:"Thời gian trước động từ."},
- {bad:"你家有几人？", good:"你家有几口人？", why:"几 + lượng từ."},
+ {bad:"你家有几口人吗？", good:"你家有几口人？", why:"Đã có 几 thì không thêm 吗."},
  {bad:"谁要喝茶吗？", good:"谁要喝茶？", why:"Không dùng 吗."}],
 practice:[
  {t:"A. Chọn câu hỏi đúng", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"Trả lời: 我们在【学校】见面。 → Câu hỏi?", vi:"Chúng tôi gặp nhau ở 【trường】.", o:["我们见面在哪儿？","我们在哪儿见面？","哪儿我们见面？"], a:1, why:"Thay 学校 bằng 哪儿."},
   {q:"Trả lời: 【我】要喝茶。 → Câu hỏi?", vi:"【Tôi】 muốn uống trà.", o:["谁要喝茶？","要喝茶谁？","你要喝茶谁？"], a:0, why:"Thay chủ ngữ bằng 谁."},
-  {q:"Trả lời: 我家有【四口】人。 → Câu hỏi?", vi:"Nhà tôi có 【bốn】 người.", o:["你家有几人？","你家有几口人？","你家有什么人？"], a:1, why:"几 + 口."}]},
+  {q:"Trả lời: 我家有【四口】人。 → Câu hỏi?", vi:"Nhà tôi có 【bốn】 người.", o:["你家有几口人吗？","你家有几口人？","你家有什么人？"], a:1, why:"几 + 口, không thêm 吗."}]},
  {t:"B. Sắp xếp thành câu hỏi", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["你","星期天","做","什么"], a:"你星期天做什么？", vi:"Chủ nhật bạn làm gì?"},
   {w:["这个","字","怎么","读"], a:"这个字怎么读？", vi:"Chữ này đọc thế nào?"},

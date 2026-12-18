@@ -24,7 +24,7 @@ errs:[
 practice:[
  {t:"A. Chọn câu đúng", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"Chữ này viết thế nào?", o:["这个字写怎样？","这个字怎样写？"], a:1, why:"怎样 + V."},
-  {q:"Món này thế nào? (hỏi ý kiến)", o:["这个菜怎么样？","这个菜怎样？"], a:0, why:"Hỏi ý kiến → 怎么样 cuối câu."}]},
+  {q:"Món này thế nào? (hỏi ý kiến)", o:["这个菜怎么样？","这个菜怎么？"], a:0, why:"Hỏi ý kiến → 怎么样 cuối câu."}]},
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
   {w:["我们","怎样","学好","中文"], a:"我们怎样学好中文？", vi:"Chúng ta học giỏi tiếng Trung bằng cách nào?"}]},
  {t:"C. Dịch sang tiếng Trung", sub:"gõ chữ Hán rồi bấm Kiểm tra", type:"show", items:[

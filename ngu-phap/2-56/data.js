@@ -38,7 +38,7 @@ practice:[
  {t:"D. Đúng hay sai?", sub:"câu này đúng hay sai — sai thì sửa thế nào?", type:"choice", items:[
   {q:"桌子上放着一本词典。", vi:"Trên bàn có đặt một quyển từ điển.", o:["Đúng","Sai"], a:0, why:"Nơi chốn + V着 + số lượng + N."},
   {q:"在桌子上放着一本书。", vi:"Trên bàn có đặt một quyển sách.", o:["Đúng","Sai"], a:1, why:"Câu tồn hiện không có 在 ở đầu: 桌子上放着一本书。"},
-  {q:"墙上挂着那张画。", vi:"Trên tường treo bức tranh đó.", o:["Đúng","Sai"], a:1, why:"Vật xuất hiện thường chưa xác định: 墙上挂着一张画。"},
+  {q:"挂着墙上一张画。", vi:"Trên tường treo một bức tranh.", o:["Đúng","Sai"], a:1, why:"Nơi chốn đứng đầu câu: 墙上挂着一张画。"},
   {q:"门口站很多人。", vi:"Ở cửa có nhiều người đang đứng.", o:["Đúng","Sai"], a:1, why:"Cần 着: 门口站着很多人。"}]},
  {t:"E. Chọn câu đúng", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"Trên tường treo một tấm bản đồ.", o:["墙上挂着一张地图。", "在墙上挂着一张地图。", "一张地图挂着墙上。"], a:0, why:"Nơi chốn + V着 + số lượng + N."},

@@ -36,7 +36,7 @@ errs:[
 practice:[
  {t:"A. Chọn câu đúng", sub:"bấm vào đáp án", type:"choice", items:[
   {q:"Món này ngon lắm.", o:["这个菜好吃很。","这个菜很好吃。","很这个菜好吃。"], a:1, why:"很 + tính từ."},
-  {q:"Ở đây lạnh quá.", o:["这里太冷了。","这里冷太了。","这里太冷。"], a:0, why:"太…了."},
+  {q:"Ở đây lạnh quá.", o:["这里太冷了。","这里冷太了。","太这里冷了。"], a:0, why:"太…了."},
   {q:"Tôi thích chơi bóng nhất.", o:["我喜欢最打球。","我最喜欢打球。","我喜欢打球最。"], a:1, why:"最 + 喜欢."},
   {q:"Hôm nay không nóng lắm.", o:["今天不太热。","今天太不热。","今天热不太。"], a:0, why:"不太 + tính từ."}]},
  {t:"B. Sắp xếp thành câu", sub:"bấm thẻ theo thứ tự", type:"order", items:[
