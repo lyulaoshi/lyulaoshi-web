@@ -1064,7 +1064,15 @@ $$('[data-box]').forEach(box => {
     show();
   }));
 });
-$$('.ot-show').forEach(b => b.onclick = () => b.nextElementSibling.classList.toggle('show'));
+$$('.ot-show').forEach(b => {
+  const inp = b.parentElement.querySelector('input, textarea');
+  const note = document.createElement('div'); note.className = 'sb-feedback bad'; b.before(note);
+  inp.addEventListener('input', () => note.textContent = '');
+  b.onclick = () => {
+    if (!/[\u4e00-\u9fff]/.test(inp.value)) { note.textContent = 'Em viết câu trả lời bằng chữ Hán trước, rồi mới xem đáp án nhé.'; inp.focus(); return; }
+    b.nextElementSibling.classList.toggle('show');
+  };
+});
 $$('.ot-vibtn').forEach(b => b.onclick = () => b.parentElement.classList.toggle('show-vi'));
 const norm = s => s.replace(/[^\u4e00-\u9fff]/g, '');
 $$('.ot-sb').forEach(sb => ORDERS[+sb.dataset.set].forEach((q, i) => {
@@ -1078,13 +1086,16 @@ $$('.ot-sb').forEach(sb => ORDERS[+sb.dataset.set].forEach((q, i) => {
     b.onclick = () => { (b.parentElement === bank ? ans : bank).appendChild(b); ans.classList.toggle('empty', !ans.children.length); fb.textContent = ''; fb.className = 'sb-feedback'; };
     bank.appendChild(b);
   });
+  let tried = false;
   check.onclick = () => {
+    if (bank.children.length) { fb.textContent = 'Em xếp đủ các mảnh rồi bấm Kiểm tra nhé.'; fb.className = 'sb-feedback bad'; return; }
+    tried = true;
     const ok = [q.a].concat(q.alt || []).some(a => norm(ans.textContent) === norm(a));
     fb.textContent = ok ? say(PRAISE) + ' ' + q.a : 'Chưa giống đáp án mẫu, em thử xếp lại hoặc bấm Xem đáp án nhé.';
     fb.className = 'sb-feedback ' + (ok ? 'ok' : 'bad');
   };
   reset.onclick = () => { [...ans.children].forEach(b => bank.appendChild(b)); ans.classList.add('empty'); fb.textContent = ''; fb.className = 'sb-feedback'; };
-  reveal.onclick = () => { fb.textContent = 'Đáp án: ' + q.a; fb.className = 'sb-feedback ok'; };
+  reveal.onclick = () => { if (!tried) { fb.textContent = 'Em làm thử và bấm Kiểm tra trước, rồi mới xem đáp án nhé.'; fb.className = 'sb-feedback bad'; return; } fb.textContent = 'Đáp án: ' + q.a; fb.className = 'sb-feedback ok'; };
   sb.appendChild(el);
 }));
 </script>
