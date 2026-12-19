@@ -955,6 +955,15 @@
 .ot-scroll{overflow-x:auto}
 .ot-vi{display:none;color:var(--ink-soft);font-size:16px}
 .show-vi .ot-vi{display:block}
+/* mục lục luôn mở bên trái (máy tính, máy tính bảng ngang); điện thoại giữ thanh ngang phía trên */
+@media (min-width:761px){
+  :root{--spine-w:210px;}
+  .spine, .spine.shut:not(.open), .spine:hover, .spine.open{width:var(--spine-w) !important; box-shadow:none !important; padding:18px 12px;}
+  main{margin-left:calc(var(--spine-w) / 1.2) !important;}
+  .spine .spine-title, .spine .spine-rule{display:block !important; opacity:1 !important;}
+  .spine .spine-foot, .spine .tab .labelwrap{opacity:1 !important;}
+  .spine .spine-mini{display:none !important;}
+}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" href="/img/favicon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
