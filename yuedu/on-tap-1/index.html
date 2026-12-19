@@ -973,6 +973,9 @@
   .ot-pick button:hover{border-color:#c9a86a;}
   .ot-pick button.on{background:var(--paper); color:var(--ink,#22201b); border-color:var(--paper);}
 }
+/* điện thoại: nút đáp án không bẻ chữ, hết chỗ thì xuống hàng cả nút */
+.quiz-opts, .blank-choices{flex-wrap:wrap !important;}
+.quiz-opts .opt-btn, .blank-choices .opt-btn{white-space:nowrap; flex:1 0 auto; width:auto;}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" href="/img/favicon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
