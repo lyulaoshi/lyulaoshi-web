@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>总复习 · Ôn tập tổng hợp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7/dist/hanzi-writer.min.js"></script>
+<style>
+  :root{
+    --paper:#FBF4E4;
+    --paper-dark:#EFE7CF;
+    --paper-darker:#E4DABE;
+    --ink:#201C18;
+    --ink-soft:#5B5548;
+    --seal:#AB2B23;
+    --seal-dark:#7E1F19;
+    --jade:#2F6B52;
+    --jade-soft:#e4ede8;
+    --gold:#A8823C;
+    --grid-line:#C7BC9E;
+    --white-ish:#FEFBF2;
+    --spine-w:240px;
+    --font-cn:'Be Vietnam Pro','STKaiti','KaiTi','Kaiti SC','TW-Kai','AR PL KaitiM GB','Noto Serif SC', serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Be Vietnam Pro', system-ui, sans-serif;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(0,0,0,0.015) 0px, rgba(0,0,0,0.015) 1px, transparent 1px, transparent 3px);
+    min-height:100vh;
+  }
+  .cn{font-family:var(--font-cn);}
+  .py{font-family:'Be Vietnam Pro', system-ui, sans-serif; letter-spacing:0.01em;}
+
+  /* ===== layout shell ===== */
+  .shell{display:flex; min-height:100vh; transform-origin: top left;}
+  .spine{
+    width:var(--spine-w); flex:none;
+    background:linear-gradient(180deg, var(--ink) 0%, #2b2620 100%);
+    display:flex; flex-direction:column;
+    padding:22px 14px;
+    position:sticky; top:0; height:100vh;
+    z-index:20;
+    gap:3px;
+  }
+  .spine-title{
+    color:var(--paper);
+    font-family:var(--font-cn);
+    font-weight:800; font-size:27.5px; line-height:1.15;
+    margin-bottom:6px;
+  }
+  .spine-title .vi{
+    display:block; font-family:'Be Vietnam Pro', system-ui, sans-serif; font-style:italic; font-weight:500;
+    font-size:15px; color:#c9a86a; margin-top:2px;
+  }
+  .spine-rule{height:2px; background:var(--seal); width:38px; margin-bottom:18px;}
+  .tab{
+    display:flex; align-items:center; gap:10px;
+    color:#E5DFCC;
+    background:transparent;
+    border:none; border-left:3px solid transparent;
+    text-align:left;
+    padding:11px 10px;
+    cursor:pointer;
+    border-radius:0 4px 4px 0;
+    transition:all .18s ease;
+    width:100%;
+  }
+  .tab .num{
+    font-family:'Be Vietnam Pro', system-ui, sans-serif;
+    font-size:13px;
+    color:#C4BBA3;
+    flex:none;
+  }
+  .tab .labelwrap{display:flex; flex-direction:column; gap:1px; min-width:0;}
+  .tab .cn{font-size:21px; font-weight:600; color:inherit; white-space:nowrap;}
+  .tab .vi{font-family:'Be Vietnam Pro', system-ui, sans-serif; font-size:14px; color:#C7BE9F; font-style:italic; white-space:nowrap;}
+  .tab:hover{color:var(--paper); background:rgba(255,255,255,0.06);}
+  .tab.active{
+    color:var(--ink);
+    background:var(--paper);
+    border-left-color:var(--seal);
+  }
+  .tab.active .vi{color:var(--seal-dark);}
+  .tab.active .num{color:var(--seal);}
+  .spine-foot{margin-top:auto; color:#9A907A; font-size:12.5px; letter-spacing:.05em; padding-top:14px;}
+  .spine-lecturer{margin-top:0; color:var(--gold); font-size:13px; font-weight:600; letter-spacing:.01em; line-height:1.4;}
+
+  main{flex:1; min-width:0;}
+
+  /* ===== floating toolbar ===== */
+  .toolbar{
+    position:fixed; top:16px; right:18px; z-index:60;
+    display:flex; align-items:center; gap:2px;
+    background:var(--ink); border-radius:24px; padding:5px; box-shadow:0 4px 14px rgba(0,0,0,.25);
+  }
+  .toolbar button{
+    font-family:'Be Vietnam Pro', system-ui, sans-serif; font-size:15px; font-weight:600;
+    background:transparent; border:none; color:var(--paper);
+    width:34px; height:34px; border-radius:50%; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    transition:background .15s;
+  }
+  .toolbar button:hover{background:rgba(255,255,255,0.15);}
+  .toolbar .zoomlabel{
+    font-family:'Be Vietnam Pro', system-ui, sans-serif; font-size:12.5px; color:#c9c2b3; width:38px; text-align:center;
+  }
+  .toolbar .sep{width:1px; height:20px; background:rgba(255,255,255,0.15); margin:0 3px;}
+
+  /* ===== hero ===== */
+  .hero{
+    padding:52px 48px 36px;
+    border-bottom:1px solid var(--grid-line);
+    background:
+      radial-gradient(circle at 88% -10%, rgba(171,43,35,0.08), transparent 55%),
+      var(--paper);
+    position:relative;
+    overflow:hidden;
+  }
+  .eyebrow{
+    font-family:'Be Vietnam Pro', system-ui, sans-serif;
+    font-size:15.5px; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--seal); margin:0 0 14px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:""; width:26px; height:1px; background:var(--seal); display:inline-block;}
+  h1.hero-title{
+    font-family:var(--font-cn);
+    font-weight:900;
+    font-size:clamp(34px, 5vw, 56px);
+    margin:0 0 6px;
+    line-height:1.05;
+    display:flex; align-items:baseline; gap:18px; flex-wrap:wrap;
+  }
+  h1.hero-title .en{
+    font-family:'Be Vietnam Pro', system-ui, sans-serif; font-weight:600; font-style:italic;
+    font-size:0.4em; color:var(--ink-soft);
+  }
+  .hero-topic{
+    font-family:var(--font-cn); font-size:20.5px; color:var(--ink-soft); margin:0 0 18px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .hero-topic .tag{
+    font-family:'Be Vietnam Pro', system-ui, sans-serif; font-size:13px; text-transform:uppercase; letter-spacing:.1em;
+    color:var(--gold); border:1px solid var(--gold); border-radius:10px; padding:2px 8px;
+  }
+  .hero-sub{color:var(--ink-soft); font-size:19px; max-width:640px; line-height:1.6; margin:0 0 24px;}
+  .hero-lecturer{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:17px; color:var(--ink-soft);
+    background:var(--white-ish); border:1px solid var(--grid-line); border-radius:20px;
+    padding:6px 14px; margin:0 0 20px;
+  }
+  .hero-lecturer strong{color:var(--ink); font-weight:600;}
+  .meta-row{display:flex; flex-wrap:wrap; gap:10px;}
+  .chip{
+    font-family:'Be Vietnam Pro', system-ui, sans-serif; font-size:15.5px;
+    border:1px solid var(--grid-line); background:var(--white-ish);
+    padding:6px 12px; border-radius:20px; color:var(--ink-soft);
+  }
+
+  section.panel{display:none; padding:44px 48px 90px; animation:fade .3s ease;}
+  section.panel.active{display:block;}
+  @keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+
+  .panel-head{margin-bottom:30px;}
+  .panel-head h2{
+    font-family:var(--font-cn); font-size:38.5px; font-weight:800; margin:0 0 8px;
+    display:flex; align-items:center; gap:14px;
+  }
+  .panel-head h2 .idx{
+    font-family:'Be Vietnam Pro', system-ui, sans-serif; font-size:18px; color:var(--seal);
+    border:1.5px solid var(--seal); border-radius:50%;
+    width:34px; height:34px; display:flex; align-items:center; justify-content:center;
+    flex:none;
+  }
+  .panel-head p{color:var(--ink-soft); max-width:680px; line-height:1.6; margin:0;}
+
+  .rule{height:1px; background:linear-gradient(90deg, var(--gold), transparent); margin:26px 0; opacity:.6;}
+
+  /* ===== group filter ===== */
+  .filters{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:26px;}
+  .filter-btn{
+    font-family:'Be Vietnam Pro', system-ui, sans-serif; font-weight:600; font-size:17px;
+    border:1px solid var(--grid-line); background:var(--white-ish); color:var(--ink-soft);
+    padding:8px 14px; border-radius:20px; cursor:pointer; transition:all .15s;
+  }
+  .filter-btn:hover{border-color:var(--seal); color:var(--seal);}
+  .filter-btn.on{background:var(--ink); border-color:var(--ink); color:var(--paper);}
+
+  /* ===== 田字格 flashcards (square) ===== */
+  .card-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:18px;}
+  .flash{
+    perspective:1000px; cursor:pointer; aspect-ratio:1/1;
+  }
+  .flash-inner{
+    position:relative; width:100%; height:100%; transition:transform .5s cubic-bezier(.4,.2,.2,1);
+    transform-style:preserve-3d;
+  }
+  .flash.flip .flash-inner{transform:rotateY(180deg);}
+  .flash-face{
+    position:absolute; inset:0; backface-visibility:hidden;
+    border-radius:4px; border:1px solid var(--grid-line);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    background:var(--white-ish);
+    box-shadow:0 1px 2px rgba(0,0,0,0.04);
+  }
+  .flash-front{
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size:100% 100%;
+    background-position:center;
+    background-repeat:no-repeat;
+    position:relative;
+    aspect-ratio:1/1;
+  }
+  .flash-front::before, .flash-front::after{
+    content:""; position:absolute; background:var(--seal); opacity:.35;
+  }
+  .flash-front::before{ left:4%; right:4%; top:50%; height:1px; }
+  .flash-front::after{ top:4%; bottom:4%; left:50%; width:1px; }
+  .flash-front .char{
+    font-family:var(--font-cn); font-size:min(20vw,72px); font-weight:600; color:var(--ink);
+    position:relative; z-index:2;
+  }
+  .flash-front .tap{
+    position:absolute; bottom:6%; font-size:14px; font-family:'Be Vietnam Pro', system-ui, sans-serif;
+    color:var(--ink-soft); opacity:.6;
+  }
+  .flash-back{
+    transform:rotateY(180deg);
+    background:var(--ink); color:var(--paper);
+    padding:12px; gap:7px;
+  }
+  .flash-back .py{font-size:24.5px; color:#e7c98e;}
+  .flash-back .meaning{font-size:18.5px; text-align:center; line-height:1.35;}
+  .flash-back .stroke{font-size:14px; color:#a8a294; font-family:'Be Vietnam Pro', system-ui, sans-serif; margin-top:2px;}
+  .stroke-btn{
+    margin-top:8px; font-family:'Be Vietnam Pro', system-ui, sans-serif; font-weight:600; font-size:16px;
+    background:var(--seal); color:#fff; border:none; border-radius:14px; padding:6px 13px; cursor:pointer;
+  }
+  .stroke-btn:hover{background:var(--seal-dark);}
+
+  /* ===== expansion chains ===== */
+  .chain-card{
+    background:var(--white-ish); border:1px solid var(--grid-line); border-radius:4px;
+    padding:22px 24px; margin-bottom:16px;
+  }
+  .chain-steps{display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:14px;}
+  .chain-step{
+    font-family:var(--font-cn); font-size:23px;
+    background:var(--paper-dark); border:1px solid var(--grid-line);
+    padding:8px 14px; border-radius:3px; cursor:pointer; transition:all .15s;
+    opacity:.35; filter:blur(2px);
+  }
+  .chain-step.revealed{opacity:1; filter:blur(0); background:var(--jade-soft); border-color:var(--jade);}
+  .chain-step:hover{border-color:var(--seal);}
+  .chain-arrow{color:var(--gold); font-size:20.5px;}
+  .chain-hint{font-size:15.5px; color:var(--ink-soft); margin-top:10px; font-style:italic;}
+
+  .combo-table{width:100%; border-collapse:collapse; margin-top:8px; font-size:19px;}
+  .combo-table th{
+    text-align:left; font-family:'Be Vietnam Pro', system-ui, sans-serif; font-size:14px; text-transform:uppercase;
+    letter-spacing:.06em; color:var(--ink-soft); border-bottom:2px solid var(--ink); padding:8px 10px;
+  }
+  .combo-table td{padding:9px 10px; border-bottom:1px solid var(--grid-line);}
+  .combo-table tr:hover td{background:var(--paper-dark);}
+  .combo-table .cnw{font-family:var(--font-cn); font-size:27px; font-weight:600;}
+
+  /* ===== dialogue ===== */
+  .text-toggle-bar{display:flex; gap:10px; margin-bottom:22px; flex-wrap:wrap;}
+  .toggle-btn{
+    display:flex; align-items:center; gap:8px;
+    font-family:'Be Vietnam Pro', system-ui, sans-serif; font-weight:600; font-size:17.5px;
+    border:1.5px solid var(--grid-line); background:var(--white-ish); color:var(--ink-soft);
+    padding:8px 14px; border-radius:20px; cursor:pointer; transition:all .15s;
+  }
+  .toggle-btn .sw{
+    width:30px; height:16px; border-radius:10px; background:var(--grid-line); position:relative; transition:all .15s; flex:none;
+  }
+  .toggle-btn .sw::after{
+    content:""; position:absolute; top:2px; left:2px; width:12px; height:12px; border-radius:50%;
+    background:#fff; transition:all .15s;
+  }
+  .toggle-btn.on{border-color:var(--jade); color:var(--jade);}
+  .toggle-btn.on .sw{background:var(--jade);}
+  .toggle-btn.on .sw::after{left:16px;}
+
+  /* ===== audio player (课文 会话/短文) ===== */
+  .audio-player{
+    display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+    background:var(--white-ish); border:1px solid var(--grid-line); border-left:4px solid var(--jade);
+    border-radius:12px; padding:12px 16px; margin-bottom:16px; max-width:640px;
+  }
+  .audio-player .ap-play{
+    flex:none; width:42px; height:42px; border-radius:50%; border:none; cursor:pointer;
+    background:var(--jade); color:#fff; font-size:20.5px; display:flex; align-items:center; justify-content:center;
+    transition:background .15s;
+  }
+  .audio-player .ap-play:hover{background:var(--seal);}
+  .audio-player .ap-mid{flex:1 1 160px; min-width:120px; display:flex; flex-direction:column; gap:5px;}
+  .audio-player .ap-seek{
+    -webkit-appearance:none; appearance:none; width:100%; height:5px; border-radius:3px;
+    background:var(--grid-line); outline:none; cursor:pointer;
+  }
+  .audio-player .ap-seek::-webkit-slider-thumb{
+    -webkit-appearance:none; appearance:none; width:14px; height:14px; border-radius:50%;
+    background:var(--jade); cursor:pointer; border:2px solid var(--paper);
+  }
+  .audio-player .ap-seek::-moz-range-thumb{
+    width:14px; height:14px; border-radius:50%; background:var(--jade); cursor:pointer; border:2px solid var(--paper);
+  }
+  .audio-player .ap-time{font-family:'Be Vietnam Pro', system-ui, sans-serif; font-size:14px; color:var(--ink-soft);}
+  .audio-player .ap-speeds{display:flex; gap:6px; flex:none;}
+  .audio-player .ap-speed-btn{
+    border:1.5px solid var(--grid-line); background:transparent; color:var(--ink-soft);
+    font-family:'Be Vietnam Pro', system-ui, sans-serif; font-size:14px; font-weight:700; border-radius:8px;
+    padding:5px 9px; cursor:pointer; transition:all .15s;
+  }
+  .audio-player .ap-speed-btn.active{border-color:var(--jade); color:var(--jade); background:var(--jade-soft);}
+  .audio-player.no-audio{
+    color:var(--ink-soft); font-style:italic; font-size:17px; border-left-color:var(--grid-line);
+  }
+
+  .dialogue{max-width:640px;}
+  .bubble{display:flex; gap:14px; margin-bottom:18px; align-items:flex-start;}
+  .bubble.right{flex-direction:row-reverse; text-align:right;}
+  .avatar{
+    flex:none; width:38px; height:38px; border-radius:50%;
+    background:var(--ink); color:var(--paper); font-family:var(--font-cn);
+    display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:700;
+  }
+  .bubble.right .avatar{background:var(--seal);}
+  .bubble-col{display:flex; flex-direction:column; gap:5px;}
+  .bubble.right .bubble-col{align-items:flex-end;}
+  .bubble-text{
+    background:var(--white-ish); border:1px solid var(--grid-line); border-radius:14px;
+    padding:12px 16px; font-family:var(--font-cn); font-size:27px; line-height:1.5;
+    position:relative;
+  }
+  .bubble .note{
+    display:inline-block; margin-left:8px; font-family:'Be Vietnam Pro', system-ui, sans-serif;
+    font-size:14px; color:var(--seal); border:1px solid var(--seal); border-radius:10px; padding:1px 8px;
+    vertical-align:middle;
+  }
+  .bubble-py, .bubble-vi{display:none; font-size:17px; color:var(--ink-soft); padding:0 4px;}
+  #dialogueBox.show-py .bubble-py{display:block;}
+  #dialogueBox.show-vi .bubble-vi{display:block; font-style:italic;}
+  #dialogueBox.hide-cn .bubble-text{display:none;}
+
+  .passage-box{
+    background:var(--white-ish); border:1px solid var(--grid-line); border-left:4px solid var(--gold);
+    padding:22px 24px; max-width:700px;
+  }
+  .passage-line{margin-bottom:16px;}
+  .passage-line:last-child{margin-bottom:0;}
+  .passage-line .cn{font-family:var(--font-cn); font-size:27px; line-height:1.7; display:block;}
+  .passage-box > .cn{font-family:var(--font-cn); font-size:27px; line-height:1.9; display:block;}
+  .passage-py, .passage-vi{display:none; font-size:17.5px; color:var(--ink-soft); margin-top:3px;}
+  #passageBox.show-py .passage-py{display:block;}
+  #passageBox.show-vi .passage-vi{display:block; font-style:italic;}
+  #passageBox.hide-cn .passage-line .cn{display:none;}
+
+  .quiz-item{
+    background:var(--white-ish); border:1px solid var(--grid-line); border-radius:4px;
+    padding:16px 18px; margin-bottom:12px; max-width:680px; position:relative;
+  }
+  .quiz-q{font-family:var(--font-cn); font-size:23px; margin-bottom:10px;}
+  .quiz-opts{display:flex; gap:10px;}
+  .opt-btn{
+    font-family:'Be Vietnam Pro', system-ui, sans-serif; font-weight:600; font-size:17px;
+    border:1.5px solid var(--grid-line); background:transparent; color:var(--ink-soft);
+    padding:7px 16px; border-radius:20px; cursor:pointer;
+  }
+  .opt-btn:hover{border-color:var(--ink);}
+  .opt-btn.correct{background:var(--jade); border-color:var(--jade); color:#fff;}
+  .opt-btn.wrong{background:var(--seal); border-color:var(--seal); color:#fff;}
+  .quiz-feedback{margin-top:10px; font-size:17px; color:var(--ink-soft); display:none;}
+  .quiz-feedback.show{display:block;}
+
+  .stamp{
+    display:none;
+    position:absolute; top:-10px; right:-10px;
+    width:56px; height:56px; border:2.5px solid var(--seal); border-radius:8px;
+    color:var(--seal); font-family:var(--font-cn); font-weight:900; font-size:15.5px;
+    align-items:center; justify-content:center; text-align:center; line-height:1.1;
+    transform:rotate(-14deg); background:rgba(171,43,35,0.05);
+  }
+  .stamp.show{display:flex; animation:stampIn .25s ease;}
+  @keyframes stampIn{from{transform:rotate(-14deg) scale(2); opacity:0;} to{transform:rotate(-14deg) scale(1); opacity:1;}}
+
+  .blank-item{
+    background:var(--white-ish); border:1px solid var(--grid-line); border-radius:4px;
+    padding:22px 24px; margin-bottom:16px; max-width:760px; position:relative;
+    font-family:var(--font-cn); font-size:43.5px; line-height:2;
+  }
+  .blank-slot{
+    display:inline-block; min-width:120px; border-bottom:3px dashed var(--seal);
+    text-align:center; padding:0 12px; color:var(--seal); font-weight:700; font-size:1.1em;
+  }
+  .blank-choices{margin-top:14px; display:flex; gap:10px;}
+  .blank-choices .opt-btn{font-size:20.5px; padding:9px 20px;}
+
+  .grammar-tabs{display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap;}
+  .gtab{
+    font-family:var(--font-cn); font-weight:700; font-size:18px;
+    border:1.5px solid var(--ink); background:transparent; padding:9px 16px;
+    border-radius:2px; cursor:pointer;
+  }
+  .gtab.on{background:var(--ink); color:var(--paper);}
+  .gpanel{display:none;}
+  .gpanel.on{display:block;}
+  .formula{
+    font-family:'Be Vietnam Pro', system-ui, sans-serif; font-size:19px; background:var(--ink); color:#e7c98e;
+    padding:14px 18px; border-radius:4px; margin-bottom:16px; max-width:680px;
+  }
+  .example-box{
+    background:var(--jade-soft); border-left:4px solid var(--jade); padding:14px 18px; margin-bottom:16px;
+    font-family:var(--font-cn); font-size:28.5px; max-width:680px;
+  }
+  .example-box .vi{font-family:'Be Vietnam Pro', system-ui, sans-serif; font-size:18px; color:var(--ink-soft); font-style:italic; margin-top:6px;}
+  .dimension-grid{display:grid; grid-template-columns:120px 1fr; gap:0; max-width:680px; border:1px solid var(--grid-line);}
+  .dimension-grid .dt{
+    background:var(--paper-dark); font-family:var(--font-cn); font-weight:700; font-size:17px;
+    padding:12px; border-bottom:1px solid var(--grid-line); border-right:1px solid var(--grid-line);
+  }
+  .dimension-grid .dd{padding:12px; border-bottom:1px solid var(--grid-line); font-size:18px; line-height:1.5;}
+  .wrong-right{max-width:680px; margin-top:14px; font-size:19px; font-family:var(--font-cn);}
+  .wrong-right .x{color:var(--seal);} .wrong-right .o{color:var(--jade);}
+
+  .pair-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px;}
+  .pair-card{
+    background:var(--white-ish); border:1px solid var(--grid-line); border-radius:4px; padding:16px 18px;
+  }
+  .pair-heads{display:flex; align-items:center; gap:12px; margin-bottom:10px;}
+  .pair-char-wrap{display:flex; align-items:center; gap:6px;}
+  .pair-char{font-family:var(--font-cn); font-size:48.5px; font-weight:700; cursor:pointer;}
+  .pair-char:hover{color:var(--seal);}
+  .pair-py{font-family:'Be Vietnam Pro', system-ui, sans-serif; font-size:15.5px; color:var(--ink-soft); display:block;}
+  .pair-vs{color:var(--gold); font-weight:700;}
+  .pair-desc{font-size:17.5px; color:var(--ink-soft); line-height:1.5;}
+
+  .pyquiz{max-width:800px;}
+  .pyq-item{
+    display:flex; align-items:center; gap:14px; background:var(--white-ish); border:1px solid var(--grid-line);
+    border-radius:4px; padding:16px 20px; margin-bottom:12px; position:relative;
+  }
+  .pyq-item .py{width:150px; flex:none; font-size:22px;}
+  .pyq-item input{
+    flex:1; border:none; border-bottom:3px solid var(--grid-line); background:transparent;
+    font-family:var(--font-cn); font-size:59.5px; padding:8px 6px; outline:none; color:var(--ink);
+  }
+  .pyq-item input:focus{border-color:var(--seal);}
+  .pyq-item input::placeholder{font-family:'Be Vietnam Pro', system-ui, sans-serif; font-size:17px; color:var(--ink-soft); opacity:.7;}
+  .pyq-check{
+    flex:none; font-family:'Be Vietnam Pro', system-ui, sans-serif; font-weight:700; font-size:17px; border:1.5px solid var(--ink);
+    background:transparent; padding:8px 14px; border-radius:16px; cursor:pointer;
+  }
+  .pyq-ans{font-size:19px; color:var(--jade); font-weight:700; display:none; white-space:nowrap;}
+
+  /* ===== 听写 dictation ===== */
+  .dictation-card{
+    background:var(--white-ish); border:1px solid var(--grid-line); border-radius:10px;
+    padding:22px 24px; max-width:720px;
+  }
+  .dict-toolbar{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:16px;}
+  .dict-new{
+    font-family:'Be Vietnam Pro', system-ui, sans-serif; font-weight:700; font-size:16px; border:1.5px solid var(--ink);
+    background:transparent; color:var(--ink); padding:8px 16px; border-radius:18px; cursor:pointer; transition:all .15s;
+  }
+  .dict-new:hover{background:var(--ink); color:#fff;}
+  .dict-speeds{display:flex; gap:6px;}
+  .dict-speed-btn{
+    font-family:'Be Vietnam Pro', system-ui, sans-serif; font-size:13px; border:1.5px solid var(--grid-line);
+    background:var(--white-ish); color:var(--ink-soft); padding:5px 10px; border-radius:12px; cursor:pointer;
+  }
+  .dict-speed-btn.active{border-color:var(--jade); color:var(--jade); background:var(--jade-soft);}
+  .dict-count{font-family:'Be Vietnam Pro', system-ui, sans-serif; font-size:13.5px; color:var(--ink-soft);}
+  .dict-play-row{text-align:center; margin-bottom:16px;}
+  .dict-play{
+    display:inline-flex; align-items:center; gap:10px; font-family:'Be Vietnam Pro', system-ui, sans-serif; font-weight:700; font-size:18px;
+    border:none; background:var(--jade); color:#fff; padding:12px 26px; border-radius:24px; cursor:pointer;
+    transition:background .15s;
+  }
+  .dict-play:hover{background:var(--seal);}
+  .dict-input{
+    width:100%; box-sizing:border-box; border:1.5px solid var(--grid-line); border-radius:8px;
+    font-family:var(--font-cn); font-size:26px; padding:12px 14px; outline:none; resize:vertical; min-height:60px;
+    color:var(--ink); background:#fff;
+  }
+  .dict-input:focus{border-color:var(--seal);}
+  .dict-actions{display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;}
+  .dict-check{
+    font-family:'Be Vietnam Pro', system-ui, sans-serif; font-weight:700; font-size:16px; border:none; background:var(--jade);
+    color:#fff; padding:9px 18px; border-radius:18px; cursor:pointer;
+  }
+  .dict-reset{
+    font-family:'Be Vietnam Pro', system-ui, sans-serif; font-weight:600; font-size:15px; border:1.5px solid var(--grid-line);
+    background:transparent; color:var(--ink-soft); padding:9px 16px; border-radius:18px; cursor:pointer;
+  }
+  .dict-result{margin-top:18px; padding-top:16px; border-top:1px dashed var(--grid-line);}
+  .dict-verdict{font-weight:700; font-size:17px; margin-bottom:8px;}
+  .dict-verdict.ok{color:var(--jade);}
+  .dict-verdict.bad{color:var(--seal);}
+  .dict-answer.cn{font-family:var(--font-cn); font-size:28px; margin-bottom:6px; line-height:1.4;}
+  .dict-answer-py{font-family:'Be Vietnam Pro', system-ui, sans-serif; font-size:16px; color:var(--seal); margin-bottom:4px;}
+  .dict-answer-vi{font-size:17px; color:var(--ink-soft); font-style:italic;}
+  @media (max-width:760px){
+    .dict-toolbar{flex-direction:column; align-items:flex-start;}
+    .dict-input{font-size:22px;}
+  }
+
+  .sub-desc{color:var(--ink-soft); max-width:640px; margin:0 0 16px; font-size:18px; line-height:1.6;}
+
+  /* ===== character analysis large cards ===== */
+  .analysis-card{
+    background:var(--white-ish); border:1px solid var(--grid-line); border-radius:8px;
+    padding:28px 30px; margin-bottom:22px; max-width:1000px;
+    display:grid; grid-template-columns:240px 1fr; gap:28px;
+  }
+  .analysis-hero{text-align:center;}
+  .analysis-hero .char{
+    font-family:var(--font-cn); font-weight:600; line-height:1;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size:100% 100%;
+    border:1px solid var(--grid-line); border-radius:6px; position:relative; margin:0 auto 10px;
+    width:210px; max-width:100%; aspect-ratio:1/1; padding:0; overflow:hidden;
+  }
+  .analysis-hero .char svg{ width:100% !important; height:100% !important; max-width:100%; display:block; margin:0 auto; }
+  .analysis-hero .char::before, .analysis-hero .char::after{content:""; position:absolute; background:var(--seal); opacity:.3;}
+  .analysis-hero .char::before{left:4%; right:4%; top:50%; height:1px;}
+  .analysis-hero .char::after{top:8%; bottom:8%; left:50%; width:1px;}
+  .analysis-hero .py{display:block; font-size:28px; color:var(--seal); margin-bottom:2px; font-weight:600;}
+  .analysis-hero .hanviet{display:block; font-size:18px; color:var(--gold); font-weight:600; letter-spacing:.02em; margin-bottom:6px;}
+  .analysis-hero .hanviet::before{content:"Hán Việt: ";font-weight:400; color:var(--ink-soft);}
+  .analysis-hero .gloss{font-size:20px; color:var(--ink-soft); margin-bottom:12px;}
+  .analysis-body .arow{display:flex; gap:10px; margin-bottom:12px; align-items:baseline; flex-wrap:wrap;}
+  .analysis-body .alabel{
+    flex:none; width:260px; font-family:'Be Vietnam Pro', system-ui, sans-serif; font-size:14.5px; text-transform:none;
+    letter-spacing:.01em; color:var(--gold); font-weight:700; padding-top:2px; line-height:1.4; white-space:nowrap;
+  }
+  .analysis-body .aval{font-size:21px; line-height:1.65; color:var(--ink);}
+  .analysis-body .aval .cn{font-size:1.15em;}
+  .analysis-body .mnemonic-box{
+    background:var(--jade-soft); border-left:3px solid var(--jade); padding:10px 14px; border-radius:4px;
+    font-size:20.5px; line-height:1.6; color:#1f4a38;
+  }
+  .word-mini-table{width:100%; border-collapse:collapse; margin-top:4px;}
+  .word-mini-table td{padding:5px 8px 5px 0; font-size:20px; border-bottom:1px dashed var(--grid-line); vertical-align:top;}
+  .word-mini-table td:first-child{font-family:var(--font-cn); font-size:25px; font-weight:600; white-space:nowrap; width:1%;}
+  .word-mini-table td:nth-child(2){font-family:'Be Vietnam Pro', system-ui, sans-serif; font-size:18px; color:var(--seal); white-space:nowrap; width:1%; padding-left:10px;}
+  .word-mini-table td:nth-child(3){padding-left:10px;}
+  .word-mini-table .hsktag{
+    display:inline-block; margin-left:8px; font-family:'Be Vietnam Pro', system-ui, sans-serif; font-size:14.5px;
+    background:var(--paper-dark); color:var(--ink-soft); padding:1px 6px; border-radius:8px;
+  }
+  .analysis-stroke-btn{
+    margin-top:14px; font-family:'Be Vietnam Pro', system-ui, sans-serif; font-weight:600; font-size:18px;
+    background:var(--seal); color:#fff; border:none; border-radius:14px; padding:7px 16px; cursor:pointer;
+  }
+  .analysis-stroke-btn:hover{background:var(--seal-dark);}
+  @media (max-width:820px){
+    .analysis-card{grid-template-columns:1fr;}
+  }
+  @media (max-width:680px){
+    .analysis-hero .char{font-size:70px; padding:8px 0;}
+  }
+
+  /* ===== sentence builder (mở rộng câu / sắp xếp câu) ===== */
+  .sb-item{
+    background:var(--white-ish); border:1px solid var(--grid-line); border-radius:6px;
+    padding:20px 22px; margin-bottom:16px; max-width:760px;
+  }
+  .sb-prompt{font-family:'Be Vietnam Pro', system-ui, sans-serif; font-size:14.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--seal); margin-bottom:12px;}
+  .sb-answer{
+    min-height:56px; border:2px dashed var(--grid-line); border-radius:6px; padding:10px;
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px; background:var(--paper);
+  }
+  .sb-answer.empty::before{content:"Bấm các mảnh câu bên dưới theo thứ tự..."; color:var(--ink-soft); font-size:17px; font-style:italic;}
+  .sb-bank{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;}
+  .sb-chunk{
+    font-family:var(--font-cn); font-size:28.5px; background:var(--paper-dark); border:1.5px solid var(--grid-line);
+    padding:8px 16px; border-radius:5px; cursor:pointer; transition:all .15s;
+  }
+  .sb-chunk:hover{border-color:var(--seal);}
+  .sb-chunk.used{opacity:.3; pointer-events:none;}
+  .sb-answer .sb-chunk{background:var(--jade-soft); border-color:var(--jade);}
+  .sb-actions{display:flex; gap:8px; align-items:center; flex-wrap:wrap;}
+  .sb-feedback{margin-top:10px; font-size:17.5px; font-weight:600; min-height:18px;}
+  .sb-feedback.ok{color:var(--jade);}
+  .sb-feedback.bad{color:var(--seal);}
+
+  /* ===== 组字 combine / 分解 split exercises ===== */
+  .combine-row{
+    background:var(--white-ish); border:1px solid var(--grid-line); border-radius:6px;
+    padding:20px 24px; margin-bottom:14px; max-width:760px; display:flex; align-items:center; gap:18px; flex-wrap:wrap;
+  }
+  .combine-anchor{
+    font-family:var(--font-cn); font-size:51.5px; font-weight:700; color:var(--seal);
+    border:2px solid var(--seal); border-radius:6px; padding:6px 16px; flex:none;
+  }
+  .combine-plus{font-size:26px; color:var(--gold);}
+  .combine-opts{display:flex; gap:8px; flex-wrap:wrap;}
+  .combine-opt{
+    font-family:var(--font-cn); font-size:31px; background:var(--paper-dark); border:1.5px solid var(--grid-line);
+    padding:8px 14px; border-radius:5px; cursor:pointer; transition:all .15s;
+  }
+  .combine-opt:hover{border-color:var(--seal);}
+  .combine-opt.correct{background:var(--jade-soft); border-color:var(--jade); color:var(--jade);}
+  .combine-opt.wrong{background:#fbe4e1; border-color:var(--seal); color:var(--seal);}
+  .combine-result{font-family:'Be Vietnam Pro', system-ui, sans-serif; font-size:15.5px; color:var(--ink-soft); width:100%; min-height:16px;}
+
+  .split-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:14px; max-width:900px;}
+  .split-card{
+    background:var(--white-ish); border:1px solid var(--grid-line); border-radius:6px; padding:16px 18px; text-align:center;
+  }
+  .split-card .sc-char{font-family:var(--font-cn); font-size:48.5px; margin-bottom:8px;}
+  .split-card .sc-answer{font-size:17px; color:var(--jade); display:none; line-height:1.5;}
+  .split-card .sc-answer.show{display:block;}
+  .split-card .opt-btn{font-size:15.5px; padding:6px 12px;}
+
+  /* ===== MCQ recognition quiz ===== */
+  .mcq-box{background:var(--white-ish); border:1px solid var(--grid-line); border-radius:6px; padding:24px 28px; max-width:560px;}
+  .mcq-score{font-family:'Be Vietnam Pro', system-ui, sans-serif; font-size:16px; color:var(--ink-soft); margin-bottom:16px;}
+  .mcq-question{text-align:center; margin-bottom:22px;}
+  .cloze-sentence{font-family:var(--font-cn); font-size:28.5px; line-height:1.8; word-break:break-word;}
+  .mcq-py{font-size:33.5px; color:var(--seal); margin-bottom:6px; font-weight:600;}
+  .mcq-meaning{font-family:'Be Vietnam Pro', system-ui, sans-serif; font-size:22px; color:var(--ink);}
+  .mcq-options{display:grid; grid-template-columns:repeat(2,1fr); gap:14px;}
+  .mcq-option{
+    font-family:var(--font-cn); font-size:56.5px; padding:20px; border:2px solid var(--grid-line); background:var(--paper);
+    border-radius:6px; cursor:pointer; transition:all .15s;
+  }
+  .mcq-option:hover:not(:disabled){border-color:var(--seal); background:var(--white-ish);}
+  .mcq-option.correct{background:var(--jade-soft); border-color:var(--jade); color:var(--jade);}
+  .mcq-option.wrong{background:#fbe4e1; border-color:var(--seal); color:var(--seal);}
+  .mcq-option:disabled{cursor:default;}
+  .mcq-next-wrap{margin-top:18px; text-align:center;}
+
+  /* ===== match-columns game (nối từ vựng) ===== */
+  .match-stats{font-family:'Be Vietnam Pro', system-ui, sans-serif; font-size:17px; color:var(--ink-soft); margin-bottom:14px;}
+  .match-wrap{display:grid; grid-template-columns:1fr 1.6fr; gap:24px; max-width:780px; align-items:start;}
+  /* 3 cột Chữ Hán / Pinyin / Nghĩa: cỡ ô và cỡ chữ BẰNG NHAU ở cả 3 cột */
+  .match-wrap3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; max-width:820px; align-items:stretch;}
+  .match-wrap3 .match-item{
+    padding:12px 8px; min-height:64px; font-size:23px; line-height:1.3;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+  }
+  .match-wrap3 .match-item.char-item{font-size:23px; padding:12px 8px;}
+  .match-col{display:flex; flex-direction:column; gap:10px;}
+  .match-item{
+    border:2px solid var(--grid-line); background:var(--white-ish); border-radius:6px;
+    padding:12px 16px; cursor:pointer; transition:all .15s; text-align:left;
+  }
+  .match-item:hover{border-color:var(--seal);}
+  .match-item.char-item{font-family:var(--font-cn); font-size:43.5px; text-align:center; padding:10px;}
+  .match-item.pair-item{font-size:18px; color:var(--ink); line-height:1.4;}
+  .match-item.pair-item .mp-py{font-family:'Be Vietnam Pro', system-ui, sans-serif; color:var(--seal); font-size:17px; display:block;}
+  .match-item.pair-item .mp-mean{color:var(--ink-soft);}
+  .match-item.selected{border-color:var(--gold); background:var(--jade-soft); box-shadow:0 0 0 2px var(--gold) inset;}
+  .match-item.matched{border-color:var(--jade); background:var(--jade-soft); color:var(--jade); opacity:.55; cursor:default; pointer-events:none;}
+  .match-item.wrong-flash{border-color:var(--seal); background:#fbe4e1;}
+
+  .task-note{
+    background:#fbf3d9; border-left:4px solid var(--gold); padding:12px 16px; font-size:17px; color:#6a5522;
+    max-width:680px; margin-top:18px;
+  }
+
+  .progress-wrap{position:fixed; bottom:0; left:var(--spine-w); right:0; height:5px; background:var(--paper-dark); z-index:15;}
+  .progress-bar{height:100%; background:var(--seal); width:0%; transition:width .3s ease;}
+
+  footer.credit{
+    padding:30px 48px 60px; color:var(--ink-soft); font-size:15.5px; border-top:1px solid var(--grid-line);
+  }
+
+  /* ===== stroke order modal ===== */
+  .modal-overlay{
+    display:none; position:fixed; inset:0; background:rgba(20,17,14,0.72); z-index:100;
+    align-items:center; justify-content:center; padding:20px;
+  }
+  .modal-overlay.show{display:flex;}
+  .modal-box{
+    background:var(--white-ish); border-radius:8px; padding:26px 30px; max-width:400px; width:100%;
+    box-shadow:0 20px 60px rgba(0,0,0,0.4); text-align:center; position:relative;
+  }
+  .modal-close{
+    position:absolute; top:12px; right:14px; background:none; border:none; font-size:26px; cursor:pointer;
+    color:var(--ink-soft); width:30px; height:30px; border-radius:50%;
+  }
+  .modal-close:hover{background:var(--paper-dark);}
+  .modal-title{font-family:'Be Vietnam Pro', system-ui, sans-serif; font-size:17px; color:var(--ink-soft); margin-bottom:2px;}
+  .modal-meaning{font-family:'Be Vietnam Pro', system-ui, sans-serif; font-size:18px; color:var(--ink); margin-bottom:14px;}
+  .stroke-target{
+    width:280px; max-width:100%; aspect-ratio:1/1; margin:0 auto 16px;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size:100% 100%; position:relative; border:1px solid var(--grid-line); border-radius:4px;
+    overflow:hidden;
+  }
+  .stroke-target svg{ width:100% !important; height:100% !important; max-width:100%; display:block; margin:0 auto; }
+  .stroke-target::before, .stroke-target::after{content:""; position:absolute; background:var(--seal); opacity:.3;}
+  .stroke-target::before{left:2%; right:2%; top:50%; height:1px;}
+  .stroke-target::after{top:2%; bottom:2%; left:50%; width:1px;}
+  .modal-actions{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-bottom:10px;}
+  .modal-btn{
+    font-family:'Be Vietnam Pro', system-ui, sans-serif; font-weight:600; font-size:17px;
+    border:1.5px solid var(--ink); background:transparent; color:var(--ink);
+    padding:8px 14px; border-radius:18px; cursor:pointer;
+  }
+  .modal-btn:hover{background:var(--ink); color:var(--paper);}
+  .modal-btn.primary{background:var(--seal); border-color:var(--seal); color:#fff;}
+  .modal-btn.primary:hover{background:var(--seal-dark);}
+  .modal-status{font-size:17px; color:var(--jade); min-height:18px; font-weight:600;}
+
+  /* ===== responsive safety nets (áp dụng mọi kích thước) ===== */
+  /* LƯU Ý: overflow-x CHỈ đặt trên body, KHÔNG đặt trên html — nếu đặt trên cả 2,
+     overflow-y sẽ tự động thành "auto" trên CẢ html LẪN body (theo spec CSS), khiến
+     body trở thành 1 scroll container độc lập, làm hỏng position:sticky của .spine
+     (sidebar sẽ cuộn theo trang thay vì dính cố định). Chỉ đặt trên body để overflow-x
+     được "propagate" lên viewport đúng chuẩn, giữ html là scrolling element duy nhất. */
+  html{ max-width:100%; }
+  body{ max-width:100%; overflow-x:hidden; }
+  *{ min-width:0; }
+  img, svg{ max-width:100%; height:auto; }
+  .table-scroll{ width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .table-scroll table{ min-width:480px; }
+
+  @media (max-width:760px){
+    :root{--spine-w:0px;}
+    .shell{flex-direction:column;}
+    .spine{
+      width:100%; height:auto; position:sticky; top:0; flex-direction:row; overflow-x:auto;
+      padding:10px 12px; gap:4px; align-items:center;
+      -webkit-overflow-scrolling:touch;
+    }
+    .spine-title, .spine-rule, .spine-foot{display:none;}
+    .tab{flex:0 0 auto; width:auto; white-space:nowrap; padding:11px 14px; min-height:44px;}
+    .tab .labelwrap{flex-direction:row; gap:6px; align-items:baseline;}
+    .hero{padding:26px 16px 20px;}
+    section.panel{padding:22px 14px 70px;}
+    .progress-wrap{left:0;}
+    .toolbar{top:auto; bottom:14px; right:14px;}
+    .toolbar button{width:42px; height:42px; font-size:15px;}
+
+    h1.hero-title{gap:10px;}
+    .meta-row{gap:8px;}
+    .chip{font-size:11px; padding:6px 10px;}
+
+    .panel-head h2{font-size:24px; gap:10px;}
+    .panel-head h2 .idx{width:30px; height:30px; font-size:12px;}
+
+    .card-grid{grid-template-columns:repeat(auto-fill,minmax(42vw,1fr)); gap:12px;}
+
+    .analysis-card{grid-template-columns:1fr; padding:20px 16px; gap:16px;}
+    .analysis-hero .char.analysis-writer{max-width:150px;}
+    .analysis-body .alabel{width:100%; margin-bottom:2px; white-space:normal;}
+    .analysis-body .arow{flex-direction:column; gap:4px;}
+
+    .dimension-grid{grid-template-columns:1fr !important;}
+    .dimension-grid .dt{border-right:none;}
+
+    .match-wrap{grid-template-columns:1fr; gap:14px;}
+    .match-wrap3{grid-template-columns:1fr 1fr 1fr; gap:8px;}
+    .match-wrap3 .match-item{font-size:14px; padding:10px 6px; min-height:56px;}
+    .match-wrap3 .match-item.char-item{font-size:14px;}
+    .match-item{padding:12px 10px; font-size:14px; min-height:44px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;}
+    .match-item.pair-item{align-items:flex-start; text-align:left;}
+    .match-item.char-item{font-size:22px;}
+
+    .pyq-item{flex-wrap:wrap; row-gap:10px;}
+    .pyq-item .py{width:100%;}
+    .pyq-item input{min-width:0; flex:1 1 auto;}
+    .pyq-check{min-height:40px;}
+
+    .mcq-options{grid-template-columns:1fr !important;}
+    .mcq-option{font-size:32px; padding:16px;}
+    .mcq-py, .mcq-py.cn{font-size:34px !important;}
+
+    .combine-row{padding:16px; gap:12px;}
+    .combine-anchor{font-size:32px; padding:5px 12px;}
+    .combine-opt{font-size:20px; padding:9px 12px; min-height:44px;}
+
+    .split-grid{grid-template-columns:repeat(auto-fill,minmax(44vw,1fr));}
+
+    .sb-chunk{font-size:18px; padding:10px 14px; min-height:40px;}
+    .quiz-opts .opt-btn, .blank-choices .opt-btn{min-height:40px; padding:9px 16px;}
+
+    .modal-box{padding:22px 18px; max-width:calc(100vw - 40px); width:100%; box-sizing:border-box;}
+    .stroke-target{width:100%; max-width:240px;}
+    .modal-close{width:40px; height:40px; font-size:18px;}
+    .modal-btn{min-height:42px; padding:9px 16px;}
+
+    .cloze-sentence{font-size:19px;}
+    .blank-slot{min-width:56px;}
+
+    .filter-btn{min-height:38px;}
+  }
+
+  @media (max-width:420px){
+    .analysis-hero .char.analysis-writer{max-width:130px;}
+    .mcq-option{font-size:26px;}
+    h1.hero-title{font-size:clamp(28px,9vw,40px);}
+    .combine-opts{gap:6px;}
+    .combine-opt{font-size:18px; padding:8px 10px;}
+  }
+
+  /* ===== bảng 12 con giáp + bài tô bộ phận ===== */
+  .zodiac{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; max-width:700px; margin:14px 0;}
+  .zodiac div{background:var(--white-ish); border:1px solid var(--grid-line); border-radius:6px; padding:8px 4px; text-align:center;}
+  .zodiac .cn{display:block; font-size:32px; line-height:1.2;}
+  .zodiac .py{display:block; font-size:13px; color:var(--seal);}
+  .zodiac small{display:block; font-size:13px; color:var(--ink-soft); line-height:1.3;}
+  @media (max-width:760px){ .zodiac{grid-template-columns:repeat(4,minmax(0,1fr));} .zodiac .cn{font-size:24px;} }
+  .notice-box{
+    background:var(--white-ish); border:1px solid var(--grid-line); border-top:4px solid var(--seal);
+    padding:20px 24px; max-width:560px; text-align:center; font-family:var(--font-cn);
+  }
+  .notice-box .n-title{font-size:30px; font-weight:800; margin-bottom:4px;}
+  .notice-box .n-time{font-size:21px; color:var(--ink-soft); margin-bottom:12px;}
+  .notice-box table{width:100%; border-collapse:collapse; font-size:22px;}
+  .notice-box td{padding:7px 8px; border-bottom:1px dashed var(--grid-line); text-align:left;}
+  .notice-box td.old{color:var(--ink-soft); text-decoration:line-through;}
+  .notice-box td.new{color:var(--seal); font-weight:700;}
+  .notice-box .n-foot{font-size:24px; font-weight:700; letter-spacing:.4em; margin-top:12px;}
+  .trace-row{
+    display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+    background:var(--white-ish); border:1px solid var(--grid-line); border-radius:6px;
+    padding:14px 18px; margin-bottom:12px; max-width:760px;
+  }
+  .trace-comp{font-family:var(--font-cn); font-size:44px; font-weight:700; color:var(--seal); border:2px solid var(--seal); border-radius:6px; padding:2px 14px; flex:none;}
+  .trace-chars{display:flex; gap:10px; flex-wrap:wrap;}
+  .trace-char{
+    display:flex; flex-direction:column; align-items:center; cursor:pointer;
+    background:var(--paper-dark); border:1.5px solid var(--grid-line); border-radius:5px; padding:6px 14px; transition:all .15s;
+  }
+  .trace-char:hover{border-color:var(--seal);}
+  .trace-char .cn{font-size:38px; line-height:1.2;}
+  .trace-char .py{font-size:14px; color:var(--ink-soft);}
+  @media (max-width:760px){
+    .trace-comp{font-size:30px;}
+    .trace-char .cn{font-size:26px;}
+    .notice-box{padding:16px 12px;}
+    .notice-box table{font-size:17px;}
+  }
+
+  @media (max-width:760px){ .hero-lecturer{display:inline-block; font-size:14.5px; line-height:1.5;} }
+  /* ===== Mục lục tự đóng (dải hẹp, rê chuột/chạm để mở; chọn mục xong đóng ngay) + chữ nội dung lớn hơn — chỉ màn hình rộng ===== */
+  @media (min-width:761px){
+    :root{--spine-w:58px;}
+    .spine{
+      position:fixed; left:0; top:0; height:100vh; width:var(--spine-w); overflow:hidden;
+      padding:14px 7px; transition:width .22s ease, box-shadow .22s ease; z-index:70;
+    }
+    .spine:hover, .spine.open{width:200px; box-shadow:6px 0 22px rgba(0,0,0,.28);}
+    main{margin-left:var(--spine-w); zoom:1.2;}
+    .spine-mini{color:var(--paper); text-align:center; font-size:22px; line-height:1; margin:2px 0 14px; width:44px; flex:none;}
+    .spine-mini small{display:block; font-family:'Be Vietnam Pro', system-ui, sans-serif; font-size:11px; color:#c9a86a; margin-top:4px;}
+    .spine-title, .spine-rule, .spine-foot, .tab .labelwrap{opacity:0; transition:opacity .15s ease; white-space:nowrap;}
+    .spine:hover .spine-title, .spine.open .spine-title, .spine:hover .spine-rule, .spine.open .spine-rule,
+    .spine:hover .spine-foot, .spine.open .spine-foot, .spine:hover .labelwrap, .spine.open .labelwrap{opacity:1;}
+    .spine-title{font-size:22px; margin-bottom:4px;}
+    .spine:not(:hover):not(.open) .spine-title, .spine:not(:hover):not(.open) .spine-rule{display:none;}
+    .spine:hover .spine-mini, .spine.open .spine-mini{display:none;}
+    /* vừa chọn mục: đóng ngay dù chuột còn nằm trên menu (mở lại khi rê chuột ra rồi vào lại) */
+    .spine.shut:not(.open){width:var(--spine-w); box-shadow:none;}
+    .spine.shut:not(.open) .spine-title, .spine.shut:not(.open) .spine-rule{display:none;}
+    .spine.shut:not(.open) .spine-foot, .spine.shut:not(.open) .labelwrap{opacity:0;}
+    .spine.shut:not(.open) .spine-mini{display:block;}
+    .tab{padding:9px 8px; gap:9px; min-width:186px;}
+    .tab .num{font-size:12px; width:22px; text-align:center;}
+    .tab .cn{font-size:18px;}
+    .tab .vi{font-size:12.5px;}
+  }
+  @media (max-width:760px){ .spine-mini{display:none;} }
+  /* ===== Bài 25: 朗读 hội thoại ngắn ===== */
+  .ld-item{background:var(--white-ish); border:1px solid var(--grid-line); border-radius:6px; padding:12px 16px; margin-bottom:10px; max-width:720px;}
+  .ld-line{display:flex; gap:10px; align-items:baseline; margin:4px 0;}
+  .ld-line b{font-family:'Be Vietnam Pro', system-ui, sans-serif; color:var(--seal); flex:none;}
+  .ld-line .cn{font-size:24px;}
+  .ld-sub{display:none; margin-left:28px; font-size:15px; color:var(--ink-soft);}
+  .ld-item.show .ld-sub{display:block;}
+  /* ===== xếp chữ 独体字 / 合体字 (kéo thả) ===== */
+  .sort-zones{display:grid; grid-template-columns:1fr 1fr; gap:14px; max-width:760px; margin-bottom:12px;}
+  .sort-zone{border:2px dashed var(--grid-line); border-radius:8px; background:var(--white-ish); min-height:120px; padding:10px;}
+  .sort-zone h4{margin:0 0 8px; user-select:none; font-family:var(--font-cn); font-size:20px;}
+  .sort-zone h4 small{font-family:'Be Vietnam Pro', system-ui, sans-serif; font-size:13px; color:var(--ink-soft); font-weight:400; margin-left:6px;}
+  .sort-zone.drop-hover{border-color:var(--gold); background:var(--jade-soft);}
+  .sort-zone .items, .sort-bank{display:flex; flex-wrap:wrap; gap:8px;}
+  .sort-bank{max-width:760px; margin-bottom:12px; min-height:52px; padding:8px; border-radius:8px; background:var(--paper-dark);}
+  .sort-chip{font-family:var(--font-cn); font-size:28px; width:48px; height:48px; display:flex; align-items:center; justify-content:center;
+    border:1.5px solid var(--grid-line); background:#fff; border-radius:6px; cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none;}
+  .sort-chip.sel{border-color:var(--gold); box-shadow:0 0 0 2px var(--gold) inset; background:var(--jade-soft);}
+  .sort-chip.dragging{opacity:.35;}
+  .sort-chip.ok{border-color:var(--jade); background:var(--jade-soft); color:var(--jade);}
+  .sort-chip.bad{border-color:var(--seal); background:#fbe4e1; color:var(--seal);}
+  @media (max-width:760px){ .sort-chip{font-size:22px; width:40px; height:40px;} .sort-zones{gap:8px;} }
+  /* ===== sơ đồ điền tên (dùng lại từ Bài 23) ===== */
+  .map-board{position:relative; width:100%; max-width:720px; aspect-ratio:410/215; background:var(--white-ish);
+    border:2px solid var(--ink); border-radius:6px; margin:6px 0 14px; container-type:inline-size;}
+  .map-north{position:absolute; left:3%; top:6%; font-family:var(--font-cn); font-size:20px; line-height:1;}
+  .map-box{position:absolute; border:1.5px solid var(--ink); background:#fff; border-radius:3px; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; text-align:center; padding:2px;
+    font-family:var(--font-cn); font-size:clamp(11px,1.8vw,17px); font-size:2.4cqw; line-height:1.1; white-space:nowrap; overflow:hidden; transition:all .15s;}
+  .map-box:hover{border-color:var(--seal); background:var(--paper-dark);}
+  .map-box.fixed{background:var(--paper-dark); cursor:default;}
+  .map-box.ok{background:var(--jade-soft); border-color:var(--jade); color:var(--jade);}
+  .map-box.bad{background:#fbe4e1; border-color:var(--seal); color:var(--seal);}
+  .map-bank{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; max-width:720px;}
+  .map-chip{font-family:var(--font-cn); font-size:20px; padding:6px 12px; border:1.5px solid var(--grid-line);
+    background:var(--paper-dark); border-radius:5px; cursor:pointer;}
+  .map-chip.sel{border-color:var(--gold); background:var(--jade-soft); box-shadow:0 0 0 2px var(--gold) inset;}
+  .map-chip.used{opacity:.35;}
+  .map-chip, .map-box.filled{touch-action:none; user-select:none; -webkit-user-select:none; cursor:grab;}
+  .map-chip.dragging, .map-box.dragging{opacity:.4;}
+  .map-box.drop-hover{border:2px dashed var(--gold); background:var(--jade-soft);}
+  .map-ghost{position:fixed; z-index:200; pointer-events:none; transform:translate(-50%,-60%);
+    background:var(--white-ish); border:2px solid var(--gold); border-radius:6px; padding:6px 12px; font-size:20px;
+    box-shadow:0 6px 18px rgba(0,0,0,.25);}
+  @media (max-width:760px){ .map-chip{font-size:15px; padding:6px 8px;} }
+  .backlinks{margin:-6px 0 14px; font-size:15px;}
+  .backlinks a{color:var(--jade); text-decoration:none; font-weight:600;}
+  .backlinks a:hover{text-decoration:underline;}
+</style>
+<link rel="stylesheet" href="/chung/pinyin-viet.css?v=3c60dab0">
+<style>
+.py,.combo-table td.py{font-family:PinyinViet,'Noto Serif',serif;font-size:20px;letter-spacing:0}
+.ot-key{font-weight:800;color:var(--seal)}
+.ot-more{margin-top:10px;font-size:15px}
+.ot-more a{display:inline-block;margin:4px 0 0 6px;padding:5px 12px;border:1px solid var(--seal);border-radius:999px;color:var(--seal);text-decoration:none;font-weight:600}
+.ot-conf td{vertical-align:top;width:58%}
+.ot-conf td+td{width:42%}
+.ot-line{padding:3px 0;min-height:34px}
+.passage-box .cn{white-space:pre-line}
+.ot-map.map5{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.ot-map.map5 span{font-size:17px;white-space:pre-line;padding:12px 1px}
+.ot-wrap{display:flex;flex-direction:column;gap:14px}
+.ot-zh{font-family:var(--font-cn);font-size:21px}
+.ot-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:560px;margin:0 0 8px}
+.ot-map span{border:2px solid var(--ink-soft);border-radius:10px;padding:18px 4px;text-align:center;font-family:var(--font-cn);font-size:22px}
+.ot-map i{visibility:hidden}
+.ot-in{width:100%;box-sizing:border-box;font:inherit;font-family:var(--font-cn);font-size:20px;padding:10px 12px;border:1px solid var(--ink-soft);border-radius:8px;background:transparent;color:inherit;margin:6px 0}
+.ot-ans{display:none;margin-top:6px}
+.ot-ans.show{display:block}
+.ot-score{font-weight:600;margin:8px 0 14px}
+.ot-scroll{overflow-x:auto}
+.ot-vi{display:none;color:var(--ink-soft);font-size:16px}
+.show-vi .ot-vi{display:block}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" href="/img/favicon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="吕老师汉语盒"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="总复习 · Ôn tập tổng hợp · 汉语阅读教程 — bài giảng tiếng Trung tương tác của ThS. Lã Thị Thuỳ Phương (Lyu Laoshi): từ mới, ngữ pháp, bài khoá có audio, bài tập có đáp án.">
+<link rel="canonical" href="https://lyulaoshi.com/yuedu/on-tap-1/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="吕老师汉语盒 · Lyu Laoshi Chinese Box"><meta property="og:locale" content="vi_VN"><meta property="og:title" content="总复习 · Ôn tập tổng hợp"><meta property="og:description" content="总复习 · Ôn tập tổng hợp · 汉语阅读教程 — bài giảng tiếng Trung tương tác của ThS. Lã Thị Thuỳ Phương (Lyu Laoshi): từ mới, ngữ pháp, bài khoá có audio, bài tập có đáp án."><meta property="og:url" content="https://lyulaoshi.com/yuedu/on-tap-1/"><meta property="og:image" content="https://lyulaoshi.com/img/og-chia-se.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="toolbar"><button id="btnZoomOut" title="Thu nhỏ chữ">A−</button><span class="zoomlabel" id="zoomLabel">100%</span><button id="btnZoomIn" title="Phóng to chữ">A+</button></div>
+<div class="shell" id="shell">
+<nav class="spine"><div class="spine-title">总复习<span class="vi">Ôn tập</span></div><div class="spine-rule"></div>
+<button class="tab active" data-panel="tu-vung"><span class="num">00</span><span class="labelwrap"><span class="cn">词语</span><span class="vi">Từ vựng</span></span></button>
+<button class="tab" data-panel="mau-cau"><span class="num">01</span><span class="labelwrap"><span class="cn">语法</span><span class="vi">Ngữ pháp</span></span></button>
+<button class="tab" data-panel="trac-nghiem"><span class="num">02</span><span class="labelwrap"><span class="cn">选择题</span><span class="vi">Trắc nghiệm</span></span></button>
+<button class="tab" data-panel="tu-luan"><span class="num">03</span><span class="labelwrap"><span class="cn">写作题</span><span class="vi">Tự luận</span></span></button>
+<div class="spine-foot"><div class="spine-lecturer">吕老师</div></div></nav>
+<main>
+<div class="hero"><p class="eyebrow">《汉语阅读教程》第一册</p>
+<p class="backlinks"><a href="../../giao-trinh/#yuedu">← Mục lục 汉语阅读教程</a> · <a href="/">lyulaoshi.com</a></p>
+<h1 class="hero-title">总复习</h1>
+<p class="hero-lecturer">Giảng viên: <strong>ThS. Lã Thị Thuỳ Phương</strong></p>
+<div class="meta-row"><span class="chip">5 đề luyện</span><span class="chip">6 dạng đề</span></div></div>
+<section class="panel active" id="tu-vung"><div class="panel-head"><h2><span class="idx">一</span>词语 — Từ vựng</h2></div><div class="rule"></div><div class="ot-scroll"><table class="combo-table"><tr><th>Từ</th><th>Pinyin</th><th>Nghĩa</th></tr><tr><td class="cnw">礼物</td><td class="py">lǐwù</td><td>quà tặng</td></tr><tr><td class="cnw">举行</td><td class="py">jǔxíng</td><td>tổ chức, cử hành</td></tr><tr><td class="cnw">体育课</td><td class="py">tǐyùkè</td><td>môn thể dục</td></tr><tr><td class="cnw">队</td><td class="py">duì</td><td>đội</td></tr><tr><td class="cnw">可能</td><td class="py">kěnéng</td><td>có thể, có lẽ</td></tr><tr><td class="cnw">太瘦</td><td class="py">tài shòu</td><td>(quần áo) chật quá; gầy quá</td></tr><tr><td class="cnw">忘</td><td class="py">wàng</td><td>quên</td></tr><tr><td class="cnw">进步</td><td class="py">jìnbù</td><td>tiến bộ</td></tr><tr><td class="cnw">阅读课</td><td class="py">yuèdúkè</td><td>môn đọc</td></tr><tr><td class="cnw">回答错</td><td class="py">huídá cuò</td><td>trả lời sai</td></tr><tr><td class="cnw">羽绒</td><td class="py">yǔróng</td><td>lông vũ, lông tơ</td></tr><tr><td class="cnw">吃完</td><td class="py">chīwán</td><td>ăn xong</td></tr><tr><td class="cnw">祝贺</td><td class="py">zhùhè</td><td>chúc mừng</td></tr><tr><td class="cnw">问题</td><td class="py">wèntí</td><td>vấn đề, câu hỏi</td></tr><tr><td class="cnw">旅行</td><td class="py">lǚxíng</td><td>đi du lịch</td></tr><tr><td class="cnw">糟糕</td><td class="py">zāogāo</td><td>hỏng rồi</td></tr><tr><td class="cnw">深 / 浅</td><td class="py">shēn / qiǎn</td><td>(màu) đậm / nhạt</td></tr><tr><td class="cnw">羽绒服</td><td class="py">yǔróngfú</td><td>áo lông vũ</td></tr><tr><td class="cnw">综合</td><td class="py">zōnghé</td><td>tổng hợp</td></tr><tr><td class="cnw">口语课</td><td class="py">kǒuyǔkè</td><td>môn nói</td></tr><tr><td class="cnw">寂寞</td><td class="py">jìmò</td><td>cô đơn</td></tr><tr><td class="cnw">去年</td><td class="py">qùnián</td><td>năm ngoái</td></tr><tr><td class="cnw">资料</td><td class="py">zīliào</td><td>tài liệu</td></tr><tr><td class="cnw">高血压</td><td class="py">gāoxuèyā</td><td>cao huyết áp</td></tr><tr><td class="cnw">或者</td><td class="py">huòzhě</td><td>hoặc</td></tr><tr><td class="cnw">愿意</td><td class="py">yuànyì</td><td>bằng lòng, muốn</td></tr><tr><td class="cnw">自己</td><td class="py">zìjǐ</td><td>bản thân, tự mình</td></tr><tr><td class="cnw">操场</td><td class="py">cāochǎng</td><td>sân vận động (trường)</td></tr><tr><td class="cnw">经济</td><td class="py">jīngjì</td><td>kinh tế</td></tr><tr><td class="cnw">干净</td><td class="py">gānjìng</td><td>sạch</td></tr><tr><td class="cnw">情况</td><td class="py">qíngkuàng</td><td>tình hình</td></tr><tr><td class="cnw">球场</td><td class="py">qiúchǎng</td><td>sân bóng</td></tr><tr><td class="cnw">成绩</td><td class="py">chéngjì</td><td>điểm, thành tích</td></tr><tr><td class="cnw">困难</td><td class="py">kùnnan</td><td>khó khăn</td></tr><tr><td class="cnw">一定去</td><td class="py">yídìng qù</td><td>nhất định sẽ đi</td></tr><tr><td class="cnw">笑</td><td class="py">xiào</td><td>cười</td></tr><tr><td class="cnw">已经</td><td class="py">yǐjīng</td><td>đã</td></tr><tr><td class="cnw">三天打鱼，两天晒网</td><td class="py">sān tiān dǎ yú, liǎng tiān shài wǎng</td><td>bữa đực bữa cái</td></tr><tr><td class="cnw">牛肉</td><td class="py">niúròu</td><td>thịt bò</td></tr><tr><td class="cnw">爬山</td><td class="py">pá shān</td><td>leo núi</td></tr><tr><td class="cnw">长 / 短</td><td class="py">cháng / duǎn</td><td>dài / ngắn</td></tr><tr><td class="cnw">足球</td><td class="py">zúqiú</td><td>bóng đá</td></tr><tr><td class="cnw">大夫</td><td class="py">dàifu</td><td>bác sĩ</td></tr><tr><td class="cnw">意思</td><td class="py">yìsi</td><td>ý nghĩa</td></tr><tr><td class="cnw">离</td><td class="py">lí</td><td>cách</td></tr><tr><td class="cnw">后年</td><td class="py">hòunián</td><td>năm sau nữa</td></tr><tr><td class="cnw">满意</td><td class="py">mǎnyì</td><td>hài lòng</td></tr><tr><td class="cnw">太浅</td><td class="py">tài qiǎn</td><td>(màu) nhạt quá</td></tr><tr><td class="cnw">南边</td><td class="py">nánbian</td><td>phía nam</td></tr><tr><td class="cnw">安静</td><td class="py">ānjìng</td><td>yên tĩnh</td></tr><tr><td class="cnw">好处 / 坏处</td><td class="py">hǎochù / huàichù</td><td>lợi / hại</td></tr><tr><td class="cnw">关机</td><td class="py">guān jī</td><td>tắt máy</td></tr><tr><td class="cnw">地铁站</td><td class="py">dìtiězhàn</td><td>ga tàu điện ngầm</td></tr><tr><td class="cnw">报纸</td><td class="py">bàozhǐ</td><td>báo</td></tr><tr><td class="cnw">毕业</td><td class="py">bì yè</td><td>tốt nghiệp</td></tr><tr><td class="cnw">功课</td><td class="py">gōngkè</td><td>bài vở</td></tr><tr><td class="cnw">邮票</td><td class="py">yóupiào</td><td>tem thư</td></tr><tr><td class="cnw">一直</td><td class="py">yìzhí</td><td>đi thẳng; luôn luôn</td></tr><tr><td class="cnw">面积</td><td class="py">miànjī</td><td>diện tích</td></tr><tr><td class="cnw">跑步</td><td class="py">pǎo bù</td><td>chạy bộ</td></tr><tr><td class="cnw">上网</td><td class="py">shàng wǎng</td><td>lên mạng</td></tr><tr><td class="cnw">太肥</td><td class="py">tài féi</td><td>(quần áo) rộng quá</td></tr><tr><td class="cnw">不一定</td><td class="py">bù yídìng</td><td>chưa chắc</td></tr><tr><td class="cnw">因为</td><td class="py">yīnwèi</td><td>bởi vì</td></tr><tr><td class="cnw">电影</td><td class="py">diànyǐng</td><td>phim</td></tr><tr><td class="cnw">爱好</td><td class="py">àihào</td><td>sở thích</td></tr><tr><td class="cnw">练习</td><td class="py">liànxí</td><td>luyện tập</td></tr><tr><td class="cnw">代表</td><td class="py">dàibiǎo</td><td>đại diện, đại biểu</td></tr><tr><td class="cnw">听力课</td><td class="py">tīnglìkè</td><td>môn nghe</td></tr><tr><td class="cnw">时候</td><td class="py">shíhou</td><td>thời gian</td></tr><tr><td class="cnw">心情</td><td class="py">xīnqíng</td><td>tâm trạng</td></tr><tr><td class="cnw">做对 / 做错</td><td class="py">zuòduì / zuòcuò</td><td>làm đúng / làm sai</td></tr><tr><td class="cnw">锻炼</td><td class="py">duànliàn</td><td>rèn luyện thân thể</td></tr><tr><td class="cnw">气功</td><td class="py">qìgōng</td><td>khí công</td></tr><tr><td class="cnw">哎</td><td class="py">āi</td><td>ôi, này</td></tr><tr><td class="cnw">早饭</td><td class="py">zǎofàn</td><td>bữa sáng</td></tr><tr><td class="cnw">堵车</td><td class="py">dǔ chē</td><td>tắc đường</td></tr><tr><td class="cnw">妻子</td><td class="py">qīzi</td><td>vợ</td></tr><tr><td class="cnw">所以</td><td class="py">suǒyǐ</td><td>cho nên</td></tr><tr><td class="cnw">洗澡</td><td class="py">xǐ zǎo</td><td>tắm</td></tr><tr><td class="cnw">比赛</td><td class="py">bǐsài</td><td>trận đấu</td></tr><tr><td class="cnw">这种</td><td class="py">zhè zhǒng</td><td>loại này</td></tr><tr><td class="cnw">喂</td><td class="py">wéi</td><td>a lô</td></tr><tr><td class="cnw">厨房</td><td class="py">chúfáng</td><td>bếp</td></tr><tr><td class="cnw">钟头</td><td class="py">zhōngtóu</td><td>tiếng đồng hồ</td></tr><tr><td class="cnw">咳嗽</td><td class="py">késou</td><td>ho</td></tr><tr><td class="cnw">篮球</td><td class="py">lánqiú</td><td>bóng rổ</td></tr><tr><td class="cnw">火车</td><td class="py">huǒchē</td><td>tàu hỏa</td></tr><tr><td class="cnw">努力</td><td class="py">nǔlì</td><td>cố gắng</td></tr><tr><td class="cnw">声调</td><td class="py">shēngdiào</td><td>thanh điệu</td></tr><tr><td class="cnw">集合</td><td class="py">jíhé</td><td>tập hợp</td></tr><tr><td class="cnw">地铁</td><td class="py">dìtiě</td><td>tàu điện ngầm</td></tr><tr><td class="cnw">东边</td><td class="py">dōngbian</td><td>phía đông</td></tr><tr><td class="cnw">接电话</td><td class="py">jiē diànhuà</td><td>nghe điện thoại</td></tr><tr><td class="cnw">录音</td><td class="py">lùyīn</td><td>ghi âm; bản ghi âm</td></tr><tr><td class="cnw">鱼</td><td class="py">yú</td><td>cá</td></tr><tr><td class="cnw">刚才</td><td class="py">gāngcái</td><td>vừa nãy</td></tr><tr><td class="cnw">替</td><td class="py">tì</td><td>thay, hộ</td></tr><tr><td class="cnw">拐</td><td class="py">guǎi</td><td>rẽ</td></tr><tr><td class="cnw">体育</td><td class="py">tǐyù</td><td>thể dục, thể thao</td></tr><tr><td class="cnw">后边</td><td class="py">hòubian</td><td>phía sau</td></tr><tr><td class="cnw">公共汽车</td><td class="py">gōnggòng qìchē</td><td>xe buýt</td></tr><tr><td class="cnw">便宜</td><td class="py">piányi</td><td>rẻ</td></tr><tr><td class="cnw">打折</td><td class="py">dǎ zhé</td><td>giảm giá</td></tr><tr><td class="cnw">包裹</td><td class="py">bāoguǒ</td><td>bưu kiện</td></tr><tr><td class="cnw">厉害</td><td class="py">lìhai</td><td>dữ dội</td></tr><tr><td class="cnw">前边</td><td class="py">qiánbian</td><td>phía trước</td></tr><tr><td class="cnw">流利</td><td class="py">liúlì</td><td>lưu loát</td></tr><tr><td class="cnw">汽车</td><td class="py">qìchē</td><td>ô tô</td></tr><tr><td class="cnw">效果</td><td class="py">xiàoguǒ</td><td>hiệu quả</td></tr><tr><td class="cnw">课文</td><td class="py">kèwén</td><td>bài khóa</td></tr><tr><td class="cnw">深色</td><td class="py">shēnsè</td><td>màu đậm</td></tr><tr><td class="cnw">西边</td><td class="py">xībian</td><td>phía tây</td></tr><tr><td class="cnw">踢足球</td><td class="py">tī zúqiú</td><td>đá bóng</td></tr><tr><td class="cnw">有时候</td><td class="py">yǒu shíhou</td><td>thỉnh thoảng</td></tr><tr><td class="cnw">一定</td><td class="py">yídìng</td><td>nhất định, chắc chắn</td></tr><tr><td class="cnw">早上</td><td class="py">zǎoshang</td><td>buổi sáng</td></tr><tr><td class="cnw">为什么</td><td class="py">wèi shénme</td><td>vì sao</td></tr><tr><td class="cnw">文化</td><td class="py">wénhuà</td><td>văn hóa</td></tr><tr><td class="cnw">顺便</td><td class="py">shùnbiàn</td><td>tiện thể, nhân tiện</td></tr><tr><td class="cnw">电视台</td><td class="py">diànshìtái</td><td>đài truyền hình</td></tr><tr><td class="cnw">差</td><td class="py">chà</td><td>kém (giờ)</td></tr><tr><td class="cnw">哭</td><td class="py">kū</td><td>khóc</td></tr><tr><td class="cnw">写信</td><td class="py">xiě xìn</td><td>viết thư</td></tr><tr><td class="cnw">太长</td><td class="py">tài cháng</td><td>dài quá</td></tr><tr><td class="cnw">京剧</td><td class="py">jīngjù</td><td>kinh kịch</td></tr><tr><td class="cnw">卫生间</td><td class="py">wèishēngjiān</td><td>nhà vệ sinh</td></tr><tr><td class="cnw">散步</td><td class="py">sàn bù</td><td>đi dạo</td></tr><tr><td class="cnw">飞机</td><td class="py">fēijī</td><td>máy bay</td></tr><tr><td class="cnw">车站</td><td class="py">chēzhàn</td><td>bến xe, trạm</td></tr><tr><td class="cnw">肠炎</td><td class="py">chángyán</td><td>viêm ruột</td></tr><tr><td class="cnw">头疼</td><td class="py">tóuténg</td><td>đau đầu</td></tr><tr><td class="cnw">感兴趣</td><td class="py">gǎn xìngqù</td><td>hứng thú (với…)</td></tr><tr><td class="cnw">挺</td><td class="py">tǐng</td><td>khá</td></tr><tr><td class="cnw">从那儿</td><td class="py">cóng nàr</td><td>từ đó</td></tr><tr><td class="cnw">阳光</td><td class="py">yángguāng</td><td>ánh nắng</td></tr><tr><td class="cnw">打针</td><td class="py">dǎ zhēn</td><td>tiêm</td></tr><tr><td class="cnw">提高</td><td class="py">tí gāo</td><td>nâng cao</td></tr><tr><td class="cnw">参观</td><td class="py">cānguān</td><td>tham quan</td></tr><tr><td class="cnw">肚子</td><td class="py">dùzi</td><td>bụng</td></tr><tr><td class="cnw">太深</td><td class="py">tài shēn</td><td>(màu) đậm quá</td></tr><tr><td class="cnw">太胖</td><td class="py">tài pàng</td><td>béo quá</td></tr><tr><td class="cnw">节目</td><td class="py">jiémù</td><td>tiết mục, chương trình</td></tr><tr><td class="cnw">有意思</td><td class="py">yǒu yìsi</td><td>thú vị</td></tr><tr><td class="cnw">页</td><td class="py">yè</td><td>trang</td></tr><tr><td class="cnw">帮忙</td><td class="py">bāngmáng</td><td>giúp đỡ, giúp một tay</td></tr><tr><td class="cnw">红绿灯</td><td class="py">hónglǜdēng</td><td>đèn giao thông</td></tr><tr><td class="cnw">非常</td><td class="py">fēicháng</td><td>rất, vô cùng</td></tr><tr><td class="cnw">汉字课</td><td class="py">hànzìkè</td><td>môn chữ Hán</td></tr><tr><td class="cnw">综合课</td><td class="py">zōnghékè</td><td>môn tổng hợp</td></tr><tr><td class="cnw">历史</td><td class="py">lìshǐ</td><td>lịch sử</td></tr><tr><td class="cnw">牛奶</td><td class="py">niúnǎi</td><td>sữa bò</td></tr><tr><td class="cnw">现在</td><td class="py">xiànzài</td><td>bây giờ</td></tr><tr><td class="cnw">感到</td><td class="py">gǎndào</td><td>cảm thấy</td></tr><tr><td class="cnw">旁边</td><td class="py">pángbiān</td><td>bên cạnh</td></tr><tr><td class="cnw">赢 / 输</td><td class="py">yíng / shū</td><td>thắng / thua</td></tr><tr><td class="cnw">一刻</td><td class="py">yí kè</td><td>một khắc (15 phút)</td></tr><tr><td class="cnw">宿舍</td><td class="py">sùshè</td><td>ký túc xá</td></tr><tr><td class="cnw">微信</td><td class="py">wēixìn</td><td>WeChat</td></tr><tr><td class="cnw">阅读</td><td class="py">yuèdú</td><td>đọc, đọc hiểu</td></tr><tr><td class="cnw">晚饭</td><td class="py">wǎnfàn</td><td>cơm tối</td></tr><tr><td class="cnw">开机</td><td class="py">kāi jī</td><td>mở máy</td></tr><tr><td class="cnw">慢性</td><td class="py">mànxìng</td><td>mạn tính</td></tr><tr><td class="cnw">电视</td><td class="py">diànshì</td><td>TV</td></tr><tr><td class="cnw">出来</td><td class="py">chūlai</td><td>ra, đi ra</td></tr><tr><td class="cnw">陪</td><td class="py">péi</td><td>đi cùng</td></tr><tr><td class="cnw">东 / 西 / 南 / 北</td><td class="py">dōng / xī / nán / běi</td><td>đông / tây / nam / bắc</td></tr><tr><td class="cnw">汉英</td><td class="py">Hàn-Yīng</td><td>Hán-Anh (Trung-Anh)</td></tr><tr><td class="cnw">句子</td><td class="py">jùzi</td><td>câu</td></tr><tr><td class="cnw">会话</td><td class="py">huìhuà</td><td>hội thoại</td></tr><tr><td class="cnw">虽然</td><td class="py">suīrán</td><td>tuy</td></tr><tr><td class="cnw">试试</td><td class="py">shìshi</td><td>thử xem</td></tr><tr><td class="cnw">常常</td><td class="py">chángcháng</td><td>thường xuyên</td></tr><tr><td class="cnw">右边</td><td class="py">yòubian</td><td>bên phải</td></tr><tr><td class="cnw">昨天</td><td class="py">zuótiān</td><td>hôm qua</td></tr><tr><td class="cnw">预习</td><td class="py">yùxí</td><td>dự tập, xem trước</td></tr><tr><td class="cnw">客厅</td><td class="py">kètīng</td><td>phòng khách</td></tr><tr><td class="cnw">看见 / 听见</td><td class="py">kànjiàn / tīngjiàn</td><td>nhìn thấy / nghe thấy</td></tr><tr><td class="cnw">手机</td><td class="py">shǒujī</td><td>điện thoại di động</td></tr><tr><td class="cnw">生日快乐</td><td class="py">Shēngrì kuàilè</td><td>Chúc mừng sinh nhật!</td></tr><tr><td class="cnw">周围</td><td class="py">zhōuwéi</td><td>xung quanh</td></tr><tr><td class="cnw">一定不</td><td class="py">yídìng bù</td><td>nhất định không</td></tr><tr><td class="cnw">复习</td><td class="py">fùxí</td><td>ôn tập</td></tr><tr><td class="cnw">慢性病</td><td class="py">mànxìngbìng</td><td>bệnh mạn tính</td></tr><tr><td class="cnw">左边</td><td class="py">zuǒbian</td><td>bên trái</td></tr><tr><td class="cnw">放心</td><td class="py">fàngxīn</td><td>yên tâm</td></tr><tr><td class="cnw">做完</td><td class="py">zuòwán</td><td>làm xong</td></tr><tr><td class="cnw">一般</td><td class="py">yìbān</td><td>thường thường</td></tr><tr><td class="cnw">高兴</td><td class="py">gāoxìng</td><td>vui</td></tr><tr><td class="cnw">发烧</td><td class="py">fā shāo</td><td>sốt</td></tr><tr><td class="cnw">卧室</td><td class="py">wòshì</td><td>phòng ngủ</td></tr><tr><td class="cnw">博物馆</td><td class="py">bówùguǎn</td><td>viện bảo tàng</td></tr><tr><td class="cnw">打算</td><td class="py">dǎsuàn</td><td>dự định</td></tr><tr><td class="cnw">必须</td><td class="py">bìxū</td><td>bắt buộc phải</td></tr><tr><td class="cnw">合适</td><td class="py">héshì</td><td>vừa vặn, phù hợp</td></tr><tr><td class="cnw">租房</td><td class="py">zū fáng</td><td>thuê nhà</td></tr><tr><td class="cnw">舒服</td><td class="py">shūfu</td><td>dễ chịu, khoẻ</td></tr><tr><td class="cnw">坚持</td><td class="py">jiānchí</td><td>kiên trì</td></tr><tr><td class="cnw">足球场</td><td class="py">zúqiúchǎng</td><td>sân bóng đá</td></tr><tr><td class="cnw">一定来</td><td class="py">yídìng lái</td><td>nhất định sẽ đến</td></tr><tr><td class="cnw">马路</td><td class="py">mǎlù</td><td>đường cái</td></tr><tr><td class="cnw">开始</td><td class="py">kāishǐ</td><td>bắt đầu</td></tr><tr><td class="cnw">血压</td><td class="py">xuèyā</td><td>huyết áp</td></tr><tr><td class="cnw">办法</td><td class="py">bànfǎ</td><td>cách làm</td></tr><tr><td class="cnw">气候</td><td class="py">qìhòu</td><td>khí hậu</td></tr><tr><td class="cnw">阿姨</td><td class="py">āyí</td><td>cô, dì</td></tr><tr><td class="cnw">舞会</td><td class="py">wǔhuì</td><td>buổi khiêu vũ</td></tr><tr><td class="cnw">太极拳</td><td class="py">tàijíquán</td><td>Thái cực quyền</td></tr><tr><td class="cnw">写对</td><td class="py">xiěduì</td><td>viết đúng</td></tr><tr><td class="cnw">没问题</td><td class="py">méi wèntí</td><td>không thành vấn đề</td></tr><tr><td class="cnw">晚上</td><td class="py">wǎnshang</td><td>buổi tối</td></tr><tr><td class="cnw">专业</td><td class="py">zhuānyè</td><td>chuyên ngành</td></tr><tr><td class="cnw">认真</td><td class="py">rènzhēn</td><td>nghiêm túc, chăm chỉ</td></tr><tr><td class="cnw">每天</td><td class="py">měi tiān</td><td>mỗi ngày</td></tr><tr><td class="cnw">睡觉</td><td class="py">shuì jiào</td><td>đi ngủ</td></tr><tr><td class="cnw">看完</td><td class="py">kànwán</td><td>xem xong</td></tr><tr><td class="cnw">干燥</td><td class="py">gānzào</td><td>khô hanh</td></tr><tr><td class="cnw">和平</td><td class="py">hépíng</td><td>hoà bình</td></tr><tr><td class="cnw">往前走</td><td class="py">wǎng qián zǒu</td><td>đi thẳng về phía trước</td></tr><tr><td class="cnw">左右</td><td class="py">zuǒyòu</td><td>khoảng (ước lượng)</td></tr><tr><td class="cnw">今年</td><td class="py">jīnnián</td><td>năm nay</td></tr><tr><td class="cnw">太短</td><td class="py">tài duǎn</td><td>ngắn quá</td></tr><tr><td class="cnw">广场</td><td class="py">guǎngchǎng</td><td>quảng trường</td></tr><tr><td class="cnw">记住</td><td class="py">jìzhù</td><td>nhớ kỹ</td></tr><tr><td class="cnw">参加</td><td class="py">cānjiā</td><td>tham gia</td></tr><tr><td class="cnw">游泳</td><td class="py">yóuyǒng</td><td>bơi</td></tr><tr><td class="cnw">年级</td><td class="py">niánjí</td><td>khối lớp, năm học</td></tr><tr><td class="cnw">父母</td><td class="py">fùmǔ</td><td>cha mẹ</td></tr><tr><td class="cnw">业余</td><td class="py">yèyú</td><td>nghiệp dư, ngoài giờ</td></tr><tr><td class="cnw">杂志</td><td class="py">zázhì</td><td>tạp chí</td></tr><tr><td class="cnw">愉快</td><td class="py">yúkuài</td><td>vui vẻ</td></tr><tr><td class="cnw">结果</td><td class="py">jiéguǒ</td><td>kết quả</td></tr><tr><td class="cnw">层</td><td class="py">céng</td><td>tầng</td></tr><tr><td class="cnw">运动</td><td class="py">yùndòng</td><td>thể thao, vận động</td></tr><tr><td class="cnw">明年</td><td class="py">míngnián</td><td>năm sau</td></tr><tr><td class="cnw">化验</td><td class="py">huàyàn</td><td>xét nghiệm</td></tr><tr><td class="cnw">翻译</td><td class="py">fānyì</td><td>phiên dịch; người phiên dịch</td></tr><tr><td class="cnw">生活</td><td class="py">shēnghuó</td><td>cuộc sống</td></tr><tr><td class="cnw">查资料</td><td class="py">chá zīliào</td><td>tra tài liệu</td></tr><tr><td class="cnw">听力</td><td class="py">tīnglì</td><td>nghe hiểu (môn nghe)</td></tr><tr><td class="cnw">表演</td><td class="py">biǎoyǎn</td><td>biểu diễn</td></tr><tr><td class="cnw">房租</td><td class="py">fángzū</td><td>tiền nhà</td></tr><tr><td class="cnw">遍</td><td class="py">biàn</td><td>lần, lượt</td></tr><tr><td class="cnw">北边</td><td class="py">běibian</td><td>phía bắc</td></tr><tr><td class="cnw">习惯</td><td class="py">xíguàn</td><td>quen; thói quen</td></tr><tr><td class="cnw">可以</td><td class="py">kěyǐ</td><td>có thể, được</td></tr><tr><td class="cnw">拉肚子</td><td class="py">lā dùzi</td><td>đi ngoài</td></tr><tr><td class="cnw">电脑</td><td class="py">diànnǎo</td><td>máy tính</td></tr><tr><td class="cnw">感冒</td><td class="py">gǎnmào</td><td>cảm cúm</td></tr><tr><td class="cnw">熟</td><td class="py">shú</td><td>thuộc, thạo</td></tr><tr><td class="cnw">检查</td><td class="py">jiǎnchá</td><td>khám, kiểm tra</td></tr><tr><td class="cnw">蛋糕</td><td class="py">dàngāo</td><td>bánh ga-tô</td></tr><tr><td class="cnw">写完 / 念完</td><td class="py">xiěwán / niànwán</td><td>viết xong / đọc xong</td></tr><tr><td class="cnw">套</td><td class="py">tào</td><td>căn (lượng từ cho nhà)</td></tr><tr><td class="cnw">快乐</td><td class="py">kuàilè</td><td>vui vẻ</td></tr><tr><td class="cnw">考试</td><td class="py">kǎoshì</td><td>thi</td></tr><tr><td class="cnw">光临</td><td class="py">guānglín</td><td>ghé thăm (cách nói trang trọng: 欢迎光临)</td></tr><tr><td class="cnw">听录音</td><td class="py">tīng lùyīn</td><td>nghe băng ghi âm</td></tr><tr><td class="cnw">喜欢</td><td class="py">xǐhuan</td><td>thích</td></tr><tr><td class="cnw">打开 / 合上</td><td class="py">dǎkāi / héshang</td><td>mở / gấp</td></tr><tr><td class="cnw">乱</td><td class="py">luàn</td><td>lộn xộn</td></tr><tr><td class="cnw">劳驾</td><td class="py">láo jià</td><td>làm ơn, xin phép</td></tr><tr><td class="cnw">菜</td><td class="py">cài</td><td>rau, món ăn</td></tr><tr><td class="cnw">不错</td><td class="py">búcuò</td><td>không tồi, khá tốt</td></tr><tr><td class="cnw">礼堂</td><td class="py">lǐtáng</td><td>hội trường</td></tr><tr><td class="cnw">故事</td><td class="py">gùshi</td><td>câu chuyện</td></tr><tr><td class="cnw">回答对</td><td class="py">huídá duì</td><td>trả lời đúng</td></tr><tr><td class="cnw">特别</td><td class="py">tèbié</td><td>đặc biệt</td></tr><tr><td class="cnw">回信</td><td class="py">huí xìn</td><td>viết thư trả lời</td></tr><tr><td class="cnw">从这儿</td><td class="py">cóng zhèr</td><td>từ đây</td></tr><tr><td class="cnw">出发</td><td class="py">chūfā</td><td>xuất phát</td></tr><tr><td class="cnw">环境</td><td class="py">huánjìng</td><td>môi trường</td></tr><tr><td class="cnw">起床</td><td class="py">qǐ chuáng</td><td>thức dậy</td></tr><tr><td class="cnw">浅色</td><td class="py">qiǎnsè</td><td>màu nhạt</td></tr><tr><td class="cnw">交通</td><td class="py">jiāotōng</td><td>giao thông</td></tr><tr><td class="cnw">注意</td><td class="py">zhùyì</td><td>chú ý</td></tr><tr><td class="cnw">正在</td><td class="py">zhèngzài</td><td>đang (diễn ra)</td></tr><tr><td class="cnw">响</td><td class="py">xiǎng</td><td>vang, reo</td></tr><tr><td class="cnw">肥 / 瘦</td><td class="py">féi / shòu</td><td>(quần áo) rộng / chật</td></tr><tr><td class="cnw">喝完</td><td class="py">hēwán</td><td>uống xong</td></tr><tr><td class="cnw">原来</td><td class="py">yuánlái</td><td>ban đầu; hoá ra</td></tr><tr><td class="cnw">超市</td><td class="py">chāoshì</td><td>siêu thị</td></tr><tr><td class="cnw">听完</td><td class="py">tīngwán</td><td>nghe xong</td></tr><tr><td class="cnw">请假</td><td class="py">qǐng jià</td><td>xin nghỉ phép</td></tr><tr><td class="cnw">当然</td><td class="py">dāngrán</td><td>đương nhiên</td></tr><tr><td class="cnw">音乐</td><td class="py">yīnyuè</td><td>âm nhạc</td></tr><tr><td class="cnw">消化</td><td class="py">xiāohuà</td><td>tiêu hoá</td></tr><tr><td class="cnw">写错</td><td class="py">xiěcuò</td><td>viết sai</td></tr><tr><td class="cnw">借书</td><td class="py">jiè shū</td><td>mượn sách</td></tr><tr><td class="cnw">兴趣</td><td class="py">xìngqù</td><td>hứng thú, sở thích</td></tr><tr><td class="cnw">准备</td><td class="py">zhǔnbèi</td><td>chuẩn bị</td></tr><tr><td class="cnw">左边 / 右边</td><td class="py">zuǒbian / yòubian</td><td>bên trái / bên phải</td></tr><tr><td class="cnw">聊天儿</td><td class="py">liáotiānr</td><td>tán gẫu</td></tr><tr><td class="cnw">语音课</td><td class="py">yǔyīnkè</td><td>môn ngữ âm</td></tr><tr><td class="cnw">代表团</td><td class="py">dàibiǎotuán</td><td>đoàn đại biểu</td></tr><tr><td class="cnw">跳舞</td><td class="py">tiào wǔ</td><td>khiêu vũ</td></tr><tr><td class="cnw">考托福</td><td class="py">kǎo Tuōfú</td><td>thi TOEFL</td></tr><tr><td class="cnw">骑自行车</td><td class="py">qí zìxíngchē</td><td>đi xe đạp</td></tr><tr><td class="cnw">附近</td><td class="py">fùjìn</td><td>gần đây</td></tr><tr><td class="cnw">练气功</td><td class="py">liàn qìgōng</td><td>tập khí công</td></tr></table></div></section>
+<section class="panel" id="mau-cau"><div class="panel-head"><h2><span class="idx">二</span>语法 — Ngữ pháp và mẫu câu cần nhớ</h2></div><div class="rule"></div><div class="formula">1. 正在 + động từ: đang làm gì</div><div class="example-box"><div class="ot-zh">她<b class="ot-key">正在</b>听录音。</div><div class="ot-zh">我<b class="ot-key">正在</b>查资料呢。</div><div class="vi">正在 đứng trước động từ.</div><div class="ot-more">Ôn kỹ trong hộp Ngữ pháp: <a href="../../ngu-phap/1-11/" target="_blank" rel="noopener">【一11】时间副词：马上、先、有时、在、正、正在</a><a href="../../ngu-phap/1-42/" target="_blank" rel="noopener">【一42】进行态</a></div></div><div class="formula">2. A 或者 B: A hoặc B</div><div class="example-box"><div class="ot-zh">晚上我看书<b class="ot-key">或者</b>听音乐。</div><div class="ot-zh">星期六<b class="ot-key">或者</b>星期天都行。</div><div class="vi">Câu hỏi lựa chọn dùng 还是, câu kể dùng 或者.</div><div class="ot-more">Ôn kỹ trong hộp Ngữ pháp: <a href="../../ngu-phap/2-29/" target="_blank" rel="noopener">【二29】连词：或、或者</a></div></div><div class="formula">3. 替 / 给 + người + động từ: làm hộ, làm cho</div><div class="example-box"><div class="ot-zh">我<b class="ot-key">替</b>你还书。</div><div class="ot-zh">我<b class="ot-key">给</b>朋友当翻译。</div><div class="vi">Cụm 替 / 给 đứng trước động từ.</div><div class="ot-more">Ôn kỹ trong hộp Ngữ pháp: <a href="../../ngu-phap/2-26/" target="_blank" rel="noopener">【二26】介词：给</a></div></div><div class="formula">4. 太 + tính từ + 了: quá …</div><div class="example-box"><div class="ot-zh">这件衣服<b class="ot-key">太</b>长<b class="ot-key">了</b>。</div><div class="ot-zh">颜色<b class="ot-key">太</b>深<b class="ot-key">了</b>。</div><div class="vi">Muốn nói “hơi” dùng 有点儿 + tính từ.</div><div class="ot-more">Ôn kỹ trong hộp Ngữ pháp: <a href="../../ngu-phap/1-09/" target="_blank" rel="noopener">【一09】程度副词：非常、很、太、真、最</a></div></div><div class="formula">5. Thời gian + động từ</div><div class="example-box"><div class="ot-zh">我<b class="ot-key">六点半</b>起床。</div><div class="ot-zh">我们<b class="ot-key">七点一刻</b>出发。</div><div class="vi">Từ chỉ giờ đứng trước động từ.</div><div class="ot-more">Ôn kỹ trong hộp Ngữ pháp: <a href="../../ngu-phap/1-44/" target="_blank" rel="noopener">【一44】时间表示法</a></div></div><div class="formula">6. 打算 + động từ: dự định</div><div class="example-box"><div class="ot-zh">你<b class="ot-key">打算</b>怎么过生日？</div><div class="ot-zh">毕业以后我<b class="ot-key">打算</b>工作。</div><div class="vi">打算 đứng trước động từ chính.</div></div><div class="formula">7. 对 … 感兴趣</div><div class="example-box"><div class="ot-zh">我<b class="ot-key">对</b>书法很<b class="ot-key">感兴趣</b>。</div><div class="ot-zh">他<b class="ot-key">对</b>京剧不<b class="ot-key">感兴趣</b>。</div><div class="vi">Không nói 我很感兴趣书法.</div><div class="ot-more">Ôn kỹ trong hộp Ngữ pháp: <a href="../../ngu-phap/2-25/" target="_blank" rel="noopener">【二25】介词：对</a></div></div><div class="formula">8. A 离 B 远 / 近; 往 + hướng + 走 / 拐</div><div class="example-box"><div class="ot-zh">书店<b class="ot-key">离</b>这儿不远。</div><div class="ot-zh">到红绿灯<b class="ot-key">往</b>右<b class="ot-key">拐</b>。</div><div class="vi">Khoảng cách dùng 离, điểm xuất phát dùng 从.</div><div class="ot-more">Ôn kỹ trong hộp Ngữ pháp: <a href="../../ngu-phap/2-27/" target="_blank" rel="noopener">【二27】介词：离</a><a href="../../ngu-phap/2-22/" target="_blank" rel="noopener">【二22】介词：往</a></div></div><div class="formula">9. 能不能 / 会不会 + động từ</div><div class="example-box"><div class="ot-zh">你<b class="ot-key">能不能</b>再说一遍？</div><div class="ot-zh">你<b class="ot-key">会不会</b>打太极拳？</div><div class="vi">会: biết làm do học; 能: có khả năng, được phép.</div><div class="ot-more">Ôn kỹ trong hộp Ngữ pháp: <a href="../../ngu-phap/1-02/" target="_blank" rel="noopener">【一02】能愿动词：会、能</a></div></div><div class="formula">10. 已经 … 了: việc đã xảy ra</div><div class="example-box"><div class="ot-zh">他<b class="ot-key">已经</b>走<b class="ot-key">了</b>。(Anh ấy đi rồi.)</div><div class="ot-zh">我<b class="ot-key">已经</b>给她打电话<b class="ot-key">了</b>。(Tôi đã gọi điện cho cô ấy rồi.)</div><div class="vi">Đừng quên 了 ở cuối câu.</div><div class="ot-more">Ôn kỹ trong hộp Ngữ pháp: <a href="../../ngu-phap/2-15/" target="_blank" rel="noopener">【二15】时间副词：刚、刚刚、还、忽然、一直、已经</a></div></div><div class="formula">11. 可能 + động từ / câu: có lẽ</div><div class="example-box"><div class="ot-zh">她<b class="ot-key">可能</b>出去了。(Có lẽ cô ấy ra ngoài rồi.)</div><div class="ot-zh">手机<b class="ot-key">可能</b>没电了。(Có lẽ điện thoại hết pin rồi.)</div><div class="vi">可能 đứng trước vị ngữ, không đứng cuối câu.</div><div class="ot-more">Ôn kỹ trong hộp Ngữ pháp: <a href="../../ngu-phap/2-01/" target="_blank" rel="noopener">【二01】能愿动词：可能、可以</a></div></div><div class="formula">12. 因为 … 所以 …: vì … nên …</div><div class="example-box"><div class="ot-zh"><b class="ot-key">因为</b>我睡得太少，<b class="ot-key">所以</b>头疼。(Vì ngủ quá ít nên tôi đau đầu.)</div><div class="ot-zh"><b class="ot-key">因为</b>下雨，<b class="ot-key">所以</b>我们不去踢球了。</div><div class="vi">Tiếng Việt hay bỏ một vế; tiếng Trung có thể dùng cả hai.</div><div class="ot-more">Ôn kỹ trong hộp Ngữ pháp: <a href="../../ngu-phap/2-68/" target="_blank" rel="noopener">【二68】因果复句</a></div></div><div class="formula">13. Động từ + 得 + mức độ / nhận xét</div><div class="example-box"><div class="ot-zh">我肚子疼<b class="ot-key">得</b>很厉害。(Bụng tôi đau dữ dội.)</div><div class="ot-zh">他昨天吃<b class="ot-key">得</b>太多了。(Hôm qua anh ấy ăn quá nhiều.)</div><div class="ot-zh">你汉语说<b class="ot-key">得</b>很流利。</div><div class="ot-zh">他太极拳打<b class="ot-key">得</b>不错。</div><div class="vi">Không nói 他吃很多了 khi muốn đánh giá mức độ; dùng 得. Có tân ngữ thì đặt trước động từ rồi mới 得.</div><div class="ot-more">Ôn kỹ trong hộp Ngữ pháp: <a href="../../ngu-phap/2-31/" target="_blank" rel="noopener">【二31】结构助词：得</a><a href="../../ngu-phap/2-51/" target="_blank" rel="noopener">【二51】状态补语1</a></div></div><div class="formula">14. 虽然 … 但是 …: tuy … nhưng …</div><div class="example-box"><div class="ot-zh">这套房子<b class="ot-key">虽然</b>小，<b class="ot-key">但是</b>很干净。(Căn này tuy nhỏ nhưng rất sạch.)</div><div class="ot-zh"><b class="ot-key">虽然</b>汉字很难，<b class="ot-key">但是</b>很有意思。</div><div class="vi">Tiếng Trung giữ cả 但是 / 可是, không bỏ.</div><div class="ot-more">Ôn kỹ trong hộp Ngữ pháp: <a href="../../ngu-phap/2-65/" target="_blank" rel="noopener">【二65】转折复句</a></div></div><div class="formula">15. A 比 B + tính từ: A hơn B</div><div class="example-box"><div class="ot-zh">这套房子<b class="ot-key">比</b>那套大。(Căn này to hơn căn kia.)</div><div class="vi">Không nói 比那套很大; dùng 大一点儿 hoặc 大得多.</div><div class="ot-more">Ôn kỹ trong hộp Ngữ pháp: <a href="../../ngu-phap/1-18/" target="_blank" rel="noopener">【一18】介词：比</a><a href="../../ngu-phap/1-38/" target="_blank" rel="noopener">【一38】比较句1</a></div></div><div class="formula">16. Bổ ngữ kết quả: Động từ + 完 / 对 / 错 / 见</div><div class="example-box"><div class="ot-zh">我<b class="ot-key">做完</b>作业了。(Tôi làm xong bài tập rồi.)</div><div class="ot-zh">这个字你<b class="ot-key">写错</b>了。(Chữ này em viết sai rồi.)</div><div class="ot-zh">我<b class="ot-key">听见</b>他叫我了。</div><div class="vi">看 = nhìn (hành động), 看见 = nhìn thấy (có kết quả).</div><div class="ot-more">Ôn kỹ trong hộp Ngữ pháp: <a href="../../ngu-phap/2-49/" target="_blank" rel="noopener">【二49】结果补语1</a></div></div><div class="formula">17. Phủ định bổ ngữ kết quả: 没 + V + kết quả</div><div class="example-box"><div class="ot-zh">我<b class="ot-key">没做完</b>。(Tôi chưa làm xong.)</div><div class="ot-zh">我<b class="ot-key">没听见</b>。</div><div class="vi">Không nói 我不做完了; dùng 没.</div><div class="ot-more">Ôn kỹ trong hộp Ngữ pháp: <a href="../../ngu-phap/2-49/" target="_blank" rel="noopener">【二49】结果补语1</a><a href="../../ngu-phap/1-14/" target="_blank" rel="noopener">【一14】否定副词：别、不、没、没有</a></div></div><div class="formula">18. 必须 + động từ: bắt buộc phải</div><div class="example-box"><div class="ot-zh">练气功<b class="ot-key">必须</b>坚持。(Tập khí công phải kiên trì.)</div><div class="ot-zh">明天你<b class="ot-key">必须</b>来。</div><div class="vi">Phủ định dùng 不用 (không cần), không nói 不必须.</div><div class="ot-more">Ôn kỹ trong hộp Ngữ pháp: <a href="../../ngu-phap/2-19/" target="_blank" rel="noopener">【二19】情态副词：必须、差不多、好像、一定、也许</a></div></div><div class="formula">19. 对 … 有好处 / 坏处</div><div class="example-box"><div class="ot-zh">散步<b class="ot-key">对</b>身体<b class="ot-key">有好处</b>。(Đi dạo tốt cho sức khoẻ.)</div><div class="ot-zh">睡得太晚<b class="ot-key">对</b>身体<b class="ot-key">有坏处</b>。</div><div class="vi">Cụm 对 … đứng trước 有, không đặt cuối câu.</div><div class="ot-more">Ôn kỹ trong hộp Ngữ pháp: <a href="../../ngu-phap/2-25/" target="_blank" rel="noopener">【二25】介词：对</a></div></div><div class="formula">20. 跟 … 一起 + động từ: cùng … làm gì</div><div class="example-box"><div class="ot-zh">我<b class="ot-key">跟</b>你<b class="ot-key">一起</b>去。(Tôi đi cùng bạn.)</div><div class="vi">Cụm 跟…一起 đứng trước động từ, không đứng cuối câu.</div><div class="ot-more">Ôn kỹ trong hộp Ngữ pháp: <a href="../../ngu-phap/1-17/" target="_blank" rel="noopener">【一17】介词：跟、和</a></div></div><div class="formula">21. 先 … 然后 …: trước … sau đó …</div><div class="example-box"><div class="ot-zh">他<b class="ot-key">先</b>去跑步，<b class="ot-key">然后</b>打太极拳。(Anh ấy chạy bộ trước, rồi đánh Thái cực quyền.)</div><div class="vi">然后 đứng đầu vế sau.</div><div class="ot-more">Ôn kỹ trong hộp Ngữ pháp: <a href="../../ngu-phap/3-64/" target="_blank" rel="noopener">【三64】顺承复句：首先……，然后……</a></div></div><div class="formula">22. 差 + phút + giờ: kém</div><div class="example-box"><div class="ot-zh"><b class="ot-key">差</b>一刻八点。(8 giờ kém 15.)</div><div class="vi">差 đứng trước số phút: 差一刻八点 là 8 giờ kém 15.</div><div class="ot-more">Ôn kỹ trong hộp Ngữ pháp: <a href="../../ngu-phap/1-44/" target="_blank" rel="noopener">【一44】时间表示法</a></div></div><div class="formula">23. VV / V + 一下: làm thử một chút</div><div class="example-box"><div class="ot-zh">我<b class="ot-key">试试</b>。(Tôi thử xem.)</div><div class="ot-zh">请等<b class="ot-key">一下</b>。(Xin đợi một chút.)</div><div class="vi">Không dùng với 很, cũng không dùng khi hành động đang diễn ra.</div><div class="ot-more">Ôn kỹ trong hộp Ngữ pháp: <a href="../../ngu-phap/2-04/" target="_blank" rel="noopener">【二04】动词重叠</a></div></div><div class="rule"></div><h3 style="font-family:var(--font-cn);">Cặp từ dễ nhầm</h3><div class="ot-scroll"><table class="combo-table ot-conf"><tr><th>Từ và cách dùng</th><th>Ví dụ</th></tr><tr><td><div class="ot-line"><b class="ot-key ot-zh">还是</b>: “hay”, dùng trong câu hỏi lựa chọn</div><div class="ot-line"><b class="ot-key ot-zh">或者</b>: “hoặc”, dùng trong câu kể</div></td><td><div class="ot-line ot-zh">你去<b class="ot-key">还是</b>我去？</div><div class="ot-line ot-zh">今天<b class="ot-key">或者</b>明天都行。</div></td></tr><tr><td><div class="ot-line"><b class="ot-key ot-zh">有点儿</b>: “hơi”, đứng trước tính từ, tỏ ý không vừa lòng</div><div class="ot-line"><b class="ot-key ot-zh">一点儿</b>: “một chút”, đứng sau tính từ</div></td><td><div class="ot-line ot-zh"><b class="ot-key">有点儿</b>贵</div><div class="ot-line ot-zh">便宜<b class="ot-key">一点儿</b></div></td></tr><tr><td><div class="ot-line"><b class="ot-key ot-zh">不</b>: phủ định ý muốn, thói quen</div><div class="ot-line"><b class="ot-key ot-zh">没</b>: phủ định việc đã xảy ra hoặc kết quả</div></td><td><div class="ot-line ot-zh">我<b class="ot-key">不</b>去。</div><div class="ot-line ot-zh">我<b class="ot-key">没</b>做完。</div></td></tr><tr><td><div class="ot-line"><b class="ot-key ot-zh">的</b>: đứng trước danh từ</div><div class="ot-line"><b class="ot-key ot-zh">得</b>: đứng sau động từ, nối với lời nhận xét</div></td><td><div class="ot-line ot-zh">我<b class="ot-key">的</b>书</div><div class="ot-line ot-zh">说<b class="ot-key">得</b>很好</div></td></tr><tr><td><div class="ot-line"><b class="ot-key ot-zh">会</b>: biết làm do đã học</div><div class="ot-line"><b class="ot-key ot-zh">能</b>: có khả năng làm</div><div class="ot-line"><b class="ot-key ot-zh">可以</b>: được phép, có thể</div></td><td><div class="ot-line ot-zh"><b class="ot-key">会</b>说汉语</div><div class="ot-line ot-zh"><b class="ot-key">能</b>来</div><div class="ot-line ot-zh"><b class="ot-key">可以</b>试试</div></td></tr><tr><td><div class="ot-line"><b class="ot-key ot-zh">看</b>: “nhìn, xem”, chỉ hành động</div><div class="ot-line"><b class="ot-key ot-zh">看见</b>: “nhìn thấy”, hành động đã có kết quả</div></td><td><div class="ot-line ot-zh"><b class="ot-key">看</b>书</div><div class="ot-line ot-zh"><b class="ot-key">看见</b>他了</div></td></tr><tr><td><div class="ot-line"><b class="ot-key ot-zh">离</b>: “cách”, nói khoảng cách giữa hai nơi</div><div class="ot-line"><b class="ot-key ot-zh">从</b>: “từ”, chỉ điểm xuất phát</div></td><td><div class="ot-line ot-zh"><b class="ot-key">离</b>这儿很近</div><div class="ot-line ot-zh"><b class="ot-key">从</b>这儿往前走</div></td></tr></table></div></section>
+<section class="panel" id="trac-nghiem"><div class="panel-head"><h2><span class="idx">三</span>选择题 — Luyện trắc nghiệm</h2><p>Bấm chọn đáp án, máy chấm ngay.</p></div><div class="rule"></div><div class="grammar-tabs"><button class="gtab on" data-g="d0">Đề luyện 1</button><button class="gtab" data-g="d1">Đề luyện 2</button><button class="gtab" data-g="d2">Đề luyện 3</button><button class="gtab" data-g="d3">Đề luyện 4</button><button class="gtab" data-g="d4">Đề luyện 5</button></div><div class="gpanel on" id="d0"><h3 style="font-family:var(--font-cn);">一、选字填空 · Điền vào chỗ trống <small>(20 câu · 2 điểm)</small></h3><div class="ot-score" data-score="f0"></div><div class="ot-wrap" data-box="f0"><div class="quiz-item" data-a="2"><div class="quiz-q ot-zh">1. 下午我去邮局____信。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">打</button><button class="opt-btn" data-k="1">穿</button><button class="opt-btn" data-k="2">寄</button><button class="opt-btn" data-k="3">换</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="2"><div class="quiz-q ot-zh">2. 他刚____很多新朋友。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">参加</button><button class="opt-btn" data-k="1">帮忙</button><button class="opt-btn" data-k="2">认识</button><button class="opt-btn" data-k="3">知道</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="0"><div class="quiz-q ot-zh">3. 汉语发音比较难，汉字就____难了。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">更</button><button class="opt-btn" data-k="1">一起</button><button class="opt-btn" data-k="2">很多</button><button class="opt-btn" data-k="3">有点</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">4. 我打算明年____北大经济学专业。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">翻译</button><button class="opt-btn" data-k="1">报考</button><button class="opt-btn" data-k="2">参观</button><button class="opt-btn" data-k="3">举行</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="0"><div class="quiz-q ot-zh">5. 山田，我想去书店看看，你们学校里____书店吗？</div><div class="quiz-opts"><button class="opt-btn" data-k="0">有</button><button class="opt-btn" data-k="1">在</button><button class="opt-btn" data-k="2">是</button><button class="opt-btn" data-k="3">到</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">6. 每天早上很多老人在公园打____。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">京剧</button><button class="opt-btn" data-k="1">太极拳</button><button class="opt-btn" data-k="2">功课</button><button class="opt-btn" data-k="3">书法</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="3"><div class="quiz-q ot-zh">7. 昨天我____他去看了两套房子。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">向</button><button class="opt-btn" data-k="1">从</button><button class="opt-btn" data-k="2">对</button><button class="opt-btn" data-k="3">陪</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="0"><div class="quiz-q ot-zh">8. 记住，每天都____来。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">要</button><button class="opt-btn" data-k="1">从</button><button class="opt-btn" data-k="2">离</button><button class="opt-btn" data-k="3">很</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">9. 八点四十五分，我们也说____一刻九点。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">刻</button><button class="opt-btn" data-k="1">差</button><button class="opt-btn" data-k="2">分</button><button class="opt-btn" data-k="3">半</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">10. 练书法还能帮助我____中国文化。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">知道怎么</button><button class="opt-btn" data-k="1">了解</button><button class="opt-btn" data-k="2">愿意</button><button class="opt-btn" data-k="3">认为</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="0"><div class="quiz-q ot-zh">11. 这条围巾颜色____深了，我不喜欢。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">太</button><button class="opt-btn" data-k="1">常常</button><button class="opt-btn" data-k="2">一点儿</button><button class="opt-btn" data-k="3">正在</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="3"><div class="quiz-q ot-zh">12. 练气功一定要____。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">记住</button><button class="opt-btn" data-k="1">习惯</button><button class="opt-btn" data-k="2">散步</button><button class="opt-btn" data-k="3">坚持</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="3"><div class="quiz-q ot-zh">13. 咱们一起去____。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">很</button><button class="opt-btn" data-k="1">从</button><button class="opt-btn" data-k="2">得</button><button class="opt-btn" data-k="3">吧</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="2"><div class="quiz-q ot-zh">14. 毕业以后你____去哪儿？</div><div class="quiz-opts"><button class="opt-btn" data-k="0">参加</button><button class="opt-btn" data-k="1">祝</button><button class="opt-btn" data-k="2">打算</button><button class="opt-btn" data-k="3">举行</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="2"><div class="quiz-q ot-zh">15. 王老师____我们综合课。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">问</button><button class="opt-btn" data-k="1">听</button><button class="opt-btn" data-k="2">教</button><button class="opt-btn" data-k="3">学</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="3"><div class="quiz-q ot-zh">16. 大夫先给他检查，又让他去____。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">打球</button><button class="opt-btn" data-k="1">跳舞</button><button class="opt-btn" data-k="2">报考</button><button class="opt-btn" data-k="3">化验</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="3"><div class="quiz-q ot-zh">17. 我对书法很感____。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">爱好</button><button class="opt-btn" data-k="1">高兴</button><button class="opt-btn" data-k="2">意思</button><button class="opt-btn" data-k="3">兴趣</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="2"><div class="quiz-q ot-zh">18. 上星期我们踢了一场足球，结果我们____了，他们输了。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">骑</button><button class="opt-btn" data-k="1">考</button><button class="opt-btn" data-k="2">赢</button><button class="opt-btn" data-k="3">借</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">19. 他汉语说得好不____？</div><div class="quiz-opts"><button class="opt-btn" data-k="0">会</button><button class="opt-btn" data-k="1">好</button><button class="opt-btn" data-k="2">有</button><button class="opt-btn" data-k="3">是</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="3"><div class="quiz-q ot-zh">20. 中国有很多好玩儿的____。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">时候</button><button class="opt-btn" data-k="1">爱好</button><button class="opt-btn" data-k="2">意思</button><button class="opt-btn" data-k="3">地方</button></div><div class="quiz-feedback"></div></div></div><div class="rule"></div><h3 style="font-family:var(--font-cn);">二、判断正误 · Câu ★ đúng hay sai <small>(10 câu · 1 điểm)</small></h3><div class="ot-score" data-score="t0"></div><div class="ot-wrap" data-box="t0"><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">1. 今天是我的生日，所以我这么高兴。 ★ “我”高兴是因为考试考得好。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">2. 现在我汉语说得不错，汉字写得也不错。 ★ 现在他的汉语还很不好。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="0"><div class="quiz-q ot-zh">3. 上课的时候，她认真听，认真练。 ★ 她上课很认真。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="0"><div class="quiz-q ot-zh">4. 可能是因为同学过生日，他们在一起酒菜吃得太多了。 ★ 他们可能吃得太多了。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">5. 在中国，一般可以问年龄。 ★ 在中国不能问别人的年龄。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">6. 晚饭后人们常常看电视、看书、看报、聊天儿。 ★ 晚饭后很多人还要工作。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="0"><div class="quiz-q ot-zh">7. 大卫说：“吃了晚饭我要去商店买水果，然后回来写作业。” ★ 大卫晚饭后要出去。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="0"><div class="quiz-q ot-zh">8. 丁兰很爱看京剧，她说演员穿得好看极了。 ★ 丁兰觉得京剧演员穿得很漂亮。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="0"><div class="quiz-q ot-zh">9. 我说“你的发音真不错”，你应该说“哪里，哪里”。 ★ 别人说你发音好，可以回答“哪里，哪里”。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">10. 一套离学校比较近，骑车十分钟就到了。 ★ 这套房子离学校很远。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div></div><div class="rule"></div><h3 style="font-family:var(--font-cn);">三、阅读理解 · Đọc và chọn đáp án <small>(5 câu · 1 điểm)</small></h3><div class="passage-box"><div class="passage-line"><div class="cn">我有一个朋友要租房子。昨天我陪他去看了两套。这两套房子都不错。一套离学校比较近，骑车十分钟就到了，只是房间小了一点儿。另一套离学校比较远，坐汽车要半个小时，不过房间很大，也很新。朋友问我哪一套更好。我觉得离学校近的那套好一些，因为上下学都很方便。虽然这套房子小了一点儿，但是卧室、客厅、厨房、卫生间都有，而且租金也不太贵。朋友说他也这样想，这里的环境好，买东西方便，银行、邮局都不太远。</div></div></div><div class="ot-score" data-score="r0"></div><div class="ot-wrap" data-box="r0"><div class="quiz-item" data-a="2"><div class="quiz-q ot-zh">1. “我”昨天做什么了？</div><div class="quiz-opts"><button class="opt-btn" data-k="0">去银行换钱</button><button class="opt-btn" data-k="1">去邮局寄信</button><button class="opt-btn" data-k="2">陪朋友去看房子</button><button class="opt-btn" data-k="3">自己租了一套房子</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="0"><div class="quiz-q ot-zh">2. 近的那套房子，骑车要多长时间？</div><div class="quiz-opts"><button class="opt-btn" data-k="0">十分钟</button><button class="opt-btn" data-k="1">一个小时</button><button class="opt-btn" data-k="2">半个小时</button><button class="opt-btn" data-k="3">五分钟</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="3"><div class="quiz-q ot-zh">3. 远的那套房子怎么样？</div><div class="quiz-opts"><button class="opt-btn" data-k="0">很小很旧</button><button class="opt-btn" data-k="1">很便宜</button><button class="opt-btn" data-k="2">很近</button><button class="opt-btn" data-k="3">很大也很新</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="0"><div class="quiz-q ot-zh">4. “我”为什么觉得近的那套好？</div><div class="quiz-opts"><button class="opt-btn" data-k="0">上下学很方便</button><button class="opt-btn" data-k="1">房间很大</button><button class="opt-btn" data-k="2">不要房租</button><button class="opt-btn" data-k="3">房子很新</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="3"><div class="quiz-q ot-zh">5. 关于近的那套房子，下面哪句话对？</div><div class="quiz-opts"><button class="opt-btn" data-k="0">离邮局很远</button><button class="opt-btn" data-k="1">没有卫生间</button><button class="opt-btn" data-k="2">没有厨房</button><button class="opt-btn" data-k="3">租金不太贵</button></div><div class="quiz-feedback"></div></div></div></div><div class="gpanel" id="d1"><h3 style="font-family:var(--font-cn);">一、选字填空 · Điền vào chỗ trống <small>(20 câu · 2 điểm)</small></h3><div class="ot-score" data-score="f1"></div><div class="ot-wrap" data-box="f1"><div class="quiz-item" data-a="0"><div class="quiz-q ot-zh">1. 病不重，主要是休息不____。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">好</button><button class="opt-btn" data-k="1">完</button><button class="opt-btn" data-k="2">开</button><button class="opt-btn" data-k="3">见</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="2"><div class="quiz-q ot-zh">2. 她觉得练书法很有____。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">爱好</button><button class="opt-btn" data-k="1">兴趣</button><button class="opt-btn" data-k="2">意思</button><button class="opt-btn" data-k="3">心情</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="2"><div class="quiz-q ot-zh">3. 今天我们学____第二十九课了。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">给</button><button class="opt-btn" data-k="1">开</button><button class="opt-btn" data-k="2">完</button><button class="opt-btn" data-k="3">见</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="0"><div class="quiz-q ot-zh">4. 下星期我要____代表团当翻译。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">给</button><button class="opt-btn" data-k="1">在</button><button class="opt-btn" data-k="2">离</button><button class="opt-btn" data-k="3">从</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="0"><div class="quiz-q ot-zh">5. 虽然这套房子小了一点儿，____卧室、客厅都有。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">但是</button><button class="opt-btn" data-k="1">所以</button><button class="opt-btn" data-k="2">或者</button><button class="opt-btn" data-k="3">因为</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="2"><div class="quiz-q ot-zh">6. 我晚上在宿舍看____。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">步</button><button class="opt-btn" data-k="1">歌</button><button class="opt-btn" data-k="2">书</button><button class="opt-btn" data-k="3">路</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="3"><div class="quiz-q ot-zh">7. 她____听录音。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">还是</button><button class="opt-btn" data-k="1">或者</button><button class="opt-btn" data-k="2">跟</button><button class="opt-btn" data-k="3">正在</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">8. 好。什么____？我一定去。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">意思</button><button class="opt-btn" data-k="1">时间</button><button class="opt-btn" data-k="2">办法</button><button class="opt-btn" data-k="3">颜色</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="2"><div class="quiz-q ot-zh">9. 他晚饭以前常常去公园锻____。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">烧</button><button class="opt-btn" data-k="1">练</button><button class="opt-btn" data-k="2">炼</button><button class="opt-btn" data-k="3">东</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="2"><div class="quiz-q ot-zh">10. 我刚才打了，她____了。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">比赛</button><button class="opt-btn" data-k="1">开机</button><button class="opt-btn" data-k="2">关机</button><button class="opt-btn" data-k="3">接电话</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="3"><div class="quiz-q ot-zh">11. 你汉语说得很____。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">坚持</button><button class="opt-btn" data-k="1">愿意</button><button class="opt-btn" data-k="2">因为</button><button class="opt-btn" data-k="3">流利</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="0"><div class="quiz-q ot-zh">12. 图书馆东边是足球____。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">场</button><button class="opt-btn" data-k="1">课</button><button class="opt-btn" data-k="2">书</button><button class="opt-btn" data-k="3">人</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="3"><div class="quiz-q ot-zh">13. 听力就更没____了。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">礼物</button><button class="opt-btn" data-k="1">节目</button><button class="opt-btn" data-k="2">蛋糕</button><button class="opt-btn" data-k="3">问题</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">14. 山田，你看这件衣服怎么____？</div><div class="quiz-opts"><button class="opt-btn" data-k="0">么</button><button class="opt-btn" data-k="1">样</button><button class="opt-btn" data-k="2">里</button><button class="opt-btn" data-k="3">时</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="3"><div class="quiz-q ot-zh">15. 我姐姐____中国书法很感兴趣。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">跟</button><button class="opt-btn" data-k="1">替</button><button class="opt-btn" data-k="2">给</button><button class="opt-btn" data-k="3">对</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="2"><div class="quiz-q ot-zh">16. 书店____这儿远吗？</div><div class="quiz-opts"><button class="opt-btn" data-k="0">从</button><button class="opt-btn" data-k="1">对</button><button class="opt-btn" data-k="2">离</button><button class="opt-btn" data-k="3">往</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="0"><div class="quiz-q ot-zh">17. 还要去银行____钱。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">换</button><button class="opt-btn" data-k="1">念</button><button class="opt-btn" data-k="2">穿</button><button class="opt-btn" data-k="3">骑</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">18. 田中在旁边____地看。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">流利</button><button class="opt-btn" data-k="1">认真</button><button class="opt-btn" data-k="2">干燥</button><button class="opt-btn" data-k="3">合适</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="3"><div class="quiz-q ot-zh">19. 这件浅蓝色的____吗？</div><div class="quiz-opts"><button class="opt-btn" data-k="0">到</button><button class="opt-btn" data-k="1">错</button><button class="opt-btn" data-k="2">走</button><button class="opt-btn" data-k="3">行</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="3"><div class="quiz-q ot-zh">20. 大夫说是____不好。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">天气</button><button class="opt-btn" data-k="1">成绩</button><button class="opt-btn" data-k="2">发音</button><button class="opt-btn" data-k="3">消化</button></div><div class="quiz-feedback"></div></div></div><div class="rule"></div><h3 style="font-family:var(--font-cn);">二、判断正误 · Câu ★ đúng hay sai <small>(10 câu · 1 điểm)</small></h3><div class="ot-score" data-score="t1"></div><div class="ot-wrap" data-box="t1"><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">1. 玛丽说她的爱好是中国书法。 ★ 玛丽的爱好是京剧。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">2. 很多中国人常常早睡早起。 ★ 很多中国人睡得晚，起得也晚。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">3. 丁兰：你们怎么去北京？大卫：我们坐飞机去。 ★ 他们坐火车去北京。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="0"><div class="quiz-q ot-zh">4. 朋友说学校里留学生太多，大家常常说英语、法语。 ★ 朋友觉得学校里说外语的人很多。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">5. 来中国以前，田中就听说过关于气功的介绍。 ★ 田中到中国以后才知道气功。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">6. 老师说，学完第三十课以后，我们有期中考试。 ★ 现在已经考完期中考试了。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">7. 我这个朋友去年8月来北京，现在在北京大学学习。 ★ 他现在在上海学习。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="0"><div class="quiz-q ot-zh">8. 山本说：“下午我去邮局寄信，还要去银行换钱。” ★ 山本下午要去两个地方。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">9. 上海、西安这些地方我都想去。 ★ 我不想去西安。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">10. 马丁，你的发音真不错。——是，我的汉字写得也很好。 ★ 马丁说自己的汉字写得不好。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div></div><div class="rule"></div><h3 style="font-family:var(--font-cn);">三、阅读理解 · Đọc và chọn đáp án <small>(5 câu · 1 điểm)</small></h3><div class="passage-box"><div class="passage-line"><div class="cn">大卫来北京学习汉语。他认识了不少新朋友，有律师、大夫、记者，还有别的国家的学生。周末他们一起看电影、练口语。上个月大卫的妹妹来北京了。大卫要陪妹妹去西安玩儿，路上给她做翻译，他们打算坐飞机去。</div></div></div><div class="ot-score" data-score="r1"></div><div class="ot-wrap" data-box="r1"><div class="quiz-item" data-a="3"><div class="quiz-q ot-zh">1. 大卫到北京做什么？</div><div class="quiz-opts"><button class="opt-btn" data-k="0">上班</button><button class="opt-btn" data-k="1">旅游</button><button class="opt-btn" data-k="2">当导游</button><button class="opt-btn" data-k="3">学汉语</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="2"><div class="quiz-q ot-zh">2. 下面哪种人不是大卫的新朋友？</div><div class="quiz-opts"><button class="opt-btn" data-k="0">律师</button><button class="opt-btn" data-k="1">大夫</button><button class="opt-btn" data-k="2">司机</button><button class="opt-btn" data-k="3">记者</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="0"><div class="quiz-q ot-zh">3. 大卫和妹妹打算怎么去西安？</div><div class="quiz-opts"><button class="opt-btn" data-k="0">坐飞机</button><button class="opt-btn" data-k="1">坐汽车</button><button class="opt-btn" data-k="2">骑车</button><button class="opt-btn" data-k="3">坐火车</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">4. 大卫为什么要给妹妹做翻译？</div><div class="quiz-opts"><button class="opt-btn" data-k="0">妹妹不想去西安</button><button class="opt-btn" data-k="1">妹妹大概不会说汉语</button><button class="opt-btn" data-k="2">妹妹是记者</button><button class="opt-btn" data-k="3">妹妹汉语很好</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">5. 大卫要陪妹妹去哪儿玩儿？</div><div class="quiz-opts"><button class="opt-btn" data-k="0">上海</button><button class="opt-btn" data-k="1">西安</button><button class="opt-btn" data-k="2">杭州</button><button class="opt-btn" data-k="3">北京</button></div><div class="quiz-feedback"></div></div></div></div><div class="gpanel" id="d2"><h3 style="font-family:var(--font-cn);">一、选字填空 · Điền vào chỗ trống <small>(20 câu · 2 điểm)</small></h3><div class="ot-score" data-score="f2"></div><div class="ot-wrap" data-box="f2"><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">1. 这是我第一次用汉语写____。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">电话</button><button class="opt-btn" data-k="1">文章</button><button class="opt-btn" data-k="2">音乐</button><button class="opt-btn" data-k="3">电影</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">2. 另一套离学校比较远，坐汽车要半个____。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">时候</button><button class="opt-btn" data-k="1">小时</button><button class="opt-btn" data-k="2">钟表</button><button class="opt-btn" data-k="3">时间</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">3. 老师，我头疼，今天想请个____。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">段</button><button class="opt-btn" data-k="1">假</button><button class="opt-btn" data-k="2">般</button><button class="opt-btn" data-k="3">报</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="0"><div class="quiz-q ot-zh">4. 我给他们当____。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">翻译</button><button class="opt-btn" data-k="1">参观</button><button class="opt-btn" data-k="2">阅读</button><button class="opt-btn" data-k="3">飞机</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="2"><div class="quiz-q ot-zh">5. 气功是一种独特治病健身的好____。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">成绩</button><button class="opt-btn" data-k="1">情况</button><button class="opt-btn" data-k="2">方法</button><button class="opt-btn" data-k="3">专业</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="2"><div class="quiz-q ot-zh">6. 我想向他了解一些北大的____。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">意思</button><button class="opt-btn" data-k="1">钟表</button><button class="opt-btn" data-k="2">情况</button><button class="opt-btn" data-k="3">颜色</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="2"><div class="quiz-q ot-zh">7. 真对不起，这个问题我不____怎么回答。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">安静</button><button class="opt-btn" data-k="1">舒服</button><button class="opt-btn" data-k="2">知道</button><button class="opt-btn" data-k="3">流利</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">8. 邮局在宿舍楼西____。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">面条</button><button class="opt-btn" data-k="1">边</button><button class="opt-btn" data-k="2">路</button><button class="opt-btn" data-k="3">座</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="3"><div class="quiz-q ot-zh">9. 下班后很多人去商店、超市买____，然后回家做饭。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">手表</button><button class="opt-btn" data-k="1">自行车</button><button class="opt-btn" data-k="2">词典</button><button class="opt-btn" data-k="3">菜</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="2"><div class="quiz-q ot-zh">10. 马丁，你的发音真不____。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">完</button><button class="opt-btn" data-k="1">见</button><button class="opt-btn" data-k="2">错</button><button class="opt-btn" data-k="3">懂</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="3"><div class="quiz-q ot-zh">11. 弟弟想买一件____绿色的毛衣。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">线</button><button class="opt-btn" data-k="1">钱</button><button class="opt-btn" data-k="2">或</button><button class="opt-btn" data-k="3">浅</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="3"><div class="quiz-q ot-zh">12. 请你谈谈自己的____。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">喜欢</button><button class="opt-btn" data-k="1">高兴</button><button class="opt-btn" data-k="2">愉快</button><button class="opt-btn" data-k="3">爱好</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="3"><div class="quiz-q ot-zh">13. 大夫给我作了____。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">复习</button><button class="opt-btn" data-k="1">比赛</button><button class="opt-btn" data-k="2">表演</button><button class="opt-btn" data-k="3">检查</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">14. “你今年多大？”是问别人的____。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">专业</button><button class="opt-btn" data-k="1">年龄</button><button class="opt-btn" data-k="2">成绩</button><button class="opt-btn" data-k="3">爱好</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="0"><div class="quiz-q ot-zh">15. 弟弟昨天感冒了，晚上有点儿____。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">发烧</button><button class="opt-btn" data-k="1">开始</button><button class="opt-btn" data-k="2">太极拳</button><button class="opt-btn" data-k="3">舒服</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="2"><div class="quiz-q ot-zh">16. “喂，你好！”张丽正在打____。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">针</button><button class="opt-btn" data-k="1">球</button><button class="opt-btn" data-k="2">电话</button><button class="opt-btn" data-k="3">太极拳</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">17. 我说错的时候，他就____我应该怎么说。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">帮忙</button><button class="opt-btn" data-k="1">告诉</button><button class="opt-btn" data-k="2">介绍给</button><button class="opt-btn" data-k="3">认识</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="3"><div class="quiz-q ot-zh">18. 这里的环境好，买东西很____。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">干净</button><button class="opt-btn" data-k="1">努力</button><button class="opt-btn" data-k="2">干燥</button><button class="opt-btn" data-k="3">方便</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="3"><div class="quiz-q ot-zh">19. 上午我要写阅读课的____。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">商店</button><button class="opt-btn" data-k="1">银行</button><button class="opt-btn" data-k="2">邮局</button><button class="opt-btn" data-k="3">作业</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="2"><div class="quiz-q ot-zh">20. 这件衣服有点儿____。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">远</button><button class="opt-btn" data-k="1">少</button><button class="opt-btn" data-k="2">小</button><button class="opt-btn" data-k="3">早</button></div><div class="quiz-feedback"></div></div></div><div class="rule"></div><h3 style="font-family:var(--font-cn);">二、判断正误 · Câu ★ đúng hay sai <small>(10 câu · 1 điểm)</small></h3><div class="ot-score" data-score="t2"></div><div class="ot-wrap" data-box="t2"><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">1. 大夫告诉我，病不重，主要是休息不好。 ★ 我的病很厉害。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">2. 安娜：这件绿色的毛衣怎么样？丁兰：长短很合适，可是颜色有点儿深。 ★ 丁兰觉得这件毛衣太短了。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">3. 别人说你好，中国人常常说“哪里，哪里”。 ★ 中国人听到好话常常说自己很好。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="0"><div class="quiz-q ot-zh">4. 后来，我找了一个中国朋友帮助我学习。 ★ 一个中国朋友帮助他学汉语。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="0"><div class="quiz-q ot-zh">5. 山田说他喜欢中国功夫，他每天都练习。 ★ 山田常常练中国功夫。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="0"><div class="quiz-q ot-zh">6. 山田，你去哪儿？——我去图书馆借书。 ★ 山田要去图书馆。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">7. 你们学校有足球场吗？——有啊。你想踢足球吗？ ★ 他们学校没有足球场。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">8. 你常常去图书馆吗？——我不常去。 ★ 他常常去图书馆。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">9. 不少外国人也对气功很感兴趣。 ★ 只有中国人喜欢气功。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="0"><div class="quiz-q ot-zh">10. 玛丽不在，出去了。你打她的手机吧。 ★ 玛丽现在不在。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div></div><div class="rule"></div><h3 style="font-family:var(--font-cn);">三、阅读理解 · Đọc và chọn đáp án <small>(5 câu · 1 điểm)</small></h3><div class="passage-box"><div class="passage-line"><div class="cn">玛丽：山田，我想去书店看看，你们学校里有书店吗？
+山田：有。
+玛丽：书店离这儿远吗？
+山田：不远，就在宿舍楼的东边。
+玛丽：我们现在去，好吗？
+山田：好。
+玛丽：山田，你们学校有足球场吗？
+山田：有啊。你想踢足球吗？</div></div></div><div class="ot-score" data-score="r2"></div><div class="ot-wrap" data-box="r2"><div class="quiz-item" data-a="2"><div class="quiz-q ot-zh">1. 玛丽想去哪儿看看？</div><div class="quiz-opts"><button class="opt-btn" data-k="0">邮局</button><button class="opt-btn" data-k="1">医院</button><button class="opt-btn" data-k="2">书店</button><button class="opt-btn" data-k="3">银行</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="3"><div class="quiz-q ot-zh">2. 书店远不远？</div><div class="quiz-opts"><button class="opt-btn" data-k="0">要坐车</button><button class="opt-btn" data-k="1">很远</button><button class="opt-btn" data-k="2">有500米</button><button class="opt-btn" data-k="3">不远</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="0"><div class="quiz-q ot-zh">3. 书店在哪儿？</div><div class="quiz-opts"><button class="opt-btn" data-k="0">宿舍楼东边</button><button class="opt-btn" data-k="1">图书馆旁边</button><button class="opt-btn" data-k="2">宿舍楼西边</button><button class="opt-btn" data-k="3">教学楼北边</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">4. 他们什么时候去书店？</div><div class="quiz-opts"><button class="opt-btn" data-k="0">星期日</button><button class="opt-btn" data-k="1">现在</button><button class="opt-btn" data-k="2">明天</button><button class="opt-btn" data-k="3">下午</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="2"><div class="quiz-q ot-zh">5. 玛丽还问了什么？</div><div class="quiz-opts"><button class="opt-btn" data-k="0">宿舍楼在哪儿</button><button class="opt-btn" data-k="1">学校有没有医院</button><button class="opt-btn" data-k="2">学校有没有足球场</button><button class="opt-btn" data-k="3">书店卖什么书</button></div><div class="quiz-feedback"></div></div></div></div><div class="gpanel" id="d3"><h3 style="font-family:var(--font-cn);">一、选字填空 · Điền vào chỗ trống <small>(20 câu · 2 điểm)</small></h3><div class="ot-score" data-score="f3"></div><div class="ot-wrap" data-box="f3"><div class="quiz-item" data-a="2"><div class="quiz-q ot-zh">1. 他们想____火车去。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">看</button><button class="opt-btn" data-k="1">打</button><button class="opt-btn" data-k="2">坐</button><button class="opt-btn" data-k="3">借</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="2"><div class="quiz-q ot-zh">2. 别说话，妈妈____打电话呢。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">跟</button><button class="opt-btn" data-k="1">因为</button><button class="opt-btn" data-k="2">正在</button><button class="opt-btn" data-k="3">关于</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="3"><div class="quiz-q ot-zh">3. 你汉字写得____？</div><div class="quiz-opts"><button class="opt-btn" data-k="0">为什么</button><button class="opt-btn" data-k="1">哪儿</button><button class="opt-btn" data-k="2">多少</button><button class="opt-btn" data-k="3">怎么样</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="3"><div class="quiz-q ot-zh">4. 上午工作四个____。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">时候</button><button class="opt-btn" data-k="1">钟表</button><button class="opt-btn" data-k="2">时间</button><button class="opt-btn" data-k="3">小时</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="0"><div class="quiz-q ot-zh">5. 你能不能再说一____？</div><div class="quiz-opts"><button class="opt-btn" data-k="0">遍</button><button class="opt-btn" data-k="1">步</button><button class="opt-btn" data-k="2">位</button><button class="opt-btn" data-k="3">节</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="2"><div class="quiz-q ot-zh">6. 不远，就____宿舍楼的东边。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">有</button><button class="opt-btn" data-k="1">是</button><button class="opt-btn" data-k="2">在</button><button class="opt-btn" data-k="3">从</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="0"><div class="quiz-q ot-zh">7. 我常常说错，也常常写____。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">错</button><button class="opt-btn" data-k="1">懂</button><button class="opt-btn" data-k="2">见</button><button class="opt-btn" data-k="3">完</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="3"><div class="quiz-q ot-zh">8. 安娜常常____车去书店。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">椅</button><button class="opt-btn" data-k="1">寄</button><button class="opt-btn" data-k="2">奇</button><button class="opt-btn" data-k="3">骑</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">9. 我们宿舍____食堂很近。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">在</button><button class="opt-btn" data-k="1">离</button><button class="opt-btn" data-k="2">从</button><button class="opt-btn" data-k="3">往</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="0"><div class="quiz-q ot-zh">10. 你课文____得怎么样？</div><div class="quiz-opts"><button class="opt-btn" data-k="0">念</button><button class="opt-btn" data-k="1">骑</button><button class="opt-btn" data-k="2">打</button><button class="opt-btn" data-k="3">穿</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="2"><div class="quiz-q ot-zh">11. 我常常去图书馆____书。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">打</button><button class="opt-btn" data-k="1">骑</button><button class="opt-btn" data-k="2">借</button><button class="opt-btn" data-k="3">穿</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">12. 她觉得书法太有____了。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">兴趣</button><button class="opt-btn" data-k="1">意思</button><button class="opt-btn" data-k="2">爱好</button><button class="opt-btn" data-k="3">心情</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">13. 这两套房子都不____。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">完</button><button class="opt-btn" data-k="1">错</button><button class="opt-btn" data-k="2">对</button><button class="opt-btn" data-k="3">见</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">14. 最近，我常常感到头____。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">远</button><button class="opt-btn" data-k="1">疼</button><button class="opt-btn" data-k="2">忙</button><button class="opt-btn" data-k="3">难</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="2"><div class="quiz-q ot-zh">15. 不能三天打鱼，两天____网。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">开</button><button class="opt-btn" data-k="1">看</button><button class="opt-btn" data-k="2">晒</button><button class="opt-btn" data-k="3">洗</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">16. 玛丽，你今天为什么这么____？</div><div class="quiz-opts"><button class="opt-btn" data-k="0">合适</button><button class="opt-btn" data-k="1">高兴</button><button class="opt-btn" data-k="2">干燥</button><button class="opt-btn" data-k="3">流利</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="2"><div class="quiz-q ot-zh">17. 我常常去朋友那儿____。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">打针</button><button class="opt-btn" data-k="1">报名</button><button class="opt-btn" data-k="2">聊天儿</button><button class="opt-btn" data-k="3">毕业</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">18. 以后一定得____，不能吃得太多。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">愿意</button><button class="opt-btn" data-k="1">注意</button><button class="opt-btn" data-k="2">满意</button><button class="opt-btn" data-k="3">同意</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="0"><div class="quiz-q ot-zh">19. 复习的时候我也要再做一____。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">遍</button><button class="opt-btn" data-k="1">节</button><button class="opt-btn" data-k="2">位</button><button class="opt-btn" data-k="3">步</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="3"><div class="quiz-q ot-zh">20. 您____试这件衣服。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">写</button><button class="opt-btn" data-k="1">听</button><button class="opt-btn" data-k="2">念</button><button class="opt-btn" data-k="3">试</button></div><div class="quiz-feedback"></div></div></div><div class="rule"></div><h3 style="font-family:var(--font-cn);">二、判断正误 · Câu ★ đúng hay sai <small>(10 câu · 1 điểm)</small></h3><div class="ot-score" data-score="t3"></div><div class="ot-wrap" data-box="t3"><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">1. 书店就在那儿，不远。 ★ 书店离这儿很远。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="0"><div class="quiz-q ot-zh">2. 另一套离学校远一点儿，不过房间很大，也很新。 ★ 远的那套房子又大又新。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">3. 你可以花不太多的钱买到很好看的衣服。 ★ 买好看的衣服一定要花很多钱。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">4. 现在他已经练了一年多了，回国后还要继续练。 ★ 田中回国以后不打算练了。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="0"><div class="quiz-q ot-zh">5. 我在医院遇见了一个朋友，他在体育大学学习汉语。 ★ 我的朋友是体育大学的学生。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">6. 下课以后，她在宿舍继续练习。 ★ 她下课以后就不练了。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="0"><div class="quiz-q ot-zh">7. 大卫：阿姨，您今年多大年纪？阿姨：这可不能告诉你。 ★ 阿姨不想说自己多大。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">8. 可能是她手机没电了。 ★ 她的手机一定坏了。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="0"><div class="quiz-q ot-zh">9. 这件浅蓝色的不长不短，颜色好，样子也很漂亮。 ★ 这件浅蓝色的衣服很合适。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">10. 你去借书吗？——对，借书，也还书。 ★ 他只想还书。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div></div><div class="rule"></div><h3 style="font-family:var(--font-cn);">三、阅读理解 · Đọc và chọn đáp án <small>(5 câu · 1 điểm)</small></h3><div class="passage-box"><div class="passage-line"><div class="cn">玛丽：山田，你看这件衣服怎么样？
+山田：不好，颜色太深了。
+玛丽：这件绿色的呢？
+山田：有点儿小。
+玛丽：这件浅蓝色的行吗？
+山田：行，不长不短，颜色好，样子也很漂亮。穿这件吧。</div></div></div><div class="ot-score" data-score="r3"></div><div class="ot-wrap" data-box="r3"><div class="quiz-item" data-a="3"><div class="quiz-q ot-zh">1. 玛丽在请山田做什么？</div><div class="quiz-opts"><button class="opt-btn" data-k="0">看房子</button><button class="opt-btn" data-k="1">买蛋糕</button><button class="opt-btn" data-k="2">借书</button><button class="opt-btn" data-k="3">看衣服</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="2"><div class="quiz-q ot-zh">2. 第一件衣服怎么不好？</div><div class="quiz-opts"><button class="opt-btn" data-k="0">太肥</button><button class="opt-btn" data-k="1">太长</button><button class="opt-btn" data-k="2">颜色太深</button><button class="opt-btn" data-k="3">太贵</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="0"><div class="quiz-q ot-zh">3. 绿色的那件怎么样？</div><div class="quiz-opts"><button class="opt-btn" data-k="0">有点儿小</button><button class="opt-btn" data-k="1">太长了</button><button class="opt-btn" data-k="2">很合适</button><button class="opt-btn" data-k="3">太深了</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="3"><div class="quiz-q ot-zh">4. 山田觉得哪件好？</div><div class="quiz-opts"><button class="opt-btn" data-k="0">绿色的</button><button class="opt-btn" data-k="1">都不好</button><button class="opt-btn" data-k="2">颜色深的</button><button class="opt-btn" data-k="3">浅蓝色的</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">5. 山田觉得第三件怎么样？</div><div class="quiz-opts"><button class="opt-btn" data-k="0">样子不好看</button><button class="opt-btn" data-k="1">不长不短</button><button class="opt-btn" data-k="2">太短了</button><button class="opt-btn" data-k="3">有点儿小</button></div><div class="quiz-feedback"></div></div></div></div><div class="gpanel" id="d4"><h3 style="font-family:var(--font-cn);">一、选字填空 · Điền vào chỗ trống <small>(20 câu · 2 điểm)</small></h3><div class="ot-score" data-score="f4"></div><div class="ot-wrap" data-box="f4"><div class="quiz-item" data-a="3"><div class="quiz-q ot-zh">1. 这儿的交通也很____，附近有公共汽车站。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">干净</button><button class="opt-btn" data-k="1">干燥</button><button class="opt-btn" data-k="2">满意</button><button class="opt-btn" data-k="3">方便</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">2. 下午回学校，晚上我常常跟朋友一起在饭馆儿____晚饭。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">看</button><button class="opt-btn" data-k="1">吃</button><button class="opt-btn" data-k="2">买到</button><button class="opt-btn" data-k="3">做到</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">3. 我这个朋友去年8月来北京，现在在北京大学____。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">起床</button><button class="opt-btn" data-k="1">学习</button><button class="opt-btn" data-k="2">打针</button><button class="opt-btn" data-k="3">认识</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">4. 今天想跟我一____去吗？</div><div class="quiz-opts"><button class="opt-btn" data-k="0">般</button><button class="opt-btn" data-k="1">起</button><button class="opt-btn" data-k="2">样</button><button class="opt-btn" data-k="3">定</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">5. 阅览室里很安____，大家都在看书。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">清</button><button class="opt-btn" data-k="1">静</button><button class="opt-btn" data-k="2">情</button><button class="opt-btn" data-k="3">请</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="3"><div class="quiz-q ot-zh">6. 我每天都____综合课。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">是</button><button class="opt-btn" data-k="1">在</button><button class="opt-btn" data-k="2">到</button><button class="opt-btn" data-k="3">有</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">7. 骑车十分钟就____了。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">完</button><button class="opt-btn" data-k="1">到</button><button class="opt-btn" data-k="2">见</button><button class="opt-btn" data-k="3">懂</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">8. 昨天你____没参加晚会？——因为我很忙。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">什么</button><button class="opt-btn" data-k="1">为什么</button><button class="opt-btn" data-k="2">因为</button><button class="opt-btn" data-k="3">怎么样</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">9. 这个周末我要好好儿____。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">毕业</button><button class="opt-btn" data-k="1">复习</button><button class="opt-btn" data-k="2">出发</button><button class="opt-btn" data-k="3">睡着</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="2"><div class="quiz-q ot-zh">10. 我想向他____一些北大的情况。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">明白白</button><button class="opt-btn" data-k="1">认为</button><button class="opt-btn" data-k="2">了解</button><button class="opt-btn" data-k="3">知道道</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">11. 你们是做什么____的？</div><div class="quiz-opts"><button class="opt-btn" data-k="0">成绩</button><button class="opt-btn" data-k="1">工作</button><button class="opt-btn" data-k="2">意思</button><button class="opt-btn" data-k="3">爱好</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="0"><div class="quiz-q ot-zh">12. 玛丽，你去____儿？</div><div class="quiz-opts"><button class="opt-btn" data-k="0">哪</button><button class="opt-btn" data-k="1">什</button><button class="opt-btn" data-k="2">怎</button><button class="opt-btn" data-k="3">几</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="3"><div class="quiz-q ot-zh">13. 谁____太极拳？——马老师。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">借</button><button class="opt-btn" data-k="1">骑</button><button class="opt-btn" data-k="2">穿</button><button class="opt-btn" data-k="3">教</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="2"><div class="quiz-q ot-zh">14. 我在医院____了一个朋友。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">听见过</button><button class="opt-btn" data-k="1">看完</button><button class="opt-btn" data-k="2">遇见</button><button class="opt-btn" data-k="3">写对</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="2"><div class="quiz-q ot-zh">15. 汉字很难写，可是很有____。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">爱好</button><button class="opt-btn" data-k="1">心情</button><button class="opt-btn" data-k="2">意思</button><button class="opt-btn" data-k="3">兴趣</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">16. 田中走到老师____说：“您好！老师。”</div><div class="quiz-opts"><button class="opt-btn" data-k="0">里边</button><button class="opt-btn" data-k="1">面前</button><button class="opt-btn" data-k="2">以前</button><button class="opt-btn" data-k="3">左右</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">17. 下午我要去商店买____，你跟我一起去吧。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">办法</button><button class="opt-btn" data-k="1">东西</button><button class="opt-btn" data-k="2">意思</button><button class="opt-btn" data-k="3">时间</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="0"><div class="quiz-q ot-zh">18. 坐飞机____。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">去</button><button class="opt-btn" data-k="1">有</button><button class="opt-btn" data-k="2">到过</button><button class="opt-btn" data-k="3">在</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="2"><div class="quiz-q ot-zh">19. 山田，你在做什么____？</div><div class="quiz-opts"><button class="opt-btn" data-k="0">了</button><button class="opt-btn" data-k="1">吧</button><button class="opt-btn" data-k="2">呢</button><button class="opt-btn" data-k="3">吗</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="0"><div class="quiz-q ot-zh">20. 学习时间太长，睡得太少____。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">了</button><button class="opt-btn" data-k="1">呢</button><button class="opt-btn" data-k="2">吗</button><button class="opt-btn" data-k="3">吧</button></div><div class="quiz-feedback"></div></div></div><div class="rule"></div><h3 style="font-family:var(--font-cn);">二、判断正误 · Câu ★ đúng hay sai <small>(10 câu · 1 điểm)</small></h3><div class="ot-score" data-score="t4"></div><div class="ot-wrap" data-box="t4"><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">1. 你们是做什么工作的？——现在我们都是学生。 ★ 他们现在都是老师。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">2. 阅览室很大，杂志很多，每天来看书的学生也很多。 ★ 很少有学生去阅览室。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">3. 我在医院遇见了一个朋友，他也来看病。 ★ 他的朋友是来医院工作的。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">4. 山田，你在做什么呢？——听音乐呢。 ★ 山田在看电视。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="0"><div class="quiz-q ot-zh">5. 谁教太极拳？——马老师。 ★ 马老师教太极拳。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">6. 大家练完了，田中走到老师面前。 ★ 大家正在练的时候，田中就走过去了。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">7. 丁兰：周末你常常给朋友发微信吗？大卫：不常发，我喜欢打电话。 ★ 大卫周末常常给朋友发微信。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="0"><div class="quiz-q ot-zh">8. 玛丽，你去哪儿？——我去图书馆借书。 ★ 玛丽要去图书馆借书。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="1"><div class="quiz-q ot-zh">9. 你周末常常做什么？——我常常跟朋友一起在饭馆儿吃晚饭。 ★ 他周末常常自己做晚饭。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="0"><div class="quiz-q ot-zh">10. 张丽：玛丽在吗？安娜：她不在，出去了。 ★ 玛丽出去了。</div><div class="quiz-opts"><button class="opt-btn" data-k="0">Đúng</button><button class="opt-btn" data-k="1">Sai</button></div><div class="quiz-feedback"></div></div></div><div class="rule"></div><h3 style="font-family:var(--font-cn);">三、阅读理解 · Đọc và chọn đáp án <small>(5 câu · 1 điểm)</small></h3><div class="passage-box"><div class="passage-line"><div class="cn">最近，我常常感到不舒服，头疼。我去医院看了，大夫给我作了检查，最后告诉我，病不重，主要是休息不好。我想可能是前几天准备考试，学习时间太长，睡得太少了。</div></div></div><div class="ot-score" data-score="r4"></div><div class="ot-wrap" data-box="r4"><div class="quiz-item" data-a="0"><div class="quiz-q ot-zh">1. “我”最近怎么了？</div><div class="quiz-opts"><button class="opt-btn" data-k="0">常常头疼</button><button class="opt-btn" data-k="1">咳嗽</button><button class="opt-btn" data-k="2">感冒发烧</button><button class="opt-btn" data-k="3">常常肚子疼</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="2"><div class="quiz-q ot-zh">2. “我”去哪儿了？</div><div class="quiz-opts"><button class="opt-btn" data-k="0">书店</button><button class="opt-btn" data-k="1">操场</button><button class="opt-btn" data-k="2">医院</button><button class="opt-btn" data-k="3">图书馆</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="0"><div class="quiz-q ot-zh">3. 大夫说“我”的病怎么样？</div><div class="quiz-opts"><button class="opt-btn" data-k="0">不重</button><button class="opt-btn" data-k="1">很厉害</button><button class="opt-btn" data-k="2">要打针</button><button class="opt-btn" data-k="3">要化验</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="3"><div class="quiz-q ot-zh">4. 大夫认为主要原因是什么？</div><div class="quiz-opts"><button class="opt-btn" data-k="0">吃得太多</button><button class="opt-btn" data-k="1">天气不好</button><button class="opt-btn" data-k="2">没有锻炼</button><button class="opt-btn" data-k="3">休息不好</button></div><div class="quiz-feedback"></div></div><div class="quiz-item" data-a="0"><div class="quiz-q ot-zh">5. 前几天“我”在做什么？</div><div class="quiz-opts"><button class="opt-btn" data-k="0">准备考试</button><button class="opt-btn" data-k="1">参加舞会</button><button class="opt-btn" data-k="2">打太极拳</button><button class="opt-btn" data-k="3">去旅行</button></div><div class="quiz-feedback"></div></div></div></div></section>
+<section class="panel" id="tu-luan"><div class="panel-head"><h2><span class="idx">四</span>写作题 — Luyện tự luận</h2><p>Tự làm trước, sau đó mới xem đáp án.</p></div><div class="rule"></div><div class="grammar-tabs"><button class="gtab on" data-g="e0">Đề luyện 1</button><button class="gtab" data-g="e1">Đề luyện 2</button><button class="gtab" data-g="e2">Đề luyện 3</button><button class="gtab" data-g="e3">Đề luyện 4</button><button class="gtab" data-g="e4">Đề luyện 5</button></div><div class="gpanel on" id="e0"><h3 style="font-family:var(--font-cn);">一、连词成句 · Sắp xếp từ thành câu <small>(10 câu · 2 điểm)</small></h3><div class="ot-sb" data-set="0"></div><div class="rule"></div><h3 style="font-family:var(--font-cn);">二、看图回答问题 · Nhìn sơ đồ trả lời <small>(5 câu · 2 điểm)</small></h3><p class="sub-desc">上北下南，左西右东。中间 zhōngjiān = ở giữa.</p><div class="ot-map"><span>公园</span><span>医院</span><span>邮局</span><span>超市</span><span>地铁站</span><span>银行</span><i></i><span>学校</span><i></i></div><div class="ot-wrap"><div class="quiz-item"><div class="quiz-q ot-zh">1. 地铁站在哪儿？</div><input class="ot-in" aria-label="Câu trả lời 1" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">地铁站在超市和银行中间。</div></div><div class="quiz-item"><div class="quiz-q ot-zh">2. 医院的西边是什么？</div><input class="ot-in" aria-label="Câu trả lời 2" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">医院的西边是公园。</div></div><div class="quiz-item"><div class="quiz-q ot-zh">3. 公园在超市的哪边？</div><input class="ot-in" aria-label="Câu trả lời 3" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">公园在超市的北边。</div></div><div class="quiz-item"><div class="quiz-q ot-zh">4. 超市在地铁站的哪边？</div><input class="ot-in" aria-label="Câu trả lời 4" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">超市在地铁站的西边。</div></div><div class="quiz-item"><div class="quiz-q ot-zh">5. 从学校去医院怎么走？</div><input class="ot-in" aria-label="Câu trả lời 5" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">从学校先往北走到地铁站，然后再往北走。</div></div></div><div class="rule"></div><h3 style="font-family:var(--font-cn);">三、阅读回答问题 · Đọc và trả lời <small>(5 câu · 2 điểm)</small></h3><div class="passage-box"><div class="passage-line"><div class="cn">玛丽：马丁，你的发音真不错。
+马丁：是，我的汉字写得也很好。
+玛丽：你课文念得怎么样？
+马丁：念得太流利了，听力就更没问题了。
+玛丽：我看你汉语学得不好。
+马丁：为什么？我什么地方说得不对？
+玛丽：说得都很好。可是，中国人不这样说。我说“你的发音真不错”，你应该说“哪里，哪里，还差得远呢”。</div></div></div><div class="ot-wrap"><div class="quiz-item"><div class="quiz-q ot-zh">1. 玛丽说马丁的什么很好？</div><input class="ot-in" aria-label="Câu trả lời 1" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">她说马丁的发音很好。</div></div><div class="quiz-item"><div class="quiz-q ot-zh">2. 马丁觉得自己的汉字写得怎么样？</div><input class="ot-in" aria-label="Câu trả lời 2" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">他觉得写得很好。</div></div><div class="quiz-item"><div class="quiz-q ot-zh">3. 马丁觉得自己的听力怎么样？</div><input class="ot-in" aria-label="Câu trả lời 3" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">他觉得听力更没问题。</div></div><div class="quiz-item"><div class="quiz-q ot-zh">4. 玛丽为什么说马丁汉语学得不好？</div><input class="ot-in" aria-label="Câu trả lời 4" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">因为中国人不这样说。</div></div><div class="quiz-item"><div class="quiz-q ot-zh">5. 别人说你发音好，应该怎么回答？</div><input class="ot-in" aria-label="Câu trả lời 5" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">应该说“哪里，哪里，还差得远呢”。</div></div></div></div><div class="gpanel" id="e1"><h3 style="font-family:var(--font-cn);">一、连词成句 · Sắp xếp từ thành câu <small>(10 câu · 2 điểm)</small></h3><div class="ot-sb" data-set="1"></div><div class="rule"></div><h3 style="font-family:var(--font-cn);">二、看图回答问题 · Nhìn sơ đồ trả lời <small>(5 câu · 2 điểm)</small></h3><p class="sub-desc">上北下南，左西右东。中间 zhōngjiān = ở giữa.</p><div class="ot-map"><span>书店</span><span>图书馆</span><span>体育馆</span><span>银行</span><span>教学楼</span><span>食堂</span><i></i><span>宿舍楼</span><i></i></div><div class="ot-wrap"><div class="quiz-item"><div class="quiz-q ot-zh">1. 图书馆在教学楼的哪边？</div><input class="ot-in" aria-label="Câu trả lời 1" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">图书馆在教学楼的北边。</div></div><div class="quiz-item"><div class="quiz-q ot-zh">2. 书店的东边是什么？</div><input class="ot-in" aria-label="Câu trả lời 2" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">书店的东边是图书馆。</div></div><div class="quiz-item"><div class="quiz-q ot-zh">3. 食堂在教学楼的东边还是西边？</div><input class="ot-in" aria-label="Câu trả lời 3" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">食堂在教学楼的东边。</div></div><div class="quiz-item"><div class="quiz-q ot-zh">4. 银行和食堂中间是什么？</div><input class="ot-in" aria-label="Câu trả lời 4" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">银行和食堂中间是教学楼。</div></div><div class="quiz-item"><div class="quiz-q ot-zh">5. 从宿舍楼怎么走到图书馆？</div><input class="ot-in" aria-label="Câu trả lời 5" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">从宿舍楼往北走，过了教学楼就是图书馆。</div></div></div><div class="rule"></div><h3 style="font-family:var(--font-cn);">三、阅读回答问题 · Đọc và trả lời <small>(5 câu · 2 điểm)</small></h3><div class="passage-box"><div class="passage-line"><div class="cn">山田、安娜和玛丽是我的同班同学。我们常常一起聊天儿。山田说他喜欢中国功夫，他每天都练习。玛丽说她的爱好是中国书法，她觉得书法太有意思了。安娜常常看京剧。我的爱好是旅行，中国有很多好玩儿的地方，这些地方我都想去。</div></div></div><div class="ot-wrap"><div class="quiz-item"><div class="quiz-q ot-zh">1. 山田、安娜和玛丽是“我”的什么人？</div><input class="ot-in" aria-label="Câu trả lời 1" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">他们是“我”的同班同学。</div></div><div class="quiz-item"><div class="quiz-q ot-zh">2. 山田喜欢什么？</div><input class="ot-in" aria-label="Câu trả lời 2" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">他喜欢中国功夫。</div></div><div class="quiz-item"><div class="quiz-q ot-zh">3. 玛丽的爱好是什么？</div><input class="ot-in" aria-label="Câu trả lời 3" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">她的爱好是中国书法。</div></div><div class="quiz-item"><div class="quiz-q ot-zh">4. 安娜常常看什么？</div><input class="ot-in" aria-label="Câu trả lời 4" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">她常常看京剧。</div></div><div class="quiz-item"><div class="quiz-q ot-zh">5. “我”的爱好是什么？</div><input class="ot-in" aria-label="Câu trả lời 5" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">“我”的爱好是旅行。</div></div></div></div><div class="gpanel" id="e2"><h3 style="font-family:var(--font-cn);">一、连词成句 · Sắp xếp từ thành câu <small>(10 câu · 2 điểm)</small></h3><div class="ot-sb" data-set="2"></div><div class="rule"></div><h3 style="font-family:var(--font-cn);">二、看图回答问题 · Nhìn sơ đồ trả lời <small>(5 câu · 2 điểm)</small></h3><p class="sub-desc">上北下南，左西右东。中间 zhōngjiān = ở giữa.</p><div class="ot-map"><span>邮局</span><span>商场</span><span>博物馆</span><span>书店</span><span>地铁站</span><span>超市</span><i></i><span>公园</span><i></i></div><div class="ot-wrap"><div class="quiz-item"><div class="quiz-q ot-zh">1. 公园在地铁站的哪边？</div><input class="ot-in" aria-label="Câu trả lời 1" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">公园在地铁站的南边。</div></div><div class="quiz-item"><div class="quiz-q ot-zh">2. 商场的西边是什么？</div><input class="ot-in" aria-label="Câu trả lời 2" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">商场的西边是邮局。</div></div><div class="quiz-item"><div class="quiz-q ot-zh">3. 博物馆的南边是什么？</div><input class="ot-in" aria-label="Câu trả lời 3" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">博物馆的南边是超市。</div></div><div class="quiz-item"><div class="quiz-q ot-zh">4. 书店和超市中间有什么？</div><input class="ot-in" aria-label="Câu trả lời 4" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">书店和超市中间有地铁站。</div></div><div class="quiz-item"><div class="quiz-q ot-zh">5. 从公园去商场怎么走？</div><input class="ot-in" aria-label="Câu trả lời 5" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">从公园一直往北走，过了地铁站就是商场。</div></div></div><div class="rule"></div><h3 style="font-family:var(--font-cn);">三、阅读回答问题 · Đọc và trả lời <small>(5 câu · 2 điểm)</small></h3><div class="passage-box"><div class="passage-line"><div class="cn">每天早上，安娜六点就起床了。她先在宿舍楼前边散步，然后去公园学气功。她对气功很感兴趣，练得很认真。上个月学校有气功表演，她表演得很好，得了第三名。老师说她进步非常快。安娜说自己还不行，以后要天天练，下次想得第一名。</div></div></div><div class="ot-wrap"><div class="quiz-item"><div class="quiz-q ot-zh">1. 安娜起床以后先做什么？</div><input class="ot-in" aria-label="Câu trả lời 1" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">她先在宿舍楼前边散步。</div></div><div class="quiz-item"><div class="quiz-q ot-zh">2. 上个月的表演，安娜得了第几名？</div><input class="ot-in" aria-label="Câu trả lời 2" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">她得了第三名。</div></div><div class="quiz-item"><div class="quiz-q ot-zh">3. 老师觉得安娜学得怎么样？</div><input class="ot-in" aria-label="Câu trả lời 3" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">老师说她进步非常快。</div></div><div class="quiz-item"><div class="quiz-q ot-zh">4. 下一回安娜想得第几名？</div><input class="ot-in" aria-label="Câu trả lời 4" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">她想得第一名。</div></div><div class="quiz-item"><div class="quiz-q ot-zh">5. 安娜去哪儿学气功？</div><input class="ot-in" aria-label="Câu trả lời 5" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">她去公园学气功。</div></div></div></div><div class="gpanel" id="e3"><h3 style="font-family:var(--font-cn);">一、连词成句 · Sắp xếp từ thành câu <small>(10 câu · 2 điểm)</small></h3><div class="ot-sb" data-set="3"></div><div class="rule"></div><h3 style="font-family:var(--font-cn);">二、看图回答问题 · Nhìn sơ đồ trả lời <small>(5 câu · 2 điểm)</small></h3><p class="sub-desc">上北下南，左西右东。中间 zhōngjiān = ở giữa.</p><div class="ot-map map5"><i></i><i></i><i></i><span>公园</span><span>礼堂</span><span>超市</span><span>邮局
+银行</span><span>书店
+饭馆儿</span><span>体育馆</span><span>办公楼</span></div><div class="ot-wrap"><div class="quiz-item"><div class="quiz-q ot-zh">1. 办公楼在什么地方？</div><input class="ot-in" aria-label="Câu trả lời 1" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">办公楼在体育馆东边。</div></div><div class="quiz-item"><div class="quiz-q ot-zh">2. 礼堂的西边有什么？</div><input class="ot-in" aria-label="Câu trả lời 2" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">礼堂的西边有一个公园。</div></div><div class="quiz-item"><div class="quiz-q ot-zh">3. 书店和饭馆儿在体育馆东边还是西边？</div><input class="ot-in" aria-label="Câu trả lời 3" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">书店和饭馆儿在体育馆西边。</div></div><div class="quiz-item"><div class="quiz-q ot-zh">4. 超市在邮局的哪边？</div><input class="ot-in" aria-label="Câu trả lời 4" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">超市在邮局西边。</div></div><div class="quiz-item"><div class="quiz-q ot-zh">5. 从体育馆怎么去礼堂（用“先”和“然后”）？</div><input class="ot-in" aria-label="Câu trả lời 5" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">从体育馆先往东走到办公楼，然后往北走就是礼堂。</div></div></div><div class="rule"></div><h3 style="font-family:var(--font-cn);">三、阅读回答问题 · Đọc và trả lời <small>(5 câu · 2 điểm)</small></h3><div class="passage-box"><div class="passage-line"><div class="cn">两个月以前我刚开始学习汉语的时候，有很多困难。汉语发音比较难，汉字就更难了，我常常说错，也常常写错。后来，我找了一个中国朋友帮助我学习。我说错的时候，他就告诉我应该怎么说。现在我汉语说得不错。这个周末我要好好儿复习，期中考试我要考一个好成绩。</div></div></div><div class="ot-wrap"><div class="quiz-item"><div class="quiz-q ot-zh">1. “我”什么时候开始学习汉语？</div><input class="ot-in" aria-label="Câu trả lời 1" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">两个月以前。</div></div><div class="quiz-item"><div class="quiz-q ot-zh">2. 发音和汉字，哪个更难？</div><input class="ot-in" aria-label="Câu trả lời 2" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">汉字更难。</div></div><div class="quiz-item"><div class="quiz-q ot-zh">3. 谁帮助“我”学习？</div><input class="ot-in" aria-label="Câu trả lời 3" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">一个中国朋友帮助“我”学习。</div></div><div class="quiz-item"><div class="quiz-q ot-zh">4. 现在“我”汉语说得怎么样？</div><input class="ot-in" aria-label="Câu trả lời 4" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">说得不错。</div></div><div class="quiz-item"><div class="quiz-q ot-zh">5. 这个周末“我”要做什么？</div><input class="ot-in" aria-label="Câu trả lời 5" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">要好好儿复习。</div></div></div></div><div class="gpanel" id="e4"><h3 style="font-family:var(--font-cn);">一、连词成句 · Sắp xếp từ thành câu <small>(10 câu · 2 điểm)</small></h3><div class="ot-sb" data-set="4"></div><div class="rule"></div><h3 style="font-family:var(--font-cn);">二、看图回答问题 · Nhìn sơ đồ trả lời <small>(5 câu · 2 điểm)</small></h3><p class="sub-desc">上北下南，左西右东。中间 zhōngjiān = ở giữa.</p><div class="ot-map"><span>体育馆</span><span>礼堂</span><span>医院</span><span>书店</span><span>图书馆</span><span>银行</span><i></i><span>邮局</span><i></i></div><div class="ot-wrap"><div class="quiz-item"><div class="quiz-q ot-zh">1. 图书馆在哪儿？</div><input class="ot-in" aria-label="Câu trả lời 1" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">图书馆在书店和银行中间。</div></div><div class="quiz-item"><div class="quiz-q ot-zh">2. 礼堂的东边是什么？</div><input class="ot-in" aria-label="Câu trả lời 2" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">礼堂的东边是医院。</div></div><div class="quiz-item"><div class="quiz-q ot-zh">3. 书店和银行在图书馆的哪边？</div><input class="ot-in" aria-label="Câu trả lời 3" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">书店在图书馆的西边，银行在图书馆的东边。</div></div><div class="quiz-item"><div class="quiz-q ot-zh">4. 体育馆在书店的哪边？</div><input class="ot-in" aria-label="Câu trả lời 4" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">体育馆在书店的北边。</div></div><div class="quiz-item"><div class="quiz-q ot-zh">5. 从邮局怎么去礼堂（用“先”和“然后”）？</div><input class="ot-in" aria-label="Câu trả lời 5" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">从邮局先往北走到图书馆，然后再往北走就是礼堂。</div></div></div><div class="rule"></div><h3 style="font-family:var(--font-cn);">三、阅读回答问题 · Đọc và trả lời <small>(5 câu · 2 điểm)</small></h3><div class="passage-box"><div class="passage-line"><div class="cn">玛丽：你周末常常做什么？
+山田：星期日我常常在宿舍里看书，听音乐，预习下星期的生词、语法。
+玛丽：你什么时候回学校？
+山田：下午回学校。晚上我常常跟朋友一起在饭馆儿吃晚饭。</div></div></div><div class="ot-wrap"><div class="quiz-item"><div class="quiz-q ot-zh">1. 山田星期日常常在哪儿？</div><input class="ot-in" aria-label="Câu trả lời 1" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">常常在宿舍里。</div></div><div class="quiz-item"><div class="quiz-q ot-zh">2. 他在宿舍做什么？</div><input class="ot-in" aria-label="Câu trả lời 2" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">看书，听音乐，预习生词、语法。</div></div><div class="quiz-item"><div class="quiz-q ot-zh">3. 他预习什么时候的生词？</div><input class="ot-in" aria-label="Câu trả lời 3" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">下星期的生词。</div></div><div class="quiz-item"><div class="quiz-q ot-zh">4. 他什么时候回学校？</div><input class="ot-in" aria-label="Câu trả lời 4" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">下午回学校。</div></div><div class="quiz-item"><div class="quiz-q ot-zh">5. 晚上他常常做什么？</div><input class="ot-in" aria-label="Câu trả lời 5" placeholder="Gõ câu trả lời bằng chữ Hán"><button class="modal-btn ot-show">Xem đáp án mẫu</button><div class="ot-ans ot-zh">常常跟朋友一起在饭馆儿吃晚饭。</div></div></div></div></section>
+<footer class="credit">© Bài giảng được biên soạn bởi ThS. Lã Thị Thuỳ Phương.</footer>
+</main></div>
+<script>
+const ORDERS = [[{"chunks": ["玛丽", "今天", "怎么", "没来上课"], "a": "玛丽今天怎么没来上课？", "alt": ["今天玛丽怎么没来上课"]}, {"chunks": ["你", "课文", "念得", "怎么样"], "a": "你课文念得怎么样？", "alt": []}, {"chunks": ["星期日", "你", "做", "什么呢"], "a": "星期日你做什么呢？", "alt": ["你星期日做什么呢"]}, {"chunks": ["我们", "明天上午", "有", "阅读课"], "a": "我们明天上午有阅读课。", "alt": ["明天上午我们有阅读课"]}, {"chunks": ["请他", "帮助", "我", "学习"], "a": "请他帮助我学习。", "alt": []}, {"chunks": ["咱们", "一起", "去吧"], "a": "咱们一起去吧。", "alt": []}, {"chunks": ["你", "什么时候", "回", "学校"], "a": "你什么时候回学校？", "alt": []}, {"chunks": ["祝", "愉快", "你们", "周末"], "a": "祝你们周末愉快。", "alt": []}, {"chunks": ["我", "有一个朋友", "要", "租房子"], "a": "我有一个朋友要租房子。", "alt": []}, {"chunks": ["我想", "向他了解", "一些", "北大的情况"], "a": "我想向他了解一些北大的情况。", "alt": []}], [{"chunks": ["这些地方", "我", "都想", "去"], "a": "这些地方我都想去。", "alt": []}, {"chunks": ["田中", "在旁边", "认真地", "看"], "a": "田中在旁边认真地看。", "alt": []}, {"chunks": ["我", "给他们", "当", "翻译"], "a": "我给他们当翻译。", "alt": []}, {"chunks": ["王老师", "教", "我们", "综合课"], "a": "王老师教我们综合课。", "alt": []}, {"chunks": ["上星期", "我们", "踢了", "一场足球"], "a": "上星期我们踢了一场足球。", "alt": ["我们上星期踢了一场足球"]}, {"chunks": ["他", "汉语", "说得", "好不好"], "a": "他汉语说得好不好？", "alt": []}, {"chunks": ["我", "对书法", "很", "感兴趣"], "a": "我对书法很感兴趣。", "alt": []}, {"chunks": ["化验结果", "出来后", "大夫说是", "消化不好"], "a": "化验结果出来后，大夫说是消化不好。", "alt": []}, {"chunks": ["两本", "词典", "我想", "借"], "a": "我想借两本词典。", "alt": []}, {"chunks": ["十点", "他", "左右", "睡觉"], "a": "他十点左右睡觉。", "alt": []}], [{"chunks": ["我刚才", "打了", "她", "关机了"], "a": "我刚才打了，她关机了。", "alt": []}, {"chunks": ["我最近", "常常", "感到", "不舒服"], "a": "我最近常常感到不舒服。", "alt": []}, {"chunks": ["上午", "有", "星期五", "口语课"], "a": "星期五上午有口语课。", "alt": []}, {"chunks": ["聊聊", "跟你", "想", "他"], "a": "他想跟你聊聊。", "alt": []}, {"chunks": ["这里", "的环境好", "买东西", "方便"], "a": "这里的环境好，买东西方便。", "alt": []}, {"chunks": ["去", "哪儿", "买", "衣服"], "a": "去哪儿买衣服？", "alt": []}, {"chunks": ["图书馆", "东边", "是", "足球场"], "a": "图书馆东边是足球场。", "alt": []}, {"chunks": ["这件衣服", "有点儿", "小"], "a": "这件衣服有点儿小。", "alt": []}, {"chunks": ["练书法", "可以帮助我", "学习", "汉字"], "a": "练书法可以帮助我学习汉字。", "alt": []}, {"chunks": ["请", "替我", "办", "一件事"], "a": "请替我办一件事。", "alt": []}], [{"chunks": ["在中国", "一般", "可以", "问年龄"], "a": "在中国，一般可以问年龄。", "alt": []}, {"chunks": ["我们学校", "里边", "有一个", "邮局"], "a": "我们学校里边有一个邮局。", "alt": []}, {"chunks": ["真对不起", "我", "不", "知道"], "a": "真对不起，我不知道。", "alt": []}, {"chunks": ["你", "能不能", "再说", "一遍"], "a": "你能不能再说一遍？", "alt": []}, {"chunks": ["您", "试试", "这件", "衣服"], "a": "您试试这件衣服。", "alt": []}, {"chunks": ["这两套", "房子", "都", "不错"], "a": "这两套房子都不错。", "alt": []}, {"chunks": ["大夫", "给我", "作了", "检查"], "a": "大夫给我作了检查。", "alt": []}, {"chunks": ["我", "应该", "怎么", "说"], "a": "我应该怎么说？", "alt": []}, {"chunks": ["他", "一起", "跟同屋", "去商场"], "a": "他跟同屋一起去商场。", "alt": []}, {"chunks": ["这个周末", "我要", "好好儿", "复习"], "a": "这个周末我要好好儿复习。", "alt": ["我这个周末要好好儿复习"]}], [{"chunks": ["今天", "想", "跟我", "一起去吗"], "a": "今天想跟我一起去吗？", "alt": []}, {"chunks": ["我也", "来", "看病"], "a": "我也来看病。", "alt": []}, {"chunks": ["长", "这件", "毛衣", "不太"], "a": "这件毛衣不太长。", "alt": []}, {"chunks": ["我们", "现在", "去", "好吗"], "a": "我们现在去好吗？", "alt": []}, {"chunks": ["下午", "我要", "去商店", "买东西"], "a": "下午我要去商店买东西。", "alt": ["我下午要去商店买东西"]}, {"chunks": ["在", "哪儿", "报名"], "a": "在哪儿报名？", "alt": []}, {"chunks": ["你", "想", "踢足球吗"], "a": "你想踢足球吗？", "alt": []}, {"chunks": ["明天早上", "小操场", "见"], "a": "明天早上小操场见。", "alt": []}, {"chunks": ["朋友", "问我", "哪一套", "更好"], "a": "朋友问我哪一套更好。", "alt": []}, {"chunks": ["你们", "是", "做什么", "工作的"], "a": "你们是做什么工作的？", "alt": []}]];
+const PRAISE = ['Chính xác, giỏi lắm!', 'Đúng rồi, phát huy nhé!', 'Tuyệt vời, em nhớ bài rất tốt.', 'Chuẩn luôn, làm tiếp câu sau nào!', 'Rất tốt, em tiến bộ rồi đấy.', '很好！Em làm đúng rồi.'];
+const RETRY = ['Tiếc quá, em xem lại đáp án màu xanh nhé.', 'Gần được rồi, ghi nhớ đáp án màu xanh nhé.', 'Không sao, sai một lần sẽ nhớ lâu hơn.', 'Em đọc lại cả câu với đáp án đúng nhé.', 'Cố lên, câu sau em làm được!', '加油！Xem kỹ từ được tô xanh nhé.'];
+const last = new Map();
+const say = list => { let t; do t = list[Math.floor(Math.random() * list.length)]; while (t === last.get(list)); last.set(list, t); return t; };
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+$$('.tab').forEach(t => t.onclick = () => {
+  $$('.tab').forEach(x => x.classList.toggle('active', x === t));
+  $$('section.panel').forEach(p => p.classList.toggle('active', p.id === t.dataset.panel));
+  window.scrollTo(0, 0);
+});
+$$('.gtab').forEach(t => t.onclick = () => {
+  const sec = t.closest('section');
+  $$('.gtab', sec).forEach(x => x.classList.toggle('on', x === t));
+  $$('.gpanel', sec).forEach(p => p.classList.toggle('on', p.id === t.dataset.g));
+});
+let zoom = 100;
+const setZoom = d => { zoom = Math.max(80, Math.min(160, zoom + d)); document.querySelector('main').style.zoom = zoom + '%'; document.getElementById('zoomLabel').textContent = zoom + '%'; };
+document.getElementById('btnZoomIn').onclick = () => setZoom(10);
+document.getElementById('btnZoomOut').onclick = () => setZoom(-10);
+$$('[data-box]').forEach(box => {
+  const items = $$('.quiz-item', box), score = document.querySelector(`[data-score="${box.dataset.box}"]`);
+  let right = 0, done = 0;
+  const show = () => score.textContent = `Đúng ${right} / ${done} câu đã làm · tổng ${items.length} câu`;
+  show();
+  items.forEach(it => $$('.opt-btn', it).forEach(b => b.onclick = () => {
+    if (it.dataset.done) return;
+    it.dataset.done = 1; done++;
+    const ok = b.dataset.k === it.dataset.a; if (ok) right++;
+    $$('.opt-btn', it).forEach(o => { o.disabled = true; if (o.dataset.k === it.dataset.a) o.classList.add('correct'); });
+    if (!ok) b.classList.add('wrong');
+    const f = it.querySelector('.quiz-feedback'); f.textContent = say(ok ? PRAISE : RETRY); f.classList.add('show');
+    show();
+  }));
+});
+$$('.ot-show').forEach(b => b.onclick = () => b.nextElementSibling.classList.toggle('show'));
+$$('.ot-vibtn').forEach(b => b.onclick = () => b.parentElement.classList.toggle('show-vi'));
+const norm = s => s.replace(/[^\u4e00-\u9fff]/g, '');
+$$('.ot-sb').forEach(sb => ORDERS[+sb.dataset.set].forEach((q, i) => {
+  const el = document.createElement('div'); el.className = 'sb-item';
+  el.innerHTML = `<div class="sb-prompt">Câu ${i + 1}</div><div class="sb-answer empty"></div><div class="sb-bank"></div>
+    <div class="sb-actions"><button class="modal-btn">Kiểm tra</button><button class="modal-btn">Đặt lại</button><button class="modal-btn">Xem đáp án</button></div><div class="sb-feedback"></div>`;
+  const ans = el.querySelector('.sb-answer'), bank = el.querySelector('.sb-bank'), fb = el.querySelector('.sb-feedback');
+  const [check, reset, reveal] = el.querySelectorAll('.sb-actions button');
+  q.chunks.forEach(c => {
+    const b = document.createElement('button'); b.className = 'sb-chunk cn'; b.textContent = c;
+    b.onclick = () => { (b.parentElement === bank ? ans : bank).appendChild(b); ans.classList.toggle('empty', !ans.children.length); fb.textContent = ''; fb.className = 'sb-feedback'; };
+    bank.appendChild(b);
+  });
+  check.onclick = () => {
+    const ok = [q.a].concat(q.alt || []).some(a => norm(ans.textContent) === norm(a));
+    fb.textContent = ok ? say(PRAISE) + ' ' + q.a : 'Chưa giống đáp án mẫu, em thử xếp lại hoặc bấm Xem đáp án nhé.';
+    fb.className = 'sb-feedback ' + (ok ? 'ok' : 'bad');
+  };
+  reset.onclick = () => { [...ans.children].forEach(b => bank.appendChild(b)); ans.classList.add('empty'); fb.textContent = ''; fb.className = 'sb-feedback'; };
+  reveal.onclick = () => { fb.textContent = 'Đáp án: ' + q.a; fb.className = 'sb-feedback ok'; };
+  sb.appendChild(el);
+}));
+</script>
+<!-- Nút về mục lục giáo trình, do tools/build_site.py gắn khi ghép -->
+<a class="lls-ve mo" href="../../giao-trinh/#yuedu" title="Về mục lục 汉语阅读教程" aria-label="Về mục lục 汉语阅读教程"><img src="/img/logo-hallo-128.png" alt="" width="26" height="26"><span>Mục lục</span></a>
+<style>.lls-ve{position:fixed;left:14px;bottom:14px;z-index:2147483000;display:flex;align-items:center;padding:3px;border-radius:999px;background:#fff;color:#2B2E45!important;
+border:1.5px solid #E3DFEE;text-decoration:none!important;font:700 13px/1 "Be Vietnam Pro",system-ui,-apple-system,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.1);opacity:.92;transition:opacity .2s,padding .3s}
+.lls-ve img{width:26px;height:26px;border-radius:50%;object-fit:contain;flex:none;background:#F7F5FB}
+.lls-ve span{max-width:0;overflow:hidden;white-space:nowrap;opacity:0;transition:max-width .3s,opacity .2s,margin .3s}
+.lls-ve.mo{opacity:1;padding-right:12px}.lls-ve.mo span{max-width:220px;opacity:1;margin-left:7px}
+@media (hover:hover){.lls-ve:hover{opacity:1;padding-right:12px}.lls-ve:hover span{max-width:220px;opacity:1;margin-left:7px}}
+.lls-ve:focus-visible{opacity:1;padding-right:12px}.lls-ve:focus-visible span{max-width:220px;opacity:1;margin-left:7px}
+@media print{.lls-ve{display:none}}</style>
+<script>(function(){const b=document.querySelector('.lls-ve');if(!b)return;setTimeout(()=>b.classList.remove('mo'),4000);
+function fit(){b.style.left=b.style.bottom='';
+ ['prev','pg-chip'].forEach(id=>{const t=document.getElementById(id);if(!t||!t.getClientRects().length||getComputedStyle(t).visibility==='hidden')return;
+  const q=t.getBoundingClientRect(),m=b.getBoundingClientRect();
+  if(q.top<m.bottom&&q.bottom>m.top&&q.left<m.right&&q.right>m.left)b.style.bottom=(innerHeight-q.top+8)+'px'});
+ const r=b.getBoundingClientRect();let x=14;
+ document.elementsFromPoint(r.left+4,r.top+r.height/2).forEach(e=>{if(e===b||b.contains(e)||e===document.body||e===document.documentElement)return;
+  for(let p=e;p&&p!==document.body;p=p.parentElement){const c=getComputedStyle(p).position;if(c==='fixed'||c==='sticky'){const q=p.getBoundingClientRect();if(q.width<innerWidth*.6)x=Math.max(x,q.right+14);break}}});
+ b.style.left=x+'px'}
+addEventListener('load',fit);addEventListener('resize',fit);setTimeout(fit,1500);
+new MutationObserver(()=>setTimeout(fit,350)).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+new MutationObserver(()=>setTimeout(fit,100)).observe(document.body,{childList:true})})();</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>
+<!-- Thống kê lượt xem GoatCounter, do tools/build_site.py gắn khi ghép -->
+<script>window.goatcounter={path:function(){return location.pathname}}</script><script data-goatcounter="https://lyulaoshi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script>addEventListener('load',function(){try{if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone)||sessionStorage.getItem('gcApp'))return;sessionStorage.setItem('gcApp','1');var n=0,t=setInterval(function(){if(window.goatcounter&&goatcounter.count){clearInterval(t);goatcounter.count({path:'mo-bang-app',title:'Mở bằng app',event:true})}else if(++n>20)clearInterval(t)},500)}catch(e){}})</script>
+</body>
+</html>
