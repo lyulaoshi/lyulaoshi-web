@@ -958,11 +958,20 @@
 /* mục lục luôn mở bên trái (máy tính, máy tính bảng ngang); điện thoại giữ thanh ngang phía trên */
 @media (min-width:761px){
   :root{--spine-w:210px;}
-  .spine, .spine.shut:not(.open), .spine:hover, .spine.open{width:var(--spine-w) !important; box-shadow:none !important; padding:18px 12px;}
+  .spine, .spine.shut:not(.open), .spine:hover, .spine.open{width:var(--spine-w) !important; box-shadow:none !important; padding:14px 12px; overflow-y:auto !important;}
   main{margin-left:calc(var(--spine-w) / 1.2) !important;}
   .spine .spine-title, .spine .spine-rule{display:block !important; opacity:1 !important;}
   .spine .spine-foot, .spine .tab .labelwrap{opacity:1 !important;}
   .spine .spine-mini{display:none !important;}
+}
+.ot-pick{display:none}
+@media (min-width:761px){
+  .spine .ot-pick{display:block; margin:0 0 4px 30px; flex:none;}
+  .ot-pick-h{display:none; color:#c9a86a; font-size:13px; font-weight:600; margin-bottom:8px;}
+  .ot-pick-row{display:flex; flex-direction:column; gap:4px;}
+  .ot-pick button{flex:none; height:28px; text-align:left; text-indent:12px; border:1px solid rgba(255,255,255,.28); border-radius:8px; background:transparent; color:var(--paper); font:600 14px 'Be Vietnam Pro', sans-serif; cursor:pointer; padding:0;}
+  .ot-pick button:hover{border-color:#c9a86a;}
+  .ot-pick button.on{background:var(--paper); color:var(--ink,#22201b); border-color:var(--paper);}
 }
 </style>
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" href="/img/favicon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
@@ -980,7 +989,7 @@
 <button class="tab" data-panel="mau-cau"><span class="num">01</span><span class="labelwrap"><span class="cn">语法</span><span class="vi">Ngữ pháp</span></span></button>
 <button class="tab" data-panel="trac-nghiem"><span class="num">02</span><span class="labelwrap"><span class="cn">选择题</span><span class="vi">Trắc nghiệm</span></span></button>
 <button class="tab" data-panel="tu-luan"><span class="num">03</span><span class="labelwrap"><span class="cn">写作题</span><span class="vi">Tự luận</span></span></button>
-<div class="spine-foot"><div class="spine-lecturer">吕老师</div></div></nav>
+<div class="ot-pick"><div class="ot-pick-h">Đề trắc nghiệm</div><div class="ot-pick-row"><button type="button" data-go="d0" data-p="trac-nghiem" aria-label="Đề trắc nghiệm, đề 1">Đề 1</button><button type="button" data-go="d1" data-p="trac-nghiem" aria-label="Đề trắc nghiệm, đề 2">Đề 2</button><button type="button" data-go="d2" data-p="trac-nghiem" aria-label="Đề trắc nghiệm, đề 3">Đề 3</button><button type="button" data-go="d3" data-p="trac-nghiem" aria-label="Đề trắc nghiệm, đề 4">Đề 4</button><button type="button" data-go="d4" data-p="trac-nghiem" aria-label="Đề trắc nghiệm, đề 5">Đề 5</button></div></div><div class="ot-pick"><div class="ot-pick-h">Đề tự luận</div><div class="ot-pick-row"><button type="button" data-go="e0" data-p="tu-luan" aria-label="Đề tự luận, đề 1">Đề 1</button><button type="button" data-go="e1" data-p="tu-luan" aria-label="Đề tự luận, đề 2">Đề 2</button><button type="button" data-go="e2" data-p="tu-luan" aria-label="Đề tự luận, đề 3">Đề 3</button><button type="button" data-go="e3" data-p="tu-luan" aria-label="Đề tự luận, đề 4">Đề 4</button><button type="button" data-go="e4" data-p="tu-luan" aria-label="Đề tự luận, đề 5">Đề 5</button></div></div><div class="spine-foot"><div class="spine-lecturer">吕老师</div></div></nav>
 <main>
 <div class="hero"><p class="eyebrow">《汉语阅读教程》第一册</p>
 <p class="backlinks"><a href="../../giao-trinh/#yuedu">← Mục lục 汉语阅读教程</a> · <a href="/">lyulaoshi.com</a></p>
@@ -1075,6 +1084,22 @@ $$('.ot-sb').forEach(sb => ORDERS[+sb.dataset.set].forEach((q, i) => {
   reveal.onclick = () => { fb.textContent = 'Đáp án: ' + q.a; fb.className = 'sb-feedback ok'; };
   sb.appendChild(el);
 }));
+</script>
+<script>
+// đặt các đề ngay dưới mục của chúng trong mục lục
+document.querySelectorAll('.ot-pick').forEach(function(p){
+  document.querySelector('.spine .tab[data-panel="' + p.querySelector('button').dataset.p + '"]').after(p);
+});
+document.addEventListener('click', function(e){
+  var b = e.target.closest('.ot-pick button'), g = e.target.closest('.gtab');
+  if (b) {
+    document.querySelector('.tab[data-panel="' + b.dataset.p + '"]').click();
+    var t = document.querySelector('.gtab[data-g="' + b.dataset.go + '"]');
+    t.click();
+    setTimeout(function(){ t.scrollIntoView({block:'start'}); window.scrollBy(0, -16); }, 700);
+  }
+  if (g) document.querySelectorAll('.ot-pick button').forEach(function(x){ x.classList.toggle('on', x.dataset.go === g.dataset.g); });
+});
 </script>
 <!-- Nút về mục lục giáo trình, do tools/build_site.py gắn khi ghép -->
 <a class="lls-ve mo" href="../../giao-trinh/#yuedu" title="Về mục lục 汉语阅读教程" aria-label="Về mục lục 汉语阅读教程"><img src="/img/logo-hallo-128.png" alt="" width="26" height="26"><span>Mục lục</span></a>
