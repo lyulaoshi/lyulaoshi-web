@@ -116,6 +116,7 @@ body.playing .wrap{max-width:900px}
       <span class="combo" id="combo"></span>
       <span class="hearts" id="hearts" aria-label="Số mạng"><svg class=lli-do aria-hidden=true><use href=/chung/ic.svg?v=0292ee5e#tim></use></svg><svg class=lli-do aria-hidden=true><use href=/chung/ic.svg?v=0292ee5e#tim></use></svg><svg class=lli-do aria-hidden=true><use href=/chung/ic.svg?v=0292ee5e#tim></use></svg></span>
       <span class="spacer"></span>
+      <button type="button" id="sndBtn"></button>
       <button type="button" id="pauseBtn"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=0292ee5e#tam-dung></use></svg> Dừng</button>
       <button type="button" id="quitBtn"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=0292ee5e#sai></use></svg></button>
     </div>
@@ -147,7 +148,7 @@ body.playing .wrap{max-width:900px}
 <script src="../../tu-vung/chu-de.js"></script>
 <script src="../bo-tu.js?v=9"></script>
 <script src="../giao-bai.js?v=7"></script>
-<script src="../tts.js?v=4"></script>
+<script src="../tts.js?v=5"></script>
 <script src="../vui.js?v=20261004"></script>
 <script>
 (function(){const r=document.documentElement,b=document.getElementById('themeBtn');
@@ -180,6 +181,21 @@ showBest();
 const field=$('field'),ans=$('ans');
 let pool,drops,score,combo,lives,missed,t0,last,spawnIn,wave,raf,paused,hitCount,alive,keys=0,playT=0;
 
+// âm thanh: hiệu ứng tự tạo bằng Web Audio (không cần file) + đọc chữ khi bắn trúng; nút loa tắt cả hai
+let sound=store.get('mc-sound')!==false,AC=null;
+function wake(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume()}catch(e){}}
+const SFX={ // [dạng sóng, âm lượng, độ dài mỗi nốt, cách nhau, các nốt]
+  hit:['triangle',.11,.11,.05,[660,990]],bad:['square',.06,.14,.08,[200,150]],
+  miss:['sine',.3,.28,0,[190]],end:['triangle',.16,.26,.17,[523,392,330,262]]};
+function sfx(kind){if(!sound)return;wake();if(!AC)return;const [type,vol,len,gap,notes]=SFX[kind];
+  notes.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*gap;
+    o.type=type;o.frequency.setValueAtTime(f,t);if(kind==='miss')o.frequency.exponentialRampToValueAtTime(70,t+len);
+    g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+len+.02)})}
+function paintSnd(){const b=$('sndBtn');b.innerHTML='<svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=0292ee5e#'+(sound?'loa':'loa-tat')+'></use></svg>';
+  b.setAttribute('aria-label',sound?'Tắt âm thanh':'Bật âm thanh');b.setAttribute('aria-pressed',sound)}
+paintSnd();
+$('sndBtn').onclick=()=>{sound=!sound;store.set('mc-sound',sound);paintSnd();if(!sound)TTS.stop();else wake();if(alive&&!paused)ans.focus()};
+
 function fit(){ // vừa màn hình, kể cả khi bàn phím điện thoại mở
   const vh=(window.visualViewport?visualViewport.height:innerHeight);
   const top=field.getBoundingClientRect().top-(window.visualViewport?visualViewport.offsetTop:0);
@@ -199,6 +215,7 @@ function spawn(){
   drops.push(d);
 }
 function start(){
+  wake();
   pool=[];[...picked].forEach(l=>HSK[l].forEach(w=>pool.push(Object.assign([w[0],w[1]],{k:norm(w[1])}))));
   drops=[];score=0;combo=0;lives=3;missed=[];wave=0;hitCount=0;spawnIn=0;paused=false;alive=true;keys=0;playT=0;tip(false);
   field.innerHTML='';hud();
@@ -227,11 +244,12 @@ function miss(d){
   remove(d);d.el.remove();lives--;combo=0;
   if(!missed.some(m=>m[0]===d.w[0]))missed.push(d.w);
   field.classList.remove('hurt');void field.offsetWidth;field.classList.add('hurt');hud();
+  sfx(lives>0?'miss':'end');
   if(lives>0)VUI.pop(VUI.mang(lives)||VUI.treu(),field,'bad');
   if(lives<=0)end();
 }
 function hit(d){
-  remove(d);combo++;hitCount++;keys+=d.key.length;
+  remove(d);combo++;hitCount++;keys+=d.key.length;sfx('hit');if(sound)TTS.say(d.w[0]);
   const pts=Math.round(10*d.w[0].length*(1+Math.min(combo,10)*.1)*(d.hint?.5:1));
   score+=pts;if(hitCount%8===0)wave++;
   const p=document.createElement('span');p.className='pop';p.textContent='+'+pts;
@@ -258,7 +276,7 @@ ans.addEventListener('input',()=>{if(composing)return;
   if(clean!==raw)ans.value=clean;
   aim()});
 $('typer').addEventListener('submit',e=>{e.preventDefault();
-  if(!tryHit()&&ans.value){combo=0;hud();ans.classList.remove('bad');void ans.offsetWidth;ans.classList.add('bad');ans.select()}});
+  if(!tryHit()&&ans.value){combo=0;sfx('bad');hud();ans.classList.remove('bad');void ans.offsetWidth;ans.classList.add('bad');ans.select()}});
 function setPause(p){paused=p;$('pauseBtn').innerHTML=p?'<svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=0292ee5e#phat></use></svg> Chơi tiếp':'<svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=0292ee5e#tam-dung></use></svg> Dừng';
   let o=field.querySelector('.paused');
   if(p&&!o){o=document.createElement('div');o.className='paused';o.textContent='Tạm dừng · 暂停';field.appendChild(o)}

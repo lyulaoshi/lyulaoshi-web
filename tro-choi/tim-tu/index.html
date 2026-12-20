@@ -165,6 +165,8 @@ h1{font-size:clamp(30px,4.6vw,46px);font-weight:800;line-height:1.1;margin-top:4
 <script src="../hsk-words.js"></script>
 <script src="../tts.js?v=4"></script>
 <script src="../vui.js?v=20261004"></script>
+<script src="../vuot-ai/am.js"></script>
+<script src="../hieu-ung.js?v=1"></script>
 <script src="../nhom-chu.js?v=1"></script>
 <script>
 (function(){const r=document.documentElement,b=document.getElementById('themeBtn');
@@ -283,11 +285,11 @@ function check(cells){
   if(!cells||cells.length<2)return false;const s=cells.map(p=>grid[p.y][p.x]).join(''),rev=[...s].reverse().join('');
   const w=list.find(w=>!w.done&&(w.w===s||w.w===rev)&&((cells[0].x===w.x0&&cells[0].y===w.y0)||(cells[cells.length-1].x===w.x0&&cells[cells.length-1].y===w.y0)));
   if(!w){const k=key(cells),b=bonus.find(b=>b.keys.includes(k));
-    if(b&&!b.done){b.done=true;b.cells=cells;TTS.say(b.w);const a=center(b.cells[0]),e=center(b.cells[b.cells.length-1]);
+    if(b&&!b.done){b.done=true;b.cells=cells;HU('coin');TTS.say(b.w);const a=center(b.cells[0]),e=center(b.cells[b.cells.length-1]);
       $('lines').insertAdjacentHTML('beforeend','<line class="bonus" x1="'+a[0]+'" y1="'+a[1]+'" x2="'+e[0]+'" y2="'+e[1]+'" stroke="#C99A14" stroke-width="'+a[2]*.5+'"/>');
       $('bonus').textContent=bonus.filter(b=>b.done).length;$('msg').innerHTML='<span class="ok"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=0292ee5e#qua></use></svg> Từ thưởng bí mật! '+b.w+' '+b.p+' +50</span>';return true}
-    $('msg').innerHTML='<span class="bad">「'+s+'」 '+(b?'đã tìm rồi':'không phải từ cần tìm · '+VUI.treu())+'</span>';return false}
-  w.done=true;found++;drawFound(w);TTS.say(w.w);const el=$('w'+list.indexOf(w));el.classList.add('found');el.querySelector('.hz').textContent=w.w;el.querySelector('.py').textContent=w.p;
+    HU('unpick');$('msg').innerHTML='<span class="bad">「'+s+'」 '+(b?'đã tìm rồi':'không phải từ cần tìm · '+VUI.treu())+'</span>';return false}
+  w.done=true;found++;HU('ok');drawFound(w);TTS.say(w.w);const el=$('w'+list.indexOf(w));el.classList.add('found');el.querySelector('.hz').textContent=w.w;el.querySelector('.py').textContent=w.p;
   $('found').textContent=found;$('msg').innerHTML='<span class="ok">'+VUI.any(['Tìm ra rồi!','好眼力！','Tinh mắt ghê!',VUI.khen()])+' '+w.w+' '+w.p+'</span>';
   if(found===list.length)setTimeout(win,700);return true;
 }

@@ -138,6 +138,8 @@ h1{font-size:clamp(30px,4.6vw,46px);font-weight:800;line-height:1.1;margin-top:4
 <script src="../giao-bai.js?v=7"></script>
 <script src="../tts.js?v=4"></script>
 <script src="../vui.js?v=20261004"></script>
+<script src="../vuot-ai/am.js"></script>
+<script src="../hieu-ung.js?v=1"></script>
 <script>
 (function(){const r=document.documentElement,b=document.getElementById('themeBtn');
  const cur=()=>r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
@@ -196,13 +198,13 @@ function hud(){$('moves').textContent=moves;$('pairs').textContent=done}
 function flip(b,c){
   if(lock||b.classList.contains('up')||b.classList.contains('done'))return;
   if(!t0){t0=performance.now();tick=setInterval(()=>$('clock').textContent=fmt(Math.floor((performance.now()-t0)/1000)),500)}
-  b.classList.add('up');b.setAttribute('aria-label',c.v);open.push([b,c]);
+  b.classList.add('up');b.setAttribute('aria-label',c.v);HU('pick');open.push([b,c]);
   if(c.t==='hz')TTS.say(c.v);
   if(open.length<2)return;
   moves++;const [[b1,c1],[b2,c2]]=open;open=[];
-  if(c1.i===c2.i){b1.classList.add('done');b2.classList.add('done');done++;TTS.say(words[c1.i][0]);hud();vuiRun++;if(done<N)VUI.pop(vuiRun>=2?vuiRun+' cặp liền! '+VUI.khen():VUI.khen(),b2,'good');
+  if(c1.i===c2.i){b1.classList.add('done');b2.classList.add('done');done++;HU('ok');TTS.say(words[c1.i][0]);hud();vuiRun++;if(done<N)VUI.pop(vuiRun>=2?vuiRun+' cặp liền! '+VUI.khen():VUI.khen(),b2,'good');
     if(done===N)setTimeout(win,700)}
-  else{lock=true;b1.classList.add('miss');b2.classList.add('miss');hud();if(vuiRun>=3)VUI.pop(VUI.sai(vuiRun),b2,'bad');else if(moves%4===0)VUI.pop(VUI.treu(),b2,'bad');vuiRun=0;
+  else{HU('no');lock=true;b1.classList.add('miss');b2.classList.add('miss');hud();if(vuiRun>=3)VUI.pop(VUI.sai(vuiRun),b2,'bad');else if(moves%4===0)VUI.pop(VUI.treu(),b2,'bad');vuiRun=0;
     setTimeout(()=>{[b1,b2].forEach(x=>{x.classList.remove('up','miss');x.setAttribute('aria-label','Thẻ úp')});lock=false},900)}
 }
 let vuiRun=0;

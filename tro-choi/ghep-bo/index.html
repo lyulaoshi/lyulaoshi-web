@@ -152,6 +152,8 @@ h1{font-size:clamp(30px,4.6vw,46px);font-weight:800;line-height:1.1;margin-top:4
 <script src="../giao-bai.js?v=7"></script>
 <script src="../tts.js?v=4"></script>
 <script src="../vui.js?v=20261004"></script>
+<script src="../vuot-ai/am.js"></script>
+<script src="../hieu-ung.js?v=1"></script>
 <script src="../nhom-chu.js?v=1"></script>
 <script>
 (function(){const r=document.documentElement,b=document.getElementById('themeBtn');
@@ -284,9 +286,9 @@ function answer(ok,o,btn){
   TTS.say(cur.c);
   if(ok){streak++;right++;
     const base=mode==='build'?150:100,pts=Math.round(base*(1+Math.min(streak-1,9)*.1));score+=pts;
-    $('fb').innerHTML='<span class="good">'+VUI.dung(streak)+' +'+pts+'</span><span>'+explain(cur)+'</span>';
+    HU('ok');$('fb').innerHTML='<span class="good">'+VUI.dung(streak)+' +'+pts+'</span><span>'+explain(cur)+'</span>';
     hud();setTimeout(next,mode==='rush'?700:1500);
-  }else{const was=streak;streak=0;if(btn)btn.classList.add('no');wrongs.push([cur,o]);
+  }else{const was=streak;streak=0;if(btn)btn.classList.add('no');wrongs.push([cur,o]);HU('no');
     if(mode==='rush'){rushEnd-=5000;$('fb').innerHTML='<span class="bad">Sai rồi! −5 giây · '+VUI.sai(was)+'</span><span>'+explain(cur)+'</span>';hud();setTimeout(next,1300);return}
     $('fb').innerHTML='<span class="bad">'+(mode==='build'?'Lắp nhầm rồi! ':'Ghép nhầm rồi! ')+VUI.sai(was)+'</span><span>'+explain(cur)+'</span><button class="btn pri" type="button" id="goOn">Câu tiếp →</button>';
     hud();$('goOn').onclick=next;$('goOn').focus()}

@@ -158,6 +158,8 @@ h1{font-size:clamp(30px,4.6vw,46px);font-weight:800;line-height:1.1;margin-top:4
 
 <script src="../tts.js?v=4"></script>
 <script src="../vui.js?v=20261004"></script>
+<script src="../vuot-ai/am.js"></script>
+<script src="../hieu-ung.js?v=1"></script>
 <script src="../luong-tu.js?v=1"></script>
 <script>
 (function(){const r=document.documentElement,b=document.getElementById('themeBtn');
@@ -241,7 +243,7 @@ function choose(b){
   if(!alive||paused||locked||!cur)return;
   const x=cur._x,k=b.dataset.k;tries++;
   if(x.ok.includes(k)){
-    locked=true;combo++;got++;const pts=10+Math.min(combo,10)*2;score+=pts;
+    locked=true;combo++;got++;HU('ok');const pts=10+Math.min(combo,10)*2;score+=pts;
     if(combo%5===0){timeLeft=Math.min(TOTAL,timeLeft+3);VUI.pop('+3 giây!',$('timer'),'good')}
     else{const cm=VUI.combo(combo);if(cm)VUI.pop(cm,b,'good')}
     const c=LT.cum(1,k,x),also=x.ok.filter(o=>o!==k&&boxes.includes(o));
@@ -250,7 +252,7 @@ function choose(b){
     if(sound)TTS.say(c.zh);
     flyInto(cur,b);queue.shift();hud();setTimeout(feed,380);
   }else{
-    combo=0;timeLeft=Math.max(0,timeLeft-3);hud();
+    combo=0;timeLeft=Math.max(0,timeLeft-3);hud();HU('no');
     b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');
     const right=[...document.querySelectorAll('.box')].find(y=>x.ok.includes(y.dataset.k));
     if(right){right.classList.remove('show');void right.offsetWidth;right.classList.add('show')}

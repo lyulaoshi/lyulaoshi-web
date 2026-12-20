@@ -8,16 +8,6 @@ X-WR-TIMEZONE:Asia/Ho_Chi_Minh
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:cau-20261119@lyulaoshi.com
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20261119
-DTEND;VALUE=DATE:20261120
-SUMMARY:心里有光，走哪儿都亮。
-DESCRIPTION:Xīnli yǒu guāng\, zǒu nǎr dōu liàng.\nLòng có ánh s
- áng thì đi đâu cũng sáng.\n\nhttps://lyulaoshi.com/#hom-nay
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:cau-20261120@lyulaoshi.com
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20261120
@@ -7908,6 +7898,16 @@ DTEND;VALUE=DATE:20281219
 SUMMARY:礼轻情意重。
 DESCRIPTION:Lǐ qīng qíngyì zhòng.\nCủa ít lòng nhiều.\n\nhttps:
  //lyulaoshi.com/#hom-nay
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cau-20281219@lyulaoshi.com
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20281219
+DTEND;VALUE=DATE:20281220
+SUMMARY:吃一堑，长一智。
+DESCRIPTION:Chī yí qiàn\, zhǎng yí zhì.\nVấp một lần\, khôn t
+ hêm một chút.\n\nhttps://lyulaoshi.com/#hom-nay
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

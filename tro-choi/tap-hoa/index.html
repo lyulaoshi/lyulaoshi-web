@@ -169,6 +169,8 @@ h1{font-size:clamp(30px,4.6vw,46px);font-weight:800;line-height:1.1;margin-top:4
 
 <script src="../tts.js?v=4"></script>
 <script src="../vui.js?v=20261004"></script>
+<script src="../vuot-ai/am.js"></script>
+<script src="../hieu-ung.js?v=1"></script>
 <script src="../luong-tu.js?v=1"></script>
 <script>
 (function(){const r=document.documentElement,b=document.getElementById('themeBtn');
@@ -279,12 +281,12 @@ function give(){
   const o=order,okN=pick[0]===o.nzh,okM=o.x.ok.includes(pick[1]),okX=pick[2]===o.x,said=pick[0]+pick[1]+pick[2].zh;
   if(okN&&okM&&okX){
     const tip=Math.round(o.price*.5*patience/PATIENCE),earn=o.price+tip;money+=earn;served++;
-    $('cust').innerHTML=face(look,'happy');coin('+'+earn+' 块');
+    $('cust').innerHTML=face(look,'happy');HU('coin');coin('+'+earn+' 块');
     const also=pick[1]!==o.x.m?'<span class="tip">Đúng! Người ta hay nói <b lang="zh">'+o.c.zh+'</b> hơn.</span>':'';
     $('msg').innerHTML='<span class="ok">'+VUI.khen()+' '+(tip>0?'(boa '+tip+' 块)':'')+'</span> <span class="zh" lang="zh">'+said+'</span> '+o.c.py+also;
     TTS.say(said+'，给您。');hud();leave(1800);
   }else{
-    lives--;$('cust').innerHTML=face(look,'huh');
+    lives--;$('cust').innerHTML=face(look,'huh');HU('no');
     const why=!okN?(pick[0]==='二'&&o.n===2?'Số 2 trước lượng từ phải là <b lang="zh">两</b>, không dùng 二.':'Số / 这 / 那 chưa đúng: khách cần <b lang="zh">'+o.nzh+'</b>.')
       :!okM?'<b lang="zh">'+o.x.zh+'</b> dùng lượng từ <b lang="zh">'+o.x.m+'</b>: '+esc(MW[o.x.m][4])
       :'Khách gọi <b>'+esc(o.x.vi)+'</b> là <b lang="zh">'+o.x.zh+'</b> chứ không phải '+pick[2].zh+' ('+esc(pick[2].vi)+').';
@@ -296,7 +298,7 @@ function give(){
 function coin(t){const s=$('shop'),p=document.createElement('span');p.className='coin';p.textContent=t;p.style.left='120px';p.style.top='70px';s.appendChild(p);setTimeout(()=>p.remove(),1000)}
 function leave(ms,angry){setTimeout(()=>{if(!alive)return;if(angry)$('cust').innerHTML=face(look,'angry');const cu=$('cust');cu.className='cust leave';
   setTimeout(()=>{$('msg').innerHTML='';next()},520)},ms)}
-function timeout(){locked=true;lives--;$('cust').innerHTML=face(look,'angry');missed.push({o:order,said:'(hết giờ)'});
+function timeout(){locked=true;lives--;HU('time');$('cust').innerHTML=face(look,'angry');missed.push({o:order,said:'(hết giờ)'});
   $('msg').innerHTML='<span class="bad">'+VUI.hetgio()+' Khách bỏ về rồi!</span> Đáp án: <span class="zh" lang="zh">'+order.c.zh+'</span> '+order.c.py;
   hud();leave(2600)}
 function tick(now){

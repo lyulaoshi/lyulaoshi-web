@@ -145,6 +145,8 @@ h1{font-size:clamp(30px,4.6vw,46px);font-weight:800;line-height:1.1;margin-top:4
 <script src="../giao-bai.js?v=7"></script>
 <script src="../tts.js?v=4"></script>
 <script src="../vui.js?v=20261004"></script>
+<script src="../vuot-ai/am.js"></script>
+<script src="../hieu-ung.js?v=1"></script>
 <script src="../pinyin.js?v=1"></script>
 <script>
 (function(){const r=document.documentElement,b=document.getElementById('themeBtn');
@@ -219,10 +221,10 @@ function answer(o,btn){
   if(ok){streak++;right++;
     const bonus=mode==='challenge'?Math.round(Math.max(0,LIMIT-(performance.now()-t0)/1000)*10):0;
     const pts=Math.round((100+bonus)*(1+Math.min(streak-1,9)*.1));score+=pts;
-    $('fb').innerHTML='<span class="good">'+VUI.dung(streak)+' +'+pts+'</span>';
+    HU('ok');$('fb').innerHTML='<span class="good">'+VUI.dung(streak)+' +'+pts+'</span>';
     hud();setTimeout(next,TTS.can(w)?1400:900);
   }else{const was=streak;streak=0;if(mode==='challenge')lives--;if(btn)btn.classList.add('no');wrongs.push([w,ss,o]);
-    $('fb').innerHTML='<span class="bad">'+(o?'Sai thanh rồi! '+VUI.sai(was):VUI.hetgio())+(mode==='challenge'?VUI.mang(lives,' · '):'')+'</span><span>'+
+    HU(o?'no':'time');$('fb').innerHTML='<span class="bad">'+(o?'Sai thanh rồi! '+VUI.sai(was):VUI.hetgio())+(mode==='challenge'?VUI.mang(lives,' · '):'')+'</span><span>'+
       [...w].map((c,i)=>'<span lang="zh">'+c+'</span> '+mark(ss[i].bare,ss[i].tone)+' ('+TN(ss[i].tone)+')').join(' · ')+'</span>'+
       ' '+TTS.btn(w)+'<button class="btn pri" type="button" id="goOn">Câu tiếp →</button>';
     hud();$('goOn').onclick=next;$('goOn').focus()}

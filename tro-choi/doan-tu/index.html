@@ -216,6 +216,8 @@ h1{font-size:clamp(30px,4.6vw,46px);font-weight:800;line-height:1.1;margin-top:4
 
 <footer class="wrap">Từ vựng và pinyin theo đề cương thi HSK mới 《HSK考试大纲》(汉考国际, 2025) · Ý tưởng từ trò 汉兜 (Handle) · © 吕老师汉语盒 · Lyu Laoshi Chinese Box</footer>
 
+<script src="../vuot-ai/am.js"></script>
+<script src="../hieu-ung.js?v=1"></script>
 <script src="../hsk-words.js"></script>
 <script src="../hsk79-words.js?v=1"></script>
 <script src="../tts.js?v=4"></script>
@@ -317,7 +319,7 @@ function guess(g){
   if(rows.length>=maxT()){if(!extra)showRescue(true);else finish(false)}
   else $('msg').innerHTML=(maxT()-rows.length===1?ICT('dong-ho','do',any(FUN.last)):ICT(any(['mat-nhech','mat-choang','kinh-lup']),'',any(FUN.miss))+' · còn <b>'+(maxT()-rows.length)+'</b> lượt'+(extra?' cứu nguy':''));
 }
-function bad(t){const i=$('ans');i.classList.remove('bad');void i.offsetWidth;i.classList.add('bad');$('msg').innerHTML='<span class="bad">'+t+'</span>'}
+function bad(t){HU('unpick');const i=$('ans');i.classList.remove('bad');void i.offsetWidth;i.classList.add('bad');$('msg').innerHTML='<span class="bad">'+t+'</span>'}
 let composing=false;$('ans').addEventListener('compositionstart',()=>composing=true);$('ans').addEventListener('compositionend',()=>setTimeout(()=>composing=false,0));
 $('typer').addEventListener('submit',e=>{e.preventDefault();if(composing||over)return;
   const raw=$('ans').value.trim();if(!raw)return;
@@ -347,7 +349,7 @@ function finish(win){
   const already=over;over=true;render();
   if(!already){window.TCX&&TCX.xong();const st=store.get('dt-stat')||{played:0,won:0,streak:0};st.played++;
     if(win){st.won++;if(rows.length<=TRIES)st.streak++}else st.streak=0; // thắng nhờ cứu nguy: không cộng chuỗi thắng
-    store.set('dt-stat',st);saveDaily(true)}
+    HU(win?'win':'lose');store.set('dt-stat',st);saveDaily(true)}
   const won=rows.length&&rows[rows.length-1].w===ans.w,saved=won&&rows.length>TRIES;
   setTimeout(()=>{
     $('play').hidden=true;$('over').hidden=false;scrollTo(0,0);

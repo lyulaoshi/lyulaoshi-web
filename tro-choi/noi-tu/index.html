@@ -147,6 +147,8 @@ h1{font-size:clamp(30px,4.6vw,46px);font-weight:800;line-height:1.1;margin-top:4
 <script src="../hsk-words.js"></script>
 <script src="../tts.js?v=4"></script>
 <script src="../vui.js?v=20261004"></script>
+<script src="../vuot-ai/am.js"></script>
+<script src="../hieu-ung.js?v=1"></script>
 <script src="../nhom-chu.js?v=1"></script>
 <script src="../hsk79-words.js?v=1"></script>
 <script>
@@ -230,14 +232,14 @@ function ok(y,btn){
   const secs=Math.max(0,limit-(performance.now()-t0)/1000),pts=Math.round((mode==='type'?20:10)*(1+chain.length*.1)+secs);
   score+=pts;
   if(btn){btn.classList.add('ok');btn.querySelector('small').textContent=y.p;document.querySelectorAll('.opt').forEach(b=>b.disabled=true)}
-  $('fb').innerHTML='<span class="good">'+VUI.dung(chain.length)+' +'+pts+'</span><span><span class="zh" lang="zh">'+y.w+'</span> '+y.p+'</span>';
+  HU('ok');$('fb').innerHTML='<span class="good">'+VUI.dung(chain.length)+' +'+pts+'</span><span><span class="zh" lang="zh">'+y.w+'</span> '+y.p+'</span>';
   setWord(y);hud();setTimeout(turn,mode==='pick'?1000:1200);
 }
 function fail(y,btn){
   if(locked)return;locked=true;clearInterval(timerId);
   if(btn){btn.classList.add('no');document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;const w=b.textContent.replace(/[a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü\s']+$/i,'');const p=POOL.find(z=>z.w===w);if(p)b.querySelector('small').textContent=p.p;if(w[0]===curW.w.slice(-1))b.classList.add('ok')})}
   missed={y,last:curW.w.slice(-1),sample:shuffle(nextsOf(curW)).slice(0,3)};
-  $('fb').innerHTML='<span class="bad">'+(y?'Nối sai rồi! '+VUI.sai(chain.length):VUI.hetgio())+'</span>';
+  HU(y?'no':'time');$('fb').innerHTML='<span class="bad">'+(y?'Nối sai rồi! '+VUI.sai(chain.length):VUI.hetgio())+'</span>';
   setTimeout(()=>end('fail'),1300);
 }
 let missed=null;

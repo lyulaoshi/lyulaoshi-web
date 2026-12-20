@@ -138,6 +138,8 @@ canvas{display:block;width:100%;height:auto;border-radius:18px;background:var(--
 <script src="../giao-bai.js?v=7"></script>
 <script src="../tts.js?v=4"></script>
 <script src="../vui.js?v=20261004"></script>
+<script src="../vuot-ai/am.js"></script>
+<script src="../hieu-ung.js?v=1"></script>
 <script src="../nhom-chu.js?v=1"></script>
 <script>
 (function(){const r=document.documentElement,b=document.getElementById('themeBtn');
@@ -217,14 +219,14 @@ function step(){
   const fi=foods.findIndex(f=>f.x===nx&&f.y===ny);
   if(fi<0){snake.pop()}
   else{const f=foods[fi];foods.splice(fi,1);
-    if(f.i===pos){pos++;score+=10;$('slots').children[f.i].textContent=f.c;$('slots').children[f.i].classList.add('on');
+    if(f.i===pos){pos++;HU('pick',pos);score+=10;$('slots').children[f.i].textContent=f.c;$('slots').children[f.i].classList.add('on');
       $('msg').innerHTML='<span class="ok">Ngon! '+(pos<word[0].length?'Chữ tiếp theo…':'')+'</span>';
-      if(pos===word[0].length){const pts=30+word[0].length*10;score+=pts;done.push(word);TTS.say(word[0]);
+      if(pos===word[0].length){const pts=30+word[0].length*10;score+=pts;done.push(word);HU('ok');TTS.say(word[0]);
         $('msg').innerHTML='<span class="ok">'+VUI.dung(done.length)+' Ghép xong <span lang="zh">'+word[0]+'</span> '+word[1]+' · +'+pts+'</span>';
         speed=Math.max(SPEED[sp][1],speed-SPEED[sp][2]);clearInterval(timer);timer=setInterval(step,speed);
         $('py').textContent=word[1];setTimeout(()=>{if(alive)newWord()},0)}
     }else{
-      snake.pop();if(snake.length>3)snake.pop();lives--;flash=6;hud();
+      snake.pop();if(snake.length>3)snake.pop();lives--;HU('hurt');flash=6;hud();
       $('msg').innerHTML='<span class="bad">Ăn nhầm 「'+f.c+'」'+(f.i>=0?' (sai thứ tự)':'')+'! '+(VUI.mang(lives)||'Mất 1 mạng')+'</span>';
       if(f.i>=0){const[x,y]=free();foods.push({...f,x,y})}
       if(lives<=0)return crash('Hết mạng rồi!')}

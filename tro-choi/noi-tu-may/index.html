@@ -246,6 +246,8 @@ h1{font-size:clamp(30px,4.6vw,46px);font-weight:800;line-height:1.1;margin-top:4
 <script src="../../tu-vung/nghia-hsk2-3.js"></script>
 <script src="../tts.js?v=4"></script>
 <script src="../vui.js?v=20261004"></script>
+<script src="../vuot-ai/am.js"></script>
+<script src="../hieu-ung.js?v=1"></script>
 <script>
 (function(){const r=document.documentElement,b=document.getElementById('themeBtn');
  const cur=()=>r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
@@ -336,7 +338,7 @@ function choose(y,btn){
   locked=true;clearInterval(timerId);
   const secs=Math.max(0,TURN-(performance.now()-t0)/1000),p=Math.round(10+secs);pts+=p;
   btn.classList.add('ok');document.querySelectorAll('.card').forEach(b=>b.disabled=true);
-  $('fb').innerHTML='<span class="good">'+VUI.dung(chain.length)+' +'+p+'</span>';
+  HU('ok');$('fb').innerHTML='<span class="good">'+VUI.dung(chain.length)+' +'+p+'</span>';
   used.add(y.w);cur=y;chain.push({x:y,by:'me'});sayw(y.w);drawHud();
   setTimeout(()=>{showCur('me');
     if(!nexts(cur).length)return endRound('me','Máy hết từ để nối rồi!');
@@ -345,7 +347,7 @@ function miss(y,btn){
   if(locked)return;locked=true;clearInterval(timerId);heartsN--;
   if(btn){btn.classList.add('no')}
   const good=nexts(cur);
-  $('fb').innerHTML='<span class="bad">'+(y?'Chưa nối được! '+VUI.sai(chain.length):VUI.hetgio())+'</span>'+(heartsN>0&&good.length?'':'' );
+  HU(y?'no':'time');$('fb').innerHTML='<span class="bad">'+(y?'Chưa nối được! '+VUI.sai(chain.length):VUI.hetgio())+'</span>'+(heartsN>0&&good.length?'':'' );
   drawHud();
   if(heartsN<=0)return setTimeout(()=>endRound('ai','Hết tim rồi, máy thắng ván.'),1100);
   setTimeout(()=>{if(alive)playerTurn()},1100)}

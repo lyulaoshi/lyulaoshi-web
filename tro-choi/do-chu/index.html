@@ -205,6 +205,8 @@ h1{font-size:clamp(30px,4.6vw,46px);font-weight:800;line-height:1.1;margin-top:4
 <script src="../hsk-words.js"></script>
 <script src="../tts.js?v=4"></script>
 <script src="../vui.js?v=20261004"></script>
+<script src="../vuot-ai/am.js"></script>
+<script src="../hieu-ung.js?v=1"></script>
 <script src="cau-do.js?v=4"></script>
 <script src="/chung/ic-ve.js?v=48391949"></script>
 <script src="../qr-anh.js?v=2"></script>
@@ -306,7 +308,7 @@ function openSos(x,after){
 $('sosBtn').onclick=()=>{if(solved||duel)return;if(sosLeft<=0&&!sosCur)return;
   openSos(cur,()=>{if(!sosCur){sosCur=true;sosLeft--}sosLabel();
     $('fb').innerHTML='<span class="good"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=0292ee5e#loa-to></use></svg> Đã gửi lời cầu cứu!</span><span class="muted">Trong lúc chờ bạn trả lời, em cứ thử đoán tiếp nhé</span>'})};
-function wrong(){const was=streak;streak=0;tries++;cost(30);$('streak').textContent='';
+function wrong(){const was=streak;streak=0;tries++;HU('no');cost(30);$('streak').textContent='';
   $('fb').innerHTML='<span class="bad">'+VUI.sai(was)+'</span>'+(tries===1&&!h0&&!h1&&!h2?'<span class="muted">Bí thì mở gợi ý <svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=0292ee5e#but></use></svg> <svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=0292ee5e#tin-nhan></use></svg> <svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=0292ee5e#manh-ghep></use></svg>, hoặc <svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=0292ee5e#cuu></use></svg> cầu cứu bạn bè nhé</span>':'')}
 let composing=false;$('ans').addEventListener('compositionstart',()=>composing=true);$('ans').addEventListener('compositionend',()=>setTimeout(()=>composing=false,0));
 $('typer').addEventListener('submit',e=>{e.preventDefault();if(solved||composing)return;const raw=$('ans').value.trim();if(!raw)return;
@@ -326,7 +328,7 @@ function solve(ok){
   const sec=Math.max(1,Math.round((performance.now()-t0)/1000));clearInterval(tick);
   const me={x:cur,ok,got,p:ok?pts:0,t:sec,g:(h0?1:0)+(h1?1:0)+(h2?1:0),s:tries,sos:sosCur};results.push(me);
   if(duel)return duel.type==='cuu'?rescueResult(me):duelResult(me);
-  const head=ok?'<span class="good">'+(tries===0&&!h0&&!h1&&!h2?VUI.any(['Đoán một phát trúng luôn!','猜对了！Thông minh ghê','Giải đố như thần',VUI.dung(streak)]):VUI.dung(streak))+' +'+got+'</span>'
+  HU(ok?'ok':'no');const head=ok?'<span class="good">'+(tries===0&&!h0&&!h1&&!h2?VUI.any(['Đoán một phát trúng luôn!','猜对了！Thông minh ghê','Giải đố như thần',VUI.dung(streak)]):VUI.dung(streak))+' +'+got+'</span>'
     :'<span class="bad">'+VUI.any(['Câu này hóc thật','Chữ Hán giấu kỹ ghê','Lần sau gặp lại là biết liền'])+'</span>';
   $('fb').innerHTML=head+'<div class="sol">'+solHTML()+
     (ok?'<div class="nudge">'+VUI.any(['Câu này hay nè, thách bạn thử xem ai nhanh hơn?','Em giải trong '+sec+' giây, bạn em làm được không?','Đố bạn thân câu này đi, cá là bí luôn'])+'</div>':'')+
@@ -350,7 +352,7 @@ function duelResult(me){window.TCX&&TCX.xong();
   const verdict=win>0?VUI.any(['<svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=0292ee5e#cup></use></svg> Em thắng '+a.ten+' rồi! Gửi kết quả khoe đi','<svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=0292ee5e#cup></use></svg> Thắng đẹp! '+a.ten+' phải khao trà sữa rồi','<svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=0292ee5e#cup></use></svg> Quá đỉnh, '+a.ten+' chắc đang ngỡ ngàng']):
     win<0?VUI.any([''+a.ten+' nhỉnh hơn chút xíu… thách người khác gỡ gạc nào!','Thua keo này, ta bày keo khác!','Suýt nữa thôi! Chuyền câu này cho bạn khác thử xem']):
     (!a.ok&&!me.ok)?'<svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=0292ee5e#bat-tay></use></svg> Cả hai cùng bó tay, câu này hóc thật!':'<svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=0292ee5e#bat-tay></use></svg> Hòa! Hai bạn ngang tài ngang sức';
-  if(win>0)award('win');
+  HU(win>0?'win':'lose');if(win>0)award('win');
   $('fb').innerHTML='<div class="sol">'+solHTML()+
     '<div class="vs">'+side(a.ten,a,win<0)+'<div class="mid">VS</div>'+side(nm,me,win>0)+'</div><div class="verdict">'+verdict+'</div>'+
     '<div class="acts"><button class="btn hot" type="button" id="backBtn"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=0292ee5e#loa-to></use></svg> Khoe kết quả với '+esc(a.ten)+'</button><button class="btn sec" type="button" id="fwdBtn"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=0292ee5e#kiem></use></svg> Thách tiếp người khác</button><button class="btn sec" type="button" id="freeBtn"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=0292ee5e#xuc-xac></use></svg> Chơi cả ván</button></div></div>';
@@ -365,7 +367,7 @@ function duelResult(me){window.TCX&&TCX.xong();
   setTimeout(()=>$('fb').scrollIntoView({block:'nearest',behavior:'smooth'}),60);
 }
 // cứu trợ: giải được thì gửi gợi ý hoặc đáp án cho bạn đang bí; không giải được thì chuyền tiếp lời cầu cứu
-function rescueResult(me){window.TCX&&TCX.xong();
+function rescueResult(me){window.TCX&&TCX.xong();HU(me.ok?'win':'lose');
   const a=duel,t=esc(a.ten);
   $('fb').innerHTML='<div class="sol">'+solHTML()+(me.ok?
     '<div class="verdict"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=0292ee5e#sieu-nhan></use></svg> Em giải được rồi! Giờ gửi cứu trợ cho '+t+' nào:</div><div class="acts"><button class="btn sec" type="button" id="hintSend"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=0292ee5e#den></use></svg> Chỉ gửi gợi ý</button><button class="btn hot" type="button" id="ansSend"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=0292ee5e#bia></use></svg> Gửi đáp án</button></div>'+

@@ -106,6 +106,8 @@ h1{font-size:clamp(30px,4.6vw,44px);font-weight:800;line-height:1.1;margin-top:4
 </main>
 <footer class="wrap">Tiếng đọc từ bài giảng Giáo trình Hán ngữ · © 吕老师汉语盒 · Lyu Laoshi Chinese Box</footer>
 
+<script src="../vuot-ai/am.js"></script>
+<script src="../hieu-ung.js?v=1"></script>
 <script src="/chung/ngu-am-tieng-map.js?v=d61fee55"></script>
 <script src="../tien-do.js?v=1"></script>
 <script src="../giao-bai.js?v=9"></script>
@@ -198,7 +200,7 @@ function traLoi(c,b){
   [...$('opts').children].forEach(x=>{x.disabled=true;if(x.textContent===cur.dung)x.classList.add('ok')});
   const fb=$('fb'),p=document.createElement('div');p.className=ok?'good':'bad';p.textContent=ok?'Đúng rồi!':'Chưa đúng. Nghe lại hai âm để phân biệt nhé.';fb.append(p);
   const h=document.createElement('div');h.className='acts';
-  if(ok){dung++;$('dung').textContent=dung}else{b.classList.add('no');nham.push({d,c,loai:cur.loai});h.append(nutNghe(d));if(c.f)h.append(nutNghe(c))}
+  HU(ok?'ok':'no');if(ok){dung++;$('dung').textContent=dung}else{b.classList.add('no');nham.push({d,c,loai:cur.loai});h.append(nutNghe(d));if(c.f)h.append(nutNghe(c))}
   const t=document.createElement('button');t.type='button';t.className='btn sec';t.textContent=i<bo.length?'Câu tiếp':'Xem kết quả';t.onclick=()=>{clearTimeout(hen);tiep()};h.append(t);fb.append(h);
   if(ok)hen=setTimeout(tiep,900);
 }
@@ -207,7 +209,7 @@ function het(){
   $('kqChu').textContent=PHAN[phan-1].ten+' · '+[...loaiChon].map(k=>LOAI[k][0].toLowerCase()).join(', ');
   const ul=$('review');ul.textContent='';$('revBox').hidden=!nham.length;
   nham.forEach(n=>{const li=document.createElement('li'),s=document.createElement('small');s.textContent=LOAI[n.loai][0]+': đúng là âm bên trái, em đã chọn âm bên phải';li.append(nutNghe(n.d),nutNghe(n.c),s);ul.append(li)});
-  window.TCX&&TCX.xong();window.GIAOBAI&&GIAOBAI.xong(dung,bo.length);
+  HU(dung*2>=bo.length?'win':'lose');window.TCX&&TCX.xong();window.GIAOBAI&&GIAOBAI.xong(dung,bo.length);
 }
 $('startBtn').onclick=start;$('againBtn').onclick=start;
 $('setupBtn').onclick=()=>{$('over').hidden=true;$('setup').hidden=false};

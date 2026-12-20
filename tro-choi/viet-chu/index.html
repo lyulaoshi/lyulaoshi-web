@@ -142,6 +142,8 @@ h1{font-size:clamp(30px,4.6vw,46px);font-weight:800;line-height:1.1;margin-top:4
 <script src="../giao-bai.js?v=7"></script>
 <script src="../tts.js?v=4"></script>
 <script src="../vui.js?v=20261004"></script>
+<script src="../vuot-ai/am.js"></script>
+<script src="../hieu-ung.js?v=1"></script>
 <script>
 (function(){const r=document.documentElement,b=document.getElementById('themeBtn');
  const cur=()=>r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
@@ -207,7 +209,7 @@ function next(){
 }
 function quiz(){
   writer.quiz({leniency:LENI[strict]||1,
-    onMistake:d=>{mistakes++;$('info').innerHTML='<span class="bad">Sai nét '+(d.strokeNum+1)+'</span> · viết lại nét này'+(mistakes===3?' · '+VUI.treu():'')},
+    onMistake:d=>{mistakes++;HU('unpick');$('info').innerHTML='<span class="bad">Sai nét '+(d.strokeNum+1)+'</span> · viết lại nét này'+(mistakes===3?' · '+VUI.treu():'')},
     onCorrectStroke:d=>{$('info').innerHTML='Nét '+(d.strokeNum+1)+'/'+(d.strokeNum+1+d.strokesRemaining)+' <span class="ok"><svg class=lli-xanhla aria-hidden=true><use href=/chung/ic.svg?v=0292ee5e#tick></use></svg></span>'},
     onComplete:()=>finish(false)
   });
@@ -215,7 +217,7 @@ function quiz(){
 function starsFor(){if(hinted)return 1;return mistakes===0?3:mistakes<=2?2:1}
 function finish(skipped){
   if(done)return;done=true;
-  const st=skipped?0:starsFor();results.push({x:cur,st,m:mistakes});
+  HU(skipped?'unpick':'ok');const st=skipped?0:starsFor();results.push({x:cur,st,m:mistakes});
   $('starSum').textContent=results.reduce((s,r)=>s+r.st,0);
   $('info').innerHTML=skipped?'Đã bỏ qua chữ này':'<span class="ok">'+(st===3?VUI.any(['Đẹp như in!','Nét chữ nết người, quá đẹp','Thư pháp gia tương lai đây rồi','好！写得漂亮！']):st===2?VUI.khen():VUI.any(['Hơi run tay xíu, không sao','Nét hơi “bay bổng” nhưng vẫn ra chữ','Chữ này hơi khó ở nhỉ']))+'</span> '+'<svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=0292ee5e#sao></use></svg>'.repeat(st)+(mistakes?' · sai '+mistakes+' nét':' · không sai nét nào');
   writer.showCharacter();TTS.say(cur.c.length?cur.ctx[0]:cur.c);
