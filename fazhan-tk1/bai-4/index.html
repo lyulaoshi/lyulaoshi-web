@@ -1232,7 +1232,7 @@ function say(t,sex){
     KCAT=()=>{clearInterval(iv);f()};
     try{a.currentTime=kg[0]}catch(e){}
     const p=a.play();if(p&&p.catch)p.catch(()=>{clearInterval(iv);f()});
-    iv=setInterval(()=>{if(a.currentTime>=kg[1]||a.ended)xong();else if(a.paused&&Date.now()-t0>600)clearInterval(iv)},40);
+    iv=setInterval(()=>{if(a.currentTime>=kg[1]||a.ended)xong();else if(a.paused&&Date.now()-t0>600){clearInterval(iv);f()}},40);
   });
 }
 function stopAll(){TOKEN++;if(typeof stopRec==='function'&&REC&&REC.nut.closest('.ctl'))stopRec();if(KSRC)try{KSRC.onended=null;KSRC.stop()}catch(e){}if(SS)speechSynthesis.cancel();if(AU)try{AU.pause()}catch(e){}if(PENDING){const p=PENDING;PENDING=null;p()}
@@ -1246,7 +1246,7 @@ function upd(){const n=DONE.size,t=REG.length||1;$('#dN').textContent=n;$('#dT')
   $('#dRing').style.strokeDashoffset=String(97.4*(1-n/t));$('#finish').hidden=n<REG.length||!REG.length}
 function mark(id,o){if(!id)return;o=o||{};if(!DONE.has(id)||o.dung!==undefined){DONE.add(id);upd();if(NVON)NV.ghi(id,{xong:true,dung:o.dung===undefined?null:o.dung,tl:o.tl})}}
 /* ---- ghi âm (chỉ nghe lại trên máy, không gửi đi) ---- */
-let REC=null,STREAM=null;
+let REC=null,DANGXIN=false;
 const CAN_REC=!!(navigator.mediaDevices&&window.MediaRecorder);
 if(!CAN_REC)$$('.recb').forEach(b=>b.remove());
 $$('.recb').forEach(b=>b.insertAdjacentHTML('afterbegin',''));
@@ -1255,13 +1255,19 @@ async function toggleRec(btn){
   if(REC){const cu=REC.nut;stopRec();if(cu===btn)return}
   const ctl=btn.closest('.ctl'),cau=ctl&&ctl.previousElementSibling;   // đang đóng vai: chỉ im tiếng, KHÔNG huỷ lượt
   if(ctl){if(KSRC)try{KSRC.stop()}catch(e){}if(SS)speechSynthesis.cancel();if(AU)try{AU.pause()}catch(e){}}else stopAll();
-  try{STREAM=STREAM||await navigator.mediaDevices.getUserMedia({audio:true})}
+  // mỗi lần ghi mở micro mới, ghi xong trả lại ngay: điện thoại giữ micro mở rồi phát tiếng thì các lần ghi sau ra file rỗng
+  if(DANGXIN)return;DANGXIN=true;
+  let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}
   catch(e){alert('Chưa ghi âm được vì máy chưa cho dùng micro. Em bấm vào biểu tượng ổ khoá bên trái thanh địa chỉ để cho phép rồi thử lại nhé.');return}
-  if(!btn.isConnected||REC)return;
-  const r=new MediaRecorder(STREAM),ch=[],host=cau?cau.querySelector('.bb')||cau:btn.closest('.act')||btn.parentNode,khoi=btn.closest('[data-nv]');
-  r.ondataavailable=e=>ch.push(e.data);
-  r.onstop=()=>{btn.classList.remove('dangghi');btn.querySelector('span').textContent='Ghi lại';
-    const url=URL.createObjectURL(new Blob(ch,{type:r.mimeType||'audio/webm'}));
+  finally{DANGXIN=false}
+  const tat=()=>stream.getTracks().forEach(t=>t.stop());
+  if(!btn.isConnected||REC){tat();return}
+  const r=new MediaRecorder(stream),ch=[],host=cau?cau.querySelector('.bb')||cau:btn.closest('.act')||btn.parentNode,khoi=btn.closest('[data-nv]');
+  r.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
+  r.onstop=()=>{tat();btn.classList.remove('dangghi');btn.querySelector('span').textContent='Ghi lại';
+    const blob=new Blob(ch,{type:r.mimeType||(ch[0]&&ch[0].type)||'audio/webm'});
+    if(blob.size<800){btn.querySelector('span').textContent='Chưa thu được, ghi lại';return}
+    const url=URL.createObjectURL(blob);
     let a=host.querySelector('audio.mine');
     if(!a){a=document.createElement('audio');a.className='mine';a.controls=true;host.appendChild(a)}
     a.src=url;if(!cau&&khoi)mark(khoi.dataset.nv,{tl:'đã ghi âm'})};
