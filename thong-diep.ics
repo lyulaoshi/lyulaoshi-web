@@ -8,16 +8,6 @@ X-WR-TIMEZONE:Asia/Ho_Chi_Minh
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:cau-20261120@lyulaoshi.com
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20261120
-DTEND;VALUE=DATE:20261121
-SUMMARY:冬天来了，记得多穿点儿。
-DESCRIPTION:Dōngtiān lái le\, jìde duō chuān diǎnr.\nTrời se lạ
- nh rồi\, nhớ mặc ấm hơn nhé.\n\nhttps://lyulaoshi.com/#hom-nay
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:cau-20261121@lyulaoshi.com
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20261121
@@ -7908,6 +7898,16 @@ DTEND;VALUE=DATE:20281220
 SUMMARY:吃一堑，长一智。
 DESCRIPTION:Chī yí qiàn\, zhǎng yí zhì.\nVấp một lần\, khôn t
  hêm một chút.\n\nhttps://lyulaoshi.com/#hom-nay
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cau-20281220@lyulaoshi.com
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20281220
+DTEND;VALUE=DATE:20281221
+SUMMARY:失败是成功之母。
+DESCRIPTION:Shībài shì chénggōng zhī mǔ.\nThất bại là mẹ th
+ ành công.\n\nhttps://lyulaoshi.com/#hom-nay
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR
