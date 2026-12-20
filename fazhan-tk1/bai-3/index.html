@@ -38,7 +38,7 @@
 .spk{border:0;background:var(--cs);color:var(--c,var(--sky));width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;cursor:pointer;flex:none;vertical-align:middle}
 .spk:hover{filter:brightness(.95)}
 .res{font-size:14px;font-weight:700;color:var(--muted)}.res.ok{color:var(--mint)}.res.no{color:var(--coral)}
-audio.mine{height:34px;max-width:100%}
+.line .bb:has(audio.mine){width:250px}audio.mine{height:34px;width:100%;max-width:100%}
 
 /* tools */
 body.no-py .py:not(.vgrid .py):not(.dlg .py){display:none}body.no-vi .vi:not(.vgrid .vi):not(.dlg .vi){display:none}.dlg.no-py .py{display:none}.dlg.no-vi .vi{display:none}
@@ -1272,6 +1272,8 @@ function initDlg(root){
     if(e.target.closest('button,audio'))return;
     const mine=root.dataset.role&&l.dataset.who===root.dataset.role;
     if(mine&&!l.classList.contains('show')){l.classList.add('show');return}
+    // đang đóng vai: chạm trúng bong bóng KHÔNG huỷ lượt, chỉ hiện chữ (đến lượt mình thì nghe lại được)
+    if(root.classList.contains('chay')){l.classList.add('show');if($('.ctl',root)&&!REC)say(l.dataset.say,l.dataset.sex);return}
     stopAll();say(l.dataset.say,l.dataset.sex)}));
   $$('.seek',root).forEach(b=>b.onclick=e=>{e.stopPropagation();b.closest('.line').classList.add('show')});
   async function run(){
