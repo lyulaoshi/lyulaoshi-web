@@ -19,5 +19,8 @@
     }).catch(function(){dangHoi=false});
   }
   document.addEventListener('visibilitychange',hoi);
-  addEventListener('pageshow',hoi);
+  // mở app: service worker hiện trang đã lưu rồi tự tải bản mới, khác thì nhắn về đây (sw.js ll-4)
+  var sw=navigator.serviceWorker, moApp=sw&&sw.controller&&location.pathname==='/'&&/[?&]app=/.test(location.search);
+  if(sw)sw.addEventListener('message',function(e){if(e.data==='ll-trang-moi'&&!dangDo())location.reload()});
+  addEventListener('pageshow',function(e){if(!moApp||e.persisted)hoi()});
 })();
