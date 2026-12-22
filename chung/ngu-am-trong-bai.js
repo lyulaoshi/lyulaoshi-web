@@ -1,4 +1,4 @@
-/* Bài giảng: đường dẫn sang hộp Ngữ âm mở đè ngay trên bài, đóng lại là còn nguyên chỗ đang học. */
+/* Bài giảng: đường dẫn sang hộp Ngữ âm / Ngữ pháp mở đè ngay trên bài, đóng lại là còn nguyên chỗ đang học. */
 (function(){
   var lop=null, ghi=false;
   function dong(tuLui){
@@ -8,12 +8,17 @@
     if(ghi){ghi=false; if(!tuLui&&history.state&&history.state.naMo) history.back();}
   }
   function phim(e){ if(e.key==='Escape'){e.preventDefault();dong()} e.stopImmediatePropagation(); }
-  function mo(url){
+  function mo(url,ten){
     document.querySelectorAll('audio,video').forEach(function(m){m.pause()});
-    lop=document.createElement('div'); lop.id='naLop'; lop.setAttribute('role','dialog'); lop.setAttribute('aria-label','Hộp Ngữ âm');
-    lop.innerHTML='<div class="naThanh"><button type="button">&larr; Về bài giảng</button><span>Hộp Ngữ âm 拼音盒</span></div><iframe title="Hộp Ngữ âm" allow="autoplay; fullscreen"></iframe>';
-    var f=lop.querySelector('iframe'); f.src=url;
-    f.addEventListener('load',function(){try{f.contentWindow.addEventListener('keydown',function(e){if(e.key==='Escape')dong()})}catch(x){}});
+    lop=document.createElement('div'); lop.id='naLop'; lop.setAttribute('role','dialog'); lop.setAttribute('aria-label',ten);
+    lop.innerHTML='<div class="naThanh"><button type="button">&larr; Về bài giảng</button><span></span></div><iframe allow="autoplay; fullscreen"></iframe>';
+    var f=lop.querySelector('iframe'); f.title=ten; f.src=url; lop.querySelector('span').textContent=ten;
+    f.addEventListener('load',function(){try{
+      var w=f.contentWindow;
+      // bấm link "về bài" ngay trong hộp: đóng lớp, không mở bài lồng trong bài
+      if(w.location.pathname===location.pathname){dong(); return}
+      w.addEventListener('keydown',function(e){if(e.key==='Escape')dong()});
+    }catch(x){}});
     lop.querySelector('button').onclick=function(){dong()};
     (document.fullscreenElement||document.body).appendChild(lop);
     document.documentElement.style.overflow='hidden';
@@ -23,10 +28,10 @@
   }
   addEventListener('popstate',function(){dong(true)});
   document.addEventListener('click',function(e){
-    var a=e.target.closest&&e.target.closest('a[href*="/ngu-am/phan-"]');
+    var a=e.target.closest&&e.target.closest('a[href*="/ngu-am/phan-"],a[href*="/ngu-phap/"]');
     if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button) return;
     var u=new URL(a.href,location.href);
-    e.preventDefault(); e.stopPropagation(); mo(u.pathname+u.search+u.hash);
+    e.preventDefault(); e.stopPropagation(); mo(u.pathname+u.search+u.hash, u.pathname.indexOf('/ngu-phap/')>=0?'Hộp Ngữ pháp 语法盒':'Hộp Ngữ âm 拼音盒');
   },true);
   var st=document.createElement('style');
   st.textContent='#naLop{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;background:#1d1d28}'

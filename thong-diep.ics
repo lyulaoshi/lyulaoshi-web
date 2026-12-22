@@ -8,26 +8,6 @@ X-WR-TIMEZONE:Asia/Ho_Chi_Minh
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:cau-20261121@lyulaoshi.com
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20261121
-DTEND;VALUE=DATE:20261122
-SUMMARY:日久见人心。
-DESCRIPTION:Rì jiǔ jiàn rénxīn.\nLâu ngày mới rõ lòng người.
- \n\nhttps://lyulaoshi.com/#hom-nay
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:cau-20261122@lyulaoshi.com
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20261122
-DTEND;VALUE=DATE:20261123
-SUMMARY:一寸光阴一寸金。
-DESCRIPTION:Yí cùn guāngyīn yí cùn jīn.\nMột tấc thời gian l
- à một tấc vàng.\n\nhttps://lyulaoshi.com/#hom-nay
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:cau-20261123@lyulaoshi.com
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20261123
@@ -7908,6 +7888,26 @@ DTEND;VALUE=DATE:20281221
 SUMMARY:失败是成功之母。
 DESCRIPTION:Shībài shì chénggōng zhī mǔ.\nThất bại là mẹ th
  ành công.\n\nhttps://lyulaoshi.com/#hom-nay
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cau-20281221@lyulaoshi.com
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20281221
+DTEND;VALUE=DATE:20281222
+SUMMARY:一步一个脚印。
+DESCRIPTION:Yí bù yí ge jiǎoyìn.\nBước nào chắc bước ấy.\n
+ \nhttps://lyulaoshi.com/#hom-nay
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cau-20281222@lyulaoshi.com
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20281222
+DTEND;VALUE=DATE:20281223
+SUMMARY:人心齐，泰山移。
+DESCRIPTION:Rénxīn qí\, Tài Shān yí.\nĐồng lòng thì dời đư
+ ợc cả núi Thái Sơn.\n\nhttps://lyulaoshi.com/#hom-nay
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR
