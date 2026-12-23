@@ -947,7 +947,7 @@ function applyToneNum(syl, t){
   return out;
 }
 function numericToAccented(input){
-  const tokens = input.trim().split(/\s+/).filter(Boolean);
+  const tokens = input.normalize('NFKC').replace(/\d/g,'$& ').split(/[\s,]+/).filter(Boolean);
   return tokens.map(tok=>{
     const m = tok.match(/^([A-Za-zÀ-ÿ']+?)(\d)?$/);
     if(!m) return tok;

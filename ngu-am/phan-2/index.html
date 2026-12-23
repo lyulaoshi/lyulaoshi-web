@@ -1500,7 +1500,7 @@ const SPLIT_AUDIO = {
 const listenPairs = [
   ["gǒu","kǒu"], ["gōng","hōng"], ["kǎn","hǎn"], ["gǎngbù","gǎndòng"], ["kàn bào","kàndào"],
   ["hémù","hēimù"], ["gèng hěn","gèng lěng"], ["Nǐ bǎo le ma?","Nǐ hǎo le ma?"],
-  ["Tá hěn guǒduàn.","Tā hěn hǎokàn."], ["Hàn dì-yī gè.","Kàn dì-yī gè."],
+  ["Tá hěn guǒduàn.","Tā hěn hǎokàn."], ["Hàn dì-yī gè.","Kàn dì-yī kè."],
 ];
 const BAI1_ANSWERS = ["B","B","A","B","B","A","B","A","B","B"];
 const lp1Box = document.getElementById("listenPairsInteractive");
@@ -1563,7 +1563,7 @@ const TONE_FILL_DATA = [
   {syl:["ka","fei"], tones:[1,1], meaning:"咖啡 · cà phê"},
   {syl:["bai","lan","di"], tones:[2,2,4], meaning:"白兰地 · rượu Brandy"},
   {syl:["ke","le"], tones:[3,4], meaning:"可乐 · Coca-Cola"},
-  {syl:["ga","li"], tones:[1,0], meaning:"咖喱 · cà ri"},
+  {syl:["ga","li"], tones:[1,2], meaning:"咖喱 · cà ri"},
   {syl:["Mai","dang","lao"], tones:[4,1,2], meaning:"麦当劳 · McDonald's"},
   {syl:["han","bao"], tones:[4,3], meaning:"汉堡 · bánh hamburger"},
   {syl:["kao","bei"], tones:[3,4], meaning:"拷贝 · sao chép (copy)"},
@@ -1613,7 +1613,7 @@ function checkToneFill(idx){
   const it = TONE_FILL_DATA[idx];
   const input = tf2Box.querySelector(`.tfInput[data-idx="${idx}"]`);
   const resultEl = document.getElementById("tfResult"+idx);
-  const userTones = input.value.trim().split(/[\s,]+/).filter(Boolean).map(Number);
+  const userTones = (input.value.normalize('NFKC').match(/\d/g)||[]).map(Number);
   const marked = it.syl.map((s,i2)=>applyToneNum(s,it.tones[i2]));
   const seps = it.seps || marked.slice(1).map(()=> " ");
   const correctForm = marked.reduce((acc,w,i2)=> i2===0 ? w : acc+seps[i2-1]+w, "");

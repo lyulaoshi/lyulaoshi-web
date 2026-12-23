@@ -1629,7 +1629,7 @@ function checkToneFill(idx){
   const it = TONE_FILL_DATA[idx];
   const input = tf2Box.querySelector(`.tfInput[data-idx="${idx}"]`);
   const resultEl = document.getElementById("tfResult"+idx);
-  const userTones = input.value.trim().split(/[\s,]+/).filter(Boolean).map(Number);
+  const userTones = (input.value.normalize('NFKC').match(/\d/g)||[]).map(Number);
   const correctForm = it.syl.map((s,i2)=>applyToneNum(s,it.tones[i2])).join(" ");
   const isCorrect = userTones.length===it.tones.length && userTones.every((t,i2)=>t===it.tones[i2]);
   bai2Results[idx] = isCorrect;
