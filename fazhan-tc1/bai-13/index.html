@@ -5812,7 +5812,7 @@ const the=(x,i)=>{const loa=(wordSlide({...x,use:null,tr:null},i,1).match(/<butt
  const chu=[...x.w].map(c=>CH[c]?`<button type="button" class="ctab" data-k="${k++}" aria-expanded="false" title="Bấm để xem phân tích chữ ${c}">${c}</button>`:`<span>${c}</span>`).join("");
  const muc=(zh,vn,b,cls="")=>`<section class="box tm ${cls}"><h3><b>${zh}</b>${vn}</h3><div class="ruot">${b}</div></section>`;
  return `<div class="inner the">${lab("生词","Từ mới "+(1+i),"blue")}
- <div class="wh dau wbox"><div class="chuh" lang="zh">${chu}</div><div class="ben"><div class="wpy"><span class="py">${x.py}</span>${loa}</div><div class="mean">${x.vi}</div><div class="row"><span class="pill b">${x.posv}</span><span class="hvw">Hán Việt: ${x.hv}</span><span class="lv" title="Cấp độ">${x.lv}</span></div></div><p class="nhac">Bấm vào từng chữ để xem bộ thủ, chiết tự, cách viết. Bấm vào lời giải thích, cụm từ, câu ví dụ để hiện pinyin và nghĩa.</p></div>
+ <div class="wh dau wbox"><div class="chuh" lang="zh">${chu}</div><div class="ben"><div class="wpy"><span class="py">${x.py}</span>${loa}</div><div class="mean">${x.vi}</div><div class="row"><span class="pill b">${x.posv}</span><span class="hvw">Hán Việt: ${x.hv}</span><span class="lv" title="Cấp độ">${x.lv}</span></div></div><p class="nhac">Bấm vào từng chữ để xem bút thuận, bộ thủ, chiết tự. Bấm vào lời giải thích, cụm từ, câu ví dụ để hiện pinyin và nghĩa.</p></div>
  <div class="ptich" hidden>${cs.map((c,n)=>charPanel(c,n>0)).join("")}</div>
  ${x.d?muc("解释","Giải thích",`<div class="gt rv rv2" data-s="0" tabindex="0" role="button" aria-label="Bấm để hiện nghĩa Việt"><span class="hzt">${x.d[0]}</span><span class="vi">${x.d[1]}</span></div>`,"c-mint"):""}
  ${x.use?muc("用法","Cách dùng",useOnly(x).replace(/^<div class="box wuse"><h3>.*?<\/h3>/,'<div class="wuse">'),"c-mint"):""}
@@ -5826,9 +5826,6 @@ const the=(x,i)=>{const loa=(wordSlide({...x,use:null,tr:null},i,1).match(/<butt
 +".dl.kd{grid-template-columns:minmax(0,1fr)}.dl.kd.dau .hzt{text-indent:2em}.dl.kd .hzt *{text-indent:0}.qi>.no+.zh,.qi>.no+.bigv{max-width:calc(100% - 60px)}@media(max-width:820px){.the .wtr .qi{grid-template-columns:24px minmax(0,1fr);align-items:baseline}.the .wtr .qi .blank{grid-column:2}.the .hai,.the .wuse{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.the .dau{grid-template-columns:minmax(0,1fr);padding:14px 16px}.the .tm h3{padding:7px 16px}.the .ruot{padding:12px 16px 14px}}";document.head.appendChild(st);
  document.addEventListener("click",e=>{const b=e.target.closest(".the .ctab");if(!b)return;const T=b.closest(".the"),P=T.querySelector(".ptich"),dong=!P.hidden&&b.getAttribute("aria-expanded")==="true";
   T.querySelectorAll(".ctab").forEach(x=>x.setAttribute("aria-expanded",x===b&&!dong));P.hidden=dong;P.querySelectorAll(".cp").forEach((p,n)=>{p.hidden=n!==+b.dataset.k});if(!dong)mountPanel(P.querySelectorAll(".cp")[+b.dataset.k])})})();
-addEventListener("load",()=>document.querySelectorAll(".ptich .cp").forEach(p=>{const a=p.querySelector(".anim"),t=p.querySelector(".strip");if(!a||!t)return;
- const b=document.createElement("button");b.type="button";b.className="btn xemviet";b.textContent="✎ Xem cách viết";a.style.display=t.style.display="none";p.classList.add("gon");p.appendChild(b);
- b.addEventListener("click",()=>{const mo=a.style.display==="none";a.style.display=t.style.display=mo?"":"none";p.classList.toggle("gon",!mo);b.textContent=mo?"✕ Ẩn cách viết":"✎ Xem cách viết";dispatchEvent(new Event("resize"))})}));
 const LS=(p)=>SEC(p,"课文","Nghe và đọc");
 const VS=(p)=>SEC(p,"生词","Khởi động và từ mới");
 /* hình nhỏ đầu mỗi phần */
