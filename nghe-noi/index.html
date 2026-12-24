@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>听说盒 · Nghe – nói – 吕老师汉语盒</title>
-<meta name="description" content="Luyện nghe – nói tiếng Trung theo hội thoại trong giáo trình: nghe hiểu, shadowing có ghi âm, đóng vai với máy, nghe – viết – Lyu Laoshi Chinese Box.">
+<meta name="description" content="Luyện nghe – nói tiếng Trung theo hội thoại trong giáo trình: nghe hiểu, shadowing có ghi âm, đóng vai với máy, nghe – viết, nói tự do – Lyu Laoshi Chinese Box.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=ZCOOL+KuaiLe&display=swap">
 <link rel="stylesheet" href="../tro-choi/game.css?v=4">
@@ -13,11 +13,11 @@
 <script>try{const t=localStorage.getItem('cb-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="/chung/chu-viet.css?v=69d18d68">
 <style>
-@font-face{font-family:"LyuKai";font-display:swap;src:url(kai.woff?v=17bb6738) format("woff")}
+@font-face{font-family:"LyuKai";font-display:swap;src:url(kai.woff?v=eb2067b0) format("woff")}
 :root{--c:var(--butter);--cs:var(--butter-s);--kai:"KhViet","LyuKai","STKaiti","KaiTi","Kaiti SC",serif}
 [hidden]{display:none!important}
 .zh{font-family:var(--kai)}
-.steps4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 0}
+.steps4{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0 0}
 .steps4 div{background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow);border-top:5px solid var(--c)}
 .steps4 b{font-family:var(--hz);font-size:20px;color:var(--c);font-weight:400}
 .steps4 span{display:block;font-weight:800;font-size:14px}
@@ -52,13 +52,21 @@
 .th-title{font-size:clamp(22px,3.5vw,30px);font-weight:400;margin:0 0 16px}
 .th-title .zh{font-size:inherit}
 
+.loc{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
+.loc button{border:0;background:var(--ground2);color:var(--ink);font:inherit;font-weight:700;font-size:14px;padding:7px 13px;border-radius:12px;cursor:pointer}
+.loc .zh{font-size:17px;font-weight:400}.loc small{color:var(--muted);font-weight:700}
+.loc button[aria-pressed="true"]{background:var(--cs);box-shadow:inset 0 0 0 2px var(--c)}
+.tiep{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin:22px 0 0;padding:14px 18px;border-radius:18px;background:var(--card);box-shadow:var(--shadow);border-left:6px solid var(--c);text-decoration:none;color:var(--ink)}
+.tiep .t{display:grid;min-width:0;line-height:1.35}.tiep small{color:var(--muted);font-weight:600;font-size:13px}.tiep b{font-size:21px;font-weight:400}
+.tiep .go{font-weight:800;font-size:14.5px;background:var(--cs);border-radius:12px;padding:8px 14px}
+
 /* trang luyện */
 .back{display:inline-block;margin:20px 0 4px;color:var(--muted);font-weight:700;text-decoration:none;font-size:14px}
 .p-sach{color:var(--muted);font-weight:600;font-size:14px}
 #pTen{font-size:clamp(26px,4vw,38px);font-weight:400;line-height:1.2}#pTen small{font-family:var(--vi);font-size:16px;color:var(--muted);font-weight:600}
 .pdoan{display:flex;gap:6px;margin:10px 0 0}.pdoan a{text-decoration:none;font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px;background:var(--ground2);color:var(--muted)}
 .pdoan a.on{background:var(--ink);color:var(--ground)}
-.buoc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0}
+.buoc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:16px 0}
 .buoc a{display:flex;align-items:center;gap:8px;text-decoration:none;background:var(--card);border-radius:16px;padding:10px;box-shadow:var(--shadow);border:2px solid transparent;min-width:0}
 .buoc a.on{border-color:var(--c)}
 .buoc .n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--ground2);color:var(--muted)}
@@ -146,7 +154,11 @@ div.line{cursor:default}
 .seg button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:14px;padding:8px 14px;border-radius:14px;cursor:pointer;display:grid;text-align:left;line-height:1.3}
 .seg button .zh{font-size:19px;font-weight:400}.seg button small{font-weight:600;color:var(--muted);font-size:12px}
 .seg button[aria-pressed="true"]{border-color:var(--c);background:var(--cs)}
-.chk{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--muted)}.chk input{margin-top:5px;accent-color:var(--c)}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--muted)}
+.chk input{appearance:none;-webkit-appearance:none;position:relative;flex:none;width:22px;height:22px;margin:0;border:2px solid color-mix(in srgb,var(--muted) 45%,transparent);border-radius:7px;background:var(--card);cursor:pointer}
+.chk input:checked{border-color:var(--c);background:var(--c)}
+.chk input:checked::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.chk input:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 .chat.vai:empty{display:none}
 .line.minh .ai{background:var(--ink);color:var(--ground);font-family:var(--vi);font-weight:800}
 .line.minh .bb{outline:2px dashed var(--c)}
@@ -171,13 +183,23 @@ div.line{cursor:default}
 .fb{margin-top:6px;font-size:14px}.fb .zh,.fb span.ok,.fb span.no{font-family:var(--kai);font-size:20px}
 .fb.ok{color:var(--mint)}
 
-@media (max-width:760px){.steps4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* nói tự do */
+.tudo{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.tudo li{min-width:0;background:var(--ground);border-radius:18px;padding:16px;border:2px solid transparent}.tudo li.daxong{border-color:var(--mint)}
+.tudo .q{display:flex;gap:12px;align-items:flex-start}.tudo .q>span{display:grid;gap:2px;min-width:0}
+.tudo .q b{font-size:25px;font-weight:400;line-height:1.35}
+.tudo .nut{justify-content:flex-start;margin:12px 0 0}
+.tudo .roi{display:inline-flex;align-items:center;gap:6px;color:var(--mint);font-weight:800;font-size:14.5px}
+.tudo .mau{display:grid;gap:2px;margin-top:12px;background:var(--cs);border-radius:14px;padding:10px 14px}.tudo .mau .zh{font-size:21px}
+
+@media (max-width:760px){.steps4{grid-template-columns:repeat(2,minmax(0,1fr))}.steps4 div:last-child{grid-column:1/-1}}
 @media (max-width:560px){
-  .buoc{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.buoc a{flex-direction:column;padding:8px 4px;text-align:center;gap:4px}
-  .buoc .t small{white-space:normal;font-size:11px}.buoc .t b{font-size:15px}
+  .buoc{gap:4px}.buoc a{flex-direction:column;padding:8px 1px;text-align:center;gap:4px}
+  .buoc .t small{white-space:normal;font-size:10.5px}.buoc .t{width:100%}.buoc .t b{font-size:15px}
   .panel{padding:16px 14px}.chat{padding:10px}.line{max-width:96%}.line .hz{font-size:21px}
   .line .ai{max-width:4em;font-size:12px}
 }
+@media (max-width:400px){.buoc .t small{font-size:10px;letter-spacing:-.25px}}
 </style>
 <link rel="stylesheet" href="/chung/dau-trang.css?v=8f80d16d">
 <script src="/chung/ban-day-du.js?v=ad69273e"></script>
@@ -187,7 +209,7 @@ div.line{cursor:default}
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="吕老师汉语盒"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <link rel="canonical" href="https://lyulaoshi.com/nghe-noi/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="吕老师汉语盒 · Lyu Laoshi Chinese Box"><meta property="og:locale" content="vi_VN"><meta property="og:title" content="听说盒 · Nghe – nói – 吕老师汉语盒"><meta property="og:description" content="Luyện nghe – nói tiếng Trung theo hội thoại trong giáo trình: nghe hiểu, shadowing có ghi âm, đóng vai với máy, nghe – viết – Lyu Laoshi Chinese Box."><meta property="og:url" content="https://lyulaoshi.com/nghe-noi/"><meta property="og:image" content="https://lyulaoshi.com/img/og-chia-se.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="吕老师汉语盒 · Lyu Laoshi Chinese Box"><meta property="og:locale" content="vi_VN"><meta property="og:title" content="听说盒 · Nghe – nói – 吕老师汉语盒"><meta property="og:description" content="Luyện nghe – nói tiếng Trung theo hội thoại trong giáo trình: nghe hiểu, shadowing có ghi âm, đóng vai với máy, nghe – viết, nói tự do – Lyu Laoshi Chinese Box."><meta property="og:url" content="https://lyulaoshi.com/nghe-noi/"><meta property="og:image" content="https://lyulaoshi.com/img/og-chia-se.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -198,24 +220,26 @@ div.line{cursor:default}
 <main class="wrap" id="home">
   <section class="lh" style="--c:var(--butter);--c2:var(--teal);--cs:var(--butter-s)">
     <div><span class="lh-eyebrow">Hộp học tiếng Trung của cô Lã</span>
-      <h1><span class="lh-big"><i>听说</i><u>盒</u></span>Nghe, nói theo,<br>đóng vai</h1>
-      <p class="lh-lead">Mỗi đoạn hội thoại luyện qua <b>4 bước</b>: nghe hiểu → shadowing có ghi âm → đóng vai nói chuyện với máy → nghe – viết. Theo giáo trình hoặc theo tình huống giao tiếp thực tế.</p>
+      <h1><span class="lh-big"><i>听说</i><u>盒</u></span>Nghe, nói theo,<br>rồi tự nói</h1>
+      <p class="lh-lead">Mỗi đoạn hội thoại luyện qua <b>5 bước</b>: nghe hiểu → shadowing có ghi âm → đóng vai nói chuyện với máy → nghe – viết → nói tự do về chính mình. Theo giáo trình hoặc theo tình huống giao tiếp thực tế.</p>
       <div class="lh-acts"><a class="lh-btn pri" href="#tabsNN">Xem bài hội thoại ↓</a><a class="lh-btn sec" href="#tabsNN" onclick="document.querySelector('[data-tab=th]').click()">Theo tình huống ↓</a></div>
-      <div class="lh-stats"><div><b id="soBai">15</b>bài hội thoại</div><div><b>4</b>bước luyện mỗi bài</div><div><b id="soTh">10</b>tình huống giao tiếp</div><div><b id="soHsk">HSK 1–5</b>hiện có</div></div>
+      <div class="lh-stats"><div><b id="soBai">34</b>bài hội thoại</div><div><b>5</b>bước luyện mỗi đoạn</div><div><b id="soTh">10</b>tình huống giao tiếp</div><div><b id="soHsk">HSK 1–5</b>hiện có</div></div>
     </div>
-    <div class="lh-art" aria-hidden="true"><svg viewBox="0 0 400 420"><ellipse cx="200" cy="398" rx="155" ry="13" fill="currentColor" opacity=".09"/><rect x="80" y="40" width="240" height="320" rx="24" fill="#FFF3D4"/><rect x="80" y="40" width="240" height="56" rx="24" fill="#E6B84A"/><rect x="80" y="72" width="240" height="24" fill="#E6B84A"/><text x="200" y="72" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-weight="800" font-size="14" fill="rgba(255,255,255,.9)">汉语会话练习</text><circle cx="108" cy="140" r="18" fill="white"/><text x="108" y="145" text-anchor="middle" font-family="ZCOOL KuaiLe,serif" font-size="15" fill="#E6B84A">A</text><rect x="136" y="124" width="150" height="32" rx="12" fill="white"/><text x="211" y="145" text-anchor="middle" font-family="ZCOOL KuaiLe,STKaiti,serif" font-size="19" fill="#2B2E45">你好，大卫！</text><circle cx="292" cy="196" r="18" fill="#3B9E91"/><text x="292" y="201" text-anchor="middle" font-family="ZCOOL KuaiLe,serif" font-size="15" fill="white">B</text><rect x="124" y="180" width="148" height="32" rx="12" fill="#E6B84A"/><text x="198" y="200" text-anchor="middle" font-family="ZCOOL KuaiLe,STKaiti,serif" font-size="19" fill="white">您好！</text><rect x="100" y="236" width="200" height="58" rx="14" fill="white"/><rect x="112" y="250" width="5" height="16" rx="2.5" fill="#E6B84A" opacity=".5"/><rect x="121" y="245" width="5" height="26" rx="2.5" fill="#E6B84A"/><rect x="130" y="241" width="5" height="34" rx="2.5" fill="#E6B84A"/><rect x="139" y="249" width="5" height="18" rx="2.5" fill="#E6B84A" opacity=".7"/><rect x="148" y="244" width="5" height="28" rx="2.5" fill="#E6B84A"/><line x1="163" y1="248" x2="163" y2="274" stroke="#E3DFEE" stroke-width="1.5"/><rect x="170" y="249" width="5" height="16" rx="2.5" fill="#3B9E91" opacity=".5"/><rect x="179" y="244" width="5" height="26" rx="2.5" fill="#3B9E91"/><rect x="188" y="240" width="5" height="34" rx="2.5" fill="#3B9E91"/><rect x="197" y="248" width="5" height="18" rx="2.5" fill="#3B9E91" opacity=".7"/><rect x="206" y="244" width="5" height="28" rx="2.5" fill="#3B9E91"/><text x="136" y="285" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="11" fill="#6B6E86">Mẫu</text><text x="192" y="285" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="11" fill="#6B6E86">Em</text><text x="200" y="318" text-anchor="middle" font-family="ZCOOL KuaiLe,serif" font-size="13" fill="#E6B84A" letter-spacing="6">听 跟 角 写</text><text x="200" y="336" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="11" fill="#6B6E86">4 bước luyện nói</text></svg><span class="lh-pop a">你好！</span><span class="lh-pop b py">nǐ hǎo</span><span class="lh-pop c">跟读中…</span><span class="lh-pop d py">听写</span></div>
+    <div class="lh-art" aria-hidden="true"><svg viewBox="0 0 400 420"><ellipse cx="200" cy="398" rx="155" ry="13" fill="currentColor" opacity=".09"/><rect x="80" y="40" width="240" height="320" rx="24" fill="#FFF3D4"/><rect x="80" y="40" width="240" height="56" rx="24" fill="#E6B84A"/><rect x="80" y="72" width="240" height="24" fill="#E6B84A"/><text x="200" y="72" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-weight="800" font-size="14" fill="rgba(255,255,255,.9)">汉语会话练习</text><circle cx="108" cy="140" r="18" fill="white"/><text x="108" y="145" text-anchor="middle" font-family="ZCOOL KuaiLe,serif" font-size="15" fill="#E6B84A">A</text><rect x="136" y="124" width="150" height="32" rx="12" fill="white"/><text x="211" y="145" text-anchor="middle" font-family="ZCOOL KuaiLe,STKaiti,serif" font-size="19" fill="#2B2E45">你好，大卫！</text><circle cx="292" cy="196" r="18" fill="#3B9E91"/><text x="292" y="201" text-anchor="middle" font-family="ZCOOL KuaiLe,serif" font-size="15" fill="white">B</text><rect x="124" y="180" width="148" height="32" rx="12" fill="#E6B84A"/><text x="198" y="200" text-anchor="middle" font-family="ZCOOL KuaiLe,STKaiti,serif" font-size="19" fill="white">您好！</text><rect x="100" y="236" width="200" height="58" rx="14" fill="white"/><rect x="112" y="250" width="5" height="16" rx="2.5" fill="#E6B84A" opacity=".5"/><rect x="121" y="245" width="5" height="26" rx="2.5" fill="#E6B84A"/><rect x="130" y="241" width="5" height="34" rx="2.5" fill="#E6B84A"/><rect x="139" y="249" width="5" height="18" rx="2.5" fill="#E6B84A" opacity=".7"/><rect x="148" y="244" width="5" height="28" rx="2.5" fill="#E6B84A"/><line x1="163" y1="248" x2="163" y2="274" stroke="#E3DFEE" stroke-width="1.5"/><rect x="170" y="249" width="5" height="16" rx="2.5" fill="#3B9E91" opacity=".5"/><rect x="179" y="244" width="5" height="26" rx="2.5" fill="#3B9E91"/><rect x="188" y="240" width="5" height="34" rx="2.5" fill="#3B9E91"/><rect x="197" y="248" width="5" height="18" rx="2.5" fill="#3B9E91" opacity=".7"/><rect x="206" y="244" width="5" height="28" rx="2.5" fill="#3B9E91"/><text x="136" y="285" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="11" fill="#6B6E86">Mẫu</text><text x="192" y="285" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="11" fill="#6B6E86">Em</text><text x="200" y="318" text-anchor="middle" font-family="ZCOOL KuaiLe,serif" font-size="13" fill="#E6B84A" letter-spacing="6">听 跟 角 写 说</text><text x="200" y="336" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="11" fill="#6B6E86">5 bước luyện nói</text></svg><span class="lh-pop a">你好！</span><span class="lh-pop b py">nǐ hǎo</span><span class="lh-pop c">跟读中…</span><span class="lh-pop d py">听写</span></div>
   </section>
   <div class="steps4">
     <div><b>听</b><span>1. Nghe hiểu</span><small>Nghe cả đoạn, trả lời câu hỏi</small></div>
     <div><b>跟读</b><span>2. Shadowing</span><small>Nói theo từng câu, ghi âm, so với mẫu</small></div>
     <div><b>角色</b><span>3. Đóng vai</span><small>Em một vai, máy một vai, ẩn dần chữ</small></div>
     <div><b>听写</b><span>4. Nghe – viết</span><small>Nghe rồi gõ lại bằng chữ Hán</small></div>
+    <div><b>自己说</b><span>5. Nói tự do</span><small>Trả lời câu hỏi về chính mình, ghi âm</small></div>
   </div>
+  <a class="tiep" id="tiepNN" hidden></a>
   <div class="tabs" id="tabsNN" role="group" aria-label="Chọn nguồn bài">
     <button class="tab" type="button" data-tab="gt" aria-pressed="true">Theo giáo trình</button>
     <button class="tab" type="button" data-tab="th" aria-pressed="false">Theo tình huống</button>
   </div>
-  <section data-pane="gt"><div class="bais" id="dsBai"></div></section>
+  <section data-pane="gt"><div class="loc" id="locSach" role="group" aria-label="Lọc theo giáo trình"></div><div class="bais" id="dsBai"></div></section>
   <section data-pane="th" hidden>
     <div id="dsTh"></div>
   </section>
@@ -223,21 +247,22 @@ div.line{cursor:default}
 </main>
 
 <main class="wrap" id="play" hidden>
-  <a class="back" href="#"><svg class="ic lli" aria-hidden="true"><use href="/chung/ic.svg?v=0292ee5e#truoc"/></svg> Mục lục 听说盒</a>
+  <a class="back" href="#"><svg class="ic lli" aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#truoc"/></svg> Mục lục 听说盒</a>
   <div class="p-sach" id="pSach"></div>
   <h1 id="pTen"></h1>
   <nav class="pdoan" id="pDoan" aria-label="Chọn đoạn"></nav>
-  <nav class="buoc" id="pBuoc" aria-label="4 bước luyện"></nav>
+  <nav class="buoc" id="pBuoc" aria-label="5 bước luyện"></nav>
   <section class="panel" id="pBody"></section>
   <footer>Giọng đọc mẫu là giọng máy (AI), chưa phải giọng người thật. Bản ghi âm của em chỉ lưu tạm trên máy em, không gửi đi đâu.</footer>
 </main>
 
-<script src="data.js?v=3"></script>
-<script src="nn.js?v=4"></script>
+<script src="data.js?v=4"></script>
+<script src="noi.js?v=1"></script>
+<script src="nn.js?v=6"></script>
 <script>
 (function(){const r=document.documentElement,b=document.getElementById('themeBtn');
  const cur=()=>r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
- const paint=()=>{b.innerHTML='<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=0292ee5e#'+(cur()==='dark'?'mattroi':'trang')+'"/></svg>'};paint();
+ const paint=()=>{b.innerHTML='<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#'+(cur()==='dark'?'mattroi':'trang')+'"/></svg>'};paint();
  b.addEventListener('click',()=>{r.dataset.theme=cur()==='dark'?'light':'dark';try{localStorage.setItem('cb-theme',r.dataset.theme)}catch(e){};paint()});})();
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>

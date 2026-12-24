@@ -1,4 +1,4 @@
-// Vượt ải 闯关 — đề ôn 发展汉语 (初级综合 II Bài 1–12, 中级综合 I Bài 1–12). CHỜ CÔ DUYỆT.
+// Vượt ải 闯关 — đề ôn 发展汉语 (初级综合 II Bài 1–25, 中级综合 I Bài 1–15). CHỜ CÔ DUYỆT.
 // Câu xếp / dịch lấy từ các bài bổ sung (补二 连词成句, 补三 翻译, 补四/补五) và hội thoại 试一试 trong bài giảng; đáp án nhiễu + lời giải thích do Claude soạn nháp.
 // Sơ cấp 3–8 và Trung cấp 2–6 (30/11/2026): ngữ pháp, câu xếp / dịch theo bài giảng; câu trả lời, đáp án nhiễu, lời giải thích do Claude soạn nháp.
 // Khuôn dữ liệu giống de-tttc.js. Điểm ngữ pháp `tu` = từ vựng và cấu trúc của phần bài bổ sung (补一).
@@ -402,13 +402,442 @@ B('fazhan-sc2',12,'是“枕头”，不是“针头”','Là “cái gối”, 
   T('t4','Bạn rõ ràng đã thấy, sao không nói?','你|明明|看见了|为什么|不说','明白|没','Nǐ míngmíng kànjiàn le, wèi shénme bù shuō?','tu',1)
 ]),
 
+B('fazhan-sc2',13,'中国来信改变了我的生活','Bức thư từ Trung Quốc đổi đời tôi',{
+  chule:{zh:'除了……以外',vi:'Ngoài / trừ … ra',huy:'Thêm bớt tài tình',ct:'除了 A（以外），还 / 也……: cộng thêm. 除了 A（以外），都……: loại A ra.',s:35},
+  bushi:{zh:'不是 A 就是 B',vi:'Không A thì B',huy:'Đoán trúng một trong hai',ct:'Một trong hai A, B chắc chắn đúng. Khác 不是……而是…….',s:36},
+  chongdie:{zh:'名量词重叠',vi:'Lặp danh từ, lượng từ',huy:'Ai cũng như ai',ct:'人人 / 个个 / 天天 = mỗi, tất cả; thường đi với 都, không làm tân ngữ.',s:37},
+  tu:{zh:'由于 · 连忙 · 并且',vi:'Do, vội, hơn nữa',huy:'Chữ nghĩa trôi chảy',ct:'由于 + nguyên nhân; 连忙 chỉ việc đã xảy ra; 并且 nối hai động từ.',s:11}
+},[
+  S('s1','除了汉语以外|他|还|会|法语','Chúle Hànyǔ yǐwài, tā hái huì Fǎyǔ.','Ngoài tiếng Trung, anh ấy còn biết tiếng Pháp.','chule'),
+  S('s2','除了我以外|别人|都|参加|考试了','Chúle wǒ yǐwài, biérén dōu cānjiā kǎoshì le.','Trừ tôi ra, người khác đều dự thi.','chule'),
+  S('s3','周末|他|不是|睡觉|就是上网','Zhōumò tā bú shì shuìjiào jiù shì shàng wǎng.','Cuối tuần anh ấy không ngủ thì lên mạng.','bushi',1),
+  S('s4','我的朋友|个个|都|喜欢|开玩笑','Wǒ de péngyou gègè dōu xǐhuan kāi wánxiào.','Bạn tôi ai cũng thích đùa.','chongdie'),
+  S('s5','由于天气不好|比赛|改到|明天','Yóuyú tiānqì bù hǎo, bǐsài gǎi dào míngtiān.','Do thời tiết xấu, trận đấu dời sang mai.','tu'),
+  S('s6','听到铃声|我|连忙|拿起|电话','Tīngdào língshēng, wǒ liánmáng náqǐ diànhuà.','Nghe chuông, tôi vội nhấc máy.','tu')
+],[
+  H('h1','Péngyou 朋友','他都会什么外语？','他除了汉语以外，还会英语和法语。',['他除了汉语以外，都会英语和法语。~Bổ sung thêm dùng 还, không dùng 都.','他还除了汉语以外，会英语和法语。~还 đứng sau chủ ngữ ở vế sau.'],'chule'),
+  H('h2','Péngyou 朋友','你们什么时候休息？','除了星期天以外，我们哪天都不休息。',['除了星期天以外，我们哪天还不休息。~Loại trừ dùng 都.','星期天除了以外，我们都不休息。~除了……以外 kẹp từ ở giữa.'],'chule'),
+  H('h3','Péngyou 朋友','他现在在哪儿？','他不是在宿舍，就是在图书馆。',['他不是在宿舍，还是在图书馆。~不是 đi với 就是.','他就是在宿舍，不是在图书馆。~Thứ tự: 不是 A 就是 B.'],'bushi'),
+  H('h4','Lǎoshī 老师','你们班谁喜欢看电影？','我们个个都喜欢看电影。',['我们喜欢看电影个个。~个个 đứng trước 都 + động từ.','我们一个个不喜欢都看电影。~Câu sai trật tự.'],'chongdie'),
+  H('h5','Lǎoshī 老师','你为什么上网请求帮助？','由于我不了解中国，只好请别人帮忙。',['我不了解中国由于，只好请别人帮忙。~由于 đứng đầu vế nguyên nhân.','由于只好请别人帮忙，我不了解中国。~Vế sau 由于 phải là nguyên nhân.'],'tu'),
+  H('h6','Péngyou 朋友','看到那封信以后，你做什么了？','我连忙打开看。',['我打开连忙看。~连忙 đứng trước động từ.','你连忙打开看吧！~连忙 không dùng trong câu cầu khiến.'],'tu')
+],[
+  D('d1','_英语以外，我还会说汉语。','除了|为了|由于','除了……以外: ngoài … ra.','chule'),
+  D('d2','除了他以外，我们_没去过重庆。','都|还|也','Loại trừ: 都.','chule'),
+  D('d3','不是法语，_是德语。','就|还|也','不是……就是…….','bushi'),
+  D('d4','现在_都有汽车。','家家|家里|一家','Lặp danh từ: nhà nào cũng.','chongdie'),
+  D('d5','他开了一家公司，_做得很好。','并且|由于|除了','并且 nối hai động từ.','tu'),
+  D('d6','_工作太忙，他很久没回家了。','由于|并且|连忙','由于: do, bởi vì.','tu')
+],[
+  T('t1','Ngoài tôi ra, mọi người đều đến rồi.','除了|我|大家|都|来了','还|就是','Chúle wǒ, dàjiā dōu lái le.','chule'),
+  T('t2','Không bạn đi thì tôi đi.','不是|你去|就是|我去','还是|也','Bú shì nǐ qù, jiù shì wǒ qù.','bushi'),
+  T('t3','Ngày nào tôi cũng lên mạng.','我|天天|都|上网','天|每','Wǒ tiāntiān dōu shàng wǎng.','chongdie'),
+  T('t4','Cậu ấy vội xin lỗi.','他|连忙|道歉','连|忙着','Tā liánmáng dàoqiàn.','tu',1)
+]),
+
+B('fazhan-sc2',14,'第一次打的','Lần đầu đi taxi',{
+cheng:{zh:'百、千、万',vi:'Cách đọc số lớn',huy:'Đếm tiền như thần',ct:'Đếm theo bậc 万: 15.000 = 一万五千; số 0 ở giữa đọc 零.',s:42},
+  bei:{zh:'被字句',vi:'Câu bị động',huy:'Không sợ bị động',ct:'S + 被 / 让 / 叫 + N + V + thành phần khác; phủ định 没 đứng trước 被.',s:43},
+  xinghao:{zh:'幸好……才……',vi:'May mà … mới …',huy:'Gặp may đúng lúc',ct:'幸好 + điều kiện thuận lợi，才 / 就 + kết quả tốt.',s:44},
+  tu:{zh:'稍微 · 果然 · 就是',vi:'Một chút, quả nhiên, cứ nhất định',huy:'Dùng từ đắt',ct:'稍微 + V + 一下 / 一点儿; 果然 = đúng như dự đoán; 就是 = kiên quyết.',s:11}
+},[
+  S('s1','我|赶紧|借了|一万五千|块钱','Wǒ gǎnjǐn jiè le yíwàn wǔqiān kuài qián.','Tôi vội vay 15.000 tệ.','cheng'),
+  S('s2','我的钱包|被|小偷|偷走了','Wǒ de qiánbāo bèi xiǎotōu tōuzǒu le.','Ví của tôi bị trộm lấy mất.','bei'),
+  S('s3','我的电脑|没|被|弄坏','Wǒ de diànnǎo méi bèi nònghuài.','Máy tính của tôi không bị làm hỏng.','bei'),
+  S('s4','幸好|我们|带了伞','Xìnghǎo wǒmen dài le sǎn.','May mà chúng tôi mang ô.','xinghao'),
+  S('s5','小刘|果然|来了','Xiǎo Liú guǒrán lái le.','Tiểu Lưu quả nhiên đến.','tu'),
+  S('s6','请|稍微|等|一下','Qǐng shāowēi děng yíxià.','Xin đợi một lát.','tu')
+],[
+  H('h1','Péngyou 朋友','你的书呢？','我的书被同学借走了。',['我的书借走被同学了。~被 + người đứng trước động từ.','同学被我的书借走了。~Đối tượng chịu tác động làm chủ ngữ.'],'bei'),
+  H('h2','Péngyou 朋友','你怎么不骑自行车了？','我的自行车被偷了。',['我的自行车偷被了。~被 đứng trước động từ.','我被自行车偷了。~Xe bị trộm, không phải người.'],'bei'),
+  H('h3','Lǎoshī 老师','这个城市有多少人？','有两百多万人。',['有二千千多人。~Đếm theo 万.','有两万百人多。~多 đứng trước 万.'],'cheng'),
+  H('h4','Péngyou 朋友','下这么大雨，你没淋湿吧？','幸好我带了伞。',['幸好我没带伞。~幸好 đi với điều có lợi.','我带了幸好伞。~幸好 đứng đầu vế.'],'xinghao'),
+  H('h5','Péngyou 朋友','谢谢你帮我把包送回来！','谢什么！这是我应该做的。',['什么谢！这是我应该做的。~Phải là 谢什么.','谢什么！这是我应该被做的。~Không cần 被.'],'tu'),
+  H('h6','Péngyou 朋友','天气预报说今天有雨。','你看，果然下雨了。',['你看，下雨果然了。~果然 đứng trước động từ.','你看，虽然下雨了。~虽然 không chỉ kết quả đúng dự đoán.'],'tu')
+],[
+  D('d1','一万五_块钱','千|百|十','15.000 = 一万五千.','cheng'),
+  D('d2','101 读作一百_一。','零|十|个','Số 0 ở giữa đọc 零.','cheng'),
+  D('d3','提包_我忘在车里了。','被|把|给','Đối tượng đứng đầu dùng 被.','bei'),
+  D('d4','钱_弄丢了。','被|让|叫','Không nêu người gây ra: chỉ dùng 被.','bei'),
+  D('d5','幸好有电话号码，_和您联系上。','才|还|也','幸好……才…….','xinghao'),
+  D('d6','我_休息一下就好。','稍微|果然|幸好','稍微 + V + 一下.','tu')
+],[
+  T('t1','Tôi có 20.000 tệ.','我|有|两万|块|钱','二千|个','Wǒ yǒu liǎngwàn kuài qián.','cheng'),
+  T('t2','Sách của tôi bị bạn mượn đi rồi.','我的书|被|同学|借走了','把|给','Wǒ de shū bèi tóngxué jièzǒu le.','bei'),
+  T('t3','May mà hôm nay không tắc đường.','幸好|今天|不|堵车','没有|才','Xìnghǎo jīntiān bù dǔchē.','xinghao'),
+  T('t4','Anh ấy quả nhiên không đến.','他|果然|没|来','不|虽然','Tā guǒrán méi lái.','tu',1)
+]),
+
+B('fazhan-sc2',15,'飞回来的信鸽','Chú bồ câu đưa thư bay về',{
+ashia:{zh:'A是A，可是……',vi:'… thì … thật, nhưng …',huy:'Khen trước chê sau',ct:'A + 是 + A，但是 / 可是 / 就是 + ý ngược lại.',s:42},
+  dang:{zh:'当……的时候',vi:'Khi …',huy:'Đúng thời điểm',ct:'当 + sự việc + 的时候，câu chính.',s:43},
+  beidong:{zh:'无标记被动句',vi:'Bị động không cần 被',huy:'Bị động ẩn',ct:'Vật chịu tác động + (trạng ngữ) + V + kết quả: 伤治好了。',s:44},
+  tu:{zh:'任何 · 几乎',vi:'Bất cứ, gần như',huy:'Dùng từ đắt',ct:'任何 + N + 都 / 也; 几乎 + V / Adj = gần như.',s:11}
+},[
+  S('s1','这件衣服|好看是好看|就是|太贵了','Zhè jiàn yīfu hǎokàn shì hǎokàn, jiùshì tài guì le.','Áo này đẹp thì đẹp, chỉ là đắt quá.','ashia'),
+  S('s2','当我回来的时候|他|已经|睡了','Dāng wǒ huílai de shíhou tā yǐjīng shuì le.','Khi tôi về, anh ấy đã ngủ.','dang'),
+  S('s3','它的伤|已经|治好了','Tā de shāng yǐjīng zhìhǎo le.','Vết thương của nó đã lành.','beidong'),
+  S('s4','作业|早就|写完了','Zuòyè zǎojiù xiěwán le.','Bài tập viết xong từ lâu.','beidong'),
+  S('s5','任何人|都|可以参加','Rènhé rén dōu kěyǐ cānjiā.','Ai cũng có thể tham gia.','tu'),
+  S('s6','我|几乎|认不出|她了','Wǒ jīhū rèn bu chū tā le.','Tôi gần như không nhận ra cô ấy.','tu')
+],[
+  H('h1','Péngyou 朋友','坐飞机回去吧！','快是快，可是太贵了。',['很快是快，可是太贵了。~Trước 是 không thêm 很.','快是慢，可是太贵了。~Hai vế của 是 phải giống nhau.'],'ashia'),
+  H('h2','Péngyou 朋友','你什么时候回来的？','当你睡觉的时候回来的。',['当你睡觉时候回来的。~Thiếu 的.','你睡觉当的时候回来的。~当 đứng trước cả cụm.'],'dang'),
+  H('h3','Māma 妈妈','衣服洗了吗？','衣服早就洗干净了。',['衣服早就洗了干净。~Bổ ngữ đứng ngay sau động từ.','衣服把早就洗干净了。~Không dùng 把.'],'beidong'),
+  H('h4','Péngyou 朋友','你最近见过小王吗？','没有，我没有他的任何消息。',['没有，我任何没有他的消息。~任何 đứng trước danh từ.','没有，我有他的任何消息没。~Trật tự sai.'],'tu'),
+  H('h5','Lǎoshī 老师','她变化大吗？','太大了，我几乎认不出来了。',['太大了，我认几乎不出来了。~几乎 đứng trước động từ.','太大了，我认不几乎出来了。~Không tách bổ ngữ.'],'tu'),
+  H('h6','Péngyou 朋友','这个电影怎么样？','好看是好看，就是太长了。',['好看是好看，就是不长了。~Vế sau phải là ý trái với khen.','是好看好看，就是太长了。~Trật tự là A是A.'],'ashia')
+],[
+  D('d1','棒是_，可是它会遇到雷雨。','棒|好|很','A是A: hai vế giống nhau.','ashia'),
+  D('d2','_我回家的时候，狗跑过来。','当|从|在于','当……的时候.','dang'),
+  D('d3','当火车开动的_，她哭了。','时候|时间|小时','当……的时候.','dang'),
+  D('d4','信读_了。','完|得|着','Kết quả sau động từ.','beidong'),
+  D('d5','他不怕_困难。','任何|唯一|几乎','任何 + N.','tu'),
+  D('d6','声音太小，_听不见。','几乎|任何|相同','几乎 = gần như.','tu')
+],[
+  T('t1','Ở đây tốt thì tốt, nhưng tôi muốn về nhà.','这儿|好是好|可是|我想回家','很|所以','Zhèr hǎo shì hǎo, kěshì wǒ xiǎng huí jiā.','ashia'),
+  T('t2','Khi tôi đến đó, trời đã tối.','当我到那儿的时候|天|已经|黑了','从|过','Dāng wǒ dào nàr de shíhou tiān yǐjīng hēi le.','dang'),
+  T('t3','Xe đạp vẫn chưa sửa xong.','自行车|还|没|修好呢','被|了过','Zìxíngchē hái méi xiūhǎo ne.','beidong'),
+  T('t4','Tôi gần như quên mất.','我|几乎|忘了','任何|很','Wǒ jīhū wàng le.','tu',1)
+]),
+
+B('fazhan-sc2',16,'把表拨快三分钟','Vặn đồng hồ nhanh ba phút',{
+ba:{zh:'把…拨快三分钟',vi:'把 + O + V + số lượng',huy:'Chỉnh giờ chuẩn',ct:'S + 把 + O + V + số lượng: 把表拨快三分钟。',s:41},
+  fanwen:{zh:'反问句',vi:'Câu hỏi ngược',huy:'Hỏi mà như khẳng định',ct:'为什么 / 谁 / 怎么 / 哪儿 …呢: phủ định = khẳng định mạnh.',s:42},
+  nandao:{zh:'难道……吗',vi:'Chẳng lẽ … sao',huy:'Phản vấn đỉnh cao',ct:'难道 + S + (不) V + 吗？',s:43},
+  tu:{zh:'守时 · 准时 · 当上',vi:'Đúng giờ, được làm',huy:'Dùng từ đắt',ct:'守时 tả tính cách; 准时 tả hành động; 当上 = được làm.',s:11}
+},[
+  S('s1','我|把表|拨快了|三分钟','Wǒ bǎ biǎo bōkuài le sān fēnzhōng.','Tôi vặn đồng hồ nhanh ba phút.','ba'),
+  S('s2','你能不能|把时间|提前|半小时','Nǐ néng bu néng bǎ shíjiān tíqián bàn xiǎoshí?','Bạn dời sớm nửa tiếng được không?','ba'),
+  S('s3','谁|不知道|这件事|呀','Shéi bù zhīdào zhè jiàn shì ya!','Ai mà không biết chuyện này!','fanwen'),
+  S('s4','难道|你|没听见|吗','Nándào nǐ méi tīngjiàn ma?','Chẳng lẽ bạn không nghe thấy?','nandao'),
+  S('s5','她|大学一毕业|就当上了|秘书','Tā dàxué yí bìyè jiù dāngshàng le mìshū.','Cô vừa tốt nghiệp đã được làm thư ký.','tu'),
+  S('s6','明天的会|大家|要|准时到','Míngtiān de huì dàjiā yào zhǔnshí dào.','Cuộc họp mai mọi người phải đến đúng giờ.','tu')
+],[
+  H('h1','Péngyou 朋友','你的表怎么快了？','我把表拨快了十分钟。',['我把表十分钟拨快了。~Số lượng đứng sau động từ.','我拨快把表十分钟了。~把 + tân ngữ đứng trước động từ.'],'ba'),
+  H('h2','Péngyou 朋友','他知道这件事吗？','他怎么会不知道呢？',['他怎么会知道呢？~Nghĩa thành “không biết”.','他怎么不会知道吗？~怎么 không đi với 吗.'],'fanwen'),
+  H('h3','Lǎobǎn 老板','你怎么又迟到了？','对不起，我下次一定注意。',['难道我迟到了吗？~Vô lễ, chối cãi.','你为什么不早点儿来呢？~Trách ngược lại sếp.'],'fanwen'),
+  H('h4','Péngyou 朋友','你太极拳打得真好！','哪里啊，我打得还差得远呢。',['难道不好吗？~Nghe kiêu.','谁说不好了？~Không phải lời khiêm tốn.'],'fanwen'),
+  H('h5','Māma 妈妈','我不想吃早饭。','难道你不饿吗？',['难道你不饿呢？~难道 đi với 吗.','你不饿难道吗？~难道 đứng trước vị ngữ.'],'nandao'),
+  H('h6','Jīnglǐ 经理','明天的会几点开始？','八点准时开始。',['八点守时开始。~守时 tả người.','准时八点守时。~Trật tự sai.'],'tu')
+],[
+  D('d1','我_表拨快了三分钟。','把|被|让','把 + O + V + số lượng.','ba'),
+  D('d2','别人能，你_不能呢？','为什么|多少|几','Phản vấn: bạn nên làm được.','fanwen'),
+  D('d3','我太忙了，_有时间啊？','哪|几|多','哪有 = không có.','fanwen'),
+  D('d4','_你忘了吗？','难道|难过|困难','难道…吗.','nandao'),
+  D('d5','爱惜时间的人，才有可能_成功。','取得|浪费|放弃','取得成功.','tu'),
+  D('d6','她想_一下迟到的原因。','解释|计算|访问','解释原因.','tu')
+],[
+  T('t1','Anh ấy chỉnh điều hoà cao hai độ.','他|把空调|调高了|两度','被|二次','Tā bǎ kōngtiáo tiáogāo le liǎng dù.','ba'),
+  T('t2','Chuyện này ai mà không biết!','这件事|谁|不知道|呀','什么|没','Zhè jiàn shì shéi bù zhīdào ya!','fanwen'),
+  T('t3','Chẳng lẽ tôi sai sao?','难道|是|我错了|吗','呢|很','Nándào shì wǒ cuò le ma?','nandao'),
+  T('t4','Cô ấy đến muộn ba phút.','她|迟到了|三分钟','从|次','Tā chídào le sān fēnzhōng.','tu',1)
+]),
+
+B('fazhan-sc2',17,'约会','Cuộc hẹn',{
+jinguan:{zh:'尽管……但是……',vi:'Mặc dù … nhưng …',huy:'Dù sao vẫn làm',ct:'尽管 + sự thật，但是 / 可是 / 却 / 还是 + ý chuyển.',s:43},
+  daodi1:{zh:'到底（终于）',vi:'Cuối cùng cũng',huy:'Về đích',ct:'到底 + V + 了 = 终于.',s:44},
+  daodi2:{zh:'到底……？',vi:'Rốt cuộc …?',huy:'Hỏi cho ra lẽ',ct:'到底 + V 不 V / 谁 / 什么; không đi với 吗.',s:45},
+  tu:{zh:'于是 · 特意 · 朝',vi:'Thế là, cất công, về phía',huy:'Dùng từ đắt',ct:'于是 nối việc; 特意 + V; 朝 + hướng + V.',s:11}
+},[
+  S('s1','尽管下雨|他|还是|来了','Jǐnguǎn xià yǔ, tā háishi lái le.','Dù mưa, anh ấy vẫn đến.','jinguan'),
+  S('s2','找了半天|我|到底|找到了','Zhǎo le bàntiān, wǒ dàodǐ zhǎodào le.','Tìm mãi cuối cùng cũng thấy.','daodi1'),
+  S('s3','你|到底|去|不去','Nǐ dàodǐ qù bu qù?','Rốt cuộc bạn đi không?','daodi2'),
+  S('s4','下雨了|于是|我们|打车了','Xià yǔ le, yúshì wǒmen dǎchē le.','Trời mưa, thế là chúng tôi đi taxi.','tu'),
+  S('s5','我|特意|给你|买了一束花','Wǒ tèyì gěi nǐ mǎi le yí shù huā.','Tôi cất công mua bó hoa cho bạn.','tu'),
+  S('s6','一个姑娘|朝我|走|来','Yí ge gūniang cháo wǒ zǒulái.','Một cô gái đi về phía tôi.','tu')
+],[
+  H('h1','Péngyou 朋友','你感冒了，怎么还来上课？','尽管感冒了，我还是想来。',['尽管感冒了，所以我想来。~尽管 không đi với 所以.','感冒尽管了，我还是来。~尽管 đứng trước sự việc.'],'jinguan'),
+  H('h2','Péngyou 朋友','你的钥匙找到了吗？','找了一个小时，到底找到了。',['到底会找到了。~到底 = 终于, việc đã xảy ra.','找到到底了。~到底 đứng trước động từ.'],'daodi1'),
+  H('h3','Māma 妈妈','我一会儿想去，一会儿不想去。','你到底去不去？',['你到底去吗？~到底 không đi với 吗.','你去到底不去？~到底 đứng trước V 不 V.'],'daodi2'),
+  H('h4','Péngyou 朋友','这么多花，是给我的吗？','是啊，我特意给你买的。',['是啊，我特别给你买的花很。~Sai trật tự.','是啊，我到底给你买的。~到底 không phải “riêng”.'],'tu'),
+  H('h5','Péngyou 朋友','昨天你们怎么回来的？','车来不了，于是我们走回来了。',['车来不了，尽管我们走回来了。~尽管 là “mặc dù”.','于是车来不了，我们走回来了。~于是 đứng trước kết quả.'],'tu'),
+  H('h6','Lǎoshī 老师','他会三门外语，找到工作了吗？','尽管他会三门外语，可还是没找到。',['尽管他会三门外语，因为没找到。~Phải là vế chuyển ý.','他尽管没找到，所以会外语。~Ngược nghĩa.'],'jinguan')
+],[
+  D('d1','_天气不好，我们还是去了。','尽管|因为|于是','尽管……还是…….','jinguan'),
+  D('d2','尽管很忙，他_每天给我打电话。','却|所以|就是说','尽管……却…….','jinguan'),
+  D('d3','他们试验了三年，_成功了。','到底|尽管|忽然','到底 = 终于.','daodi1'),
+  D('d4','你_是怎么想的？','到底|于是|不再','Hỏi dồn: 到底.','daodi2'),
+  D('d5','他_我点了点头。','朝|从|把','朝 + người + V.','tu'),
+  D('d6','她说她_爱我了。','不再|不知|不满','不再 = không còn.','tu')
+],[
+  T('t1','Tuy đắt nhưng tôi vẫn mua.','尽管很贵|我|还是|买了','因为|所以','Jǐnguǎn hěn guì, wǒ háishi mǎi le.','jinguan'),
+  T('t2','Điều tôi lo cuối cùng vẫn xảy ra.','我担心的事|到底|还是|发生了','尽管|吗','Wǒ dānxīn de shì dàodǐ háishi fāshēng le.','daodi1'),
+  T('t3','Rốt cuộc anh ấy là ai?','他|到底|是|谁','吗|终于','Tā dàodǐ shì shéi?','daodi2'),
+  T('t4','Đợi mãi không thấy, thế là anh ấy đi.','等了半天没来|于是|他|走了','尽管|却','Děng le bàntiān méi lái, yúshì tā zǒu le.','tu',1)
+]),
+
+B('fazhan-sc2',18,'听电影','Nghe phim',{
+jishi:{zh:'即使……也……',vi:'Cho dù … cũng …',huy:'Không gì cản nổi',ct:'即使 + giả định，也 + kết quả không đổi.',s:41},
+  lai:{zh:'十来个',vi:'Số ước lượng với 来',huy:'Ước lượng chuẩn',ct:'Số (十/百/千) + 来 + lượng từ: chừng …',s:42},
+  shide:{zh:'好像……似的',vi:'Như là …',huy:'Bậc thầy ví von',ct:'（好）像 + N / VP + 似的.',s:43},
+  tu:{zh:'亲眼 · 不时 · 左右',vi:'Tận mắt, chốc chốc, chừng',huy:'Dùng từ đắt',ct:'亲眼 + 看; 不时（地）+ V; số lượng + 左右.',s:11}
+},[
+  S('s1','即使下雨|我们|也|要去','Jíshǐ xià yǔ, wǒmen yě yào qù.','Dù mưa chúng tôi vẫn đi.','jishi'),
+  S('s2','教室里|有|二十来个|学生','Jiàoshì li yǒu èrshí lái ge xuésheng.','Lớp có chừng hai mươi học sinh.','lai'),
+  S('s3','他跑起来|像|一阵风|似的','Tā pǎo qǐlai xiàng yí zhèn fēng shìde.','Anh chạy như cơn gió.','shide'),
+  S('s4','这是我|亲眼|看到|的','Zhè shì wǒ qīnyǎn kàndào de.','Đây là tôi tận mắt thấy.','tu'),
+  S('s5','他|不时地|看看|手表','Tā bùshí de kànkan shǒubiǎo.','Anh chốc chốc xem đồng hồ.','tu'),
+  S('s6','她|好像|没听懂|似的','Tā hǎoxiàng méi tīngdǒng shìde.','Cô ấy như không hiểu.','shide')
+],[
+  H('h1','Péngyou 朋友','汉语这么难，你还学吗？','即使再难，我也要学。',['即使再难，所以我学。~即使 đi với 也.','即使难了，我学不也。~Trật tự sai.'],'jishi'),
+  H('h2','Péngyou 朋友','你们班有多少人？','二十来个。',['二十个来。~来 đứng trước lượng từ.','来二十个。~来 đứng sau số.'],'lai'),
+  H('h3','Péngyou 朋友','今天天气怎么样？','暖和得像春天似的。',['暖和得像春天似的一样。~似的 và 一样 không đi cùng.','春天似的像暖和。~Trật tự sai.'],'shide'),
+  H('h4','Māma 妈妈','你听谁说的？','我亲眼看到的。',['我亲手看到的。~亲手 = tự tay.','我眼亲看到的。~Phải là 亲眼.'],'tu'),
+  H('h5','Péngyou 朋友','你几点到？','八点左右到。',['左右八点到。~左右 đứng sau số lượng.','八点左右的到。~Thừa 的.'],'tu'),
+  H('h6','Lǎoshī 老师','他听懂了吗？','他好像没听懂似的。',['他好像没听懂似得。~Phải là 似的.','他似的没听懂。~似的 đứng sau.'],'shide')
+],[
+  D('d1','即使工资不高，我_要去。','也|就是|所以','即使……也…….','jishi'),
+  D('d2','即使下_下不大。','也|就|才','即使下也下不大.','jishi'),
+  D('d3','他四十_岁。','来|过|成','四十来岁.','lai'),
+  D('d4','月光像水_。','似的|一样的|那么','像……似的.','shide'),
+  D('d5','书架上摆_了书。','满|完|到','摆满: bổ ngữ kết quả.','tu'),
+  D('d6','女孩儿开始_电影画面。','讲解|点头|计算','讲解画面.','tu')
+],[
+  T('t1','Dù đắt tôi cũng mua.','即使很贵|我|也|买','所以|尽','Jíshǐ hěn guì, wǒ yě mǎi.','jishi'),
+  T('t2','Anh đi Thượng Hải chừng mười ngày.','他|去上海|玩儿了|十来天','个|过','Tā qù Shànghǎi wánr le shí lái tiān.','lai'),
+  T('t3','Cậu bé như đã hiểu.','男孩儿|好像|听懂了|似的','一样|很','Nánháir hǎoxiàng tīngdǒng le shìde.','shide'),
+  T('t4','Mọi người lặng lẽ lắng nghe.','人们|静静地|听|着','很|了','Rénmen jìngjìng de tīngzhe.','tu',1)
+]),
+
+B('fazhan-sc2',19,'笔友','Bạn qua thư',{
+zhiyou:{zh:'只有……才……',vi:'Chỉ có … mới …',huy:'Chìa khoá duy nhất',ct:'只有 + điều kiện duy nhất，才 + kết quả.',s:40},
+  shide:{zh:'是……的',vi:'Nêu nhận xét',huy:'Lời khẳng định',ct:'S + 是 + đánh giá + 的.',s:41},
+  haozai:{zh:'好在',vi:'May mà',huy:'Người may mắn',ct:'Bất lợi，好在 + điều may.',s:42},
+  tu:{zh:'曾经 · 保持 · 接受',vi:'Đã từng, giữ, nhận',huy:'Dùng từ đắt',ct:'曾经 + V + 过; 保持联系; 接受礼物.',s:11}
+},[
+  S('s1','只有|努力|才能|进步','Zhǐyǒu nǔlì cái néng jìnbù.','Chỉ có cố gắng mới tiến bộ.','zhiyou'),
+  S('s2','你的看法|是|对|的','Nǐ de kànfǎ shì duì de.','Ý bạn là đúng.','shide'),
+  S('s3','好在|我|带了|伞','Hǎozài wǒ dài le sǎn.','May mà tôi mang ô.','haozai'),
+  S('s4','我们|一直|保持|联系','Wǒmen yìzhí bǎochí liánxì.','Chúng tôi vẫn giữ liên lạc.','tu'),
+  S('s5','他|曾经|在北京|住过','Tā céngjīng zài Běijīng zhùguo.','Anh từng sống ở Bắc Kinh.','tu'),
+  S('s6','只有|他|才|明白我','Zhǐyǒu tā cái míngbai wǒ.','Chỉ anh ấy hiểu tôi.','zhiyou')
+],[
+  H('h1','Péngyou 朋友','怎么才能学好汉语？','只有多练习，才能学好。',['只有多练习，就能学好。~只有 đi với 才.','多练习只有，才能学好。~只有 đứng trước điều kiện.'],'zhiyou'),
+  H('h2','Māma 妈妈','路上堵车了吧？','堵了，好在我出门早。',['堵了，可惜我出门早。~Điều may phải dùng 好在.','好在堵车了。~好在 nói điều có lợi.'],'haozai'),
+  H('h3','Péngyou 朋友','我可以问女孩子的年龄吗？','问年龄是不礼貌的。',['问年龄是不礼貌。~Thiếu 的.','问年龄的是不礼貌。~Trật tự sai.'],'shide'),
+  H('h4','Lǎoshī 老师','你去过上海吗？','我曾经去过。',['我曾经去了过。~曾经 + V + 过.','我去过曾经。~曾经 đứng trước động từ.'],'tu'),
+  H('h5','Péngyou 朋友','毕业以后常联系啊！','好，我们保持联系。',['好，我们保存联系。~Liên lạc dùng 保持.','好，我们保持联系着过。~Thừa 过.'],'tu'),
+  H('h6','Māma 妈妈','这么晚了还不睡？','只有做完作业，我才能睡。',['只要做完作业，我才能睡。~只要 đi với 就.','只有做完作业，我就能睡。~只有 đi với 才.'],'zhiyou')
+],[
+  D('d1','只有你去请，_能把他叫过来。','才|就|也','只有……才…….','zhiyou'),
+  D('d2','去那儿旅游是很安全_。','的|了|吗','是……的.','shide'),
+  D('d3','下雨了，_我们带了伞。','好在|好像|正在','好在 = may mà.','haozai'),
+  D('d4','买张地图吧，_在旅行时用。','好|很|都','好 = để.','haozai'),
+  D('d5','请_我的礼物。','接受|保存|提出','接受礼物.','tu'),
+  D('d6','这张照片我一直_到现在。','保存|保持|接受','Đồ vật dùng 保存.','tu')
+],[
+  T('t1','Chỉ có kiên trì mới thành công.','只有|坚持|才能|成功','就|只要','Zhǐyǒu jiānchí cái néng chénggōng.','zhiyou'),
+  T('t2','Ngoại ngữ là rất quan trọng.','外语|是|很重要|的','了|得','Wàiyǔ shì hěn zhòngyào de.','shide'),
+  T('t3','May mà bệnh viện không xa.','好在|医院|不远','好像|没','Hǎozài yīyuàn bù yuǎn.','haozai'),
+  T('t4','Tôi từng thích anh ấy.','我|曾经|喜欢过|他','已经|着','Wǒ céngjīng xǐhuanguo tā.','tu',1)
+]),
+
+B('fazhan-sc2',20,'第一人格','Nhân cách hàng đầu',{
+ba:{zh:'把……V一下',vi:'Làm một lát',huy:'Việc gọn gàng',ct:'S + 把 + O + V（一/了）V / V一下.',s:40},
+  cong:{zh:'从……起',vi:'Kể từ …',huy:'Mốc khởi đầu',ct:'从 + mốc thời gian + 起.',s:41},
+  qian:{zh:'千万',vi:'Nhất định',huy:'Dặn dò chu đáo',ct:'千万 + 别 / 要 + V (câu cầu khiến).',s:42},
+  tu:{zh:'亲手 · 整整 · 靠',vi:'Tự tay, tròn, dựa vào',huy:'Dùng từ đắt',ct:'亲手 + V; 整整 + V + thời lượng; 靠 + N.',s:11}
+},[
+  S('s1','你|把房间|打扫|一下','Nǐ bǎ fángjiān dǎsǎo yíxià.','Cậu dọn phòng chút.','ba'),
+  S('s2','从那天起|我|一直|记着您的话','Cóng nà tiān qǐ, wǒ yìzhí jìzhe nín de huà.','Từ hôm đó tôi nhớ lời bà.','cong'),
+  S('s3','您可|千万|别|谢我','Nín kě qiānwàn bié xiè wǒ.','Xin đừng cảm ơn tôi.','qian'),
+  S('s4','这是我|亲手|做的|蛋糕','Zhè shì wǒ qīnshǒu zuò de dàngāo.','Đây là bánh tôi tự làm.','tu'),
+  S('s5','我|整整|等了|三个小时','Wǒ zhěngzhěng děng le sān ge xiǎoshí.','Tôi đợi tròn ba tiếng.','tu'),
+  S('s6','她|把脸上的汗|擦了擦','Tā bǎ liǎn shang de hàn cā le cā.','Bà lau mồ hôi.','ba')
+],[
+  H('h1','Māma 妈妈','房间这么乱！','好，我把房间收拾一下。',['好，我收拾把房间一下。~把 + O + V.','好，我把房间收拾收拾一下。~Đã lặp thì không thêm 一下.'],'ba'),
+  H('h2','Péngyou 朋友','你什么时候开始学汉语的？','从去年起。',['从去年以起。~Chỉ dùng 起.','起从去年。~Trật tự sai.'],'cong'),
+  H('h3','Māma 妈妈','我要一个人去旅行了。','你千万要小心！',['你千万小心了！~千万 đi với 要.','你千万昨天小心！~千万 không nói việc đã qua.'],'qian'),
+  H('h4','Péngyou 朋友','这蛋糕真好吃！','是我亲手做的。',['是我亲眼做的。~亲眼 = tận mắt.','是我手亲做的。~Phải là 亲手.'],'tu'),
+  H('h5','Péngyou 朋友','你等了多久？','整整两个小时。',['两个整整小时。~整整 đứng trước số lượng.','整两小时整。~Trật tự sai.'],'tu'),
+  H('h6','Lǎoshī 老师','这个秘密能告诉别人吗？','千万别说出去。',['千万别说出去吗。~Câu dặn không có 吗.','别千万说出去。~千万 đứng trước 别.'],'qian')
+],[
+  D('d1','他把院子扫_扫。','了|过|着','扫了扫 = đã quét.','ba'),
+  D('d2','从走出校门的那天_，他就在这儿工作。','起|来|上','从……起.','cong'),
+  D('d3','这件事你可千万_忘了。','不要|不会|没','千万不要 = đừng.','qian'),
+  D('d4','他_自己的努力成功了。','靠|叫|让','靠 + N.','tu'),
+  D('d5','那棵树是我_种的。','亲手|亲耳|亲口','亲手种.','tu'),
+  D('d6','远处有一_大山。','座|只|条','一座山.','tu')
+],[
+  T('t1','Cậu lau bàn cho kỹ.','你|把桌子|好好儿|擦一下','了|过','Nǐ bǎ zhuōzi hǎohāor cā yíxià.','ba'),
+  T('t2','Từ mai tôi chạy bộ.','从明天起|我|天天|跑步','以|过','Cóng míngtiān qǐ, wǒ tiāntiān pǎobù.','cong'),
+  T('t3','Tuyệt đối đừng lái xe sau khi uống.','你|千万|不能|酒后开车','没|了','Nǐ qiānwàn bù néng jiǔ hòu kāichē.','qian'),
+  T('t4','Ông đợi suốt cả ngày.','我|整整|等了|一天','都|很','Wǒ zhěngzhěng děng le yì tiān.','tu',1)
+]),
+
+B('fazhan-sc2',21,'愚公移山','Ngu Công dời núi',{
+buguan:{zh:'不管……都……',vi:'Bất kể … đều …',huy:'Không điều kiện nào cản',ct:'不管 + nghi vấn，S + 都/也 + V.',s:44},
+  zaishuo:{zh:'再说',vi:'Hơn nữa',huy:'Lý lẽ dồi dào',ct:'Lý do 1，再说 + lý do 2.',s:45},
+  daodi:{zh:'V到底',vi:'Đến cùng',huy:'Người kiên trì',ct:'V + 到底.',s:46},
+  tu:{zh:'赞成 · 带领 · 感动',vi:'Tán thành, dẫn dắt, cảm động',huy:'Dùng từ đắt',ct:'赞成 + 意见; 带领 + 人; 被…感动.',s:11}
+},[
+  S('s1','不管|多难|我|都要学','Bùguǎn duō nán, wǒ dōu yào xué.','Khó mấy tôi cũng học.','buguan'),
+  S('s2','太晚了|再说|外面|在下雨','Tài wǎn le, zàishuō wàimiàn zài xià yǔ.','Muộn rồi, lại đang mưa.','zaishuo'),
+  S('s3','我们|要|坚持|到底','Wǒmen yào jiānchí dàodǐ.','Phải kiên trì đến cùng.','daodi'),
+  S('s4','大家|都|赞成|他的意见','Dàjiā dōu zànchéng tā de yìjiàn.','Mọi người tán thành ý anh.','tu'),
+  S('s5','老师|带领|我们|参观博物馆','Lǎoshī dàilǐng wǒmen cānguān bówùguǎn.','Thầy dẫn chúng tôi thăm bảo tàng.','tu'),
+  S('s6','不管|去哪儿|他们|都得翻山','Bùguǎn qù nǎr, tāmen dōu děi fān shān.','Đi đâu cũng phải vượt núi.','buguan')
+],[
+  H('h1','Péngyou 朋友','下雨了，你还去跑步吗？','不管下不下雨，我都去。',['不管下雨很大，我都去。~不管 cần dạng nghi vấn.','不管下不下雨，我就去。~Đi với 都/也.'],'buguan'),
+  H('h2','Māma 妈妈','今天别回学校了。','好，太晚了，再说也累了。',['好，太晚了，再说一遍累了。~Bổ sung lý do dùng 再说.','好，再说太晚了也累了一点儿再。~Trật tự rối.'],'zaishuo'),
+  H('h3','Lǎoshī 老师','这么难，你还学吗？','学，我要坚持到底。',['学，我要到底坚持。~到底 đứng sau V.','学，我坚持底到。~Phải là 到底.'],'daodi'),
+  H('h4','Péngyou 朋友','你爸爸同意吗？','他不但同意，还很赞成。',['他不但同意，还很赞助。~赞助 = tài trợ.','他赞成得同意不。~Trật tự sai.'],'tu'),
+  H('h5','Péngyou 朋友','那部电影怎么样？','很好看，我被感动了。',['很好看，我被感动人了。~Thừa 人.','很好看，我感动了它被。~被 đứng trước.'],'tu'),
+  H('h6','Māma 妈妈','帮我移一下桌子。','好，移到哪儿？',['好，移在哪儿去？~移到.','好，把移桌子。~把 + N + V.'],'tu')
+],[
+  D('d1','不管你同意不同意，我_要去。','都|就|才','不管……都…….','buguan'),
+  D('d2','我很忙，_身体也不舒服。','再说|所以|可是','再说 = thêm lý do.','zaishuo'),
+  D('d3','既然做了，就做_底。','到|在|给','做到底.','daodi'),
+  D('d4','这两座山_住了路。','挡|带|派','挡住 = chắn.','tu'),
+  D('d5','公司_他去上海出差。','派|赞|挖','派 + 人.','tu'),
+  D('d6','他每天跑步，很有_。','毅力|年纪|石头','有毅力.','tu')
+],[
+  T('t1','Đi đâu tôi cũng mang điện thoại.','不管|去哪儿|我|都带着手机','才|虽然','Bùguǎn qù nǎr, wǒ dōu dàizhe shǒujī.','buguan'),
+  T('t2','Đắt quá, hơn nữa tôi không thích.','太贵了|再说|我|不喜欢','因为|就','Tài guì le, zàishuō wǒ bù xǐhuan.','zaishuo'),
+  T('t3','Chúng ta đi đến cuối đường.','我们|一直|走|到底','在|过','Wǒmen yìzhí zǒu dào dǐ.','daodi'),
+  T('t4','Mọi người bàn hồi lâu.','大家|商量了|半天','天半|着','Dàjiā shāngliang le bàntiān.','tu',1)
+]),
+
+B('fazhan-sc2',22,'卡','Thẻ',{
+bubi:{zh:'不必',vi:'Không cần',huy:'Người thong thả',ct:'不必 + V / Adj.',s:42},
+  zhiyao:{zh:'只要……就……',vi:'Chỉ cần … là …',huy:'Điều kiện đủ',ct:'只要 + điều kiện，就 + kết quả.',s:43},
+  jiran:{zh:'既然……就……',vi:'Đã … thì …',huy:'Người quyết đoán',ct:'既然 + sự thật，就 + kết luận.',s:44},
+  tu:{zh:'代替 · 计划 · 密码',vi:'Thay thế, kế hoạch, mật khẩu',huy:'Dùng từ đắt',ct:'代替 + N; 订计划; 输入密码.',s:11}
+},[
+  S('s1','你|不必|为这件事|担心','Nǐ búbì wèi zhè jiàn shì dānxīn.','Bạn không cần lo chuyện này.','bubi'),
+  S('s2','只要|有时间|我就|上网','Zhǐyào yǒu shíjiān, wǒ jiù shàngwǎng.','Có thời gian là tôi lên mạng.','zhiyao'),
+  S('s3','既然|下雨了|我们就|别出去了','Jìrán xià yǔ le, wǒmen jiù bié chūqu le.','Đã mưa thì đừng ra ngoài.','jiran'),
+  S('s4','卡|不能|完全|代替现金','Kǎ bù néng wánquán dàitì xiànjīn.','Thẻ không thay hẳn tiền mặt.','tu'),
+  S('s5','我们|订个|学习|计划吧','Wǒmen dìng ge xuéxí jìhuà ba.','Ta lập kế hoạch học đi.','tu'),
+  S('s6','请|输入|你的|密码','Qǐng shūrù nǐ de mìmǎ.','Xin nhập mật khẩu.','tu')
+],[
+  H('h1','Péngyou 朋友','我去接你吧！','不必了，我自己能去。',['不必须了，我自己能去。~Không nói 不必须.','必不了，我自己能去。~Trật tự sai.'],'bubi'),
+  H('h2','Māma 妈妈','这件衣服你喜欢吗？','只要便宜，我就买。',['只要便宜，我才买。~只要 đi với 就.','便宜只要，我就买。~只要 đứng trước điều kiện.'],'zhiyao'),
+  H('h3','Péngyou 朋友','我决定去中国了！','既然决定了，就好好准备吧。',['既然决定了，所以好好准备。~既然 đi với 就.','既决定然，就准备。~Phải là 既然.'],'jiran'),
+  H('h4','Lǎoshī 老师','机器能代替老师吗？','不能完全代替。',['不能代替完全。~完全 đứng trước V.','完全能代替不。~Trật tự sai.'],'tu'),
+  H('h5','Māma 妈妈','取钱的时候遇到什么了？','机器出毛病了。',['机器出病毛了。~Phải là 毛病.','机器毛病出了。~出 + 毛病.'],'tu'),
+  H('h6','Péngyou 朋友','你为什么不办信用卡？','我怕成为卡奴。',['我怕成卡为奴。~Sai trật tự.','我怕卡奴成为。~成为 + N.'],'tu')
+],[
+  D('d1','这件事_商量了，我们都同意。','不必|不必须|别必','不必 = không cần.','bubi'),
+  D('d2','只要下功夫，有什么学不会_？','的|了|吗','Câu hỏi tu từ.','zhiyao'),
+  D('d3','既然你身体不舒服，_别去上课了。','就|才|还是因为','既然……就…….','jiran'),
+  D('d4','要是机器出了毛病，卡就_现金方便了。','不如|不如意|比','A 不如 B.','tu'),
+  D('d5','_自动取款机里插卡。','往|把|被','往……里.','tu'),
+  D('d6','现在_人人都有手机。','如今|将来|刚才','如今 = ngày nay.','tu')
+],[
+  T('t1','Bạn không cần đến sớm.','你|不必|来得|那么早','必须|了','Nǐ búbì lái de nàme zǎo.','bubi'),
+  T('t2','Chỉ cần cố gắng là tiến bộ.','只要|努力|就能|进步','才|只有','Zhǐyào nǔlì jiù néng jìnbù.','zhiyao'),
+  T('t3','Đã đến rồi thì ngồi chút.','既然|来了|就|坐一会儿吧','因为|所以','Jìrán lái le, jiù zuò yíhuìr ba.','jiran'),
+  T('t4','Chúng ta nên giải quyết vấn đề trước.','我们|应该|先|解决问题','了|过','Wǒmen yīnggāi xiān jiějué wèntí.','tu',1)
+]),
+
+B('fazhan-sc2',23,'我的低碳生活','Cuộc sống ít các-bon của tôi',{
+qilai:{zh:'V + 起来',vi:'Xét về mặt …',huy:'Nhà thẩm định',ct:'V + 起来 + đánh giá.',s:43},
+  zenme:{zh:'怎么也……不……',vi:'Cách nào cũng không',huy:'Người kiên trì',ct:'怎么也 + V + 不 + kết quả.',s:44},
+  fenshu:{zh:'分数 · 倍数',vi:'Phân số, bội số',huy:'Máy tính sống',ct:'mẫu + 分之 + tử; A 是 B 的 N 倍.',s:45},
+  lian:{zh:'连……都/也……',vi:'Ngay cả … cũng',huy:'Người nhấn mạnh',ct:'连 + X + 都/也 + V.',s:46}
+},[
+  S('s1','这件衣服|穿起来|很|舒服','Zhè jiàn yīfu chuān qǐlai hěn shūfu.','Áo này mặc dễ chịu.','qilai'),
+  S('s2','这个字|我|怎么也|写不好','Zhège zì wǒ zěnme yě xiě bu hǎo.','Chữ này viết mãi không đẹp.','zenme'),
+  S('s3','女生人数|是男生的|两倍','Nǚshēng rénshù shì nánshēng de liǎng bèi.','Số nữ gấp đôi nam.','fenshu'),
+  S('s4','他忙得|连饭|都|没吃','Tā máng de lián fàn dōu méi chī.','Bận đến cơm cũng chưa ăn.','lian'),
+  S('s5','那件事|说起来|容易|做起来难','Nà jiàn shì shuō qǐlai róngyì, zuò qǐlai nán.','Nói dễ làm khó.','qilai'),
+  S('s6','三分之一的|学生|喜欢|骑车','Sān fēnzhī yī de xuésheng xǐhuan qí chē.','1/3 học sinh thích đạp xe.','fenshu')
+],[
+  H('h1','Péngyou 朋友','这个菜怎么样？','看起来不错。',['看不错起来。~起来 đứng ngay sau V.','不错看起来了。~Đánh giá đứng sau.'],'qilai'),
+  H('h2','Māma 妈妈','你的钥匙找到了吗？','没有，我怎么也找不到。',['没有，我怎么找也到不了。~Sai trật tự.','没有，我怎么也找到不。~不 đứng trước kết quả.'],'zenme'),
+  H('h3','Lǎoshī 老师','百分之五十是多少？','就是二分之一。',['就是一分之二。~Mẫu đọc trước.','就是二之一分。~Phải là 二分之一.'],'fenshu'),
+  H('h4','Péngyou 朋友','你去过长城吗？','我连一次都没去过。',['我连一次没去过。~Thiếu 都/也.','我一次连都没去过。~连 đứng trước.'],'lian'),
+  H('h5','Māma 妈妈','这道题难吗？','太难了，连老师都不会。',['太难了，老师连不会都。~Sai trật tự.','太难了，连老师就不会。~连 đi với 都/也.'],'lian'),
+  H('h6','Péngyou 朋友','汉语难不难？','听起来容易，学起来难。',['容易听起来，难学起来。~Sai trật tự.','听容易起来，学难起来。~起来 đứng sau V.'],'qilai')
+],[
+  D('d1','这把椅子_起来很舒服。','坐|做|座','坐 = ngồi.','qilai'),
+  D('d2','那本书我怎么也看_懂。','不|没|别','V + 不 + kết quả.','zenme'),
+  D('d3','1/5 读作_。','五分之一|一分之五|五之分一','Mẫu số đọc trước.','fenshu'),
+  D('d4','他_一个汉字也不认识。','连|连着|甚','连……也…….','lian'),
+  D('d5','这双鞋太小，我怎么_穿不进去。','都|就|才','怎么都 + V不.','zenme'),
+  D('d6','6 是 2 的三_。','倍|次|遍','Gấp 3 lần = 三倍.','fenshu')
+],[
+  T('t1','Món này ngửi thơm quá.','这个菜|闻起来|真|香','看|了','Zhège cài wén qǐlai zhēn xiāng.','qilai'),
+  T('t2','Tôi nghĩ mãi không ra.','我|怎么也|想|不起来','没|了','Wǒ zěnme yě xiǎng bu qǐlai.','zenme'),
+  T('t3','Ngay cả trẻ con cũng biết.','连|小孩子|都|知道','就|才','Lián xiǎoháizi dōu zhīdào.','lian'),
+  T('t4','Một nửa số người đồng ý.','二分之一的|人|同意|了','倍|都','Èr fēnzhī yī de rén tóngyì le.','fenshu',1)
+]),
+
+B('fazhan-sc2',24,'父子长城','Cha con và Vạn Lý Trường Thành',{
+napa:{zh:'哪怕……也……',vi:'Cho dù … cũng …',huy:'Người kiên định',ct:'哪怕 + giả thiết，也 + kết quả.',s:48},
+  wanyi:{zh:'万一',vi:'Lỡ như',huy:'Người lo xa',ct:'万一 + điều xấu có thể xảy ra.',s:49},
+  yong:{zh:'用不着',vi:'Không cần',huy:'Người thong thả',ct:'用不着 + V / mệnh đề.',s:50},
+  tu:{zh:'多亏 · 差点儿 · 以来',vi:'May nhờ, suýt, từ đó đến nay',huy:'Dùng từ đắt',ct:'多亏 + người / việc; 差点儿 + V.',s:11}
+},[
+  S('s1','哪怕|再累|他也|要坚持','Nǎpà zài lèi, tā yě yào jiānchí.','Mệt mấy anh ấy cũng kiên trì.','napa'),
+  S('s2','带上雨伞吧|万一|下雨|呢','Dàishàng yǔsǎn ba, wànyī xià yǔ ne.','Mang ô đi, lỡ mưa.','wanyi'),
+  S('s3','你|用不着|为这件事|操心','Nǐ yòngbuzháo wèi zhè jiàn shì cāoxīn.','Bạn khỏi phải lo việc này.','yong'),
+  S('s4','多亏你|提醒我|不然我|就忘了','Duōkuī nǐ tíxǐng wǒ, bùrán wǒ jiù wàng le.','May bạn nhắc, không thì quên.','tu'),
+  S('s5','我|差点儿|就|迟到了','Wǒ chàdiǎnr jiù chídào le.','Tôi suýt đến muộn.','tu'),
+  S('s6','三年以来|他一直|在学习|汉语','Sān nián yǐlái tā yìzhí zài xuéxí Hànyǔ.','Ba năm nay anh ấy vẫn học tiếng Trung.','tu')
+],[
+  H('h1','Péngyou 朋友','下雨了，你还去吗？','哪怕下雨，我也去。',['哪怕下雨，我就去。~哪怕 đi với 也.','我也去哪怕下雨吗。~Sai trật tự.'],'napa'),
+  H('h2','Māma 妈妈','不用带药了吧？','带着吧，万一生病呢。',['带着吧，一万生病呢。~Phải là 万一.','带着吧，生病万一呢。~万一 đứng trước.'],'wanyi'),
+  H('h3','Péngyou 朋友','要我帮你拿吗？','用不着，我自己行。',['用着不，我自己行。~Phải là 用不着.','不用着了我行自己。~Sai trật tự.'],'yong'),
+  H('h4','Lǎoshī 老师','你考上了吗？','考上了，多亏您帮忙。',['考上了，多亏了帮忙您。~帮忙 không mang tân ngữ.','考上了，亏多您帮忙。~Phải là 多亏.'],'tu'),
+  H('h5','Māma 妈妈','你赶上车了吗？','差一点儿就没赶上。',['差一点儿赶不上就了。~Sai trật tự.','一点儿差就没赶上。~Phải là 差一点儿.'],'tu'),
+  H('h6','Péngyou 朋友','你走了多少地方？','我走遍了北方。',['我遍走了北方。~V + 遍.','我走了遍北方。~了 đứng sau 遍.'],'tu')
+],[
+  D('d1','哪怕再忙，他_回家吃饭。','也|就|才','哪怕……也…….','napa'),
+  D('d2','还是检查一下吧，_错了呢。','万一|一万|万分','万一 = lỡ như.','wanyi'),
+  D('d3','我们做就行了，_您动手。','用不着|用不了|不得了','用不着 = không cần.','yong'),
+  D('d4','_儿子手快，一把拉住了父亲。','多亏|多么|吃亏','多亏 = may nhờ.','tu'),
+  D('d5','每_一段时间，他们爬一次长城。','隔|间|过着','每隔 = cứ cách.','tu'),
+  D('d6','他几乎走_了全中国。','遍|边|变','V + 遍.','tu')
+],[
+  T('t1','Dù đắt mấy tôi cũng mua.','哪怕|再贵|我也|要买','就|才','Nǎpà zài guì wǒ yě yào mǎi.','napa'),
+  T('t2','Lỡ mất chìa khoá thì sao?','万一|钥匙|丢了|怎么办','一万|了吗','Wànyī yàoshi diū le zěnme bàn?','wanyi'),
+  T('t3','Khỏi hỏi người khác.','你|用不着|问|别人','用着不|了','Nǐ yòngbuzháo wèn biéren.','yong'),
+  T('t4','Tôi suýt quên mất.','我|差点儿|忘|了','不|没有','Wǒ chàdiǎnr wàng le.','tu',1)
+]),
+
+B('fazhan-sc2',25,'搭车去柏林','Đi nhờ xe đến Berlin',{
+jing:{zh:'竟然',vi:'Không ngờ',huy:'Người hay bất ngờ',ct:'S + 竟然 + V.',s:42},
+  you:{zh:'由 + N + V',vi:'Do ai đảm nhận',huy:'Người chịu trách nhiệm',ct:'Việc + 由 + người + V.',s:43},
+  xialai:{zh:'Adj + 下来',vi:'Dần chuyển sang',huy:'Người bình tĩnh',ct:'Adj + 下来.',s:44},
+  yi:{zh:'一……就……',vi:'Vừa … đã …',huy:'Người nhanh nhạy',ct:'一 + V/Adj，就 + kết quả.',s:45}
+},[
+  S('s1','他|竟然|忘了|我的生日','Tā jìngrán wàng le wǒ de shēngrì.','Anh ấy lại quên sinh nhật tôi.','jing'),
+  S('s2','这件事|由|我来|负责','Zhè jiàn shì yóu wǒ lái fùzé.','Việc này tôi phụ trách.','you'),
+  S('s3','教室里|慢慢|安静|下来了','Jiàoshì li mànmàn ānjìng xiàlai le.','Lớp dần yên.','xialai'),
+  S('s4','我一|看|就|明白了','Wǒ yí kàn jiù míngbai le.','Tôi nhìn là hiểu.','yi'),
+  S('s5','签证|一下来|他们就|上路了','Qiānzhèng yí xiàlai tāmen jiù shàng lù le.','Có visa là lên đường.','yi'),
+  S('s6','电影票|今天|由我|买','Diànyǐngpiào jīntiān yóu wǒ mǎi.','Vé phim nay tôi mua.','you')
+],[
+  H('h1','Péngyou 朋友','他只学了一年汉语。','他竟然说得这么好！',['竟然他说得这么好！~竟然 đứng sau chủ ngữ.','他说得竟然这么好了吗一年！~Sai trật tự.'],'jing'),
+  H('h2','Māma 妈妈','今天谁做饭？','今天由我来做。',['今天我由来做。~由 + người.','今天做由我来饭。~Sai trật tự.'],'you'),
+  H('h3','Péngyou 朋友','你现在还紧张吗？','好多了，心情平静下来了。',['好多了，心情平静起来了。~Tĩnh lại dùng 下来.','好多了，心情下来平静了。~下来 đứng sau Adj.'],'xialai'),
+  H('h4','Lǎoshī 老师','小王怎么了？','他一紧张，脸就红了。',['他紧张一，脸就红了。~一 đứng trước.','他一紧张，就脸红了一。~Sai trật tự.'],'yi'),
+  H('h5','Māma 妈妈','天怎么样了？','天慢慢黑下来了。',['天慢慢下来黑了。~Adj + 下来.','天黑慢慢起下来了。~Sai.'],'xialai'),
+  H('h6','Péngyou 朋友','考试怎么样？','我竟然忘了写名字。',['我忘了竟然写名字。~竟然 đứng trước V.','竟然我忘了名字写。~Sai trật tự.'],'jing')
+],[
+  D('d1','这么厚的书，你_一天就看完了！','竟然|当然|突然','Ngoài dự đoán.','jing'),
+  D('d2','订餐的事_小王负责。','由|被|从','由 + người đảm nhận.','you'),
+  D('d3','到了半夜，外面才安静_。','下来|起来|出来','Động → tĩnh.','xialai'),
+  D('d4','他_高兴，想说什么都忘了。','一|就|才','一 + Adj.','yi'),
+  D('d5','天黑_了。','下来|过来|上来','Sáng → tối.','xialai'),
+  D('d6','这顿饭_我请。','由|让于|被','由 + người.','you')
+],[
+  T('t1','Không ngờ anh ấy đồng ý.','他|竟然|同意|了','当然|吗','Tā jìngrán tóngyì le.','jing'),
+  T('t2','Việc này do ai lo?','这件事|由|谁|负责','被|把','Zhè jiàn shì yóu shéi fùzé?','you'),
+  T('t3','Lớp dần yên lại.','教室|安静|下来|了','起来|上去','Jiàoshì ānjìng xiàlai le.','xialai'),
+  T('t4','Tôi nghe là hiểu.','我|一听|就|懂了','才|没','Wǒ yì tīng jiù dǒng le.','yi',1)
+]),
+
 B('fazhan-tc1',1,'北京的四季','Bốn mùa Bắc Kinh',{
-  ba:{zh:'把……V得+C',vi:'Câu chữ 把 có bổ ngữ trạng thái',huy:'Xử lý đâu ra đấy',ct:'把 + O + V + 得 + phần miêu tả kết quả (thường là tính từ lặp): 把房间打扫得干干净净.',s:14},
-  jiushuo:{zh:'（就）拿……来说',vi:'Lấy … làm ví dụ',huy:'Nêu ví dụ gọn gàng',ct:'Nêu ý chung rồi (就)拿 + ví dụ + 来说(吧) + giải thích cụ thể.',s:15},
-  yi:{zh:'“一”+名词',vi:'“一” + danh từ = cả, toàn bộ',huy:'Cả đêm cả ngày',ct:'一 + N đứng trước danh từ nghĩa là “cả / suốt / đầy”; vế sau hay có 都 / 没.',s:16},
-  buzhidao:{zh:'不知道…多少 / 多…',vi:'Nhấn mạnh mức độ',huy:'Biết bao nhiêu mà kể',ct:'不知(道) + 多 + tính từ / 多少 + danh từ: nhấn mạnh rất nhiều, rất cao.',s:17},
-  guan:{zh:'管A叫B',vi:'A còn gọi là B',huy:'Gọi tên đúng chuẩn',ct:'(Người ta) 管 + A + 叫 + B: gọi A là B.',s:18},
-  tu:{zh:'补充词语',vi:'Từ vựng bài bổ sung',huy:'Giỏi từ vựng',ct:'Ôn từ vựng và cấu trúc trong phần bài bổ sung.',s:28}
+  ba:{zh:'把……V得+C',vi:'Câu chữ 把 có bổ ngữ trạng thái',huy:'Xử lý đâu ra đấy',ct:'把 + O + V + 得 + phần miêu tả kết quả (thường là tính từ lặp): 把房间打扫得干干净净.',s:56},
+  jiushuo:{zh:'（就）拿……来说',vi:'Lấy … làm ví dụ',huy:'Nêu ví dụ gọn gàng',ct:'Nêu ý chung rồi (就)拿 + ví dụ + 来说(吧) + giải thích cụ thể.',s:57},
+  yi:{zh:'“一”+名词',vi:'“一” + danh từ = cả, toàn bộ',huy:'Cả đêm cả ngày',ct:'一 + N đứng trước danh từ nghĩa là “cả / suốt / đầy”; vế sau hay có 都 / 没.',s:58},
+  buzhidao:{zh:'不知道…多少 / 多…',vi:'Nhấn mạnh mức độ',huy:'Biết bao nhiêu mà kể',ct:'不知(道) + 多 + tính từ / 多少 + danh từ: nhấn mạnh rất nhiều, rất cao.',s:59},
+  guan:{zh:'管A叫B',vi:'A còn gọi là B',huy:'Gọi tên đúng chuẩn',ct:'(Người ta) 管 + A + 叫 + B: gọi A là B.',s:60},
+  tu:{zh:'补充词语',vi:'Từ vựng bài bổ sung',huy:'Giỏi từ vựng',ct:'Ôn từ vựng và cấu trúc trong phần bài bổ sung.',s:70}
 },[
   S('s1','他|把|房间|打扫|得|干干净净','Tā bǎ fángjiān dǎsǎo de gānganjìngjìng.','Anh ấy dọn căn phòng sạch sẽ tinh tươm.','ba'),
   S('s2','就拿|汉字|来说吧|，|我|觉得|最难','Jiù ná Hànzì láishuō ba, wǒ juéde zuì nán.','Cứ lấy chữ Hán mà nói, tôi thấy khó nhất.','jiushuo'),
@@ -842,7 +1271,111 @@ B('fazhan-tc1',12,'让拇指说话','Để ngón cái lên tiếng',{
   T('t2','Trước đây anh ấy ở với bố mẹ, giờ đã dọn ra riêng.','他原来|和父母住在一起|，|现在|搬出来了','以后|从来','Tā yuánlái hé fùmǔ zhù zài yìqǐ, xiànzài bān chūlái le.','yuanlai'),
   T('t3','Trong đầu cô ấy chỉ toàn là tin nhắn.','她脑子里想的|除了短信|还是|短信','或者|还有','Tā nǎozi li xiǎng de chúle duǎnxìn háishi duǎnxìn.','chule'),
   T('t4','Lo quá, tôi làm gì cũng không nổi.','我太担心了|，|干什么|都|干不下去','不干|怎么','Wǒ tài dānxīn le, gàn shénme dōu gàn bu xiàqù.','shenme',1)
-])
+]),
 
+B('fazhan-tc1',13,'人生最重要的三件事','Ba việc quan trọng nhất đời người',{
+  zhengyinwei:{zh:'正因为……，才……',vi:'Chính vì … nên mới …',huy:'Chỉ rõ nguyên nhân',ct:'正因为 + nguyên nhân，（S）才 + kết quả.',s:65},
+  suan:{zh:'算（是）',vi:'Coi là, kể như',huy:'Xếp loại sự việc',ct:'S + 算（是）+ N / Adj / V；phủ định: 不算.',s:66},
+  bideshang:{zh:'比得上／过／了',vi:'Sánh được với',huy:'So hơn so kém',ct:'A 比得上 B：A bằng hoặc hơn B；A 比不上 B：A không bằng B.',s:67},
+  faner:{zh:'反而',vi:'Trái lại',huy:'Ngoài dự đoán',ct:'不但不／没……，反而……：kết quả ngược với mong đợi.',s:68},
+  qilai:{zh:'V＋起来',vi:'Gom lại',huy:'Từ rời thành gộp',ct:'V + 起来：động tác làm sự vật từ phân tán thành tập trung.',s:69},
+  tu:{zh:'补充词语',vi:'Từ vựng bài bổ sung',huy:'Giỏi từ vựng',ct:'Ôn từ vựng và cấu trúc trong phần bài bổ sung.',s:81}
+},[
+  S('s1','正因为喜欢汉语|，|我才|去留学','Zhèng yīnwèi xǐhuan Hànyǔ, wǒ cái qù liúxué.','Chính vì thích tiếng Trung nên tôi mới đi du học.','zhengyinwei'),
+  S('s2','今天|算|我|请客','Jīntiān suàn wǒ qǐngkè.','Hôm nay coi như tôi mời.','suan'),
+  S('s3','饭店的饭菜|比不上|妈妈做的|好吃','Fàndiàn de fàncài bǐ bu shàng māma zuò de hǎochī.','Cơm quán không ngon bằng cơm mẹ nấu.','bideshang'),
+  S('s4','吃了药|反而|更|难受了','Chī le yào fǎn’ér gèng nánshòu le.','Uống thuốc rồi mà lại càng khó chịu.','faner'),
+  S('s5','这些钱|是奶奶|一点点|攒起来的','Zhèxiē qián shì nǎinai yìdiǎndiǎn zǎn qǐlái de.','Số tiền này là bà gom góp từng chút.','qilai'),
+  S('s6','你的梦想|早晚|会|实现的','Nǐ de mèngxiǎng zǎowǎn huì shíxiàn de.','Sớm muộn gì ước mơ của bạn cũng thành hiện thực.','tu')
+],[
+  H('h1','Péngyou 朋友','你为什么学汉语？','正因为对中国感兴趣，我才学汉语。',['正因为对中国感兴趣，我就学汉语。~正因为 đi với 才.','我才对中国感兴趣，正因为学汉语。~Vế 正因为 nêu nguyên nhân, đứng trước.'],'zhengyinwei'),
+  H('h2','Péngyou 朋友','这里的冬天冷吗？','和我们那儿比，这里不算太冷。',['和我们那儿比，这里算不太冷。~Phủ định là 不算, đặt 不 trước 算.','和我们那儿比，这里不算是很不。~Thiếu tính từ sau 算.'],'suan'),
+  H('h3','Péngyou 朋友','超市的饺子好吃吗？','一般，比不上妈妈包的好吃。',['一般，不比得上妈妈包的好吃。~Phủ định là 比不上.','一般，妈妈包的比不上它好吃。~Đảo chủ thể, ý thành ngược lại.'],'bideshang'),
+  H('h4','Péngyou 朋友','雨停了吗？','没有，反而越下越大了。',['没有，越下反而大了越。~Thứ tự: 反而 + 越下越大.','停了，反而越下越大了。~Mâu thuẫn: đã tạnh thì không thể càng to.'],'faner'),
+  H('h5','Péngyou 朋友','你哪儿来的钱买电脑？','是我一点点攒起来的。',['是我一点点攒出去的。~Gom lại dùng 起来.','是我一点点起来攒的。~起来 đứng sau động từ.'],'qilai'),
+  H('h6','Péngyou 朋友','他为什么辞职？','他想自己创办一家公司。',['他想自己创造一家公司。~Lập công ty dùng 创办.','他想自己辞职一家公司。~辞职 không mang tân ngữ.'],'tu')
+],[
+  D('d1','_有大家的帮助，我才能成功。','正因为|正好|因此|为了','正因为……，才……: chính vì … nên mới.','zhengyinwei'),
+  D('d2','你只喝了杯咖啡，就_吃早饭了？','算是|算了|打算|计算','算是: coi là.','suan'),
+  D('d3','什么都_健康重要。','比不上|不比上|比上不|不如比','比不上: không gì bằng.','bideshang'),
+  D('d4','他住得最远，_最早到了。','反而|反正|相反的|反复','反而: trái lại.','faner'),
+  D('d5','请帮我把这些礼物包_。','起来|出去|下去|过来','包起来: gói lại.','qilai'),
+  D('d6','老师看了，_地笑了。','意味深长|五花八门|心灰意冷|晕头转向','意味深长地笑: cười đầy ẩn ý.','tu')
+],[
+  T('t1','Chính vì không muốn sống như bố mẹ, anh ấy mới học chăm chỉ.','正因为|他不想像父母那样生活|，|才|用功读书','就|所以','Zhèng yīnwèi tā bù xiǎng xiàng fùmǔ nàyàng shēnghuó, cái yònggōng dúshū.','zhengyinwei'),
+  T('t2','Đây coi như bài văn cuối cùng thời cấp ba.','这|算是|高中|最后一篇作文','打算|算了','Zhè suàn shì gāozhōng zuìhòu yì piān zuòwén.','suan'),
+  T('t3','Không ai hơn được năng lực của cô ấy.','没有人|比得过|她的|工作能力','比不上|比一比','Méiyǒu rén bǐ de guò tā de gōngzuò nénglì.','bideshang'),
+  T('t4','Chẳng những không kiếm được tiền mà còn mắc nợ.','不但没赚到钱|，|反而|还|欠了债','反正|因为','Búdàn méi zhuàndào qián, fǎn’ér hái qiàn le zhài.','faner',1)
+]),
+
+B('fazhan-tc1',14,'梦里有你','Trong mơ có bạn',{
+  huaine:{zh:'还……呢，能……就不错了',vi:'Còn nói gì …, được … là tốt rồi',huy:'Hạ nhiệt kỳ vọng',ct:'还 + yêu cầu cao + 呢，能 + mức thấp hơn + 就不错了.',s:51},
+  yiwenci:{zh:'疑问词重叠',vi:'Từ nghi vấn lặp',huy:'Nói mà không nêu tên',ct:'谁谁谁 / 什么什么 / 哪儿哪儿：chỉ chung, không nêu cụ thể.',s:52},
+  pianpian:{zh:'偏偏',vi:'Lại đúng lúc',huy:'Gặp chuyện trái ý',ct:'（可）偏偏 + việc trái với điều mong muốn.',s:53},
+  caiguai:{zh:'（没／不）……才怪呢',vi:'… mới lạ',huy:'Khẳng định mạnh',ct:'Khẳng định + 才怪呢 = chắc chắn không；不／没 + …… + 才怪呢 = chắc chắn có.',s:54},
+  jinguan:{zh:'尽管',vi:'Cứ … đi',huy:'Mở lời rộng rãi',ct:'尽管 + V（dạng khẳng định）：cứ yên tâm làm.',s:55},
+  tu:{zh:'补充词语',vi:'Từ vựng bài bổ sung',huy:'Giỏi từ vựng',ct:'Ôn từ vựng và cấu trúc trong phần bài bổ sung.',s:68}
+},[
+  S('s1','还买汽车呢|，|能买辆摩托车|就不错了','Hái mǎi qìchē ne, néng mǎi liàng mótuōchē jiù búcuò le.','Còn đòi mua ô tô, mua được xe máy là tốt rồi.','huaine'),
+  S('s2','他总说|谁谁谁|是|他的朋友','Tā zǒng shuō shéi shéi shéi shì tā de péngyou.','Anh ấy cứ nói ai đó ai đó là bạn mình.','yiwenci'),
+  S('s3','我刚出门|，|偏偏|下雨了','Wǒ gāng chūmén, piānpiān xià yǔ le.','Tôi vừa ra khỏi nhà thì trời lại mưa.','pianpian'),
+  S('s4','现在还玩儿|，|能考好|才怪呢','Xiànzài hái wánr, néng kǎohǎo cái guài ne.','Giờ còn chơi, thi tốt mới lạ.','caiguai'),
+  S('s5','有什么困难|尽管|跟我|说','Yǒu shénme kùnnan jǐnguǎn gēn wǒ shuō.','Có khó khăn gì cứ nói với tôi.','jinguan'),
+  S('s6','兄弟|，|我一直|惦记着你','Xiōngdì, wǒ yìzhí diànjì zhe nǐ.','Người anh em, tôi lúc nào cũng nhớ đến cậu.','tu')
+],[
+  H('h1','Péngyou 朋友','你今年打算买房吗？','还买房呢，能租得起房子就不错了。',['能租得起房子呢，还买房就不错了。~Yêu cầu cao đứng sau 还, mức thấp đứng sau 能.','还买房，能租房才怪呢。~才怪呢 nghĩa là không thể, ý thành ngược lại.'],'huaine'),
+  H('h2','Péngyou 朋友','同学会上大家聊了什么？','聊了谁谁结婚了，谁谁出国了。',['聊了谁结婚了吗，谁出国了吗。~Đây là câu hỏi, không phải nói chung chung.','聊了谁都结婚了，谁都出国了。~谁都 là “ai cũng”.'],'yiwenci'),
+  H('h3','Péngyou 朋友','昨天你见到王老师了吗？','没有，我去找他，偏偏他不在。',['没有，我去找他，尽管他不在。~尽管 (phó từ) là cứ làm, không chỉ việc trái ý.','见到了，偏偏他不在。~Đã gặp thì không thể vắng mặt.'],'pianpian'),
+  H('h4','Péngyou 朋友','他天天熬夜，身体怎么样？','这样下去，不生病才怪呢！',['这样下去，生病才怪呢！~Câu này nghĩa là chắc chắn không bệnh.','这样下去，才怪不生病呢！~才怪呢 đứng cuối câu.'],'caiguai'),
+  H('h5','Péngyou 朋友','我可以问你一个问题吗？','当然，有问题尽管问。',['当然，有问题尽管不问。~Sau 尽管 dùng dạng khẳng định.','当然，有问题偏偏问。~偏偏 là cố tình làm trái.'],'jinguan'),
+  H('h6','Péngyou 朋友','奶奶一个人在老家，你放心吗？','不太放心，我一直惦记着她。',['不太放心，我一直迷信她。~迷信 là tin mù quáng.','不太放心，我一直催着她。~催 là giục.'],'tu')
+],[
+  D('d1','还出国旅游呢，能在国内转转就_了。','不错|不对|不行|不同','……就不错了: … là tốt rồi.','huaine'),
+  D('d2','你把地址写好，再写上_收就可以了。','谁谁谁|谁都|谁也|是谁','谁谁谁: ai đó.','yiwenci'),
+  D('d3','我今天没带雨伞，可_下雨了。','偏偏|常常|往往|渐渐','偏偏: lại đúng lúc.','pianpian'),
+  D('d4','这么差的服务，顾客满意才_呢！','怪|好|对|难','……才怪呢: … mới lạ.','caiguai'),
+  D('d5','你有什么意见，_说。','尽管|不管|只好|难怪','尽管 + V: cứ … đi.','jinguan'),
+  D('d6','学好汉语_需要两年。','起码|起来|起点|一起','起码: ít nhất.','tu')
+],[
+  T('t1','Được ăn no, không ốm đau là tốt lắm rồi.','能吃饱饭|、|不生病|就不错了','就要|不对','Néng chībǎo fàn, bù shēngbìng jiù búcuò le.','huaine'),
+  T('t2','Cô ấy luôn bảo tôi phải làm thế này thế nọ.','她总是告诉我|必须|怎么怎么|做','什么什么|多少','Tā zǒngshì gàosu wǒ bìxū zěnme zěnme zuò.','yiwenci'),
+  T('t3','Mà chiều mình lại đúng lúc có cuộc họp.','偏偏|自己下午|还有个|会','尽管|才怪','Piānpiān zìjǐ xiàwǔ hái yǒu ge huì.','pianpian'),
+  T('t4','Cậu ấy từ xa đến nhà mình, không có việc gì mới lạ.','他这么远来我家|，|没事|才怪呢','有事|不错','Tā zhème yuǎn lái wǒ jiā, méi shì cái guài ne.','caiguai',1)
+]),
+
+B('fazhan-tc1',15,'绿色屋顶','Mái nhà xanh',{
+  ashia:{zh:'A是A，B是B',vi:'A ra A, B ra B',huy:'Rạch ròi từng việc',ct:'A是A，B是B：hai người, hai việc không liên quan.',s:67},
+  bushuo:{zh:'……不说，还……',vi:'Đã … lại còn …',huy:'Thêm một tầng ý',ct:'分句1 + 不说，还 + 分句2：tăng tiến, giống 不但……还…….',s:68},
+  liandai:{zh:'连……带……',vi:'Vừa … vừa …',huy:'Gộp hai việc',ct:'连 + V1/N1 + 带 + V2/N2：cùng xảy ra hoặc gộp cả hai.',s:69},
+  yizhiyu:{zh:'以至于',vi:'Đến nỗi',huy:'Mức cao sinh kết quả',ct:'情况（程度很深），以至于 + 结果.',s:70},
+  yifangmian:{zh:'一方面……，（另）一方面……',vi:'Một mặt …, mặt khác …',huy:'Nhìn đủ hai mặt',ct:'一方面 A，（另）一方面（又／还／也）B.',s:71},
+  tu:{zh:'补充词语',vi:'Từ vựng bài bổ sung',huy:'Giỏi từ vựng',ct:'Ôn từ vựng và cấu trúc trong phần bài bổ sung.',s:84}
+},[
+  S('s1','工作是工作|，|生活|是生活','Gōngzuò shì gōngzuò, shēnghuó shì shēnghuó.','Công việc ra công việc, cuộc sống ra cuộc sống.','ashia'),
+  S('s2','这家饭馆|贵不说|，|还不好吃','Zhè jiā fànguǎn guì bù shuō, hái bù hǎochī.','Quán này đã đắt lại còn không ngon.','bushuo'),
+  S('s3','他们|连吃带住|一天|要花六百元','Tāmen lián chī dài zhù yì tiān yào huā liùbǎi yuán.','Họ cả ăn lẫn ở một ngày tốn sáu trăm tệ.','liandai'),
+  S('s4','他太忙了|，|以至于|忘了自己的生日','Tā tài máng le, yǐzhìyú wàng le zìjǐ de shēngrì.','Anh ấy bận đến nỗi quên cả sinh nhật mình.','yizhiyu'),
+  S('s5','种菜一方面可以省钱|，|另一方面|对身体|有好处','Zhòng cài yì fāngmiàn kěyǐ shěng qián, lìng yì fāngmiàn duì shēntǐ yǒu hǎochu.','Trồng rau một mặt tiết kiệm tiền, mặt khác tốt cho sức khỏe.','yifangmian'),
+  S('s6','她终于|实现了|自己的|梦想','Tā zhōngyú shíxiàn le zìjǐ de mèngxiǎng.','Cuối cùng cô ấy đã thực hiện được ước mơ.','tu')
+],[
+  H('h1','Péngyou 朋友','你们是兄弟，他借钱你也不借吗？','兄弟是兄弟，钱是钱，得说清楚。',['兄弟不是兄弟，钱不是钱。~Cấu trúc dùng 是, không phủ định.','兄弟是钱，钱是兄弟。~A是A: mỗi vế lặp lại chính nó.'],'ashia'),
+  H('h2','Péngyou 朋友','昨天的电影好看吗？','没意思不说，还特别长。',['没意思不说，才特别长。~……不说 đi với 还.','好看不说，还特别没意思。~Hai vế phải cùng chiều khen hoặc chê.'],'bushuo'),
+  H('h3','Péngyou 朋友','孩子们放学以后怎么回家？','他们连跑带跳地回家。',['他们连跑地带跳回家。~地 đứng sau cả cụm 连……带…….','他们带跑连跳地回家。~连 đứng trước, 带 đứng sau.'],'liandai'),
+  H('h4','Péngyou 朋友','你怎么又迟到了？','昨晚睡得太晚，以至于没听见闹钟。',['昨晚睡得太晚，以至于闹钟响了我就起来了。~以至于 dẫn kết quả do mức độ quá cao.','以至于昨晚睡得太晚，没听见闹钟。~以至于 đứng đầu vế sau.'],'yizhiyu'),
+  H('h5','Péngyou 朋友','你为什么想去中国？','一方面想学好汉语，另一方面想看看长城。',['一方面想学好汉语，一下子想看看长城。~Vế sau là (另)一方面.','一边想学好汉语，另一方面想看看长城。~一方面 đi cặp với (另)一方面.'],'yifangmian'),
+  H('h6','Péngyou 朋友','这些菜打过农药吗？','没有，绝对是绿色食品。',['没有，绝对是绿色农药。~农药 là thuốc trừ sâu.','没有，绝对是化肥食品。~化肥 là phân hóa học.'],'tu')
+],[
+  D('d1','理想是理想，现实_现实。','是|有|在|像','A是A，B是B: hai chuyện khác nhau.','ashia'),
+  D('d2','雪没停不说，_更大了。','还|才|就|却是','……不说，还……: đã … lại còn ….','bushuo'),
+  D('d3','孩子们连蹦_跳地回家去了。','带|和|又|与','连……带……: vừa … vừa ….','liandai'),
+  D('d4','他工作太专心了，_有人敲门都没听到。','以至于|由于|对于|关于','以至于: đến nỗi.','yizhiyu'),
+  D('d5','一方面要准备考试，另一_又要照顾孩子。','方面|方向|方法|方式','(另)一方面: mặt khác.','yifangmian'),
+  D('d6','这里的服务很_，大家都很满意。','周到|周围|周末|周年','周到: chu đáo.','tu')
+],[
+  T('t1','Nghĩ một đằng, làm một nẻo.','想是想|，|做是做','想做|就是','Xiǎng shì xiǎng, zuò shì zuò.','ashia'),
+  T('t2','Mái nhà đã đẹp lên, lại còn được ăn thực phẩm sạch.','楼顶变漂亮了|不说|，|还|吃到了绿色食品','不但|才','Lóudǐng biàn piàoliang le bù shuō, hái chīdào le lǜsè shípǐn.','bushuo'),
+  T('t3','Họ vừa tham quan vừa làm vườn.','他们|连参观|带劳动','和劳动|又是','Tāmen lián cānguān dài láodòng.','liandai'),
+  T('t4','Việc nhiều đến nỗi cô ấy nghỉ việc luôn.','活儿太多了|，|以至于|她干脆辞去了工作','由于|所以','Huór tài duō le, yǐzhìyú tā gāncuì cíqù le gōngzuò.','yizhiyu',1)
+])
 ]);
 })();

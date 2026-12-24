@@ -258,7 +258,7 @@ input.fill.f-no{background:var(--coral-s);border-bottom:2px solid var(--coral);c
 .show-ans .ans::before{content:"→ ";color:var(--faint)}
 .ansblk{display:none;background:var(--green-s);border-radius:16px;padding:12px 18px;font-size:17px}
 .ansblk b{color:var(--green);font-weight:700}
-.show-ans .ansblk{display:block}
+.show-ans .ansblk,.ansblk.show-ans{display:block}
 .ansrow{display:flex;justify-content:flex-end}
 .blank.plain{min-width:2.6em;justify-content:center;border-bottom:2px dashed var(--faint);padding:0 6px}
 .show-ans .blank.plain .ans{font-size:1em}
@@ -3244,7 +3244,7 @@ function coverSlide(o){
  const G=o.G;
  return `<div class="cover" style="grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)">
  <div style="container-type:inline-size;min-width:0"><div class="kicker">${o.kicker}</div>
- <h1 style="font-size:clamp(34px,${o.fs||12.6}cqw,150px);white-space:nowrap"><span class="a" style="white-space:nowrap">${o.a}</span><span class="b" style="white-space:nowrap">${o.b}</span><small style="white-space:normal;margin-top:30px;line-height:1.4">${o.small}</small></h1>
+ <h1 style="font-size:clamp(34px,${o.fs||12.6}cqw,150px);white-space:normal"><span class="a" style="white-space:nowrap">${o.a}</span><span class="b" style="white-space:nowrap">${o.b}</span><small style="white-space:normal;margin-top:30px;line-height:1.4">${o.small}</small></h1>
  <p class="lead" style="line-height:1.75;margin-top:16px">${o.lead}</p>
  <div class="meta"><div>Giảng viên: <b>ThS. Lã Thị Thuỳ Phương</b></div></div></div>
  ${(()=>{let s=o.seed||29;const rnd=()=>{s=(s*16807)%2147483647;return (s-1)/2147483646;};

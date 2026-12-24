@@ -4,7 +4,7 @@
 (function(){
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const IC=(n,c)=>`<svg class="lli${c?" "+c:""}" aria-hidden="true"><use href="/chung/ic.svg?v=0292ee5e#${n}"></use></svg>`;
+const IC=(n,c)=>`<svg class="lli${c?" "+c:""}" aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#${n}"></use></svg>`;
 const DS=window.LD_BAI||[];
 const PUNC=/^[，。？！、：；“”（）…]+$/;
 const T1="āēīōūǖ",T2="áéíóúǘ",T3="ǎěǐǒǔǚ",T4="àèìòùǜ";

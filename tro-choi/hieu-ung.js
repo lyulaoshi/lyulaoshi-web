@@ -13,7 +13,7 @@
   const b=document.createElement('button');b.type='button';b.id='huBtn';
   if(!hud)b.className='themebtn';
   else b.style.cssText='border:0;background:var(--ground2);color:var(--ink);font:inherit;font-weight:700;padding:6px 12px;border-radius:999px;cursor:pointer';
-  const ve=()=>{b.innerHTML='<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=0292ee5e#'+(AM.on?'loa':'loa-tat')+'"></use></svg>';
+  const ve=()=>{b.innerHTML='<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#'+(AM.on?'loa':'loa-tat')+'"></use></svg>';
     b.setAttribute('aria-label',AM.on?'Tắt tiếng hiệu ứng':'Bật tiếng hiệu ứng');b.title=b.getAttribute('aria-label');b.setAttribute('aria-pressed',AM.on)};
   // bấm nút loa không làm mất con trỏ ở ô gõ
   b.addEventListener('pointerdown',e=>e.preventDefault());

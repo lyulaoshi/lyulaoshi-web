@@ -8,16 +8,6 @@ X-WR-TIMEZONE:Asia/Ho_Chi_Minh
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:cau-20261123@lyulaoshi.com
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20261123
-DTEND;VALUE=DATE:20261124
-SUMMARY:有志者事竟成。
-DESCRIPTION:Yǒu zhì zhě shì jìng chéng.\nCó chí thì nên.\n\nhttp
- s://lyulaoshi.com/#hom-nay
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:cau-20261124@lyulaoshi.com
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20261124
@@ -7908,6 +7898,17 @@ DTEND;VALUE=DATE:20281223
 SUMMARY:人心齐，泰山移。
 DESCRIPTION:Rénxīn qí\, Tài Shān yí.\nĐồng lòng thì dời đư
  ợc cả núi Thái Sơn.\n\nhttps://lyulaoshi.com/#hom-nay
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cau-20281223@lyulaoshi.com
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20281223
+DTEND;VALUE=DATE:20281224
+SUMMARY:冰冻三尺，非一日之寒。
+DESCRIPTION:Bīng dòng sān chǐ\, fēi yí rì zhī hán.\nBăng dày ba
+  thước đâu phải do rét một ngày.\n\nhttps://lyulaoshi.com/#hom
+ -nay
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

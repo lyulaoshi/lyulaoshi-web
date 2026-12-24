@@ -9,9 +9,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=ZCOOL+KuaiLe&display=swap">
 <link rel="stylesheet" href="../tro-choi/game.css?v=4">
 <script>try{const t=localStorage.getItem('cb-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/chung/chu-viet.css?v=69d18d68">
 <style>
 /* BẢN THỬ 1 điểm tham quan (故宫) bằng ảnh chụp thật — chờ cô duyệt. Ảnh Wikimedia đã tải về anh/ (WebP), nguồn ghi ở mặt sau thẻ. */
-:root{--do:#C8423B;--m:#C8423B;--kai:"STKaiti","KaiTi","Kaiti SC",serif;--giay:#FBF5E8;--bt:#FFFDF8;--bt-chu:#5A4636;--bt-phu:#8A7A6A}
+@font-face{font-family:"VHKai";src:url(chu-han.woff) format("woff");font-display:swap}
+:root{--do:#C8423B;--m:#C8423B;--kai:"KhViet","STKaiti","KaiTi","Kaiti SC","VHKai",serif;--giay:#FBF5E8;--bt:#FFFDF8;--bt-chu:#5A4636;--bt-phu:#8A7A6A}
 :root[data-theme="dark"]{--giay:#2A2620;--bt:#E9DFCB;--bt-chu:#4A3A2C;--bt-phu:#6E5E4E}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--giay:#2A2620;--bt:#E9DFCB;--bt-chu:#4A3A2C;--bt-phu:#6E5E4E}}
 [hidden]{display:none!important}
@@ -281,7 +283,7 @@ body{background:var(--ground)}
     <div class="khung"><img id="heroImg" src="" alt="" loading="eager"></div>
     <span class="chu-tay" id="chuTay"></span>
     <span class="nguon" id="heroNguon"></span>
-    <svg class="moc" viewBox="0 0 120 70" aria-hidden="true"><g fill="none" stroke="#2B4E7A" stroke-width="2"><circle cx="34" cy="35" r="26"/><circle cx="34" cy="35" r="20"/><path d="M64 22q8-5 16 0t16 0 16 0M64 35q8-5 16 0t16 0 16 0M64 48q8-5 16 0t16 0 16 0"/></g><text x="34" y="33" text-anchor="middle" font-family="STKaiti,KaiTi,serif" font-size="11" fill="#2B4E7A">北京</text><text x="34" y="45" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-weight="700" font-size="6.5" fill="#2B4E7A">文化盒</text></svg>
+    <svg class="moc" viewBox="0 0 120 70" aria-hidden="true"><g fill="none" stroke="#2B4E7A" stroke-width="2"><circle cx="34" cy="35" r="26"/><circle cx="34" cy="35" r="20"/><path d="M64 22q8-5 16 0t16 0 16 0M64 35q8-5 16 0t16 0 16 0M64 48q8-5 16 0t16 0 16 0"/></g><text x="34" y="33" text-anchor="middle" font-family="STKaiti,KaiTi,VHKai,serif" font-size="11" fill="#2B4E7A">北京</text><text x="34" y="45" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-weight="700" font-size="6.5" fill="#2B4E7A">文化盒</text></svg>
     <span id="tem"></span>
   </div>
   <div class="gt">
@@ -301,18 +303,18 @@ body{background:var(--ground)}
 
 <script src="../tro-choi/tts.js"></script>
 <script src="../tro-choi/vuot-ai/am.js"></script>
-<script src="bac-kinh.js?v=5"></script><script src="thien-tan.js?v=7"></script><script src="thua-duc.js?v=2"></script><script src="binh-dao.js?v=1"></script><script src="dai-dong.js?v=1"></script><script src="noi-mong.js?v=1"></script><script src="thuong-hai.js?v=1"></script>
-<script src="tien-do.js?v=1"></script>
+<script src="bac-kinh.js?v=6"></script><script src="thien-tan.js?v=8"></script><script src="thua-duc.js?v=3"></script><script src="binh-dao.js?v=2"></script><script src="dai-dong.js?v=2"></script><script src="noi-mong.js?v=2"></script><script src="thuong-hai.js?v=2"></script><script src="to-chau.js?v=1"></script><script src="o-tran.js?v=1"></script><script src="hang-chau.js?v=1"></script><script src="thieu-hung.js?v=1"></script><script src="nam-kinh.js?v=1"></script><script src="tay-an.js?v=1"></script><script src="ngan-xuyen.js?v=1"></script><script src="lan-chau.js?v=1"></script><script src="thanh-hai.js?v=1"></script><script src="truong-dich.js?v=1"></script><script src="don-hoang.js?v=1"></script><script src="thanh-do.js?v=1"></script><script src="lac-son.js?v=1"></script><script src="trung-khanh.js?v=1"></script><script src="quy-chau.js?v=1"></script><script src="van-nam.js?v=1"></script><script src="le-giang.js?v=1"></script><script src="cap-nhi-tan.js?v=1"></script>
+<script src="tien-do.js?v=2"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s);
-const ic=n=>'<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=0292ee5e#'+n+'"></use></svg>';
+const ic=n=>'<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#'+n+'"></use></svg>';
 const am=n=>{try{window.AM&&AM.play(n)}catch(e){}};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const xao=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const MAU=['#C8423B','#C99A1E','#2F7FA0','#5E9A45','#8E5AA8'];
 const C=VHTD.thanhPho(),BJ=VH_TP[C],S=BJ.sanh,T0=Object.keys(BJ.tn)[0],ID=(new URLSearchParams(location.search).get('d')||T0).replace(/[^a-z]/g,''),D=BJ.tn[ID]||BJ.tn[T0],DID=BJ.tn[ID]?ID:T0;
-const LIC=l=>/CC0/.test(l)?'https://creativecommons.org/publicdomain/zero/1.0/':'https://creativecommons.org/licenses/'+(/SA/.test(l)?'by-sa':'by')+'/'+(l.match(/[\d.]+/)||['4.0'])[0];
+const LIC=l=>/^Public/.test(l)?'https://creativecommons.org/publicdomain/mark/1.0/':/CC0/.test(l)?'https://creativecommons.org/publicdomain/zero/1.0/':'https://creativecommons.org/licenses/'+(/SA/.test(l)?'by-sa':'by')+'/'+(l.match(/[\d.]+/)||['4.0'])[0];
 const nguon=(a,ten)=>'Ảnh: '+esc(a[3])+' · <a href="'+LIC(a[2])+'" target="_blank" rel="noopener">'+a[2]+'</a> · <a href="'+a[1]+'" target="_blank" rel="noopener">'+(ten||'Wikimedia')+'</a>';
 
 // ---- phần đầu trang
@@ -321,10 +323,10 @@ $('#duong').innerHTML='<a href="./#tuyen-tau" style="color:inherit;text-decorati
 const moc=document.querySelector('.moc text');if(moc)moc.textContent=S.zh;
 $('#chips').innerHTML=BJ.diem.map(d=>{const l=VHTD.link(C,d);return l&&d.id!==DID?'<a href="'+l+'"><b>'+d.zh+'</b>'+(d.ngan||d.vi)+'</a>':'<span class="'+(d.id===DID?'nay':'soon')+'"><b>'+d.zh+'</b>'+(d.ngan||d.vi)+'</span>'}).join('');
 $('#heroImg').src=D.anh[0];$('#heroImg').alt=D.alt;$('#chuTay').textContent=D.chuTay;$('#heroNguon').innerHTML=nguon(D.anh,'Wikimedia Commons');
-$('#tem').outerHTML='<svg class="tem" viewBox="0 0 80 96" aria-hidden="true"><path d="M4 0h72v96H4z" fill="var(--bt)"/><g fill="var(--ground,#eee)">'+[8,20,32,44,56,68,80,92].map(y=>'<circle cx="4" cy="'+y+'" r="3"/><circle cx="76" cy="'+y+'" r="3"/>').join('')+'</g><rect x="11" y="8" width="58" height="80" fill="#2F7FA0"/><circle cx="40" cy="54" r="16" fill="#F2C14E"/><text x="40" y="61" text-anchor="middle" font-family="STKaiti,KaiTi,serif" font-size="20" fill="#2F5F80">'+D.zh+'</text><text x="40" y="30" text-anchor="middle" font-family="STKaiti,KaiTi,serif" font-size="13" fill="#FBE7A1">体验</text><text x="40" y="84" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-weight="800" font-size="8" fill="#FBE7A1">文化盒</text></svg>';
+$('#tem').outerHTML='<svg class="tem" viewBox="0 0 80 96" aria-hidden="true"><path d="M4 0h72v96H4z" fill="var(--bt)"/><g fill="var(--ground,#eee)">'+[8,20,32,44,56,68,80,92].map(y=>'<circle cx="4" cy="'+y+'" r="3"/><circle cx="76" cy="'+y+'" r="3"/>').join('')+'</g><rect x="11" y="8" width="58" height="80" fill="#2F7FA0"/><circle cx="40" cy="54" r="16" fill="#F2C14E"/><text x="40" y="61" text-anchor="middle" font-family="STKaiti,KaiTi,VHKai,serif" font-size="20" fill="#2F5F80">'+D.zh+'</text><text x="40" y="30" text-anchor="middle" font-family="STKaiti,KaiTi,VHKai,serif" font-size="13" fill="#FBE7A1">体验</text><text x="40" y="84" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-weight="800" font-size="8" fill="#FBE7A1">文化盒</text></svg>';
 $('#ten').innerHTML='<span class="zh">'+D.zh+'</span>'+D.vi;
 $('#py').innerHTML=D.py+' · '+D.ten2+' <button class="spk" type="button" data-say="'+D.zh+'" aria-label="Nghe" style="display:inline-grid;vertical-align:middle;margin-left:6px">'+ic('loa')+'</button>';
-$('#gioi').textContent=D.gioi;
+$('#gioi').innerHTML=D.gioi;
 $('#nhan').innerHTML=D.nhan.map(x=>'<span>'+ic(x[0])+x[1]+'</span>').join('');
 $('#batDau').innerHTML=ic('phat')+D.nut;$('#tenTn').textContent=D.vi;
 
@@ -349,7 +351,7 @@ function ket(){
   const sao=D.loai==='ghep'?(sai<=1?3:sai<=3?2:1):(dung===TONG?3:dung>=TONG*.8?2:dung>=TONG*.6?1:0);
   am(sao?'win':'lose');
   $('#khung').innerHTML=(D.loai==='ghep'?'':dauTn())+'<div class="ve-tq">'+(sao?
-    '<svg class="ve-to" viewBox="0 0 320 130" aria-hidden="true"><rect x="2" y="2" width="316" height="126" rx="10" fill="#EEF6FA" stroke="#2F7FA0" stroke-width="3"/><path d="M226 2v126" stroke="#2F7FA0" stroke-width="2" stroke-dasharray="5 5"/><text x="20" y="34" font-family="Be Vietnam Pro,sans-serif" font-weight="800" font-size="12" fill="#2F7FA0">体验券 · VÉ TRẢI NGHIỆM</text><text x="20" y="86" font-family="STKaiti,KaiTi,serif" font-size="50" fill="#2B2E45">'+D.zh+'</text><text x="76" y="84" font-family="Be Vietnam Pro,sans-serif" font-weight="800" font-size="13" fill="#2B2E45">'+esc(D.vi)+'</text><text x="20" y="112" font-family="Be Vietnam Pro,sans-serif" font-weight="700" font-size="12" fill="#6B6F84">'+S.zh+' · 体验 Trải nghiệm</text><g transform="translate(272 64) rotate(-14)"><circle r="34" fill="none" stroke="#2F7FA0" stroke-width="3"/><circle r="27" fill="none" stroke="#2F7FA0" stroke-width="1.2" stroke-dasharray="3 3"/><text y="7" text-anchor="middle" font-family="STKaiti,KaiTi,serif" font-size="20" fill="#2F7FA0">已体验</text></g></svg>'+
+    '<svg class="ve-to" viewBox="0 0 320 130" aria-hidden="true"><rect x="2" y="2" width="316" height="126" rx="10" fill="#EEF6FA" stroke="#2F7FA0" stroke-width="3"/><path d="M226 2v126" stroke="#2F7FA0" stroke-width="2" stroke-dasharray="5 5"/><text x="20" y="34" font-family="Be Vietnam Pro,sans-serif" font-weight="800" font-size="12" fill="#2F7FA0">体验券 · VÉ TRẢI NGHIỆM</text><text x="20" y="86" font-family="STKaiti,KaiTi,VHKai,serif" font-size="50" fill="#2B2E45">'+D.zh+'</text><text x="76" y="84" font-family="Be Vietnam Pro,sans-serif" font-weight="800" font-size="13" fill="#2B2E45">'+esc(D.vi)+'</text><text x="20" y="112" font-family="Be Vietnam Pro,sans-serif" font-weight="700" font-size="12" fill="#6B6F84">'+S.zh+' · 体验 Trải nghiệm</text><g transform="translate(272 64) rotate(-14)"><circle r="34" fill="none" stroke="#2F7FA0" stroke-width="3"/><circle r="27" fill="none" stroke="#2F7FA0" stroke-width="1.2" stroke-dasharray="3 3"/><text y="7" text-anchor="middle" font-family="STKaiti,KaiTi,VHKai,serif" font-size="20" fill="#2F7FA0">已体验</text></g></svg>'+
     '<h2>Hoàn thành: '+esc(D.vi)+'!</h2><div class="sao-kq">'+[0,1,2].map(i=>ic(i<sao?'sao':'sao-rong').replace('class="lli"','class="lli'+(i<sao?'':' rong')+'"')).join('')+'</div><p style="color:var(--muted);margin:0">'+(D.loai==='ghep'?(sai?'Ghép sai '+sai+' lần':'Không ghép sai lần nào'):'Đúng '+dung+'/'+TONG)+' · đã ghi vào bản đồ '+S.vi+'</p>':
     '<h2>Chưa qua được rồi</h2><p style="color:var(--muted);margin:0">Đúng '+dung+'/'+TONG+'. Thử lại nhé!</p>')+
     (tui.length?'<div class="tui-kq">'+tui.map(k=>'<span><b>'+k[0]+'</b><small>'+k[1]+' · '+k[2]+'</small></span>').join('')+'</div>':'')+
@@ -386,10 +388,10 @@ function choiChat(){
     phanHoi(ok,'<b>'+q.vi+'</b><br>'+q.x,q.k,n===TONG-1,choiChat)};
 }
 // ---- 住: khám phá rồi chạm vào bản vẽ tứ hợp viện
-const NHA_SVG=()=>{const K=D.khu,khu=(k,inner,lx,ly)=>'<g data-k="'+k+'" tabindex="0" role="button" aria-label="'+K[k].zh+' '+K[k].vi+'">'+inner+'<g class="nhan-k"><rect x="'+(lx-30)+'" y="'+(ly-13)+'" width="60" height="22" rx="11" fill="#FFFDF8" stroke="#B0352F" stroke-width="1.5"/><text x="'+lx+'" y="'+(ly+4)+'" text-anchor="middle" font-family="STKaiti,KaiTi,serif" font-size="15" fill="#B0352F">'+K[k].zh+'</text></g></g>';
+const NHA_SVG=()=>{const K=D.khu,khu=(k,inner,lx,ly)=>'<g data-k="'+k+'" tabindex="0" role="button" aria-label="'+K[k].zh+' '+K[k].vi+'">'+inner+'<g class="nhan-k"><rect x="'+(lx-30)+'" y="'+(ly-13)+'" width="60" height="22" rx="11" fill="#FFFDF8" stroke="#B0352F" stroke-width="1.5"/><text x="'+lx+'" y="'+(ly+4)+'" text-anchor="middle" font-family="STKaiti,KaiTi,VHKai,serif" font-size="15" fill="#B0352F">'+K[k].zh+'</text></g></g>';
   const mai=(x,y,w,h,ngang)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" fill="#7C8790"/>'+(ngang?[...Array(Math.floor(w/8))].map((_,i)=>'<path d="M'+(x+4+i*8)+' '+(y+3)+'v'+(h-6)+'" stroke="#5E6870" stroke-width="2"/>').join(''):[...Array(Math.floor(h/8))].map((_,i)=>'<path d="M'+(x+3)+' '+(y+4+i*8)+'h'+(w-6)+'" stroke="#5E6870" stroke-width="2"/>').join(''))+'<path d="'+(ngang?'M'+x+' '+(y+h/2)+'h'+w:'M'+(x+w/2)+' '+y+'v'+h)+'" stroke="#3E474E" stroke-width="3"/>';
   if(D.ve)return '<svg class="nha" viewBox="0 0 400 330" aria-label="'+(D.nhaTen||'Bản vẽ ngôi nhà')+'">'+D.ve(khu)+'</svg>';
-  return '<svg class="nha" viewBox="0 0 400 330" aria-label="Bản vẽ nhà tứ hợp viện nhìn từ trên cao"><rect x="0" y="300" width="400" height="30" fill="#CFC3A8"/><text x="200" y="320" text-anchor="middle" font-family="STKaiti,KaiTi,serif" font-size="14" fill="#6E5A40">胡同 · ngõ</text>'+
+  return '<svg class="nha" viewBox="0 0 400 330" aria-label="Bản vẽ nhà tứ hợp viện nhìn từ trên cao"><rect x="0" y="300" width="400" height="30" fill="#CFC3A8"/><text x="200" y="320" text-anchor="middle" font-family="STKaiti,KaiTi,VHKai,serif" font-size="14" fill="#6E5A40">胡同 · ngõ</text>'+
    '<rect x="36" y="26" width="328" height="270" fill="none" stroke="#9A8A72" stroke-width="6"/><text x="200" y="18" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-weight="800" font-size="10" fill="#8A7A62">BẮC 北</text>'+
    khu('yuanzi','<rect x="132" y="112" width="136" height="122" fill="#D9E7C4"/><path d="M200 112v122M132 173h136" stroke="#C2D3A8" stroke-width="10"/><circle cx="160" cy="140" r="15" fill="#7FAF5A"/><circle cx="160" cy="140" r="7" fill="#E58AA0" opacity=".7"/><circle cx="244" cy="206" r="13" fill="#7FAF5A"/><circle cx="234" cy="140" r="9" fill="#5FB0CF" stroke="#3E7F99" stroke-width="2"/>',200,190)+
    khu('zhengfang',mai(104,38,192,58,true)+'<rect x="112" y="96" width="176" height="8" fill="#B0352F"/>',200,70)+
@@ -397,7 +399,7 @@ const NHA_SVG=()=>{const K=D.khu,khu=(k,inner,lx,ly)=>'<g data-k="'+k+'" tabinde
    khu('daozuo',mai(48,250,232,40,true)+'<rect x="56" y="242" width="216" height="8" fill="#B0352F"/>',150,272)+
    khu('damen','<rect x="294" y="250" width="58" height="40" fill="#7C8790"/><rect x="306" y="262" width="34" height="34" fill="#B0352F" stroke="#E0A800" stroke-width="2"/><path d="M323 262v34" stroke="#E0A800" stroke-width="1.5"/>',323,276)+
    khu('yingbi','<rect x="300" y="236" width="48" height="10" rx="2" fill="#B8AFA0" stroke="#7C8790" stroke-width="2"/>',300,226)+
-   '<text x="320" y="173" text-anchor="middle" font-family="STKaiti,KaiTi,serif" font-size="13" fill="#fff" pointer-events="none">东</text><text x="79" y="200" text-anchor="middle" font-family="STKaiti,KaiTi,serif" font-size="13" fill="#fff" pointer-events="none">西</text></svg>'};
+   '<text x="320" y="173" text-anchor="middle" font-family="STKaiti,KaiTi,VHKai,serif" font-size="13" fill="#fff" pointer-events="none">东</text><text x="79" y="200" text-anchor="middle" font-family="STKaiti,KaiTi,VHKai,serif" font-size="13" fill="#fff" pointer-events="none">西</text></svg>'};
 let KHAM=new Set(),PHA='kham';
 function choiNha(){
   if(PHA==='kham'){
@@ -438,7 +440,7 @@ function choiGhep(){
 const CHOI={menu:choiMenu,chat:choiChat,nha:choiNha,ghep:choiGhep};
 TONG=D.loai==='menu'?D.don.length:D.loai==='chat'?D.luot.length:D.loai==='nha'?D.cau.length:D.do.length;
 function moDau(){
-  $('#khung').innerHTML='<div class="qz-mo"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#E3F0F6"/><circle cx="60" cy="60" r="56" fill="none" stroke="#2F7FA0" stroke-width="3" stroke-dasharray="6 5"/><text x="60" y="78" text-anchor="middle" font-family="STKaiti,KaiTi,serif" font-size="54" fill="#2F7FA0">'+D.zh+'</text></svg>'+
+  $('#khung').innerHTML='<div class="qz-mo"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#E3F0F6"/><circle cx="60" cy="60" r="56" fill="none" stroke="#2F7FA0" stroke-width="3" stroke-dasharray="6 5"/><text x="60" y="78" text-anchor="middle" font-family="STKaiti,KaiTi,VHKai,serif" font-size="54" fill="#2F7FA0">'+D.zh+'</text></svg>'+
     '<div><h3>'+esc(D.vi)+'</h3><p>'+esc(D.ten2)+'. Làm đúng để nhặt <b>tem từ mới</b> và nhận vé trải nghiệm.</p><button class="btn m" type="button" id="vao">'+ic('phat')+'Bắt đầu</button></div></div>';
   $('#vao').onclick=batDau;
 }

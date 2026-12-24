@@ -59,3 +59,4 @@ nghenhac 8005439
 nganhang 17976144
 hsk5-hinh   ghép 4 ảnh ancom + xebuyt + thaygiao + docsach (câu viết HSK 5, 23/11/2026)
 hsk5-hinh   ghép 4 ảnh ancom + xebuyt + thaygiao + docsach (câu viết HSK 5, 23/11/2026)
+hsk5-hinh-2   ghép 4 ảnh mua + daudau + khambenh + ngu (câu viết HSK 5 số 02, 23/12/2026)

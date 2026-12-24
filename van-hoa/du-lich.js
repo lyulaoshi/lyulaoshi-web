@@ -1,4 +1,4 @@
-// 文化盒 · Hộ chiếu du hành — dữ liệu 8 trạm (BẢN NHÁP chờ cô duyệt nội dung).
+// 文化盒 · Hộ chiếu du hành — dữ liệu 7 tuyến, 42 ga (BẢN NHÁP chờ cô duyệt nội dung).
 // Mỗi trạm: id, zh (tên), py, vi (tên Việt), bd (biệt danh), mau (màu), cau (6 câu).
 // Kiểu câu t: 'c' chọn đáp án · 'ds' Đúng/Sai · 'vt' Việt Nam / Trung Quốc / Cả hai.
 // o: các lựa chọn (đáp án đúng ở vị trí a; máy tự xáo khi chơi, trừ ds/vt) · x: giải thích "Biết thêm"
@@ -332,13 +332,287 @@ VH_TRAM.push(
 ]}
 );
 
-// Tuyến tàu: thứ tự ga trong tuyến. du:1 = tuyến đã đủ ga; còn lại là tuyến đang soạn (ga cũ tạm xếp vào).
+// ---- 23/12/2026: 19 ga mới cho đủ bốn tuyến Đông Bắc, Tây Bắc, Tây Nam, Hoa Nam (chờ cô duyệt nội dung). Hình bưu thiếp ở hinh-ga.js
+VH_TRAM.push(
+// ---- 东北线
+{id:'jlc',zh:'吉林',py:'Jílín',vi:'Cát Lâm',bd:'雾凇之都 · Xứ sương đông',mau:'#5B8DB8',cau:[
+ {t:'c',q:'Mùa đông, người ta đến Cát Lâm ngắm <b class="zh">雾凇</b>. Đó là gì?',o:['Sương đông trắng xốp bám đầy cành cây','Tượng tạc bằng băng','Cầu vồng trên tuyết','Hoa mai trắng'],a:0,
+  x:'Hơi nước từ sông gặp không khí rất lạnh, đọng thành lớp băng trắng xốp trên cành liễu, cành thông. Đẹp nhất là lúc sáng sớm.',k:['雾凇','wùsōng','sương đông trên cây']},
+ {t:'ds',q:'<b class="zh">吉林</b> vừa là tên một tỉnh, vừa là tên một thành phố trong tỉnh đó.',a:0,
+  x:'Đúng. Muốn nói rõ thì thêm chữ: 吉林省 là tỉnh, 吉林市 là thành phố. Thủ phủ của tỉnh lại là Trường Xuân 长春.',k:['省','shěng','tỉnh']},
+ {t:'c',q:'Trời lạnh −20°C mà sông Tùng Hoa chảy qua thành phố vẫn không đóng băng. Vì sao?',o:['Nước từ đập thuỷ điện phía trên xả xuống ấm hơn','Nước sông rất mặn','Người dân đổ nước nóng','Dưới lòng sông có núi lửa'],a:0,
+  x:'Nước ở tầng sâu của hồ thuỷ điện 丰满 không bị lạnh như trên mặt, chảy xuống vẫn trên 0°C. Hơi nước bốc lên tạo ra sương đông.',k:['松花江','Sōnghuā Jiāng','sông Tùng Hoa']},
+ {t:'c',q:'Vùng Đông Bắc nhiều tuyết, môn thể thao mùa đông "trượt tuyết" tiếng Trung là gì?',o:['滑雪','游泳','跑步','打球'],a:0,zh:1,
+  x:'滑 huá là trượt, 雪 xuě là tuyết. Trượt băng là 滑冰.',k:['滑雪','huáxuě','trượt tuyết']},
+ {t:'c',q:'Đặc sản mùa đông <b class="zh">冻梨</b> là quả lê để đông cứng, vỏ đen sì. Ăn thế nào?',o:['Ngâm nước lạnh cho mềm rồi hút nước lê','Nướng trên than','Chấm muối ớt','Thái lát xào thịt'],a:0,
+  x:'Lê đông lạnh rồi rã ra thì mềm, nhiều nước và rất ngọt. Nhà Đông Bắc hay ăn vào dịp Tết.',k:['梨','lí','quả lê']},
+ {t:'vt',q:'Mùa đông, sông hồ đóng băng dày, người ta ra trượt băng ngay trên mặt sông.',a:1,
+  x:'Ở Đông Bắc Trung Quốc, nhiều sông hồ đóng băng mấy tháng liền. Việt Nam có nơi thấy băng giá trên núi cao, nhưng sông không đóng băng.',k:['滑冰','huábīng','trượt băng']}
+]},
+{id:'ccn',zh:'长春',py:'Chángchūn',vi:'Trường Xuân',bd:'汽车城 · Thành phố ô tô',mau:'#3E9A78',cau:[
+ {t:'c',q:'Tên <b class="zh">长春</b> nghĩa đen là gì?',o:['Mùa xuân dài','Dòng sông dài','Núi trắng','Rừng thông xanh'],a:0,
+  x:'长 là dài, 春 là mùa xuân. Tên ấm áp nhưng mùa đông ở đây rất lạnh, mùa xuân lại khá ngắn.',k:['春天','chūntiān','mùa xuân']},
+ {t:'c',q:'Vì sao Trường Xuân được gọi là <b class="zh">汽车城</b>?',o:['Có nhà máy ô tô đầu tiên của Trung Quốc mới','Nhà nào cũng có ba ô tô','Có đường đua xe dài nhất','Ô tô được đi miễn phí'],a:0,
+  x:'Nhà máy ô tô số 1, gọi tắt là 一汽, khởi công năm 1953. Năm 1956, những chiếc xe tải Giải Phóng 解放 đầu tiên ra đời ở đây.',k:['汽车','qìchē','ô tô']},
+ {t:'c',q:'Trường Xuân có hãng phim lâu đời <b class="zh">长影</b>. "Phim điện ảnh" tiếng Trung là gì?',o:['电影','电话','电脑','电梯'],a:0,zh:1,
+  x:'电 là điện, 影 là bóng: "bóng điện". 电话 là điện thoại, 电脑 là máy tính, 电梯 là thang máy.',k:['电影','diànyǐng','phim']},
+ {t:'c',q:'Bảo tàng <b class="zh">伪满皇宫博物院</b> ở Trường Xuân gắn với vị vua cuối cùng của nhà Thanh. Ông là ai?',o:['Phổ Nghi','Càn Long','Khang Hy','Ung Chính'],a:0,
+  x:'Phổ Nghi 溥仪 lên ngôi khi chưa đầy ba tuổi. Bộ phim "Hoàng đế cuối cùng" 末代皇帝 kể về cuộc đời ông.',k:['博物馆','bówùguǎn','bảo tàng']},
+ {t:'ds',q:'<b class="zh">二人转</b> là loại hình hai người vừa hát vừa múa, rất được yêu thích ở Đông Bắc.',a:0,
+  x:'Đúng. Thường là một nam một nữ, tay múa khăn hoặc quạt, lời hát vui, pha nhiều câu đùa.',k:['二人转','èrrénzhuàn','nhị nhân chuyển']},
+ {t:'c',q:'Món Đông Bắc <b class="zh">猪肉炖粉条</b> (thịt lợn với miến) nấu theo cách nào?',o:['Hầm nhỏ lửa','Nướng than','Rán giòn','Trộn sống'],a:0,
+  x:'炖 là hầm, ninh. Trời lạnh nên người Đông Bắc rất thích các món hầm nóng, bày trong tô lớn.',k:['炖','dùn','hầm, ninh']}
+]},
+{id:'cbs',zh:'长白山',py:'Chángbái Shān',vi:'núi Trường Bạch',bd:'关东第一山 · Núi thiêng Đông Bắc',mau:'#4C7FA6',cau:[
+ {t:'c',q:'<b class="zh">天池</b> trên đỉnh Trường Bạch là gì?',o:['Hồ nước trong miệng núi lửa','Bể bơi nước nóng','Ngôi chùa cổ','Cánh đồng hoa'],a:0,
+  x:'天 là trời, 池 là ao, hồ: "hồ trên trời". Trên đỉnh hay có mây mù, gặp ngày trời quang nhìn rõ hồ được coi là may mắn.',k:['天池','Tiānchí','hồ Thiên Trì']},
+ {t:'ds',q:'Trường Bạch là một ngọn núi lửa.',a:0,
+  x:'Đúng. Núi lửa tiếng Trung là 火山: "núi lửa" ghép y như tiếng Việt.',k:['火山','huǒshān','núi lửa']},
+ {t:'c',q:'"Ba báu vật Đông Bắc" 东北三宝 có một loại củ quý, mọc trong rừng Trường Bạch. Đó là gì?',o:['人参','土豆','白菜','花生'],a:0,zh:1,
+  x:'人参 là nhân sâm: củ có nhánh trông giống hình người nên có chữ 人. 土豆 là khoai tây, 白菜 là cải thảo, 花生 là lạc.',k:['人参','rénshēn','nhân sâm']},
+ {t:'c',q:'Lên Trường Bạch, khách hay mua trứng luộc bằng gì?',o:['Nước suối nóng tự nhiên','Tuyết tan','Nước dừa','Trà xanh'],a:0,
+  x:'Suối ở đây có chỗ nóng hơn 80°C, thả trứng xuống là chín. Suối nước nóng là 温泉.',k:['温泉','wēnquán','suối nước nóng']},
+ {t:'c',q:'<b class="zh">打糕</b> của người Triều Tiên 朝鲜族 sống quanh vùng này làm từ gì?',o:['Xôi nếp giã nhuyễn, lăn bột đậu','Bột mì nướng','Khoai lang chiên','Thịt bò xay'],a:0,
+  x:'打 là đánh, giã: xôi nếp được giã bằng chày gỗ đến khi dẻo quánh. Dân tộc Triều Tiên là một trong 56 dân tộc của Trung Quốc.',k:['打糕','dǎgāo','bánh nếp giã']},
+ {t:'vt',q:'Nhân sâm được coi là quà quý, hay biếu người lớn tuổi.',a:2,
+  x:'Cả hai đều vậy. Tặng quà tiếng Trung là 送礼物. Lưu ý: ở Trung Quốc tránh tặng đồng hồ treo tường, vì 送钟 nghe giống 送终 "tiễn đưa người mất".',k:['礼物','lǐwù','quà tặng']}
+]},
+{id:'sy',zh:'沈阳',py:'Shěnyáng',vi:'Thẩm Dương',bd:'盛京 · Kinh đô cũ của nhà Thanh',mau:'#B0553A',cau:[
+ {t:'c',q:'Trước khi vào Bắc Kinh, triều đại nào đặt kinh đô ở Thẩm Dương?',o:['Nhà Thanh','Nhà Đường','Nhà Tống','Nhà Minh'],a:0,
+  x:'Thẩm Dương khi đó tên là 盛京 (Thịnh Kinh). Năm 1644 nhà Thanh dời đô vào Bắc Kinh.',k:['清朝','Qīngcháo','nhà Thanh']},
+ {t:'ds',q:'Cả Trung Quốc chỉ có một <b class="zh">故宫</b> duy nhất, ở Bắc Kinh.',a:1,
+  x:'Sai. Thẩm Dương cũng có 沈阳故宫, nhỏ hơn nhiều, mang nét kiến trúc của người Mãn, cũng là Di sản thế giới.',k:['宫殿','gōngdiàn','cung điện']},
+ {t:'c',q:'Tên chiếc áo <b class="zh">旗袍</b> (sườn xám) có chữ 旗, liên quan đến dân tộc nào?',o:['满族 · người Mãn','苗族 · người Miêu','傣族 · người Thái','壮族 · người Choang'],a:0,
+  x:'Người Mãn xưa chia thành Bát Kỳ 八旗 (tám lá cờ), áo dài của họ gọi là 旗袍. Kiểu ôm dáng ngày nay thịnh hành từ Thượng Hải những năm 1920.',k:['旗袍','qípáo','sườn xám']},
+ {t:'c',q:'Sắp vào đông, nhà Đông Bắc muối cả chum cải thảo để ăn dần. Món đó gọi là gì?',o:['酸菜','水果','牛奶','米饭'],a:0,zh:1,
+  x:'酸 là chua, 菜 là rau. Dưa chua hầm thịt hoặc làm nhân sủi cảo đều ngon.',k:['酸菜','suāncài','dưa cải chua']},
+ {t:'c',q:'Người Đông Bắc gọi nhau <b class="zh">老铁</b> lǎotiě ("sắt già"). Ý là gì?',o:['朋友 · bạn chí cốt','老师 · thầy cô','老板 · ông chủ','邻居 · hàng xóm'],a:0,
+  x:'Tình bạn chắc như sắt nên gọi là 老铁. Từ này nay rất hay gặp trong các buổi phát trực tiếp.',k:['朋友','péngyou','bạn bè']},
+ {t:'vt',q:'Đến nhà tắm công cộng, có người chuyên kỳ lưng cho khách.',a:1,
+  x:'Kỳ lưng gọi là 搓澡, nét sinh hoạt quen thuộc ở miền Bắc Trung Quốc: tắm xong còn ngồi ăn uống, trò chuyện.',k:['洗澡','xǐzǎo','tắm']}
+]},
+{id:'dl',zh:'大连',py:'Dàlián',vi:'Đại Liên',bd:'浪漫之都 · Thành phố lãng mạn',mau:'#2E7FB0',cau:[
+ {t:'ds',q:'Đại Liên có cảng biển mùa đông vẫn hoạt động, không bị đóng băng.',a:0,
+  x:'Đúng. Đại Liên ở cực nam vùng Đông Bắc, là cảng nước sâu không đóng băng, tiếng Trung gọi là 不冻港.',k:['港口','gǎngkǒu','cảng']},
+ {t:'c',q:'Đến Đại Liên phải ăn tôm, bào ngư, nhím biển… Gọi chung là gì?',o:['海鲜','牛肉','豆腐','蔬菜'],a:0,zh:1,
+  x:'海 là biển, 鲜 là tươi. Để ý chữ 鲜 gồm 鱼 (cá) và 羊 (cừu): hai thứ người xưa cho là tươi ngon.',k:['海鲜','hǎixiān','hải sản']},
+ {t:'c',q:'Đại Liên nổi tiếng cả nước là thành phố mê môn thể thao nào?',o:['足球 · bóng đá','篮球 · bóng rổ','乒乓球 · bóng bàn','网球 · quần vợt'],a:0,
+  x:'Đội bóng Đại Liên từng nhiều lần vô địch quốc gia. "Đá bóng" là 踢足球, dùng động từ 踢 vì đá bằng chân.',k:['足球','zúqiú','bóng đá']},
+ {t:'c',q:'Trên phố Đại Liên vẫn chạy một loại xe có từ hơn 100 năm trước. Xe gì?',o:['Tàu điện chạy trên đường ray','Xe ngựa kéo','Xe kéo tay','Xe buýt hai tầng'],a:0,
+  x:'Tàu điện Đại Liên có từ năm 1909, tiếng Trung là 有轨电车. Hà Nội cũng từng có tàu điện leng keng.',k:['电车','diànchē','tàu điện']},
+ {t:'c',q:'Đầu mùa hè, Đại Liên vào vụ một loại quả nhỏ, tròn, đỏ, mọc từng đôi. Quả gì?',o:['樱桃','西瓜','香蕉','菠萝'],a:0,zh:1,
+  x:'樱桃 là anh đào (cherry). 西瓜 là dưa hấu, 香蕉 là chuối, 菠萝 là dứa.',k:['樱桃','yīngtáo','quả anh đào']},
+ {t:'vt',q:'Hè đến, cả nhà rủ nhau ra biển tắm, nghịch cát.',a:2,
+  x:'Cả hai đều thích. "Đi biển chơi" nói là 去海边玩儿.',k:['海边','hǎibiān','bờ biển']}
+]},
+// ---- 西北线
+{id:'yc',zh:'银川',py:'Yínchuān',vi:'Ngân Xuyên',bd:'塞上江南 · Giang Nam nơi biên ải',mau:'#8C7A2E',cau:[
+ {t:'c',q:'Giữa vùng khô hạn mà đồng ruộng Ngân Xuyên xanh tốt, được khen là <b class="zh">塞上江南</b>. Nhờ đâu?',o:['Nước sông Hoàng Hà dẫn vào ruộng','Mưa quanh năm','Ở sát biển','Có rất nhiều thác nước'],a:0,
+  x:'Từ hơn 2.000 năm trước, người ta đã đào kênh dẫn nước Hoàng Hà tưới ruộng. 江南 là vùng sông nước trù phú phía nam Trường Giang.',k:['江南','Jiāngnán','Giang Nam']},
+ {t:'c',q:'<b class="zh">西夏王陵</b> gần Ngân Xuyên là lăng mộ các vua triều đại nào?',o:['Tây Hạ','Nhà Hán','Nhà Đường','Nhà Minh'],a:0,
+  x:'Tây Hạ (1038–1227) có chữ viết riêng, trông rất giống chữ Hán nhưng nhiều nét hơn, người biết chữ Hán nhìn vào cũng không đọc được.',k:['文字','wénzì','chữ viết']},
+ {t:'c',q:'Đặc sản Ninh Hạ: quả nhỏ màu đỏ, phơi khô, hay thả vào trà hoặc nấu canh. Đó là gì?',o:['枸杞','花生','土豆','葡萄'],a:0,zh:1,
+  x:'枸杞 là kỷ tử. Người trẻ Trung Quốc hay đùa: đến tuổi "dưỡng sinh" là mang bình giữ nhiệt pha kỷ tử 保温杯里泡枸杞.',k:['枸杞','gǒuqǐ','kỷ tử']},
+ {t:'c',q:'Ở Ninh Hạ có nhiều người Hồi 回族. Quán ăn treo biển <b class="zh">清真</b> nghĩa là gì?',o:['Quán phục vụ món ăn theo quy định Hồi giáo','Quán chỉ bán đồ chay','Quán mở cả đêm','Quán tự phục vụ'],a:0,
+  x:'Quán 清真 không có thịt lợn và rượu. Vào quán nên tôn trọng, không mang những món này vào.',k:['清真','qīngzhēn','(đồ ăn) halal']},
+ {t:'c',q:'<b class="zh">沙坡头</b> ở Ninh Hạ là nơi sa mạc gặp sông Hoàng Hà. Du khách hay chơi trò gì?',o:['Trượt từ đồi cát xuống','Trượt tuyết','Lặn biển','Leo thác nước'],a:0,
+  x:'Trượt cát là 滑沙. Ở đây còn có thể cưỡi lạc đà và ngồi bè da cừu trên sông.',k:['沙漠','shāmò','sa mạc']},
+ {t:'vt',q:'Có ruộng lúa nước, bữa cơm nhà nào cũng quen ăn cơm trắng.',a:2,
+  x:'Cả hai đều có. Gạo Ninh Hạ rất ngon nhờ nước Hoàng Hà. Cơm là 米饭, còn hạt gạo sống là 大米.',k:['米饭','mǐfàn','cơm']}
+]},
+{id:'lz',zh:'兰州',py:'Lánzhōu',vi:'Lan Châu',bd:'黄河之都 · Thành phố bên Hoàng Hà',mau:'#B8862E',cau:[
+ {t:'c',q:'Tô mì bò Lan Châu chuẩn có "một trong, hai trắng, ba đỏ, bốn xanh, năm vàng". "Ba đỏ" là gì?',o:['Dầu ớt','Cà chua','Cà rốt','Thịt bò sống'],a:0,
+  x:'一清 nước dùng trong, 二白 củ cải trắng, 三红 dầu ớt đỏ, 四绿 rau mùi và lá tỏi xanh, 五黄 sợi mì vàng.',k:['牛肉面','niúròumiàn','mì bò']},
+ {t:'c',q:'Sợi mì Lan Châu được làm bằng cách nào?',o:['Kéo tay nhiều lần từ một khối bột','Cắt bằng kéo','Ép qua máy','Bào bằng dao'],a:0,
+  x:'拉 là kéo. Gọi món còn chọn được sợi: 细的 sợi nhỏ, 宽的 sợi bản rộng. Mì bào bằng dao 刀削面 là món Sơn Tây.',k:['拉','lā','kéo']},
+ {t:'ds',q:'Sông Hoàng Hà chảy ngang qua trung tâm Lan Châu.',a:0,
+  x:'Đúng. Lan Châu là thủ phủ tỉnh Cam Túc 甘肃. Cây cầu sắt Trung Sơn 中山桥 bắc qua sông đã hơn 100 tuổi.',k:['省会','shěnghuì','thủ phủ của tỉnh']},
+ {t:'c',q:'Ngày xưa, người ta qua sông Hoàng Hà bằng <b class="zh">羊皮筏子</b>. Đó là gì?',o:['Bè buộc trên những túi da cừu thổi phồng','Thuyền rồng nhiều mái chèo','Cầu treo bằng dây','Xe ngựa lội nước'],a:0,
+  x:'Da cừu nguyên tấm được thổi căng như phao, buộc dưới khung gỗ. Nay chủ yếu để khách du lịch ngồi thử.',k:['过河','guò hé','qua sông']},
+ {t:'c',q:'Những chiếc <b class="zh">水车</b> (guồng nước) khổng lồ bên sông dùng để làm gì?',o:['Đưa nước lên tưới ruộng','Phát điện cho thành phố','Bắt cá','Trang trí ngày Tết'],a:0,
+  x:'Dòng nước tự đẩy guồng quay, múc nước lên cao. Vùng núi phía Bắc Việt Nam cũng có cọn nước bằng tre như vậy.',k:['水车','shuǐchē','guồng nước']},
+ {t:'vt',q:'Buổi sáng ăn một tô nước nóng hổi có sợi và thịt bò.',a:2,
+  x:'Người Lan Châu ăn mì bò từ sáng sớm, người Việt ăn phở bò. "Phở" tiếng Trung thường dịch là 越南河粉.',k:['牛肉','niúròu','thịt bò']}
+]},
+{id:'qhh',zh:'青海湖',py:'Qīnghǎi Hú',vi:'hồ Thanh Hải',bd:'高原明珠 · Viên ngọc cao nguyên',mau:'#2B86B5',cau:[
+ {t:'ds',q:'Hồ Thanh Hải là hồ nước ngọt.',a:1,
+  x:'Sai. Đây là hồ nước mặn, cũng là hồ lớn nhất Trung Quốc, nằm ở độ cao khoảng 3.200 m.',k:['咸','xián','mặn']},
+ {t:'c',q:'<b class="zh">青海</b> nghĩa đen là gì?',o:['Biển xanh','Núi trắng','Sông vàng','Trời cao'],a:0,
+  x:'青 là màu xanh, 海 là biển: hồ rộng mênh mông như biển. Tên hồ cũng thành tên tỉnh.',k:['青','qīng','màu xanh']},
+ {t:'c',q:'Tháng 7, quanh hồ vàng rực một loài hoa. Hoa gì?',o:['油菜花 · hoa cải dầu','荷花 · hoa sen','桃花 · hoa đào','菊花 · hoa cúc'],a:0,
+  x:'油 là dầu: hạt cây cải này dùng để ép dầu ăn. Trên cao nguyên lạnh nên hoa nở muộn hơn nơi khác.',k:['油菜花','yóucàihuā','hoa cải dầu']},
+ {t:'c',q:'<b class="zh">牦牛</b> sống trên cao nguyên là con gì?',o:['Bò lông dài','Ngựa vằn','Lạc đà một bướu','Dê núi nhỏ'],a:0,
+  x:'Lông dài giúp nó chịu lạnh. Người dân lấy sữa, lấy lông dệt lều và dùng nó chở đồ. Chữ 牦 có bộ 牛 và chữ 毛 (lông).',k:['牦牛','máoniú','bò Tây Tạng']},
+ {t:'c',q:'Mỗi mùa hè, quanh hồ Thanh Hải có giải đua quốc tế nổi tiếng. Đua gì?',o:['自行车 · xe đạp','汽车 · ô tô','龙舟 · thuyền rồng','摩托车 · xe máy'],a:0,
+  x:'Giải tên là 环青海湖, 环 là vòng quanh. Nhiều bạn trẻ cũng tự đạp xe một vòng hồ, dài khoảng 360 km.',k:['自行车','zìxíngchē','xe đạp']},
+ {t:'vt',q:'Sữa chua là món ăn vặt quen thuộc, bán khắp nơi.',a:2,
+  x:'Cả hai đều có. Sữa chua Thanh Hải 老酸奶 đặc như đậu hũ, rắc đường lên ăn.',k:['酸奶','suānnǎi','sữa chua']}
+]},
+{id:'zy',zh:'张掖',py:'Zhāngyè',vi:'Trương Dịch',bd:'七彩丹霞 · Núi bảy sắc',mau:'#C2562E',cau:[
+ {t:'c',q:'Núi <b class="zh">七彩丹霞</b> ở Trương Dịch có nhiều dải màu như cầu vồng. Vì sao?',o:['Các lớp đá chứa khoáng chất khác nhau','Người ta sơn lên','Hoa mọc kín sườn núi','Đèn chiếu ban đêm'],a:0,
+  x:'Các lớp đá lắng đọng qua hàng triệu năm, rồi gió và nước bào mòn làm lộ ra: đỏ, vàng, trắng, xám xanh.',k:['颜色','yánsè','màu sắc']},
+ {t:'c',q:'Trong từ <b class="zh">丹霞</b>, chữ 丹 chỉ màu gì?',o:['Đỏ','Xanh','Đen','Tím'],a:0,
+  x:'丹 là màu đỏ son, 霞 là ráng trời. 丹霞 chỉ loại địa hình núi đá màu đỏ.',k:['丹霞','dānxiá','ráng đỏ; địa hình Đan Hà']},
+ {t:'ds',q:'Muốn xem núi bảy sắc đẹp nhất thì nên đến giữa trưa nắng gắt.',a:1,
+  x:'Sai. Lúc mặt trời mọc hoặc lặn, nắng xiên làm màu núi đậm hơn. Sau cơn mưa màu cũng rất rõ.',k:['日落','rìluò','mặt trời lặn']},
+ {t:'c',q:'Chùa <b class="zh">大佛寺</b> ở Trương Dịch nổi tiếng với pho tượng nào?',o:['Tượng Phật nằm dài hơn 30 m trong điện gỗ','Tượng Phật bằng băng','Tượng ngựa bằng đồng','Tượng sư tử đá'],a:0,
+  x:'Chùa có từ thời Tây Hạ. Tượng Phật nằm gọi là 卧佛, 卧 là nằm (卧室 là phòng ngủ).',k:['卧佛','wòfó','tượng Phật nằm']},
+ {t:'c',q:'Trương Dịch nằm trên <b class="zh">河西走廊</b> (hành lang Hà Tây). Đó là gì?',o:['Dải đất hẹp và dài trên Con đường tơ lụa','Hành lang trong hoàng cung','Đường hầm xuyên núi','Con sông lớn'],a:0,
+  x:'Dải đất dài khoảng 1.000 km, một bên là núi tuyết, một bên là sa mạc. Các đoàn buôn sang phương Tây đều đi qua đây.',k:['走廊','zǒuláng','hành lang']},
+ {t:'vt',q:'Trẻ con lớn lên cùng phim Tây Du Ký, hè nào cũng xem lại.',a:2,
+  x:'Cả hai đều vậy! Truyện dựa trên chuyến đi thỉnh kinh của nhà sư Huyền Trang 玄奘 đời Đường, ông cũng đi qua hành lang Hà Tây.',k:['西游记','Xīyóu Jì','Tây Du Ký']}
+]},
+{id:'dh',zh:'敦煌',py:'Dūnhuáng',vi:'Đôn Hoàng',bd:'丝路明珠 · Viên ngọc đường tơ lụa',mau:'#B07A2A',cau:[
+ {t:'c',q:'<b class="zh">莫高窟</b> ở Đôn Hoàng nổi tiếng nhờ có gì?',o:['Bích hoạ và tượng Phật trong hàng trăm hang đá','Mỏ vàng cổ','Suối nước nóng','Chợ lạc đà lớn nhất'],a:0,
+  x:'Hang được đục từ thế kỷ 4, kéo dài khoảng 1.000 năm, là Di sản thế giới. Trong hang không được chụp ảnh để giữ màu tranh.',k:['壁画','bìhuà','bích hoạ, tranh tường']},
+ {t:'c',q:'Hình <b class="zh">飞天</b> hay gặp trong tranh Đôn Hoàng là ai?',o:['Tiên bay, dải lụa tung quanh người','Hoàng đế cưỡi ngựa','Chim phượng hoàng','Nhà buôn Ba Tư'],a:0,
+  x:'飞天 không có cánh, bay nhờ dải lụa mềm, tay hay cầm nhạc cụ hoặc rải hoa.',k:['飞','fēi','bay']},
+ {t:'c',q:'Vì sao có tên <b class="zh">鸣沙山</b> ("núi cát kêu")?',o:['Cát trượt xuống phát ra tiếng ù ù','Có nhiều chim hót','Có chuông trên đỉnh','Gió thổi qua rừng trúc'],a:0,
+  x:'鸣 gồm 口 (miệng) và 鸟 (chim), nghĩa gốc là tiếng chim kêu. Ngày khô nắng, nhiều người cùng trượt xuống thì nghe rõ tiếng cát.',k:['沙子','shāzi','cát']},
+ {t:'c',q:'Hồ nước <b class="zh">月牙泉</b> giữa đồi cát có hình gì?',o:['Trăng lưỡi liềm','Trái tim','Ngôi sao','Hình vuông'],a:0,
+  x:'月牙 là trăng khuyết, nghĩa đen là "răng trăng". Hồ nằm giữa sa mạc mà bao đời không bị cát lấp.',k:['月牙','yuèyá','trăng lưỡi liềm']},
+ {t:'ds',q:'Năm 1900, người ta tình cờ tìm thấy ở Mạc Cao một căn hang bịt kín, chứa hàng chục nghìn bản kinh sách cổ.',a:0,
+  x:'Đúng. Hang gọi là 藏经洞 (động giấu kinh). Nhiều hiện vật sau đó bị đưa ra nước ngoài, nay nằm rải rác ở nhiều bảo tàng.',k:['经书','jīngshū','kinh sách']},
+ {t:'c',q:'Con vật nào được gọi là "con thuyền của sa mạc", chở hàng trên Con đường tơ lụa?',o:['骆驼','老虎','熊猫','猴子'],a:0,zh:1,
+  x:'骆驼 là lạc đà, hai chữ đều có bộ 马 (ngựa). Ở Đôn Hoàng, khách có thể cưỡi lạc đà ngắm mặt trời mọc.',k:['骆驼','luòtuo','lạc đà']}
+]},
+// ---- 西南线
+{id:'ls',zh:'乐山',py:'Lèshān',vi:'Lạc Sơn',bd:'大佛之乡 · Quê hương Đại Phật',mau:'#A5522E',cau:[
+ {t:'c',q:'Tượng Phật đá <b class="zh">乐山大佛</b> cao khoảng bao nhiêu?',o:['71 mét','7 mét','17 mét','170 mét'],a:0,
+  x:'Tượng tạc thẳng vào vách núi đời Đường, mất khoảng 90 năm. Bàn chân rộng đến mức cả trăm người có thể ngồi.',k:['佛','fó','Phật']},
+ {t:'c',q:'Tương truyền nhà sư Hải Thông khởi công tạc tượng để làm gì?',o:['Cầu bình an cho thuyền bè qua chỗ nước dữ','Đánh dấu kho báu','Mừng sinh nhật vua','Làm mốc biên giới'],a:0,
+  x:'Trước mặt tượng là nơi ba con sông gặp nhau, nước xiết, thuyền hay bị lật.',k:['平安','píng\'ān','bình an']},
+ {t:'c',q:'Chữ 乐 trong <b class="zh">乐山</b> đọc là lè. Trong từ nào chữ 乐 đọc là yuè?',o:['音乐','快乐','可乐','乐观'],a:0,zh:1,
+  x:'音乐 yīnyuè là âm nhạc. Khi nghĩa là vui thì đọc lè: 快乐 kuàilè vui vẻ, 乐观 lèguān lạc quan. 可乐 kělè là cô-ca.',k:['音乐','yīnyuè','âm nhạc']},
+ {t:'ds',q:'<b class="zh">峨眉山</b> gần Lạc Sơn là một trong bốn ngọn núi lớn của Phật giáo Trung Quốc.',a:0,
+  x:'Đúng. Bốn núi là 五台山, 普陀山, 峨眉山, 九华山. Phái Nga Mi trong truyện kiếm hiệp cũng lấy tên từ núi này.',k:['名山','míngshān','núi nổi tiếng']},
+ {t:'c',q:'Lên Nga Mi phải giữ chặt đồ ăn, vì con vật nào hay giật của khách?',o:['猴子','大象','熊猫','兔子'],a:0,zh:1,
+  x:'猴子 là khỉ. Bầy khỉ Nga Mi rất dạn người, trên đường có biển nhắc không trêu, không cho ăn.',k:['猴子','hóuzi','con khỉ']},
+ {t:'vt',q:'Đầu năm mới đi chùa lễ Phật, cầu may.',a:2,
+  x:'Cả hai đều có. Thắp hương là 烧香, lễ Phật là 拜佛.',k:['拜佛','bàifó','lễ Phật']}
+]},
+{id:'cq',zh:'重庆',py:'Chóngqìng',vi:'Trùng Khánh',bd:'山城 · Thành phố núi',mau:'#C23B3B',cau:[
+ {t:'c',q:'Ở Trùng Khánh, hỏi đường thì người dân ít khi nói "đông, tây, nam, bắc". Vì sao?',o:['Thành phố dựng trên núi, đường vòng vèo lên xuống','Trời luôn tối','Thành phố không có tên đường','Ai cũng đi thuyền'],a:0,
+  x:'Vì là 山城 nên họ hay chỉ: đi lên, đi xuống, rẽ trái, rẽ phải. Bạn tưởng đang ở tầng 1, ra cửa sau lại là tầng 8.',k:['山城','shānchéng','thành phố núi']},
+ {t:'c',q:'Ở ga <b class="zh">李子坝</b>, du khách đứng chụp cảnh tàu chạy xuyên qua cái gì?',o:['Một toà nhà','Một thác nước','Một cây cổ thụ','Một ngôi chùa'],a:0,
+  x:'Nhà và ga xây cùng lúc, tàu đi qua tầng 6 đến tầng 8, có thiết kế giảm ồn nên người ở trên vẫn yên tĩnh.',k:['轻轨','qīngguǐ','tàu điện trên cao']},
+ {t:'c',q:'Nồi lẩu Trùng Khánh kiểu <b class="zh">九宫格</b> chia làm mấy ô?',o:['9','2','4','12'],a:0,
+  x:'九 là chín. Ô giữa sôi mạnh để nhúng đồ mau chín, ô góc lửa nhỏ để hầm. 九宫格 cũng là kiểu ô kẻ để tập viết chữ.',k:['九宫格','jiǔgōnggé','chín ô vuông']},
+ {t:'ds',q:'Trùng Khánh hiện nay là một thành phố thuộc tỉnh Tứ Xuyên.',a:1,
+  x:'Sai. Từ năm 1997 Trùng Khánh là thành phố trực thuộc trung ương, ngang cấp tỉnh, giống Bắc Kinh, Thượng Hải, Thiên Tân.',k:['直辖市','zhíxiáshì','thành phố trực thuộc trung ương']},
+ {t:'c',q:'Người Trùng Khánh ăn sáng bằng <b class="zh">小面</b>. Khẩu vị quen thuộc của món này là gì?',o:['Cay và tê','Ngọt lịm','Nhạt, không gia vị','Chua thanh'],a:0,
+  x:'Tô mì có dầu ớt, tiêu Tứ Xuyên, hành, lạc rang. Không ăn cay thì dặn: 不要辣！',k:['小面','xiǎomiàn','mì Trùng Khánh']},
+ {t:'vt',q:'Bạn bè tụ tập thích quây quần quanh nồi lẩu.',a:2,
+  x:'Cả hai đều vậy. Người Trùng Khánh ăn lẩu cả giữa mùa hè nóng gần 40°C, chấm dầu mè với tỏi cho đỡ cay.',k:['聚会','jùhuì','tụ tập, họp mặt']}
+]},
+{id:'gzh',zh:'贵州',py:'Guìzhōu',vi:'Quý Châu',bd:'多彩贵州 · Quý Châu nhiều sắc màu',mau:'#2F8A7E',cau:[
+ {t:'c',q:'Thắng cảnh nổi tiếng nhất Quý Châu là Hoàng Quả Thụ 黄果树, cao hơn 70 m, nước đổ trắng xoá. Đó là gì?',o:['瀑布','沙漠','草原','大海'],a:0,zh:1,
+  x:'瀑布 là thác nước. Sau màn nước có một hang dài, đi trong hang nhìn ra ngoài như trong Tây Du Ký 水帘洞.',k:['瀑布','pùbù','thác nước']},
+ {t:'c',q:'Ngày hội, con gái người Miêu 苗族 đội mũ, đeo vòng cổ rất nặng làm bằng gì?',o:['Bạc','Gỗ','Ngọc trai','Tre'],a:0,
+  x:'Đồ bạc kêu leng keng khi nhảy múa. Người Miêu tin bạc xua điều xấu, mang lại bình an.',k:['银','yín','bạc']},
+ {t:'c',q:'<b class="zh">茅台</b> (Mao Đài) nổi tiếng của Quý Châu là gì?',o:['白酒 · rượu trắng','绿茶 · trà xanh','啤酒 · bia','咖啡 · cà phê'],a:0,
+  x:'Rượu nấu từ cao lương, mang tên thị trấn Mao Đài, hay xuất hiện trong tiệc lớn. Nâng cốc nói: 干杯！',k:['白酒','báijiǔ','rượu trắng']},
+ {t:'ds',q:'Câu <b class="zh">天无三日晴，地无三里平</b> tả Quý Châu mưa nhiều và nhiều núi.',a:0,
+  x:'Đúng: "Trời không nắng quá ba ngày, đất không bằng quá ba dặm". Tên thủ phủ 贵阳 có chữ 阳 "mặt trời", nhiều người giải thích vui rằng vì nắng ở đây quý.',k:['晴天','qíngtiān','trời nắng']},
+ {t:'c',q:'Món <b class="zh">酸汤鱼</b> của người Miêu gần giống món nào của Việt Nam?',o:['Canh chua cá','Cá kho tộ','Chả cá','Gỏi cá'],a:0,
+  x:'酸 là chua, 汤 là canh, 鱼 là cá. Vị chua của Quý Châu đến từ cà chua lên men hoặc nước gạo lên men.',k:['酸','suān','chua']},
+ {t:'vt',q:'Vùng núi cao có đồng bào dân tộc với chợ phiên, khèn và váy áo thêu rực rỡ.',a:2,
+  x:'Cả hai. Người Mông ở Việt Nam có họ hàng với một nhánh người Miêu 苗族. Khèn tiếng Trung là 芦笙.',k:['苗族','Miáozú','dân tộc Miêu']}
+]},
+{id:'lj',zh:'丽江',py:'Lìjiāng',vi:'Lệ Giang',bd:'高原水乡 · Phố nước cao nguyên',mau:'#5C6FB0',cau:[
+ {t:'c',q:'Cổ thành Lệ Giang không có tường bao. Tương truyền vì thủ lĩnh họ 木: vây chữ 木 lại sẽ thành chữ nào?',o:['困','国','回','因'],a:0,zh:1,
+  x:'木 (cây) nằm trong khung 囗 thành 困, nghĩa là bị vây khốn, cũng có nghĩa buồn ngủ. Đây là lời kể, nhưng giúp nhớ chữ rất nhanh!',k:['困','kùn','buồn ngủ; khốn khó']},
+ {t:'c',q:'Người Nạp Tây 纳西族 ở Lệ Giang có <b class="zh">东巴文</b>. Đó là gì?',o:['Chữ viết bằng hình vẽ','Một điệu múa','Một loại bánh','Cây đàn ba dây'],a:0,
+  x:'Chữ Đông Ba vẽ thẳng hình người, thú, cây cối, đến nay vẫn còn người học và dùng, được gọi là chữ tượng hình "còn sống".',k:['纳西族','Nàxīzú','dân tộc Nạp Tây']},
+ {t:'c',q:'Từ phố cổ nhìn ra thấy <b class="zh">玉龙雪山</b>. Tên núi nghĩa là gì?',o:['Núi tuyết Rồng Ngọc','Núi lửa Hổ Vàng','Đồi cát Trăng Non','Núi trà Mây Trắng'],a:0,
+  x:'玉 là ngọc, 龙 là rồng. Đỉnh cao gần 5.600 m, các ngọn nối nhau phủ tuyết trông như rồng nằm.',k:['雪山','xuěshān','núi tuyết']},
+ {t:'ds',q:'Trong phố cổ Lệ Giang, nước suối chảy theo những con kênh nhỏ trước cửa nhà.',a:0,
+  x:'Đúng. Nước từ hồ Hắc Long 黑龙潭 chia nhiều nhánh chảy khắp phố, trên kênh có rất nhiều cầu đá nhỏ.',k:['石桥','shíqiáo','cầu đá']},
+ {t:'c',q:'Trên con đường buôn cổ <b class="zh">茶马古道</b>, người ta đổi trà lấy gì?',o:['Ngựa','Lạc đà','Voi','Cá khô'],a:0,
+  x:'茶 là trà, 马 là ngựa. Vùng cao cần trà, vùng xuôi cần ngựa tốt. Lệ Giang là trạm dừng quan trọng.',k:['马','mǎ','con ngựa']},
+ {t:'vt',q:'Có phố cổ được công nhận Di sản thế giới, tối đến treo đèn lồng rực rỡ.',a:2,
+  x:'Trung Quốc có Lệ Giang, Bình Dao; Việt Nam có Hội An. Phố cổ, phố cũ gọi là 老街.',k:['老街','lǎojiē','phố cổ']}
+]},
+// ---- 华南线
+{id:'czh',zh:'潮州',py:'Cháozhōu',vi:'Triều Châu',bd:'工夫茶之乡 · Quê trà công phu',mau:'#A8443C',cau:[
+ {t:'c',q:'Uống trà kiểu Triều Châu <b class="zh">工夫茶</b> có gì đặc biệt?',o:['Ấm nhỏ, chén nhỏ, pha nhiều lượt','Pha cả xô uống dần','Cho thật nhiều đường','Uống bằng ống hút'],a:0,
+  x:'工夫 là công phu, bỏ thời gian và sự khéo léo. Chén chỉ một hai ngụm, chủ mời khách trước rồi mới đến mình.',k:['工夫茶','gōngfuchá','trà công phu']},
+ {t:'c',q:'Cầu cổ <b class="zh">广济桥</b> ở Triều Châu có gì lạ?',o:['Khúc giữa là hàng thuyền ghép lại, tách ra được','Cầu làm bằng kính','Cầu quay tròn','Cầu nằm dưới nước'],a:0,
+  x:'Hai đầu là cầu đá, giữa là 18 chiếc thuyền nối nhau. Tháo thuyền ra thì tàu lớn đi qua được.',k:['浮桥','fúqiáo','cầu phao']},
+ {t:'ds',q:'Nhiều người Hoa ở miền Nam Việt Nam có gốc Triều Châu, quen gọi là "người Tiều".',a:0,
+  x:'Đúng. Hủ tiếu, bò viên, bánh pía ở miền Nam đều có dấu ấn của người Triều Châu.',k:['华人','huárén','người Hoa']},
+ {t:'c',q:'Đặc sản Triều Châu giã tay, dai giòn, thả vào lẩu hay ăn với hủ tiếu. "Bò viên" là chữ nào?',o:['牛肉丸','鱼丸','汤圆','包子'],a:0,zh:1,
+  x:'丸 là viên. 鱼丸 là cá viên, 汤圆 là bánh trôi nước, 包子 là bánh bao.',k:['牛肉丸','niúròuwán','bò viên']},
+ {t:'c',q:'<b class="zh">英歌舞</b> ngày Tết ở vùng Triều Sán là gì?',o:['Điệu múa hùng tráng, tay cầm hai gậy ngắn gõ nhịp','Hát ru em bé','Múa quạt trên thuyền','Diễu hành xe hoa'],a:0,
+  x:'Người múa vẽ mặt, hoá trang thành các anh hùng Lương Sơn trong Thuỷ Hử, vừa múa vừa hô rất khí thế.',k:['跳舞','tiàowǔ','nhảy múa']},
+ {t:'vt',q:'Ăn cháo trắng với các món mặn nho nhỏ.',a:2,
+  x:'Cả hai đều có. Cháo trắng Triều Châu nấu còn nguyên hạt gạo, bày kèm dưa muối, cá, trứng muối.',k:['白粥','báizhōu','cháo trắng']}
+]},
+{id:'xm',zh:'厦门',py:'Xiàmén',vi:'Hạ Môn',bd:'海上花园 · Vườn hoa trên biển',mau:'#2F93A8',cau:[
+ {t:'ds',q:'Chữ 厦 trong <b class="zh">厦门</b> và trong <b class="zh">大厦</b> đọc giống nhau.',a:1,
+  x:'Sai. 厦门 đọc là Xiàmén, còn 大厦 (toà nhà lớn) đọc là dàshà. Một chữ hai âm gọi là 多音字.',k:['大厦','dàshà','toà nhà lớn']},
+ {t:'c',q:'Đảo nhỏ <b class="zh">鼓浪屿</b> có biệt danh "đảo" gì?',o:['Đảo đàn piano','Đảo chim cánh cụt','Đảo cà phê','Đảo núi lửa'],a:0,
+  x:'Ngày xưa nhiều gia đình trên đảo có đàn piano, nay có cả bảo tàng đàn. Piano là 钢琴, "chơi đàn" dùng động từ 弹.',k:['钢琴','gāngqín','đàn piano']},
+ {t:'c',q:'Muốn dạo đảo <b class="zh">鼓浪屿</b>, du khách đi lại chủ yếu bằng cách nào?',o:['走路 · đi bộ','开车 · lái ô tô','骑马 · cưỡi ngựa','坐地铁 · đi tàu điện ngầm'],a:0,
+  x:'Trên đảo không cho ô tô riêng, chỉ có ít xe điện tham quan. Ngõ nhỏ yên tĩnh, nhiều biệt thự cổ.',k:['走路','zǒulù','đi bộ']},
+ {t:'c',q:'Từ Hạ Môn, khách hay đi xem <b class="zh">土楼</b>. Đó là gì?',o:['Nhà đất nện khổng lồ, cả dòng họ cùng ở','Lâu đài cát trên bãi biển','Tháp đèn biển','Chợ nổi'],a:0,
+  x:'土 là đất, 楼 là lầu. Nhiều toà hình tròn, tường dày, giữa là sân chung, do người Khách Gia và người Mân Nam xây.',k:['土楼','tǔlóu','thổ lâu']},
+ {t:'c',q:'Trung thu ở Hạ Môn có trò <b class="zh">博饼</b>. Người chơi làm gì?',o:['Gieo 6 viên xúc xắc để giành bánh','Thi ăn bánh nhanh','Thi nặn bánh','Giấu bánh cho người khác tìm'],a:0,
+  x:'Gieo xúc xắc vào bát, được nhiều mặt bốn chấm thì thắng lớn. Giải cao nhất gọi là 状元 (trạng nguyên).',k:['骰子','tóuzi','xúc xắc']},
+ {t:'c',q:'Từ "tea" trong tiếng Anh bắt nguồn từ cách đọc chữ 茶 của vùng nào?',o:['闽南 · Mân Nam (Hạ Môn)','北京 · Bắc Kinh','上海 · Thượng Hải','四川 · Tứ Xuyên'],a:0,
+  x:'Người Mân Nam đọc 茶 là "tê", trà theo tàu biển sang châu Âu thành "tea". Trà đi đường khác thì giữ âm "cha", như "trà", "chè" của ta.',k:['闽南话','Mǐnnánhuà','tiếng Mân Nam']}
+]},
+{id:'wys',zh:'武夷山',py:'Wǔyí Shān',vi:'núi Vũ Di',bd:'岩茶之乡 · Quê trà vách đá',mau:'#5E8A3C',cau:[
+ {t:'c',q:'<b class="zh">大红袍</b> ("áo bào đỏ lớn") của Vũ Di là gì?',o:['Một loại trà ô long quý','Áo cưới truyền thống','Tên một vở kịch','Một giống gà'],a:0,
+  x:'Tương truyền có người khỏi bệnh nhờ trà, đỗ đạt rồi lấy áo bào đỏ khoác lên cây trà để tạ ơn.',k:['乌龙茶','wūlóngchá','trà ô long']},
+ {t:'c',q:'Trà Vũ Di gọi là 岩茶 vì mọc trên vách đá. Chữ nào ghép từ 山 (núi) và 石 (đá)?',o:['岩','岛','岸','炭'],a:0,zh:1,
+  x:'岩 là đá núi, vách đá: trên là 山, dưới là 石. 岛 là đảo, 岸 là bờ, 炭 là than.',k:['岩石','yánshí','đá, nham thạch']},
+ {t:'c',q:'Ngắm suối <b class="zh">九曲溪</b> (suối chín khúc) thú vị nhất là ngồi gì?',o:['竹筏 · bè tre','火车 · tàu hoả','马车 · xe ngựa','飞机 · máy bay'],a:0,
+  x:'曲 là khúc quanh, 溪 là suối. Người chèo bè vừa chống sào vừa kể chuyện từng ngọn núi.',k:['竹筏','zhúfá','bè tre']},
+ {t:'ds',q:'Vài cây trà mẹ Đại Hồng Bào vẫn còn trên vách đá Vũ Di, nay không hái nữa để bảo vệ.',a:0,
+  x:'Đúng. Còn 6 cây, đã ngừng hái từ năm 2006. Trà Đại Hồng Bào bán ngày nay làm từ những cây nhân giống và trà phối.',k:['树','shù','cây']},
+ {t:'c',q:'<b class="zh">朱熹</b> (Chu Hy) sống và dạy học nhiều năm ở Vũ Di. Ông là ai?',o:['Nhà nho lớn đời Tống','Thầy thuốc đời Hán','Tướng quân đời Minh','Hoạ sĩ đời Thanh'],a:0,
+  x:'Ông chú giải Tứ Thư 四书, sách này về sau thành sách học thi của sĩ tử Trung Quốc, và cả Việt Nam thời xưa.',k:['读书','dúshū','đọc sách, đi học']},
+ {t:'vt',q:'Ra quán vỉa hè gọi một cốc trà đá.',a:0,
+  x:'Đó là Việt Nam! Người Trung Quốc quen uống trà nóng, vào quán cũng thường được rót trà nóng hoặc nước ấm.',k:['热茶','rèchá','trà nóng']}
+]},
+{id:'gl',zh:'桂林',py:'Guìlín',vi:'Quế Lâm',bd:'山水甲天下 · Sơn thuỷ nhất thiên hạ',mau:'#3C8F6B',cau:[
+ {t:'c',q:'Trong câu <b class="zh">桂林山水甲天下</b>, chữ 甲 nghĩa là gì?',o:['Đứng đầu','Áo giáp','Con rùa','Móng tay'],a:0,
+  x:'甲 đứng đầu mười can (giáp, ất, bính, đinh…) nên có nghĩa là hạng nhất. "Sơn thuỷ Quế Lâm đẹp nhất thiên hạ".',k:['山水','shānshuǐ','non nước, sơn thuỷ']},
+ {t:'c',q:'Phong cảnh sông Ly 漓江 được in trên tờ tiền nào?',o:['20 tệ','1 tệ','50 tệ','100 tệ'],a:0,
+  x:'Mặt sau tờ 20 tệ. Du khách đến Hưng Bình 兴坪 hay cầm tờ tiền lên chụp trùng với cảnh thật.',k:['人民币','Rénmínbì','Nhân dân tệ']},
+ {t:'c',q:'Biểu tượng của Quế Lâm là quả núi trông như con vật đang uống nước sông. Con gì?',o:['大象','老虎','鸟','猫'],a:0,zh:1,
+  x:'Núi tên là 象鼻山, "núi vòi voi". Khoảng trống giữa vòi và thân nhìn như trăng tròn dưới nước.',k:['大象','dàxiàng','con voi']},
+ {t:'c',q:'Tên <b class="zh">桂林</b> nghĩa là "rừng" cây gì?',o:['桂花 · hoa mộc','竹子 · tre trúc','松树 · cây thông','樱花 · hoa anh đào'],a:0,
+  x:'林 gồm hai chữ 木, nghĩa là rừng. Mùa thu cả thành phố thơm hoa mộc, người ta làm bánh, trà và rượu hoa mộc.',k:['桂花','guìhuā','hoa mộc']},
+ {t:'ds',q:'Ruộng bậc thang <b class="zh">龙脊梯田</b> gần Quế Lâm có tên "sống lưng rồng".',a:0,
+  x:'Đúng. 脊 là sống lưng. Các thửa ruộng uốn theo núi như vảy rồng, do người Choang và người Dao khai phá qua nhiều đời.',k:['梯田','tītián','ruộng bậc thang']},
+ {t:'vt',q:'Có những ngọn núi đá vôi dựng đứng, soi bóng xuống mặt nước.',a:2,
+  x:'Quế Lâm có sông Ly; Việt Nam có Vịnh Hạ Long, Tràng An. Người Trung Quốc hay gọi Hạ Long là "Quế Lâm trên biển" 海上桂林.',k:['风景','fēngjǐng','phong cảnh']}
+]},
+{id:'nn',zh:'南宁',py:'Nánníng',vi:'Nam Ninh',bd:'绿城 · Thành phố xanh',mau:'#4E9A3E',cau:[
+ {t:'c',q:'Nam Ninh có biệt danh <b class="zh">绿城</b>. Vì sao?',o:['Cây xanh khắp nơi, bốn mùa tươi tốt','Nhà nào cũng sơn xanh','Có nhiều hồ xanh','Mọi người mặc áo xanh'],a:0,
+  x:'绿 là màu xanh lá. Khí hậu nóng ẩm nên cây cối xanh quanh năm, nhiều phố trồng xoài, nhãn, mít.',k:['绿色','lǜsè','màu xanh lá']},
+ {t:'ds',q:'Nam Ninh là thủ phủ của Quảng Tây, vùng giáp với Việt Nam.',a:0,
+  x:'Đúng. Mỗi năm Nam Ninh tổ chức hội chợ Trung Quốc – ASEAN, nhiều trường ở đây có dạy tiếng Việt.',k:['邻居','línjū','hàng xóm']},
+ {t:'c',q:'Món <b class="zh">螺蛳粉</b> (bún ốc Liễu Châu, Quảng Tây) có mùi rất nặng. Mùi đó từ đâu?',o:['Măng chua','Sầu riêng','Mắm tôm','Đậu hũ thối'],a:0,
+  x:'酸笋 là măng chua. Nước dùng nấu từ ốc, nhưng trong tô thường không thấy con ốc nào!',k:['螺蛳粉','luósīfěn','bún ốc Liễu Châu']},
+ {t:'c',q:'Người Choang <b class="zh">壮族</b> ở Quảng Tây có tiếng nói và phong tục gần với dân tộc nào ở Việt Nam?',o:['Tày, Nùng','Khmer','Chăm','Ê Đê'],a:0,
+  x:'Người Choang là dân tộc thiểu số đông nhất Trung Quốc. Nhiều từ trong tiếng Choang, Tày, Nùng nghe rất giống nhau.',k:['壮族','Zhuàngzú','dân tộc Choang']},
+ {t:'c',q:'Lễ hội <b class="zh">三月三</b> của người Choang nổi bật nhất với hoạt động gì?',o:['唱歌 · hát đối đáp','划船 · đua thuyền','滑雪 · trượt tuyết','放灯 · thả đèn trời'],a:0,
+  x:'Nam nữ hát đối ngoài trời, nhớ nàng Lưu Tam Tỷ 刘三姐 hát hay nổi tiếng trong truyền thuyết. Quảng Tây được nghỉ lễ dịp này.',k:['唱歌','chànggē','hát']},
+ {t:'vt',q:'Ngày 3 tháng 3 âm lịch, nhà nhà ăn bánh trôi, bánh chay.',a:0,
+  x:'Đó là Tết Hàn thực ở Việt Nam. Cũng ngày này, người Choang ăn xôi năm màu 五色糯米饭, nhuộm bằng lá cây.',k:['糯米','nuòmǐ','gạo nếp']}
+]}
+);
+
+// Tuyến tàu: thứ tự ga trong tuyến. du:1 = tuyến đã đủ ga (từ 23/12/2026 cả bảy tuyến đều đủ).
 window.VH_TUYEN=[
  {id:'hb',zh:'华北线',vi:'Tuyến Hoa Bắc',mo:'Thủ đô, thành cổ và thảo nguyên',mau:'#C8423B',du:1,ga:['bj','tj','cde','py','dt','nmg']},
  {id:'jn',zh:'江南线',vi:'Tuyến Giang Nam',mo:'Sông nước, vườn cổ và thi nhân',mau:'#2E8C6A',du:1,ga:['sh','sz','wz','hz','sx','nj']},
- {id:'db',zh:'东北线',vi:'Tuyến Đông Bắc',mo:'Băng tuyết',mau:'#2F7FC1',ga:['heb']},
+ {id:'db',zh:'东北线',vi:'Tuyến Đông Bắc',mo:'Băng tuyết, núi lửa và biển',mau:'#2F7FC1',du:1,ga:['heb','jlc','ccn','cbs','sy','dl']},
  {id:'hd',zh:'齐鲁线',vi:'Tuyến Sơn Đông',mo:'Quê Khổng Tử, núi thiêng và biển',mau:'#7A55B8',du:1,ga:['qf','ts','jnc','wf','qd','pl']},
- {id:'xb',zh:'西北线',vi:'Tuyến Tây Bắc',mo:'Cố đô và con đường tơ lụa',mau:'#B5652B',ga:['xa']},
- {id:'xn',zh:'西南线',vi:'Tuyến Tây Nam',mo:'Gấu trúc và các dân tộc',mau:'#4E8A3A',ga:['cd','yn']},
- {id:'hn',zh:'华南线',vi:'Tuyến Hoa Nam',mo:'Thành phố hoa và điểm tâm',mau:'#C2477F',ga:['gz']}
+ {id:'xb',zh:'西北线',vi:'Tuyến Tây Bắc',mo:'Cố đô và con đường tơ lụa',mau:'#B5652B',du:1,ga:['xa','yc','lz','qhh','zy','dh']},
+ {id:'xn',zh:'西南线',vi:'Tuyến Tây Nam',mo:'Gấu trúc, phố núi và các dân tộc',mau:'#4E8A3A',du:1,ga:['cd','ls','cq','gzh','yn','lj']},
+ {id:'hn',zh:'华南线',vi:'Tuyến Hoa Nam',mo:'Điểm tâm, trà và non nước',mau:'#C2477F',du:1,ga:['gz','czh','xm','wys','gl','nn']}
 ];
