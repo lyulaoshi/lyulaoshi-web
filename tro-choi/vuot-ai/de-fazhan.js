@@ -11,8 +11,7 @@ const B=(mon,n,zh,vi,gr,sap,hoi,dien,dich)=>({id:mon+'-bai-'+n,mon,n,zh,vi:'Bài
 
 window.VA_SACH=(window.VA_SACH||[]).concat([
   {id:'fazhan-sc2',zh:'发展汉语 初级综合 II',vi:'Phát triển Hán ngữ, Sơ cấp II'},
-  {id:'fazhan-tc1',zh:'发展汉语 中级综合 I',vi:'Phát triển Hán ngữ, Trung cấp I'},
-  {id:'fazhan-tc2',zh:'发展汉语 中级综合 II',vi:'Phát triển Hán ngữ, Trung cấp II'}
+  {id:'fazhan-tc1',zh:'发展汉语 中级综合 I',vi:'Phát triển Hán ngữ, Trung cấp I'}
 ]);
 window.VA_BAI=(window.VA_BAI||[]).concat([
 
@@ -1102,41 +1101,6 @@ B('fazhan-tc1',8,'天使之笔','Ngòi bút thiên thần',{
   T('t4','Cô ấy đẹp quá, quả thực như minh tinh.','她太漂亮了|，|简直|像|电影明星','何必|要么','Tā tài piàoliang le, jiǎnzhí xiàng diànyǐng míngxīng.','jianzhi',1)
 ]),
 
-B('fazhan-tc2',1,'故事二则','Hai câu chuyện',{
-  kanwode:{zh:'（就/全）看N的了/吧',vi:'Trông cả vào N',huy:'Gánh được cả đội',ct:'（就/全）+ 看 + người + 的了 / 的吧: mọi hi vọng đặt vào người đó.',s:35},
-  vleyou:{zh:'V₁了（又）V₂，V₂了（又）V₁',vi:'Hết … lại …',huy:'Làm đi làm lại',ct:'V₁了（又）V₂，V₂了（又）V₁: hai động tác thay phiên lặp lại.',s:36},
-  nishuo:{zh:'你V你的，我V我的',vi:'Việc ai nấy làm',huy:'Ai lo việc nấy',ct:'S₁ + V₁ + S₁的，S₂ + V₂ + S₂的: mỗi người làm việc của mình, không ai theo ai.',s:64},
-  jiubei:{zh:'V（了）就V（了）呗',vi:'… thì … thôi',huy:'Chẳng sao cả',ct:'V/Adj（了）就 + V/Adj（了）+ 呗: chấp nhận, không coi là chuyện lớn.',s:89},
-  aizenme:{zh:'爱怎么V就怎么V',vi:'Muốn … thế nào thì …',huy:'Tuỳ ý bạn',ct:'爱 + đại từ nghi vấn + V + 就 + đại từ nghi vấn + V: tuỳ ý người đó.',s:90},
-  shi:{zh:'是（肯定）',vi:'Đúng là …',huy:'Chắc như đinh',ct:'S + 是 + V / Adj: đọc nhấn 是 để khẳng định chắc chắn.',s:91},
-  tu:{zh:'补充词语',vi:'Từ vựng bài này',huy:'Giỏi từ vựng',ct:'Ôn từ vựng và cấu trúc của bài.',s:108}
-},[
-  S('s1','这次比赛|能不能赢|，|就看|你的了','Zhè cì bǐsài néng bu néng yíng, jiù kàn nǐ de le.','Trận này thắng được hay không là trông vào bạn.','kanwode'),
-  S('s2','这封信|她|看了又看|，|舍不得放下','Zhè fēng xìn tā kànle yòu kàn, shěbude fàngxià.','Bức thư này cô ấy đọc đi đọc lại, không nỡ đặt xuống.','vleyou'),
-  S('s3','妈妈在旁边|说妈妈的|，|他|玩他的','Māma zài pángbiān shuō māma de, tā wán tā de.','Mẹ đứng bên cứ nói, cậu ấy cứ chơi.','nishuo'),
-  S('s4','下雨|就下雨呗|，|我们|打车去','Xiàyǔ jiù xiàyǔ bei, wǒmen dǎchē qù.','Mưa thì mưa thôi, chúng ta đi taxi.','jiubei'),
-  S('s5','这是你的房间|，|你|爱怎么布置|就怎么布置','Zhè shì nǐ de fángjiān, nǐ ài zěnme bùzhì jiù zěnme bùzhì.','Đây là phòng của con, con muốn bày thế nào thì bày.','aizenme'),
-  S('s6','我|是|不知道|这件事','Wǒ shì bù zhīdào zhè jiàn shì.','Tôi đúng là không biết chuyện này.','shi')
-],[
-  H('h1','Péngyou 朋友','这次比赛我们能赢吗？','能不能赢，就看你的了！',['能不能赢，看就你的了！~就 đứng trước 看.','能不能赢，就看了你的。~Mẫu: 就看 + người + 的了, 了 ở cuối câu.'],'kanwode'),
-  H('h2','Péngyou 朋友','那件衣服你买了吗？','没有。我试了又脱，脱了又试，还是没买。',['没有。我又试了脱，又脱了试，还是没买。~Mẫu: V₁了又V₂，V₂了又V₁.','没有。我试又了脱，脱又了试，还是没买。~了 đứng ngay sau động từ, trước 又.'],'vleyou'),
-  H('h3','Māma 妈妈','你跟他说了那么多，他听了吗？','没有，我说我的，他玩他的。',['没有，我说的我，他玩的他。~Mẫu: S + V + S的.','没有，我说他的，他玩我的。~Ai làm việc nấy: 我说我的，他玩他的.'],'nishuo'),
-  H('h4','Péngyou 朋友','要是他不同意，怎么办？','不同意就不同意呗，我们自己做。',['不同意就呗不同意，我们自己做。~呗 đứng cuối vế.','不同意就不同意吗，我们自己做。~Ý “chẳng sao” dùng 呗, không dùng 吗.'],'jiubei'),
-  H('h5','Érzi 儿子','周末我想睡到中午，可以吗？','你爱睡到几点就睡到几点。',['你爱就睡到几点睡到几点。~就 đứng giữa hai vế.','你爱睡到几点就起到几点。~Hai vế lặp cùng một động từ.'],'aizenme')
-],[
-  D('d1','我能做的都做了，剩下的就看你_了。','的|得|地|过','看 + người + 的了.','kanwode'),
-  D('d2','这个字我写了_擦，擦了又写。','又|再|也|才','V₁了又V₂，V₂了又V₁.','vleyou'),
-  D('d3','你说你的，他干他_。','的|了|吧|呢','Hai vế cùng dạng “S + V + S的”.','nishuo'),
-  D('d4','贵就贵_，质量好就行。','呗|吗|把|被','就……呗: chẳng sao.','jiubei'),
-  D('d5','小男孩儿一脸_的笑容。','灿烂|轻易|丝毫|随手','灿烂: rạng rỡ.','tu'),
-  D('d6','这个机会很难得，你要好好儿_。','珍惜|计较|怀疑|失去','珍惜: trân trọng.','tu')
-],[
-  T('t1','Việc này trông cả vào bạn đấy.','这件事|就|看|你的了','你的吗|才','Zhè jiàn shì jiù kàn nǐ de le.','kanwode'),
-  T('t2','Anh ấy xoá rồi lại viết, viết rồi lại xoá.','他|删了又写|，|写了又删','删又了写|再写','Tā shānle yòu xiě, xiěle yòu shān.','vleyou'),
-  T('t3','Bạn muốn đi đâu thì đi đó.','你|爱去哪儿|就去哪儿','爱哪儿去|才去哪儿','Nǐ ài qù nǎr jiù qù nǎr.','aizenme'),
-  T('t4','Mưa thì mưa thôi, chúng ta vẫn đi.','下雨|就下雨呗|，|我们|还是去','下雨了吗|但是','Xiàyǔ jiù xiàyǔ bei, wǒmen háishi qù.','jiubei',1)
-]),
-
 B('fazhan-tc1',9,'生物钟','Đồng hồ sinh học',{
   mei:{zh:'每……就／都……',vi:'Cứ mỗi … lại …',huy:'Đều như đồng hồ',ct:'每 + động từ / cụm động từ，就 / 都 + kết quả: việc lặp lại đều đặn.',s:67},
   nadang:{zh:'拿A当B',vi:'Coi A là B',huy:'Nhầm mà vui',ct:'S + 拿 + A + 当 + B = coi A như B; phủ định 拿A不当B.',s:68},
@@ -1378,4 +1342,37 @@ B('fazhan-tc1',15,'绿色屋顶','Mái nhà xanh',{
   T('t4','Việc nhiều đến nỗi cô ấy nghỉ việc luôn.','活儿太多了|，|以至于|她干脆辞去了工作','由于|所以','Huór tài duō le, yǐzhìyú tā gāncuì cíqù le gōngzuò.','yizhiyu',1)
 ])
 ]);
+})();
+;/* Từ và câu của giáo trình chưa mở cho học viên (tools/khoa_trang.py bai_rieng, 25/12/2026). Gắn cuối bốn file dữ liệu công khai.
+   Máy đã nhập mật khẩu: giải mã gói /chung/bai-rieng.khoa.json một lần, giữ trên máy, tải lại trang; các lần sau có ngay. Máy khác: không có gì. */
+(function(){
+var V='b6b16e7a',K='ll-bai-rieng',W=window,ks=['localStorage','sessionStorage'];
+function lay(n,k){try{return W[n].getItem(k)}catch(e){return null}}
+function xoa(k){ks.forEach(function(n){try{W[n].removeItem(k)}catch(e){}})}
+function noi(){return ks.filter(function(n){return lay(n,'ll-khoa')})[0]}
+function doc(){var n=noi(),t=n&&(lay(n,K)||'');if(!t||t.slice(0,V.length+1)!==V+'|')return null;try{return JSON.parse(t.slice(V.length+1))}catch(e){return null}}
+var d=W.LL_BR===undefined?(W.LL_BR=doc()):W.LL_BR,da=W.LL_BRX=W.LL_BRX||{};
+if(d){
+  if(W.BAI&&!da.b){da.b=1;d.tu.forEach(function(b){var i=-1;W.BAI.forEach(function(x,j){if(x.id==='fazhan-tc1')i=j});W.BAI.splice(i<0?W.BAI.length:i+1,0,b)})}
+  if(W.VA_CO&&!da.c){da.c=1;d.cau.bai.forEach(function(b){(W.VA_CO[b.mon]=W.VA_CO[b.mon]||[]).push(b.n)})}
+  if('de'==='de'&&W.VA_BAI&&!da.d){da.d=1;W.VA_SACH=(W.VA_SACH||[]).concat(d.cau.sach);W.VA_BAI=W.VA_BAI.concat(d.cau.bai)}
+  if(W.VA_VI&&!da.v){da.v=1;Object.assign(W.VA_VI,d.cau.vi)}
+}
+if(W.LL_BRN)return;W.LL_BRN=1;
+var dang=0;
+async function mo(){
+  var n=noi();if(!n){xoa(K);if(W.LL_BR)location.reload();return}
+  if(W.LL_BR||doc()){if(!W.LL_BR)location.reload();return}
+  if(dang)return;dang=1;
+  try{
+    if(!W.LLKhoa)await new Promise(function(ok,loi){var s=document.createElement('script');s.src='/chung/khoa.js';s.onload=ok;s.onerror=loi;document.head.append(s)});
+    if(LLKhoa.duoc){var r=await fetch('/chung/bai-rieng.khoa.json?v='+V);
+      if(r.ok){var t=await LLKhoa.thuNho(await r.json());
+        if(t){JSON.parse(t);xoa(K);W[n].setItem(K,V+'|'+t);if(doc())location.reload()}else xoa(K)}}
+  }catch(e){}
+  dang=0;
+}
+if(noi()||lay('localStorage',K)||lay('sessionStorage',K))mo();
+addEventListener('ll-khoa',mo);
+addEventListener('pageshow',function(e){if(e.persisted)mo()});
 })();
