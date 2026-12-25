@@ -1103,13 +1103,13 @@ B('fazhan-tc1',8,'天使之笔','Ngòi bút thiên thần',{
 ]),
 
 B('fazhan-tc2',1,'故事二则','Hai câu chuyện',{
-  kanwode:{zh:'（就/全）看N的了/吧',vi:'Trông cả vào N',huy:'Gánh được cả đội',ct:'（就/全）+ 看 + người + 的了 / 的吧: mọi hi vọng đặt vào người đó.',s:61},
-  vleyou:{zh:'V₁了（又）V₂，V₂了（又）V₁',vi:'Hết … lại …',huy:'Làm đi làm lại',ct:'V₁了（又）V₂，V₂了（又）V₁: hai động tác thay phiên lặp lại.',s:62},
-  nishuo:{zh:'你V你的，我V我的',vi:'Việc ai nấy làm',huy:'Ai lo việc nấy',ct:'S₁ + V₁ + S₁的，S₂ + V₂ + S₂的: mỗi người làm việc của mình, không ai theo ai.',s:63},
-  jiubei:{zh:'V（了）就V（了）呗',vi:'… thì … thôi',huy:'Chẳng sao cả',ct:'V/Adj（了）就 + V/Adj（了）+ 呗: chấp nhận, không coi là chuyện lớn.',s:64},
-  aizenme:{zh:'爱怎么V就怎么V',vi:'Muốn … thế nào thì …',huy:'Tuỳ ý bạn',ct:'爱 + đại từ nghi vấn + V + 就 + đại từ nghi vấn + V: tuỳ ý người đó.',s:65},
-  shi:{zh:'是（肯定）',vi:'Đúng là …',huy:'Chắc như đinh',ct:'S + 是 + V / Adj: đọc nhấn 是 để khẳng định chắc chắn.',s:66},
-  tu:{zh:'补充词语',vi:'Từ vựng bài này',huy:'Giỏi từ vựng',ct:'Ôn từ vựng và cấu trúc của bài.',s:79}
+  kanwode:{zh:'（就/全）看N的了/吧',vi:'Trông cả vào N',huy:'Gánh được cả đội',ct:'（就/全）+ 看 + người + 的了 / 的吧: mọi hi vọng đặt vào người đó.',s:35},
+  vleyou:{zh:'V₁了（又）V₂，V₂了（又）V₁',vi:'Hết … lại …',huy:'Làm đi làm lại',ct:'V₁了（又）V₂，V₂了（又）V₁: hai động tác thay phiên lặp lại.',s:36},
+  nishuo:{zh:'你V你的，我V我的',vi:'Việc ai nấy làm',huy:'Ai lo việc nấy',ct:'S₁ + V₁ + S₁的，S₂ + V₂ + S₂的: mỗi người làm việc của mình, không ai theo ai.',s:64},
+  jiubei:{zh:'V（了）就V（了）呗',vi:'… thì … thôi',huy:'Chẳng sao cả',ct:'V/Adj（了）就 + V/Adj（了）+ 呗: chấp nhận, không coi là chuyện lớn.',s:89},
+  aizenme:{zh:'爱怎么V就怎么V',vi:'Muốn … thế nào thì …',huy:'Tuỳ ý bạn',ct:'爱 + đại từ nghi vấn + V + 就 + đại từ nghi vấn + V: tuỳ ý người đó.',s:90},
+  shi:{zh:'是（肯定）',vi:'Đúng là …',huy:'Chắc như đinh',ct:'S + 是 + V / Adj: đọc nhấn 是 để khẳng định chắc chắn.',s:91},
+  tu:{zh:'补充词语',vi:'Từ vựng bài này',huy:'Giỏi từ vựng',ct:'Ôn từ vựng và cấu trúc của bài.',s:108}
 },[
   S('s1','这次比赛|能不能赢|，|就看|你的了','Zhè cì bǐsài néng bu néng yíng, jiù kàn nǐ de le.','Trận này thắng được hay không là trông vào bạn.','kanwode'),
   S('s2','这封信|她|看了又看|，|舍不得放下','Zhè fēng xìn tā kànle yòu kàn, shěbude fàngxià.','Bức thư này cô ấy đọc đi đọc lại, không nỡ đặt xuống.','vleyou'),

@@ -54,6 +54,7 @@ body{background:var(--ground)}
 .gt p{margin:0 0 14px;font-size:15.5px;line-height:1.6}
 .the-nho{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .the-nho span{display:inline-flex;align-items:center;gap:6px;background:var(--card);border-radius:99px;padding:4px 12px;font-size:13px;font-weight:700;box-shadow:var(--shadow)}.the-nho .lli{width:15px;height:15px;color:var(--do)}
+#nut360{margin:10px 0 0;border:2px solid var(--line)}.sao360{display:inline-flex;gap:1px;color:#D79A1C;font-size:14px}
 @media (max-width:820px){.dau-trang{grid-template-columns:minmax(0,1fr);gap:22px}.buu{margin:6px 8px 0}.gt h1 .zh{font-size:44px}}
 @media (max-width:520px){.buu{padding-bottom:50px}.buu .chu-tay{bottom:26px}.buu .nguon{left:16px;right:auto;bottom:8px;max-width:none;text-align:left;font-size:9.5px}}
 @media (max-width:420px){.buu .tem{width:58px;right:-8px}.buu .moc{width:92px}}
@@ -195,6 +196,7 @@ body.co-sheet{padding-bottom:var(--sheet-h,0px)}
     <p id="gioi"></p>
     <div class="the-nho" id="nhan"></div>
     <button class="btn m" type="button" id="batDau"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#phat"></use></svg>Vào tham quan · 5 câu đố</button>
+    <a class="btn sec" id="nut360" hidden></a>
     <div></div>
   </div>
 </section>
@@ -211,7 +213,8 @@ body.co-sheet{padding-bottom:var(--sheet-h,0px)}
 <script src="../tro-choi/tts.js"></script>
 <script src="../tro-choi/vuot-ai/am.js"></script>
 <script src="bac-kinh.js?v=6"></script><script src="thien-tan.js?v=8"></script><script src="thua-duc.js?v=3"></script><script src="binh-dao.js?v=2"></script><script src="dai-dong.js?v=2"></script><script src="noi-mong.js?v=2"></script><script src="thuong-hai.js?v=2"></script><script src="to-chau.js?v=1"></script><script src="o-tran.js?v=1"></script><script src="hang-chau.js?v=1"></script><script src="thieu-hung.js?v=1"></script><script src="nam-kinh.js?v=1"></script><script src="tay-an.js?v=1"></script><script src="ngan-xuyen.js?v=1"></script><script src="lan-chau.js?v=1"></script><script src="thanh-hai.js?v=1"></script><script src="truong-dich.js?v=1"></script><script src="don-hoang.js?v=1"></script><script src="thanh-do.js?v=1"></script><script src="lac-son.js?v=1"></script><script src="trung-khanh.js?v=1"></script><script src="quy-chau.js?v=1"></script><script src="van-nam.js?v=1"></script><script src="le-giang.js?v=1"></script><script src="cap-nhi-tan.js?v=1"></script>
-<script src="tien-do.js?v=2"></script>
+<script src="canh-360.js?v=1"></script>
+<script src="tien-do.js?v=3"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s);
@@ -231,6 +234,11 @@ $('#tem').outerHTML='<svg class="tem" viewBox="0 0 80 96" aria-hidden="true"><pa
 $('#ten').innerHTML='<span class="zh">'+D.zh+'</span>'+D.vi;
 $('#py').innerHTML=D.py+' · '+D.ten2+' <button class="spk" type="button" data-say="'+D.zh+'" aria-label="Nghe" style="display:inline-grid;vertical-align:middle;margin-left:6px">'+ic('loa')+'</button>';
 $('#gioi').innerHTML=D.gioi;
+// cảnh 360° (canh-360.js): chỉ hiện ở điểm có ảnh; sao cao nhất hiện cạnh nút, quay lại trang thì vẽ lại
+const v360=window.VH_360&&VH_360[DID];
+function nut360(){if(!v360||v360.c!==C)return;let s=0;try{s=(JSON.parse(localStorage.getItem('vh-360'))||{})[DID]||0}catch(e){}
+  const a=$('#nut360');a.hidden=false;a.href='canh-360.html?d='+DID;a.innerHTML=ic('dia-cau')+'Đứng giữa cảnh 360°'+(s?'<span class="sao360" role="img" aria-label="'+s+' trên 3 sao">'+[1,2,3].map(n=>ic(n<=s?'sao':'sao-rong')).join('')+'</span>':'')}
+nut360();addEventListener('pageshow',nut360);
 $('#nhan').innerHTML=D.nhan.map(x=>'<span>'+ic(x[0])+x[1]+'</span>').join('');
 $('#cam').innerHTML=D.the.map(t=>'<div class="the" role="button" tabindex="0" style="--c:'+t.c+'" aria-pressed="false"><span class="mat truoc"><span class="hinh"><img src="'+t.a[0]+'" alt="'+esc(t.alt)+'" style="'+(t.s||'')+'"><span class="chu">'+t.chu+'</span></span>'+
   '<span class="ten-the"><span><b>'+t.ten+'</b><small>'+t.phu+'</small></span><span class="lat-nut">'+ic('lai')+'Lật</span></span><span class="da-doc">'+ic('tick')+'</span></span>'+
@@ -268,7 +276,7 @@ function tra(b,q){
   const ok=+b.dataset.j===q.a;
   $('#chon').querySelectorAll('button').forEach(x=>{x.disabled=true;if(+x.dataset.j===q.a)x.classList.add('dung')});
   kq[n]=ok;
-  if(ok){dung++;tui.push(q.k);am('coin');if(!matchMedia('(prefers-reduced-motion:reduce)').matches)phao()}else{b.classList.add('sai');am('hurt')}
+  if(ok){dung++;tui.push(q.k);VHTD.tu(q.k);am('coin');if(!matchMedia('(prefers-reduced-motion:reduce)').matches)phao()}else{b.classList.add('sai');am('hurt')}
   $('.qz-dau').outerHTML=dauQz();if(ok)$('#tui').classList.add('nhay');
   const cuoi=n===CAU.length-1;
   const o=$('#sheet');

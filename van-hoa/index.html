@@ -164,7 +164,7 @@ dialog#hc{border:0;padding:0;background:none;max-width:min(960px,calc(100vw - 16
 dialog#hc::backdrop{background:rgba(24,16,10,.62)}
 .hc-sach{position:relative;perspective:1800px}
 .hc-mo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:linear-gradient(135deg,#8C2A27,#6A1C1C);padding:9px;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,220,150,.25)}
-.hc-trang{position:relative;background:var(--hcg);min-height:540px;padding:22px 24px 16px;overflow:hidden;isolation:isolate;display:flex;flex-direction:column}
+.hc-trang{position:relative;background:var(--hcg);min-height:540px;padding:22px 24px 16px;overflow:hidden;overflow:clip;isolation:isolate;display:flex;flex-direction:column}
 .hc-trang.trai{border-radius:10px 3px 3px 10px;box-shadow:inset -18px 0 22px -16px rgba(70,35,10,.38)}
 .hc-trang.phai{border-radius:3px 10px 10px 3px;box-shadow:inset 18px 0 22px -16px rgba(70,35,10,.38)}
 /* hoa văn guilloche chống giả như hộ chiếu thật */
@@ -289,7 +289,21 @@ dialog#hc::backdrop{background:rgba(24,16,10,.62)}
 .vs-dau .o.trong{transform:none}
 .vs-dau .o.trong span{width:78%;aspect-ratio:1;border-radius:50%;border:1.6px dashed color-mix(in srgb,var(--ink) 22%,transparent);display:grid;place-content:center;text-align:center;color:var(--faint);line-height:1.2}
 .vs-dau .o.trong b{font-family:var(--kai);font-weight:400;font-size:19px}.vs-dau .o.trong small{font-size:10px;font-weight:700}
-.vs-dau-trang .so-tu{max-height:none;overflow:visible}
+.vs-dau-trang .so-tu{max-height:380px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+/* Ôn 10 từ (Sổ từ) */
+.on-mo{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px}.on-mo small{font-size:12.5px;color:var(--muted);font-weight:700;flex:1;min-width:120px}
+.on-mo .btn,.on .btn{padding:10px 16px;font-size:15px}.on-mo .btn,.on .btn.m{background:#2B6CB0;color:#fff}
+.on{display:flex;flex-direction:column;flex:1}.on-dau{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;color:var(--muted)}
+.on-vach{flex:1;height:7px;border-radius:9px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden}.on-vach i{display:block;height:100%;background:#2B6CB0;border-radius:9px;transition:width .3s}
+.on-thoi{border:0;background:none;color:var(--muted);font:inherit;padding:6px;cursor:pointer;text-decoration:underline}
+.on-de{min-height:104px;display:grid;place-items:center;align-content:center;text-align:center;gap:2px;margin:8px 0}
+.on-de .zh{font-size:46px;line-height:1.2}.on-de b{font-size:20px;line-height:1.35}.on-de small{font-size:13px;color:var(--muted);font-weight:700}
+.on-nghe{width:68px;height:68px;border-radius:50%;border:0;background:#2B6CB0;color:#fff;display:grid;place-items:center;cursor:pointer}.on-nghe .lli{width:32px;height:32px}
+.on .chon{gap:8px}.on .chon button{font-size:14.5px;line-height:1.35;padding:9px 11px;min-height:54px;background:var(--card);--m:#2B6CB0}.on .chon.zhc button .zh{font-size:25px}
+.on-kq{margin-top:10px;display:flex;align-items:center;gap:10px;min-height:62px}.on-kq>div{flex:1;min-width:0;line-height:1.35;font-size:14px}.on-kq .zh{font-size:24px;margin-right:6px}
+.on-kq strong{display:block}.on-kq .ok{color:var(--mint)}.on-kq .no{color:var(--do)}
+.on-het{text-align:center;padding:14px 0 4px}.on-het .so{font-size:44px;font-weight:800;line-height:1.1;color:#2B6CB0}.on-het p{margin:4px 0 10px;font-size:14.5px}
+:root[data-theme="dark"] .on-het .so{color:#7DB4EA}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .on-het .so{color:#7DB4EA}}
 .vs-chan{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:12px;font-size:12px;font-weight:800;color:var(--muted)}
 .vs-chan button{border:0;cursor:pointer;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink)}
 .vs-chan button:disabled{opacity:.3;cursor:default}
@@ -299,7 +313,9 @@ dialog#hc::backdrop{background:rgba(24,16,10,.62)}
 .so-tu .zh{font-size:22px;min-width:3.4em}.so-tu .py{font-weight:700;font-size:13.5px}.so-tu .vi{color:var(--muted);font-size:13px;flex:1;min-width:0}
 .so-tu .trong{color:var(--muted);font-size:14px;background:none;padding:0}
 @media (max-width:720px){
-  dialog#hc{max-height:none;margin-top:12px}
+  dialog#hc{max-height:100dvh;margin-top:0;padding:12px 0;overflow:hidden auto;overscroll-behavior:contain}   /* cao hơn màn hình thì cuộn trong hộ chiếu */
+  #hc.dang-on .hc-trang.trai,#hc.dang-on .vs-tab,#hc.dang-on .vs-chan,#hc.dang-on .hc-chia{display:none}   /* đang ôn: chỉ còn câu hỏi, vừa một màn hình */
+  #hc.dang-on .on-dau{padding-right:36px}
   .hc-bia{inset:0}.bia-truoc{border-radius:18px}.bia-sau{display:none}
   dialog#hc[open] .hc-bia{animation:hcLatN 1.1s .3s cubic-bezier(.5,.05,.3,1) both!important}
   dialog#hc.lat[open] .hc-sach,dialog#hc.lat[open] .hc-mo,dialog#hc.lat[open] .hc-trang.trai>*,dialog#hc[open] .bia-truoc{animation:none!important}
@@ -450,7 +466,7 @@ dialog#hc::backdrop{background:rgba(24,16,10,.62)}
 <script src="canh-3d.js?v=3"></script>
 <script src="le-hoi.js?v=2"></script>
 <script src="bac-kinh.js?v=6"></script><script src="thien-tan.js?v=8"></script><script src="thua-duc.js?v=3"></script><script src="binh-dao.js?v=2"></script><script src="dai-dong.js?v=2"></script><script src="noi-mong.js?v=2"></script><script src="thuong-hai.js?v=2"></script><script src="to-chau.js?v=1"></script><script src="o-tran.js?v=1"></script><script src="hang-chau.js?v=1"></script><script src="thieu-hung.js?v=1"></script><script src="nam-kinh.js?v=1"></script><script src="tay-an.js?v=1"></script><script src="ngan-xuyen.js?v=1"></script><script src="lan-chau.js?v=1"></script><script src="thanh-hai.js?v=1"></script><script src="truong-dich.js?v=1"></script><script src="don-hoang.js?v=1"></script><script src="thanh-do.js?v=1"></script><script src="lac-son.js?v=1"></script><script src="trung-khanh.js?v=1"></script><script src="quy-chau.js?v=1"></script><script src="van-nam.js?v=1"></script><script src="le-giang.js?v=1"></script><script src="cap-nhi-tan.js?v=1"></script>
-<script src="tien-do.js?v=2"></script>
+<script src="tien-do.js?v=3"></script>
 <script>
 (function(){
 const TT=window.VH_TUYEN,BY={},$=s=>document.querySelector(s);window.VH_TRAM.forEach(t=>BY[t.id]=t);
@@ -462,6 +478,7 @@ const am=n=>{try{window.AM&&AM.play(n)}catch(e){}};
 const get=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
 const set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let SAO=get('vh-sao',{}),TU=get('vh-tu',[]),LS=get('vh-le',{});
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});   // bấm quay lại từ thành phố / cảnh 360°: nạp lại để Sổ từ, sao không bị bản cũ ghi đè
 // ga thành phố (có sảnh ga + bản đồ dạo phố, dữ liệu VH_TP): sao tính theo số điểm đã đi (tien-do.js), không chơi 6 câu đố
 const TP=c=>!!(window.VH_TP&&VH_TP[c]&&window.VHTD);
 Object.keys(window.VH_TP||{}).forEach(c=>{if(!TP(c))return;const s=VHTD.sao(c);if(s>(SAO[c]||0)){SAO[c]=s;set('vh-sao',SAO)}});
@@ -872,6 +889,7 @@ function veTT(){
   $('#hcTen').addEventListener('input',e=>{const v=e.target.value;set('vh-ten',v);$('#hcKy').textContent=v;mrz()});
 }
 function veHcTrang(){
+  ON=null;if($('#hc').classList.contains('dang-on')){$('#hc').classList.remove('dang-on');requestAnimationFrame(()=>{if(innerWidth<=720)$('#hcTrang').scrollIntoView({block:'start'})})}
   const P=hcTrang();HC_I=Math.max(0,Math.min(P.length-1,HC_I));const g=P[HC_I];
   $('#hcTab').innerHTML=P.map((x,i)=>'<button type="button" role="tab" aria-selected="'+(i===HC_I)+'" data-i="'+i+'" style="--m:'+x.mau+'"><i></i><span class="zh">'+x.zh+'</span></button>').join('');
   const o=(t,i,co)=>{const h=hash(t.id),r=(h%23)-11,x=((h>>5)%13)-6,y=((h>>9)%11)-5;
@@ -880,7 +898,7 @@ function veHcTrang(){
   let h='';
   if(g.u){const u=g.u;h='<span class="vm" style="right:-14px;top:40px;font-size:200px">'+u.zh[0]+'</span><h3 style="--m:'+u.mau+'"><span class="zh">'+u.zh+'</span>'+u.vi+'</h3><p class="phu">'+esc(u.mo||'')+' · '+xongU(u)+'/'+u.ga.length+' dấu'+(u.du?'':' · tuyến đang soạn')+'</p><div class="vs-dau">'+gaOf(u).map((t,i)=>o(t,i,SAO[t.id])).join('')+'</div><div class="vs-lo" style="--m:'+u.mau+'" aria-hidden="true">'+gaOf(u).map(t=>'<span class="'+(SAO[t.id]?'co':'')+'"><i></i>'+t.zh+'</span>').join('')+'</div>'}
   else if(g.k==='le')h='<span class="vm" style="right:-14px;top:40px;font-size:200px">节</span><h3 style="--m:#C8423B"><span class="zh">节日年历</span>Lịch lễ hội</h3><p class="phu">'+LE.filter(f=>LS[f.id]).length+'/'+LE.length+' ngày lễ đã đón</p><div class="vs-dau">'+LE.map((f,i)=>o(f,i,LS[f.id])).join('')+'</div>';
-  else h='<span class="vm" style="right:-14px;top:40px;font-size:200px">词</span><h3 style="--m:#2B6CB0"><span class="zh">生词本</span>Sổ từ văn hoá</h3><p class="phu">Trả lời đúng là nhặt được từ khoá của câu · '+TU.length+' từ</p><div class="so-tu">'+(TU.length?TU.map(k=>'<p><span class="zh">'+k[0]+'</span><span class="py">'+k[1]+'</span><span class="vi">'+esc(k[2])+'</span>'+(window.TTS&&TTS.can(k[0])?'<button class="spk" type="button" data-say="'+k[0]+'" aria-label="Nghe">'+ic('loa')+'</button>':'')+'</p>').join(''):'<p class="trong">Sổ còn trống. Lên tàu và trả lời đúng để nhặt từ đầu tiên!</p>')+'</div>';
+  else h='<span class="vm" style="right:-14px;top:40px;font-size:200px">词</span><h3 style="--m:#2B6CB0"><span class="zh">生词本</span>Sổ từ văn hoá</h3><p class="phu">Trả lời đúng là nhặt được từ khoá của câu · '+TU.length+' từ</p>'+onMo()+'<div class="so-tu">'+(TU.length?TU.map(k=>'<p><span class="zh">'+k[0]+'</span><span class="py">'+k[1]+'</span><span class="vi">'+esc(k[2])+'</span>'+(window.TTS&&TTS.can(k[0])?'<button class="spk" type="button" data-say="'+k[0]+'" aria-label="Nghe">'+ic('loa')+'</button>':'')+'</p>').join(''):'<p class="trong">Sổ còn trống. Lên tàu và trả lời đúng để nhặt từ đầu tiên!</p>')+'</div>';
   $('#hcTrang').innerHTML=h;
   $('#hcSo').textContent='Trang '+(HC_I+1)+' / '+P.length+' · '+g.vi;
   $('#hcTruoc').disabled=HC_I===0;$('#hcSau').disabled=HC_I===P.length-1;
@@ -903,11 +921,55 @@ function denTrang(i){
   latXong=()=>{clearTimeout(t);cac.forEach(c=>c.remove());latXong=null};
 }
 $('#hcTab').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;denTrang(+b.dataset.i)});
+// ---- Ôn 10 từ trong Sổ từ. 'vh-on' {chữ: mức 0–4}: sai về 0, đúng ngay lần đầu lên 1 mức; mức thấp được bốc nhiều hơn, mức ≥3 coi là đã nhớ.
+// Từ sai còn quay lại ngay trong lượt (cách vài câu, tối đa 2 lần) nhưng chỉ lần đầu tính điểm.
+let ON=null,onIm=false;
+const ON_IT=4,ON_NANG=[8,4,2,1,.4];   // chưa ôn lần nào = 3
+const mucOn=z=>{const m=get('vh-on',{})[z];return m==null?-1:m};
+function onMo(){if(!TU.length)return '';
+  if(TU.length<ON_IT)return '<div class="on-mo"><small>Nhặt thêm '+(ON_IT-TU.length)+' từ nữa là ôn được.</small></div>';
+  const nho=TU.filter(k=>mucOn(k[0])>=3).length,lai=TU.filter(k=>mucOn(k[0])===0).length;
+  return '<div class="on-mo"><button class="btn" type="button" data-on="bat">'+ic('phat')+'Ôn '+Math.min(10,TU.length)+' từ</button><small>Đã nhớ '+nho+'/'+TU.length+(lai?' · cần ôn lại '+lai:'')+'</small></div>'}
+// kho phương án nhiễu: từ trong sổ trước, thiếu thì lấy từ khoá của các ga và lễ hội
+const ON_KHO=()=>{const m=new Map();TU.forEach(k=>m.set(k[0],k));[...T,...LE].forEach(t=>(t.cau||[]).forEach(q=>{if(q.k&&!m.has(q.k[0]))m.set(q.k[0],q.k)}));return[...m.values()]};
+function onBat(){
+  const con=TU.map(k=>({k,w:(m=>m<0?3:ON_NANG[Math.min(4,m)])(mucOn(k[0]))})),chon=[];
+  while(chon.length<10&&con.length){let r=Math.random()*con.reduce((a,x)=>a+x.w,0),i=0;while(i<con.length-1&&(r-=con[i].w)>0)i++;chon.push({k:con.splice(i,1)[0].k,lan:0})}
+  ON={hang:chon,tong:chon.length,xong:0,dung:0,sai:[],kho:ON_KHO()};try{AM.unlock()}catch(e){}$('#hc').classList.add('dang-on');$('#hc').scrollTop=0;onCau()}
+function onCau(){
+  const c=ON.hang[0];if(!c)return onHet();
+  const [zh,py,vi]=c.k,nghe=!onIm&&window.TTS&&TTS.can(zh),loai=c.loai==='nghia'?(nghe?'nghe':'chu'):c.loai?'nghia':Math.random()<.5?'nghia':nghe?'nghe':'chu';
+  c.loai=loai;const g=s=>String(s).toLowerCase().replace(/[\s’']/g,'');
+  // nhiễu: khác chữ, khác âm (câu nghe), khác nghĩa; ưu tiên cùng số chữ
+  const nh=xao(ON.kho).filter(k=>k[0]!==zh&&g(k[1])!==g(py)&&g(k[2])!==g(vi)).sort((a,b)=>Math.abs(a[0].length-zh.length)-Math.abs(b[0].length-zh.length));
+  const lay=[],co=new Set([g(vi)]);for(const k of nh){if(co.has(g(k[2])))continue;co.add(g(k[2]));lay.push(k);if(lay.length===3)break}
+  const oo=xao([c.k,...lay]);ON.xongCau=false;
+  $('#hcTrang').innerHTML='<div class="on"><div class="on-dau"><span class="on-vach"><i style="width:'+ON.xong/ON.tong*100+'%"></i></span><span>'+Math.min(ON.tong,ON.xong+1)+'/'+ON.tong+'</span><button class="on-thoi" type="button" data-on="thoi">Dừng ôn</button></div>'+
+    '<div class="on-de">'+(loai==='nghe'?'<button class="on-nghe" type="button" data-on="nghe" aria-label="Nghe lại">'+ic('loa')+'</button><small>Nghe rồi chọn chữ</small>':loai==='nghia'?'<span class="zh">'+esc(zh)+'</span><small>'+(c.lan?'Gặp lại · ':'')+'Chọn nghĩa đúng</small>':'<b>'+esc(vi)+'</b><small>'+(c.lan?'Gặp lại · ':'')+'Chọn chữ Hán</small>')+'</div>'+
+    '<div class="chon'+(loai==='nghia'?'':' zhc')+'">'+oo.map(k=>'<button type="button" data-z="'+esc(k[0])+'">'+(loai==='nghia'?'<span>'+esc(k[2])+'</span>':'<span class="zh">'+esc(k[0])+'</span>')+'</button>').join('')+'</div>'+
+    '<div class="on-kq" aria-live="polite">'+(loai==='nghe'?'<button class="on-thoi" type="button" data-on="im" style="margin:0 auto;font-size:13px">Không tiện nghe? Đổi sang đọc</button>':'')+'</div></div>';
+  if(loai==='nghe')TTS.say(zh)}
+function onTra(b){
+  if(ON.xongCau)return;ON.xongCau=true;const c=ON.hang.shift(),[zh,py,vi]=c.k,ok=b.dataset.z===zh,M=get('vh-on',{});
+  $('#hcTrang').querySelectorAll('.chon button').forEach(x=>{x.disabled=true;if(x.dataset.z===zh)x.classList.add('dung')});if(!ok)b.classList.add('sai');
+  if(!c.lan){M[zh]=ok?Math.min(4,(M[zh]||0)+1):0;set('vh-on',M);if(ok)ON.dung++;else ON.sai.push(c.k)}
+  if(ok||c.lan>=2)ON.xong++;else ON.hang.splice(Math.min(3,ON.hang.length),0,{k:c.k,lan:c.lan+1,loai:c.loai});
+  am(ok?'coin':'hurt');$('#hcTrang .on-vach i').style.width=ON.xong/ON.tong*100+'%';
+  $('#hcTrang .on-kq').innerHTML='<div><strong class="'+(ok?'ok':'no')+'">'+(ok?'Đúng rồi!':'Chưa đúng'+(c.lan>=2?'':', lát nữa gặp lại'))+'</strong><span class="zh">'+esc(zh)+'</span><b>'+esc(py)+'</b> · '+esc(vi)+'</div>'+(window.TTS&&TTS.can(zh)?TTS.btn(zh):'')+'<button class="btn m" type="button" data-on="tiep">'+(ON.hang.length?'Tiếp':'Kết quả')+'</button>';
+  $('#hcTrang [data-on="tiep"]').focus({preventScroll:true})}
+function onHet(){
+  const o=ON;am(o.dung>=o.tong*.6?'win':'pick');
+  $('#hcTrang').innerHTML='<div class="on"><div class="on-het"><div class="so">'+o.dung+'/'+o.tong+'</div><p><b>'+(o.dung===o.tong?'Nhớ hết ngay lần đầu, giỏi quá!':'từ nhớ ngay lần đầu')+'</b>'+(o.sai.length?'<br>Mấy từ dưới đây sẽ gặp lại nhiều hơn ở lượt sau.':'')+'</p></div>'+
+    (o.sai.length?'<div class="so-tu" style="max-height:270px">'+o.sai.map(k=>'<p><span class="zh">'+esc(k[0])+'</span><span class="py">'+esc(k[1])+'</span><span class="vi">'+esc(k[2])+'</span>'+(window.TTS?TTS.btn(k[0]):'')+'</p>').join('')+'</div>':'')+
+    '<div class="on-kq" style="justify-content:center"><button class="btn sec" type="button" data-on="thoi">Về Sổ từ</button><button class="btn m" type="button" data-on="bat">Ôn lượt nữa</button></div></div>'}
+$('#hcTrang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.z!=null&&ON)return onTra(b);
+  switch(b.dataset.on){case'bat':onBat();break;case'thoi':veHcTrang();break;case'tiep':onCau();break;case'nghe':TTS.say(ON.hang[0]?ON.hang[0].k[0]:'');break;case'im':onIm=true;ON.hang[0].loai='nghia';onCau()}});
 $('#hcTruoc').onclick=()=>denTrang(HC_I-1);$('#hcSau').onclick=()=>denTrang(HC_I+1);
 // phím mũi tên (khi không gõ tên) và vuốt ngang trên trang dấu
 $('#hc').addEventListener('keydown',e=>{if(e.target.closest('input'))return;if(e.key==='ArrowRight'){e.preventDefault();denTrang(HC_I+1)}else if(e.key==='ArrowLeft'){e.preventDefault();denTrang(HC_I-1)}});
 {let x0=null,y0=0;const vt=$('#hcTrang');
-  vt.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;x0=e.clientX;y0=e.clientY});
+  vt.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||ON)return;x0=e.clientX;y0=e.clientY});
   vt.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)denTrang(HC_I+(dx<0?1:-1))});
   vt.addEventListener('pointercancel',()=>{x0=null});}
 // ---- chia sẻ: vẽ thẻ hộ chiếu 1080×1350 trên canvas (ảnh, tên, danh hiệu, dấu đã có) rồi mở khung chia sẻ của máy; không có thì tải ảnh về

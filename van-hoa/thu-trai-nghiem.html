@@ -304,7 +304,7 @@ body{background:var(--ground)}
 <script src="../tro-choi/tts.js"></script>
 <script src="../tro-choi/vuot-ai/am.js"></script>
 <script src="bac-kinh.js?v=6"></script><script src="thien-tan.js?v=8"></script><script src="thua-duc.js?v=3"></script><script src="binh-dao.js?v=2"></script><script src="dai-dong.js?v=2"></script><script src="noi-mong.js?v=2"></script><script src="thuong-hai.js?v=2"></script><script src="to-chau.js?v=1"></script><script src="o-tran.js?v=1"></script><script src="hang-chau.js?v=1"></script><script src="thieu-hung.js?v=1"></script><script src="nam-kinh.js?v=1"></script><script src="tay-an.js?v=1"></script><script src="ngan-xuyen.js?v=1"></script><script src="lan-chau.js?v=1"></script><script src="thanh-hai.js?v=1"></script><script src="truong-dich.js?v=1"></script><script src="don-hoang.js?v=1"></script><script src="thanh-do.js?v=1"></script><script src="lac-son.js?v=1"></script><script src="trung-khanh.js?v=1"></script><script src="quy-chau.js?v=1"></script><script src="van-nam.js?v=1"></script><script src="le-giang.js?v=1"></script><script src="cap-nhi-tan.js?v=1"></script>
-<script src="tien-do.js?v=2"></script>
+<script src="tien-do.js?v=3"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s);
@@ -339,7 +339,7 @@ function phao(){const t=$('.tn-than');if(!t||matchMedia('(prefers-reduced-motion
 // giữ khung chơi trong tầm mắt khi sang câu mới
 const keoLen=()=>{const r=$('#choi').getBoundingClientRect();if(r.top<0||r.top>innerHeight*.35)$('#choi').scrollIntoView({behavior:'smooth',block:'start'})};
 function phanHoi(ok,x,k,cuoi,tiep,noi){
-  kq[n]=ok;if(ok){dung++;if(k)tui.push(k);am('coin');phao()}else{sai++;am('hurt')}
+  kq[n]=ok;if(ok){dung++;if(k){tui.push(k);VHTD.tu(k)}am('coin');phao()}else{sai++;am('hurt')}
   capDau();if(ok)$('#tui').classList.add('nhay');
   const o=$('#sheet');
   o.innerHTML='<div class="biet" style="--kc:'+(ok?'var(--mint)':'var(--do)')+'"><div class="kq">'+ic(ok?'dung-tron':'sai-tron')+(ok?['Chính xác!','Giỏi quá!','Chuẩn người '+S.vi+'!'][Math.random()*3|0]+(k?' +1 tem từ mới':''):'Chưa đúng rồi')+'</div>'+
@@ -433,7 +433,7 @@ function choiGhep(){
     $('#gA').onclick=e=>{const b=e.target.closest('button');if(!b||b.classList.contains('xong'))return;chon=b.dataset.id;am('choose');ve()};
     $('#gT').onclick=e=>{const b=e.target.closest('button');if(!b||b.classList.contains('xong'))return;
       if(!chon){b.classList.add('sai');setTimeout(()=>b.classList.remove('sai'),400);return}
-      if(b.dataset.id===chon){XONG.push(chon);const d=DO.find(x=>x.id===chon);tui.push([d.zh,d.py,d.vi]);chon=null;am('coin');ve();phao();if(XONG.length===DO.length)setTimeout(ket,900)}
+      if(b.dataset.id===chon){XONG.push(chon);const d=DO.find(x=>x.id===chon);tui.push([d.zh,d.py,d.vi]);VHTD.tu([d.zh,d.py,d.vi]);chon=null;am('coin');ve();phao();if(XONG.length===DO.length)setTimeout(ket,900)}
       else{sai++;am('hurt');b.classList.add('sai');setTimeout(ve,400)}};
   };ve();
 }

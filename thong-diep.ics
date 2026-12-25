@@ -8,16 +8,6 @@ X-WR-TIMEZONE:Asia/Ho_Chi_Minh
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:cau-20261124@lyulaoshi.com
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20261124
-DTEND;VALUE=DATE:20261125
-SUMMARY:水滴石穿。
-DESCRIPTION:Shuǐ dī shí chuān.\nNước chảy đá mòn.\n\nhttps://l
- yulaoshi.com/#hom-nay
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:cau-20261125@lyulaoshi.com
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20261125
@@ -7909,6 +7899,16 @@ SUMMARY:冰冻三尺，非一日之寒。
 DESCRIPTION:Bīng dòng sān chǐ\, fēi yí rì zhī hán.\nBăng dày ba
   thước đâu phải do rét một ngày.\n\nhttps://lyulaoshi.com/#hom
  -nay
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cau-20281224@lyulaoshi.com
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20281224
+DTEND;VALUE=DATE:20281225
+SUMMARY:朋友多了路好走。
+DESCRIPTION:Péngyou duō le lù hǎo zǒu.\nNhiều bạn thì đường 
+ dễ đi.\n\nhttps://lyulaoshi.com/#hom-nay
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR
