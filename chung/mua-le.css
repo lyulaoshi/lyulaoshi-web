@@ -204,3 +204,13 @@
 .ml-so2{font-size:124px}.ml-nho3{font-size:62px}
 .ml-to3{font-size:110px}
 .ml-to4{font-size:96px}
+
+/* —— Tết Dương lịch vẽ lại 27/12/2026 —— */
+@media (prefers-reduced-motion:no-preference){.ml-art .ml-hoa{animation:ml-hoa 5s cubic-bezier(.1,.75,.25,1) infinite;animation-delay:var(--dl)}}
+@keyframes ml-hoa{0%{scale:.08;opacity:0}6%{opacity:1}42%{scale:1;opacity:1}72%{scale:1.03;opacity:1}100%{scale:1.07;opacity:0}}
+
+/* kiểu 11 — bố cục kiểu 5, nét tinh hơn */
+.ml-chu11{font:400 96px var(--hz,"KaiTi",serif);fill:#fff6dc;text-anchor:middle;letter-spacing:20px}
+.ml-k11 .ml-giaymau i{opacity:.8;scale:.8}
+@media (max-width:860px){.mua-nam-moi.ml-k11 .hero .art{margin-top:26px}}
+.mua-nam-moi.ml-k11 .brand.lld .lld-than{background-image:url("/img/logo-body-khong-bong.png")!important}

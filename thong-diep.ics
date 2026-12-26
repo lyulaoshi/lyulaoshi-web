@@ -8,16 +8,6 @@ X-WR-TIMEZONE:Asia/Ho_Chi_Minh
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:cau-20261126@lyulaoshi.com
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20261126
-DTEND;VALUE=DATE:20261127
-SUMMARY:活到老，学到老。
-DESCRIPTION:Huó dào lǎo\, xué dào lǎo.\nSống đến già\, học 
- đến già.\n\nhttps://lyulaoshi.com/#hom-nay
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:cau-20261127@lyulaoshi.com
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20261127
@@ -7910,6 +7900,17 @@ SUMMARY:滴水之恩，当涌泉相报。
 DESCRIPTION:Dī shuǐ zhī ēn\, dāng yǒngquán xiāng bào.\nƠn một 
  giọt nước\, đền bằng cả dòng suối.\n\nhttps://lyulaoshi.co
  m/#hom-nay
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cau-20281226@lyulaoshi.com
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20281226
+DTEND;VALUE=DATE:20281227
+SUMMARY:前人栽树，后人乘凉。
+DESCRIPTION:Qiánrén zāi shù\, hòurén chéngliáng.\nNgười trướ
+ c trồng cây\, người sau hóng mát.\n\nhttps://lyulaoshi.com/#hom-n
+ ay
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR
