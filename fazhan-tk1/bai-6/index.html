@@ -1218,9 +1218,18 @@ function ma(t){const k=khoa(t);let h=0x811c9dc5;for(let i=0;i<k.length;i++){h^=k
 let AMSET=null;function coFile(t){if(!AMSET){AMSET=new Set();const s=window.GIONG_AM||'';for(let i=0;i+8<=s.length;i+=8)AMSET.add(s.slice(i,i+8))}const h=ma(t);return AMSET.has(h)?h:''}
 const KSEG={"王丽，我想多认识一些中国学生，有没有什么活动我可以参加":[33.01,40.28],"有啊，学校有很多学生社团，一旦参加社团，包你认识很多人":[40.77,47.96],"什么是学生社团":[48.57,50.78],"就是学生组织，说白了，就是大家一起学习，一起做喜欢的事儿，一起玩儿":[52.03,60.22],"什么样的人可以参加社团？留学生可以参加吗":[61.11,66.66],"凡是本校学生都能参加，留学生也不例外":[67.21,72.38],"太好了！咱们学校有什么社团":[72.65,76.5],"什么都有，比较热门的有电影协会、登山协会、篮球协会":[76.83,83.74],"什么社团比较有意思":[84.61,87.02],"那就看你自己的兴趣和目的了":[87.47,90.54],"我喜欢中国画，不知道有没有这方面的社团":[91.87,97.08],"这几年中国画挺火的，肯定有":[97.57,101.2],"可是我一天中国画也没学过，人家能要我吗":[101.93,107.46],"喜欢中国画的学生，哪儿能不要？像你这样的，准抢手":[107.77,113.88],"看你说的。哎，这些社团在哪儿啊？你带我去看看吧":[114.37,121.2],"就在大学生活动中心，我们现在就去":[121.53,125.46],"同学，你好，我对中国画协会很感兴趣，你能介绍介绍吗":[168.87,175.92],"我们协会成立十五年了，主要目的是提高同学们的中国画欣赏能力和绘画水平":[176.87,186.14],"对不起，我不太明白":[187.21,189.76],"简单地说，就是也欣赏中国画，也学着画一点儿":[190.81,196.24],"也可以学画画儿呀？太好了":[197.27,200.48],"你是新同学吧？欢迎你加入":[201.45,204.38],"谢谢。你们这学期有什么活动":[205.45,209.54],"你们会请有名的画家来吗":[236.65,239.62],"有这个计划，不过日期还没确定。一旦确定，我们会通知":[240.83,247.44],"谢谢。请问，加入这个社团需要什么手续":[248.29,254.42],"很简单，这是入会申请表，请你填一下":[255.77,260.26],"你们中国画协会有多少会员":[262.69,265.94],"给你，我填完了":[271.73,274.04],"等一下，你得在这儿签名，再写上日期":[275.43,279.64],"好的。我签完了，你看这样行吗":[280.67,285.8],"我看看，嗯，没问题":[287.01,289.78],"请问，我需要交什么费用吗":[290.71,293.86],"会员费五十元，此外没别的费用了":[294.81,298.66],"好，给你钱。请问，我们什么时候开始活动":[299.79,306.42],"下周五晚上六点半，就在学生活动中心1210教室，请准时到":[307.27,314.76],"谢谢，我一定准时去":[315.71,318.66],"好，下周见。哦，差点儿忘了，这是送给新会员的T恤，给你":[319.77,326.6],"社团":[0.95,2.18],"一旦":[3.25,4.12],"包":[5.45,6.0],"例外":[9.09,11.06],"热门":[11.43,12.44],"协会":[13.65,14.64],"登山":[16.01,16.96],"中国画":[18.27,19.42],"火":[20.57,21.4],"抢手":[22.61,23.74],"欣赏":[139.17,140.62],"绘画":[141.17,142.28],"加入":[143.31,144.28],"学期":[145.23,146.24],"入门":[147.39,148.38],"画家":[151.69,152.62],"会员":[156.17,157.22],"签名":[158.35,159.52],"凡是":[7.01,8.18],"实践":[149.53,150.5],"申请":[153.91,155.04],"签":[160.77,161.52],"你看，这是我们这学期的活动计划。首先是中国画入门，目的是学习一些简单的中国画知识；然后是实践，说白了，就是学画中国画；第三是欣赏，就是请一些老师介绍一些中国画；第四就是去参观展览":[210.47,235.62],"正式会员一百二十多个，欢迎你也加入":[266.95,271.06],"有没有什么活动我可以参加":[37.43,40.28],"像你这样的，准抢手":[111.41,113.88],"需要什么手续":[252.79,254.42]};
 const KAUD="am/faf61ceb9a39.m4a";
-let KCTX=null,KBUF=null,KSRC=null,KEL=null;try{KEL=new Audio(KAUD);KEL.preload='auto'}catch(e){}
+let KCTX=null,KBUF=null,KSRC=null,KEL=null,KSAN=Promise.resolve(),KURL='';
+/* Thẻ audio KHÔNG bao giờ nạp cả băng rồi tua: iPhone lần đầu chưa tua kịp thì phát từ đầu băng (đề bài, từ mới). Cắt đúng câu từ KBUF thành WAV rồi mới phát. */
+function wavCau(b,tu,den){   // b rỗng: 0,1 giây im lặng để mở khoá loa
+  const R=b?b.sampleRate:8000,i0=b?Math.max(0,Math.floor(tu*R)):0,n=b?Math.max(1,Math.min(b.length,Math.ceil(den*R))-i0):800,C=b?b.numberOfChannels:0,o=new DataView(new ArrayBuffer(44+n*2));
+  const v=(p,t)=>{for(let k=0;k<t.length;k++)o.setUint8(p+k,t.charCodeAt(k))};
+  v(0,'RIFF');o.setUint32(4,36+n*2,true);v(8,'WAVEfmt ');o.setUint32(16,16,true);o.setUint16(20,1,true);o.setUint16(22,1,true);o.setUint32(24,R,true);o.setUint32(28,R*2,true);o.setUint16(32,2,true);o.setUint16(34,16,true);v(36,'data');o.setUint32(40,n*2,true);
+  const D=[];for(let c=0;c<C;c++)D.push(b.getChannelData(c));
+  if(C)for(let k=0;k<n;k++){let x=0;for(let c=0;c<C;c++)x+=D[c][i0+k];x=Math.max(-1,Math.min(1,x/C));o.setInt16(44+k*2,x*32767,true)}
+  return URL.createObjectURL(new Blob([o.buffer],{type:'audio/wav'}))}
+try{KEL=new Audio(wavCau());KEL.preload='auto'}catch(e){}
 try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){KCTX=new AC();
-  fetch(KAUD).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>{const p=KCTX.decodeAudioData(b,ok,no);if(p&&p.then)p.then(ok,no)})).then(b=>{KBUF=b}).catch(()=>{})}}catch(e){}
+  KSAN=fetch(KAUD).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>{const p=KCTX.decodeAudioData(b,ok,no);if(p&&p.then)p.then(ok,no)})).then(b=>{KBUF=b}).catch(()=>{})}}catch(e){}
 /* ---- micro và loa trên iPhone (26/12/2026) ----
    iPhone ngắt Web Audio khi micro bật/tắt (và khi gạt im lặng), nên ở đó tiếng mẫu phát bằng thẻ audio; micro trả lại xong mới phát. */
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
@@ -1260,22 +1269,23 @@ function say(t,sex){
       }catch(e){}
     }
     if(!KEL){f();return}
-    const a=KEL;let iv=0,huy=false,lan=0,tua=0,t0=0;const han=Date.now()+(kg[1]-kg[0])/r*1000+9000;
+    const a=KEL,dai=kg[1]-kg[0];let iv=0,huy=false,lan=0,t0=0,han=0;
     const xong=()=>{huy=true;clearInterval(iv);if(AU===a)try{a.pause()}catch(e){}f()};
     KCAT=()=>{huy=true;clearInterval(iv);f()};
     const phat=()=>{t0=Date.now();const p=a.play();if(p&&p.catch)p.catch(()=>{})};
     const chay=()=>{
       if(huy)return;
-      AU=a;KMO=2;a.muted=false;a.preservesPitch=true;a.webkitPreservesPitch=true;a.mozPreservesPitch=true;a.playbackRate=r;
-      try{a.currentTime=kg[0]}catch(e){}
-      phat();
+      if(!KBUF){huy=true;f();return}   // không giải mã được băng: im lặng, không phát nhầm cả băng
+      const u=wavCau(KBUF,kg[0],kg[1]);AU=a;KMO=2;a.pause();a.src=u;if(KURL)URL.revokeObjectURL(KURL);KURL=u;
+      a.muted=false;a.preservesPitch=true;a.webkitPreservesPitch=true;a.mozPreservesPitch=true;a.defaultPlaybackRate=r;a.playbackRate=r;
+      han=Date.now()+dai/r*1000+9000;phat();
       iv=setInterval(()=>{
-        if(a.currentTime>=kg[1]||a.ended||Date.now()>han)xong();
-        else if(a.readyState>0&&!a.seeking&&a.currentTime<kg[0]-1&&tua++<5)a.currentTime=kg[0];   // file tải chậm nên chưa tua tới câu
+        if(a.ended||Date.now()>han)xong();
         else if(a.paused&&Date.now()-t0>600){if(lan++<2)phat();else xong()}   // máy ngắt giữa chừng: phát tiếp, 2 lần không được mới bỏ qua
       },40)};
     $$('audio.mine').forEach(m=>m.pause());
-    if(MICMO||Date.now()-MICHET<300)choMic().then(chay);else chay();
+    const vao=()=>{if(MICMO||Date.now()-MICHET<300)choMic().then(chay);else chay()};
+    if(KBUF)vao();else{moLoa();Promise.race([KSAN,cho(15000)]).then(vao)}   // băng chưa tải xong: mở khoá loa ngay trong lúc bấm rồi chờ
   });
 }
 function stopAll(){TOKEN++;if(typeof stopRec==='function'&&REC)stopRec();if(KCAT){KCAT();KCAT=null}if(KSRC)try{KSRC.onended=null;KSRC.stop()}catch(e){}if(SS)speechSynthesis.cancel();if(AU)try{AU.pause()}catch(e){}if(PENDING){const p=PENDING;PENDING=null;p()}

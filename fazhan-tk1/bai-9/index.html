@@ -1218,9 +1218,18 @@ function ma(t){const k=khoa(t);let h=0x811c9dc5;for(let i=0;i<k.length;i++){h^=k
 let AMSET=null;function coFile(t){if(!AMSET){AMSET=new Set();const s=window.GIONG_AM||'';for(let i=0;i+8<=s.length;i+=8)AMSET.add(s.slice(i,i+8))}const h=ma(t);return AMSET.has(h)?h:''}
 const KSEG={"你好，想看看房子吗？你打算买房、卖房，还是租房":[44.8,52.23],"我想租房子":[52.98,54.43],"你想租多大的房子？是自己住还是办公用":[55.5,60.47],"自己住，不用太大，一居室就够了":[61.48,65.63],"你想租哪儿的房子":[66.56,68.37],"最好在学校周围，距离不要太远，步行到学校二十分钟之内":[69.14,75.99],"蓝天小区恰好有个一居室，这个小区到你们学校才十分钟":[77.02,84.09],"真够贵的":[97.4,98.55],"这个小区的房子都是新房子，周围环境很好":[99.62,104.63],"还是找个便宜点儿的吧，这个价格我承受不了":[105.54,110.03],"要不然这样，学院小区也有个一居室，去看看吗":[111.06,117.21],"房子怎么样":[118.1,119.29],"是老房子，没电梯":[120.32,122.71],"里边能洗澡、做饭吗":[123.62,125.97],"能，还能上网，厨房和卫生间很小，但家具、家电通通都有":[126.9,135.21],"离学校有多远":[136.2,137.97],"步行有点儿远，恐怕得半个小时":[139.0,142.71],"那儿交通方便吗？旁边有公共汽车站、地铁站吗":[143.76,149.49],"特方便，小区门口有公共汽车直达学校，到地铁站才十分钟":[150.32,158.43],"生活方便吗？附近有没有超市":[159.36,163.03],"超市就在地铁站的旁边，购物特方便":[163.76,168.31],"太好了，房租一个月多少钱":[169.12,172.65],"每个月两千五，要年付，另外，要付一个月的押金":[173.5,179.75],"还是太贵了。有两千元以下的吗":[180.56,184.35],"没有。要不然这样，你跟人合租":[185.28,189.73],"合租？跟什么人":[190.66,192.83],"就是你们学校的女生":[193.78,195.73],"这样吧，我想一想，然后再给你打电话":[196.58,200.75],"好的，方便的话，留一下联系方式，有合适的房子我跟你联系":[201.8,208.65],"王丽，你说，我跟人合租怎么样":[235.54,239.39],"合租挺好呀，可以节约钱":[240.22,243.29],"异性合租呢？中介公司建议我跟一个女生合租":[244.14,249.51],"我觉得无所谓，人家女孩儿都不担心，你担心什么呀":[250.56,256.45],"异性合租？这也太开放了吧":[257.14,260.65],"有什么呀？女的会做饭、爱打扫，男的力气大，能干重活儿，这样挺好的":[261.36,269.93],"你就别开玩笑了":[270.88,272.67],"别急，我是说男女搭配，干活儿不累，这样挺好":[273.62,279.63],"这样生活上会不会不方便":[280.1,283.17],"有什么不方便呀？事先约好就行了":[283.72,287.55],"约好什么":[288.58,289.59],"约好什么事不能做，谁打扫卫生，费用怎么分摊，等等":[290.62,296.67],"他们俩根本不认识，合适吗":[297.16,300.67],"看你说的，他们俩是合租，而不是结婚，有什么合适不合适的":[301.2,308.45],"万一出问题呢":[308.82,310.61],"怎么会呢？人们对异性都特宽容，东民肯定会让着女生的":[311.1,318.19],"东民，要不然你问问你女朋友吧":[318.82,322.67],"租":[0.95,1.83],"中介":[2.72,3.65],"业务员":[4.82,5.97],"步行":[9.54,10.61],"小区":[11.54,12.57],"恰好":[13.8,15.33],"房租":[15.66,17.07],"要不然":[24.48,25.73],"合租":[33.94,34.89],"女生":[36.14,37.09],"万一":[225.76,226.67],"让":[227.56,228.07],"房租每个月多少钱？是月付、季付还是年付":[85.16,90.85],"季付，每个月三千，押一付三":[91.9,96.35],"居室":[7.34,8.37],"季":[18.18,18.83],"押":[20.38,20.93],"承受":[22.12,23.43],"家电":[27.18,28.05],"直达":[29.46,30.49],"押金":[31.58,32.79],"异性":[221.86,222.71],"分摊":[223.8,224.73]};
 const KAUD="am/8aef6d5e3921.m4a";
-let KCTX=null,KBUF=null,KSRC=null,KEL=null;try{KEL=new Audio(KAUD);KEL.preload='auto'}catch(e){}
+let KCTX=null,KBUF=null,KSRC=null,KEL=null,KSAN=Promise.resolve(),KURL='';
+/* Thẻ audio KHÔNG bao giờ nạp cả băng rồi tua: iPhone lần đầu chưa tua kịp thì phát từ đầu băng (đề bài, từ mới). Cắt đúng câu từ KBUF thành WAV rồi mới phát. */
+function wavCau(b,tu,den){   // b rỗng: 0,1 giây im lặng để mở khoá loa
+  const R=b?b.sampleRate:8000,i0=b?Math.max(0,Math.floor(tu*R)):0,n=b?Math.max(1,Math.min(b.length,Math.ceil(den*R))-i0):800,C=b?b.numberOfChannels:0,o=new DataView(new ArrayBuffer(44+n*2));
+  const v=(p,t)=>{for(let k=0;k<t.length;k++)o.setUint8(p+k,t.charCodeAt(k))};
+  v(0,'RIFF');o.setUint32(4,36+n*2,true);v(8,'WAVEfmt ');o.setUint32(16,16,true);o.setUint16(20,1,true);o.setUint16(22,1,true);o.setUint32(24,R,true);o.setUint32(28,R*2,true);o.setUint16(32,2,true);o.setUint16(34,16,true);v(36,'data');o.setUint32(40,n*2,true);
+  const D=[];for(let c=0;c<C;c++)D.push(b.getChannelData(c));
+  if(C)for(let k=0;k<n;k++){let x=0;for(let c=0;c<C;c++)x+=D[c][i0+k];x=Math.max(-1,Math.min(1,x/C));o.setInt16(44+k*2,x*32767,true)}
+  return URL.createObjectURL(new Blob([o.buffer],{type:'audio/wav'}))}
+try{KEL=new Audio(wavCau());KEL.preload='auto'}catch(e){}
 try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){KCTX=new AC();
-  fetch(KAUD).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>{const p=KCTX.decodeAudioData(b,ok,no);if(p&&p.then)p.then(ok,no)})).then(b=>{KBUF=b}).catch(()=>{})}}catch(e){}
+  KSAN=fetch(KAUD).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>{const p=KCTX.decodeAudioData(b,ok,no);if(p&&p.then)p.then(ok,no)})).then(b=>{KBUF=b}).catch(()=>{})}}catch(e){}
 /* ---- micro và loa trên iPhone (26/12/2026) ----
    iPhone ngắt Web Audio khi micro bật/tắt (và khi gạt im lặng), nên ở đó tiếng mẫu phát bằng thẻ audio; micro trả lại xong mới phát. */
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
@@ -1260,22 +1269,23 @@ function say(t,sex){
       }catch(e){}
     }
     if(!KEL){f();return}
-    const a=KEL;let iv=0,huy=false,lan=0,tua=0,t0=0;const han=Date.now()+(kg[1]-kg[0])/r*1000+9000;
+    const a=KEL,dai=kg[1]-kg[0];let iv=0,huy=false,lan=0,t0=0,han=0;
     const xong=()=>{huy=true;clearInterval(iv);if(AU===a)try{a.pause()}catch(e){}f()};
     KCAT=()=>{huy=true;clearInterval(iv);f()};
     const phat=()=>{t0=Date.now();const p=a.play();if(p&&p.catch)p.catch(()=>{})};
     const chay=()=>{
       if(huy)return;
-      AU=a;KMO=2;a.muted=false;a.preservesPitch=true;a.webkitPreservesPitch=true;a.mozPreservesPitch=true;a.playbackRate=r;
-      try{a.currentTime=kg[0]}catch(e){}
-      phat();
+      if(!KBUF){huy=true;f();return}   // không giải mã được băng: im lặng, không phát nhầm cả băng
+      const u=wavCau(KBUF,kg[0],kg[1]);AU=a;KMO=2;a.pause();a.src=u;if(KURL)URL.revokeObjectURL(KURL);KURL=u;
+      a.muted=false;a.preservesPitch=true;a.webkitPreservesPitch=true;a.mozPreservesPitch=true;a.defaultPlaybackRate=r;a.playbackRate=r;
+      han=Date.now()+dai/r*1000+9000;phat();
       iv=setInterval(()=>{
-        if(a.currentTime>=kg[1]||a.ended||Date.now()>han)xong();
-        else if(a.readyState>0&&!a.seeking&&a.currentTime<kg[0]-1&&tua++<5)a.currentTime=kg[0];   // file tải chậm nên chưa tua tới câu
+        if(a.ended||Date.now()>han)xong();
         else if(a.paused&&Date.now()-t0>600){if(lan++<2)phat();else xong()}   // máy ngắt giữa chừng: phát tiếp, 2 lần không được mới bỏ qua
       },40)};
     $$('audio.mine').forEach(m=>m.pause());
-    if(MICMO||Date.now()-MICHET<300)choMic().then(chay);else chay();
+    const vao=()=>{if(MICMO||Date.now()-MICHET<300)choMic().then(chay);else chay()};
+    if(KBUF)vao();else{moLoa();Promise.race([KSAN,cho(15000)]).then(vao)}   // băng chưa tải xong: mở khoá loa ngay trong lúc bấm rồi chờ
   });
 }
 function stopAll(){TOKEN++;if(typeof stopRec==='function'&&REC)stopRec();if(KCAT){KCAT();KCAT=null}if(KSRC)try{KSRC.onended=null;KSRC.stop()}catch(e){}if(SS)speechSynthesis.cancel();if(AU)try{AU.pause()}catch(e){}if(PENDING){const p=PENDING;PENDING=null;p()}

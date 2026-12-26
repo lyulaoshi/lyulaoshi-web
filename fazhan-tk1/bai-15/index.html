@@ -1221,9 +1221,18 @@ function ma(t){const k=khoa(t);let h=0x811c9dc5;for(let i=0;i<k.length;i++){h^=k
 let AMSET=null;function coFile(t){if(!AMSET){AMSET=new Set();const s=window.GIONG_AM||'';for(let i=0;i+8<=s.length;i+=8)AMSET.add(s.slice(i,i+8))}const h=ma(t);return AMSET.has(h)?h:''}
 const KSEG={"大卫，快回国了吧":[31.07,33.32],"对，放了假我就走":[33.93,36.74],"在中国过得开心吗":[37.31,39.7],"挺开心的，不光汉语比以前好了，而且还有了很多朋友":[40.15,46.46],"有没有什么让你难忘的事呢":[48.35,51.18],"难忘的事情多着呢":[51.67,53.76],"最难忘的是刚认识的时候去公园玩儿，你管鸭子叫“烤鸭”":[54.67,61.9],"你就别拿我开心了，那会儿我会说的汉语是很有限":[62.69,68.3],"要吃地道的中国菜，没想到特别辣，又想吃又怕辣":[69.01,74.92],"不许揭短！我现在拿手菜多着呢，没准儿开家中国饭馆呢":[75.53,83.1],"回国以后，千万别忘了跟我们联系":[83.81,87.24],"放心吧，说什么也不会忘":[87.77,90.78],"这半年里，什么让你最难忘":[91.71,95.0],"多着呢，最难忘的饭馆是校门口的小吃店，价格便宜不说，种类还多；最难忘的地方是长城；最难忘的朋友是你":[95.81,110.82],"我有什么好说的？你太客气了":[111.25,114.58],"要不是你，我哪儿能有这么大进步，也不知道那些好玩儿的地方、好吃的东西":[115.35,123.5],"看你说哪儿去了，说得我都脸红了，这些都是应该的":[123.91,130.68],"我还想谢谢你父母，你妈妈做菜的手艺可真不错":[131.29,136.76],"不瞒你说，这个周末，我父母请你和东民、小林去我们家吃送行饭呢":[137.35,145.32],"那我说什么也得去":[145.71,147.9],"这位病人得的是一种很典型的心脏病。谁能告诉我，这种病有什么特点":[185.69,194.02],"我知道！这种病的心跳很有规律":[194.73,198.5],"什么样的规律":[199.33,200.68],"先是一声很清楚的心跳，接着是两下微弱的心跳":[201.59,206.96],"完全正确！好，你们来亲耳听听。给，用我的听诊器，一个接一个听，然后告诉我你听清楚了没有":[207.91,220.14],"嗯，没错，听得很清楚":[223.13,226.48],"对，前边那声心跳很清楚，我完全能听到":[227.37,232.28],"嗯，难得听得这么清楚":[233.11,236.32],"对极了，还有后边那两下微弱的心跳，不仔细听真听不到呢":[237.15,245.68],"我也听到了":[246.45,247.46],"你们都听到了吗":[248.03,250.04],"听到了":[250.99,252.06],"要是什么也听不到，就直说，要是你不明白别人说什么，就告诉他你确实不明白。不懂装懂，或许能骗了你们的同事，但是对你们自己，还有你们的病人，什么好处也没有":[255.01,276.06],"开心":[0.95,2.6],"有限":[7.65,8.58],"拿手":[14.09,15.34],"种类":[16.07,17.52],"送行":[22.85,23.98],"医学":[159.79,161.02],"微弱":[164.25,165.12],"听诊器":[168.49,169.86],"棉花":[173.17,174.24],"不光":[3.15,4.56],"鸭子":[5.31,6.18],"地道":[10.01,10.78],"揭短":[12.01,13.2],"手艺":[18.85,20.18],"瞒":[21.17,21.88],"典型":[161.55,162.94],"亲耳":[166.17,167.34],"难得":[171.11,172.3],"或许":[175.28,176.4],"同事":[177.27,178.3],"千万别忘了跟我们联系":[84.95,87.24],"我说什么也得去":[145.98,147.9],"不懂装懂":[265.18,266.7]};
 const KAUD="am/224f7782f9a4.m4a";
-let KCTX=null,KBUF=null,KSRC=null,KEL=null;try{KEL=new Audio(KAUD);KEL.preload='auto'}catch(e){}
+let KCTX=null,KBUF=null,KSRC=null,KEL=null,KSAN=Promise.resolve(),KURL='';
+/* Thẻ audio KHÔNG bao giờ nạp cả băng rồi tua: iPhone lần đầu chưa tua kịp thì phát từ đầu băng (đề bài, từ mới). Cắt đúng câu từ KBUF thành WAV rồi mới phát. */
+function wavCau(b,tu,den){   // b rỗng: 0,1 giây im lặng để mở khoá loa
+  const R=b?b.sampleRate:8000,i0=b?Math.max(0,Math.floor(tu*R)):0,n=b?Math.max(1,Math.min(b.length,Math.ceil(den*R))-i0):800,C=b?b.numberOfChannels:0,o=new DataView(new ArrayBuffer(44+n*2));
+  const v=(p,t)=>{for(let k=0;k<t.length;k++)o.setUint8(p+k,t.charCodeAt(k))};
+  v(0,'RIFF');o.setUint32(4,36+n*2,true);v(8,'WAVEfmt ');o.setUint32(16,16,true);o.setUint16(20,1,true);o.setUint16(22,1,true);o.setUint32(24,R,true);o.setUint32(28,R*2,true);o.setUint16(32,2,true);o.setUint16(34,16,true);v(36,'data');o.setUint32(40,n*2,true);
+  const D=[];for(let c=0;c<C;c++)D.push(b.getChannelData(c));
+  if(C)for(let k=0;k<n;k++){let x=0;for(let c=0;c<C;c++)x+=D[c][i0+k];x=Math.max(-1,Math.min(1,x/C));o.setInt16(44+k*2,x*32767,true)}
+  return URL.createObjectURL(new Blob([o.buffer],{type:'audio/wav'}))}
+try{KEL=new Audio(wavCau());KEL.preload='auto'}catch(e){}
 try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){KCTX=new AC();
-  fetch(KAUD).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>{const p=KCTX.decodeAudioData(b,ok,no);if(p&&p.then)p.then(ok,no)})).then(b=>{KBUF=b}).catch(()=>{})}}catch(e){}
+  KSAN=fetch(KAUD).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>{const p=KCTX.decodeAudioData(b,ok,no);if(p&&p.then)p.then(ok,no)})).then(b=>{KBUF=b}).catch(()=>{})}}catch(e){}
 /* ---- micro và loa trên iPhone (26/12/2026) ----
    iPhone ngắt Web Audio khi micro bật/tắt (và khi gạt im lặng), nên ở đó tiếng mẫu phát bằng thẻ audio; micro trả lại xong mới phát. */
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
@@ -1263,22 +1272,23 @@ function say(t,sex){
       }catch(e){}
     }
     if(!KEL){f();return}
-    const a=KEL;let iv=0,huy=false,lan=0,tua=0,t0=0;const han=Date.now()+(kg[1]-kg[0])/r*1000+9000;
+    const a=KEL,dai=kg[1]-kg[0];let iv=0,huy=false,lan=0,t0=0,han=0;
     const xong=()=>{huy=true;clearInterval(iv);if(AU===a)try{a.pause()}catch(e){}f()};
     KCAT=()=>{huy=true;clearInterval(iv);f()};
     const phat=()=>{t0=Date.now();const p=a.play();if(p&&p.catch)p.catch(()=>{})};
     const chay=()=>{
       if(huy)return;
-      AU=a;KMO=2;a.muted=false;a.preservesPitch=true;a.webkitPreservesPitch=true;a.mozPreservesPitch=true;a.playbackRate=r;
-      try{a.currentTime=kg[0]}catch(e){}
-      phat();
+      if(!KBUF){huy=true;f();return}   // không giải mã được băng: im lặng, không phát nhầm cả băng
+      const u=wavCau(KBUF,kg[0],kg[1]);AU=a;KMO=2;a.pause();a.src=u;if(KURL)URL.revokeObjectURL(KURL);KURL=u;
+      a.muted=false;a.preservesPitch=true;a.webkitPreservesPitch=true;a.mozPreservesPitch=true;a.defaultPlaybackRate=r;a.playbackRate=r;
+      han=Date.now()+dai/r*1000+9000;phat();
       iv=setInterval(()=>{
-        if(a.currentTime>=kg[1]||a.ended||Date.now()>han)xong();
-        else if(a.readyState>0&&!a.seeking&&a.currentTime<kg[0]-1&&tua++<5)a.currentTime=kg[0];   // file tải chậm nên chưa tua tới câu
+        if(a.ended||Date.now()>han)xong();
         else if(a.paused&&Date.now()-t0>600){if(lan++<2)phat();else xong()}   // máy ngắt giữa chừng: phát tiếp, 2 lần không được mới bỏ qua
       },40)};
     $$('audio.mine').forEach(m=>m.pause());
-    if(MICMO||Date.now()-MICHET<300)choMic().then(chay);else chay();
+    const vao=()=>{if(MICMO||Date.now()-MICHET<300)choMic().then(chay);else chay()};
+    if(KBUF)vao();else{moLoa();Promise.race([KSAN,cho(15000)]).then(vao)}   // băng chưa tải xong: mở khoá loa ngay trong lúc bấm rồi chờ
   });
 }
 function stopAll(){TOKEN++;if(typeof stopRec==='function'&&REC)stopRec();if(KCAT){KCAT();KCAT=null}if(KSRC)try{KSRC.onended=null;KSRC.stop()}catch(e){}if(SS)speechSynthesis.cancel();if(AU)try{AU.pause()}catch(e){}if(PENDING){const p=PENDING;PENDING=null;p()}

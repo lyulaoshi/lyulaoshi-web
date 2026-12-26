@@ -1217,9 +1217,18 @@ function ma(t){const k=khoa(t);let h=0x811c9dc5;for(let i=0;i<k.length;i++){h^=k
 let AMSET=null;function coFile(t){if(!AMSET){AMSET=new Set();const s=window.GIONG_AM||'';for(let i=0;i+8<=s.length;i+=8)AMSET.add(s.slice(i,i+8))}const h=ma(t);return AMSET.has(h)?h:''}
 const KSEG={"小林，你是哪儿的人呀":[58.51,61.22],"我是江苏扬州人":[61.89,63.6],"扬州在哪儿呀":[64.27,65.9],"扬州在江苏的中部，就在长江边上":[66.69,70.92],"扬州大吗":[71.55,72.9],"不太大，算是中等城市，有四百五十万人口。不过，我们扬州特别有名":[73.53,82.34],"怎么有名呀":[83.03,84.34],"我们扬州是历史文化名城，出名人，也出美女，我们扬州的姑娘，个个都漂亮":[84.87,94.58],"是吗？那我一定得去扬州看看。哎，那儿的气候怎么样":[95.17,102.12],"气候特湿润，冬天不太冷，夏天不太热，一年四季都舒服，自然条件也特优越":[102.93,114.18],"扬州是好，不过我们北京也不错呀，我最喜欢北京":[115.07,121.26],"你最喜欢北京的什么":[122.05,123.88],"人文环境好，文化活动多，名胜古迹也多，大街也好，小巷也罢，哪儿都能说出一段来历":[125.59,135.64],"北京太大，人口太多。我们扬州嘛，不大不小，最适宜居住、生活":[136.45,145.42],"扬州我不了解，不过，我挺喜欢北京的":[146.17,151.24],"是吗？你喜欢北京什么呀":[152.07,154.96],"什么人都能在这儿生活，穷也好，富也罢，都能找到自己的生活圈子":[155.63,163.68],"大卫，你们家乡什么样啊":[164.39,167.34],"特别小，人口也少，也没名儿，不过，说实在的，我还是挺想念家乡的":[167.81,177.12],"你最想念家乡的什么":[177.61,180.04],"在我们那儿，人们认识也好，不认识也好，见了面都互相问候，让人觉得又温暖又亲切":[180.93,191.52],"那你毕业以后回家乡工作吗":[192.25,195.3],"不回去，家乡工作机会少，也没什么好玩儿的地方，不适合年轻人":[196.13,203.52],"所以说还是北京好，你承认也罢，不承认也罢，北京的机会就是比别的地方多":[204.05,213.54],"北京的工作机会多是多，不过北京的物价也高呀":[214.15,220.38],"我是韩国人，家乡在釜山":[260.37,263.82],"釜山是韩国的第二大城市，是个美丽的海滨城市":[264.43,269.9],"釜山位于韩国的东南，人口大概400万左右":[270.69,275.72],"天气不冷不热，非常适宜居住":[276.25,280.06],"釜山的风景又美丽又特别，城市里有江、有海、有山":[281.13,288.24],"城市的东面是蓝色的大海，美丽的沙滩吸引了很多旅游的人，每年来釜山观光的人特别多":[288.93,299.46],"釜山的经济很发达，是韩国重要的进出口中心":[300.61,305.62],"此外，釜山还生产汽车":[306.17,308.92],"釜山还是一个文化城市":[309.89,312.22],"从1996年开始，釜山每年都有国际电影节，人们经常去看电影":[312.65,319.82],"可以说，看电影是釜山人生活中最重要的部分":[320.47,325.64],"人们都知道首尔，但是我的家乡釜山更可爱，你们一定要来釜山看看":[326.87,334.62],"来韩国不来釜山，你一定会后悔":[335.21,338.92],"谈论":[0.95,2.24],"各自":[5.75,6.64],"部":[7.81,8.72],"算是":[9.77,10.72],"中等":[12.01,12.96],"出":[14.15,14.78],"美女":[16.03,17.12],"湿润":[18.41,19.44],"优越":[20.79,21.72],"人文":[22.95,23.94],"名胜古迹":[25.17,26.76],"也罢":[27.91,29.34],"小巷":[29.87,30.88],"来历":[31.51,32.9],"适宜":[33.67,35.2],"居住":[36.27,37.24],"温暖":[38.47,39.44],"海滨":[233.93,235.18],"位于":[235.81,237.02],"沙滩":[238.19,239.22],"观光":[240.49,241.82],"进出口":[242.69,244.06]};
 const KAUD="am/a3855cce6346.m4a";
-let KCTX=null,KBUF=null,KSRC=null,KEL=null;try{KEL=new Audio(KAUD);KEL.preload='auto'}catch(e){}
+let KCTX=null,KBUF=null,KSRC=null,KEL=null,KSAN=Promise.resolve(),KURL='';
+/* Thẻ audio KHÔNG bao giờ nạp cả băng rồi tua: iPhone lần đầu chưa tua kịp thì phát từ đầu băng (đề bài, từ mới). Cắt đúng câu từ KBUF thành WAV rồi mới phát. */
+function wavCau(b,tu,den){   // b rỗng: 0,1 giây im lặng để mở khoá loa
+  const R=b?b.sampleRate:8000,i0=b?Math.max(0,Math.floor(tu*R)):0,n=b?Math.max(1,Math.min(b.length,Math.ceil(den*R))-i0):800,C=b?b.numberOfChannels:0,o=new DataView(new ArrayBuffer(44+n*2));
+  const v=(p,t)=>{for(let k=0;k<t.length;k++)o.setUint8(p+k,t.charCodeAt(k))};
+  v(0,'RIFF');o.setUint32(4,36+n*2,true);v(8,'WAVEfmt ');o.setUint32(16,16,true);o.setUint16(20,1,true);o.setUint16(22,1,true);o.setUint32(24,R,true);o.setUint32(28,R*2,true);o.setUint16(32,2,true);o.setUint16(34,16,true);v(36,'data');o.setUint32(40,n*2,true);
+  const D=[];for(let c=0;c<C;c++)D.push(b.getChannelData(c));
+  if(C)for(let k=0;k<n;k++){let x=0;for(let c=0;c<C;c++)x+=D[c][i0+k];x=Math.max(-1,Math.min(1,x/C));o.setInt16(44+k*2,x*32767,true)}
+  return URL.createObjectURL(new Blob([o.buffer],{type:'audio/wav'}))}
+try{KEL=new Audio(wavCau());KEL.preload='auto'}catch(e){}
 try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){KCTX=new AC();
-  fetch(KAUD).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>{const p=KCTX.decodeAudioData(b,ok,no);if(p&&p.then)p.then(ok,no)})).then(b=>{KBUF=b}).catch(()=>{})}}catch(e){}
+  KSAN=fetch(KAUD).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>{const p=KCTX.decodeAudioData(b,ok,no);if(p&&p.then)p.then(ok,no)})).then(b=>{KBUF=b}).catch(()=>{})}}catch(e){}
 /* ---- micro và loa trên iPhone (26/12/2026) ----
    iPhone ngắt Web Audio khi micro bật/tắt (và khi gạt im lặng), nên ở đó tiếng mẫu phát bằng thẻ audio; micro trả lại xong mới phát. */
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
@@ -1259,22 +1268,23 @@ function say(t,sex){
       }catch(e){}
     }
     if(!KEL){f();return}
-    const a=KEL;let iv=0,huy=false,lan=0,tua=0,t0=0;const han=Date.now()+(kg[1]-kg[0])/r*1000+9000;
+    const a=KEL,dai=kg[1]-kg[0];let iv=0,huy=false,lan=0,t0=0,han=0;
     const xong=()=>{huy=true;clearInterval(iv);if(AU===a)try{a.pause()}catch(e){}f()};
     KCAT=()=>{huy=true;clearInterval(iv);f()};
     const phat=()=>{t0=Date.now();const p=a.play();if(p&&p.catch)p.catch(()=>{})};
     const chay=()=>{
       if(huy)return;
-      AU=a;KMO=2;a.muted=false;a.preservesPitch=true;a.webkitPreservesPitch=true;a.mozPreservesPitch=true;a.playbackRate=r;
-      try{a.currentTime=kg[0]}catch(e){}
-      phat();
+      if(!KBUF){huy=true;f();return}   // không giải mã được băng: im lặng, không phát nhầm cả băng
+      const u=wavCau(KBUF,kg[0],kg[1]);AU=a;KMO=2;a.pause();a.src=u;if(KURL)URL.revokeObjectURL(KURL);KURL=u;
+      a.muted=false;a.preservesPitch=true;a.webkitPreservesPitch=true;a.mozPreservesPitch=true;a.defaultPlaybackRate=r;a.playbackRate=r;
+      han=Date.now()+dai/r*1000+9000;phat();
       iv=setInterval(()=>{
-        if(a.currentTime>=kg[1]||a.ended||Date.now()>han)xong();
-        else if(a.readyState>0&&!a.seeking&&a.currentTime<kg[0]-1&&tua++<5)a.currentTime=kg[0];   // file tải chậm nên chưa tua tới câu
+        if(a.ended||Date.now()>han)xong();
         else if(a.paused&&Date.now()-t0>600){if(lan++<2)phat();else xong()}   // máy ngắt giữa chừng: phát tiếp, 2 lần không được mới bỏ qua
       },40)};
     $$('audio.mine').forEach(m=>m.pause());
-    if(MICMO||Date.now()-MICHET<300)choMic().then(chay);else chay();
+    const vao=()=>{if(MICMO||Date.now()-MICHET<300)choMic().then(chay);else chay()};
+    if(KBUF)vao();else{moLoa();Promise.race([KSAN,cho(15000)]).then(vao)}   // băng chưa tải xong: mở khoá loa ngay trong lúc bấm rồi chờ
   });
 }
 function stopAll(){TOKEN++;if(typeof stopRec==='function'&&REC)stopRec();if(KCAT){KCAT();KCAT=null}if(KSRC)try{KSRC.onended=null;KSRC.stop()}catch(e){}if(SS)speechSynthesis.cancel();if(AU)try{AU.pause()}catch(e){}if(PENDING){const p=PENDING;PENDING=null;p()}

@@ -70,18 +70,6 @@
           "type": "image/png"
         }
       ]
-    },
-    {
-      "name": "考试盒 · Luyện thi",
-      "short_name": "Luyện thi",
-      "url": "/luyen-thi/",
-      "icons": [
-        {
-          "src": "/img/app-tat-luyen-thi.png",
-          "sizes": "96x96",
-          "type": "image/png"
-        }
-      ]
     }
   ],
   "screenshots": [

@@ -1218,9 +1218,18 @@ function ma(t){const k=khoa(t);let h=0x811c9dc5;for(let i=0;i<k.length;i++){h^=k
 let AMSET=null;function coFile(t){if(!AMSET){AMSET=new Set();const s=window.GIONG_AM||'';for(let i=0;i+8<=s.length;i+=8)AMSET.add(s.slice(i,i+8))}const h=ma(t);return AMSET.has(h)?h:''}
 const KSEG={"这个容易，我爸我妈，你叫叔叔、阿姨就行了，其他人嘛，我怎么称呼，你就怎么称呼":[62.59,73.54],"恐怕没这么容易吧？错了多丢脸呀":[74.43,78.46],"你不是中国人，一点儿小错没什么":[79.49,83.36],"这事儿不好说，那天我跟同学去吃饭，同学喊了一声“小姐”，服务员就不太高兴":[84.19,93.42],"你叫“小姐”，不如叫“服务员”，直接称呼职业应该不会出错":[94.43,101.36],"这可不好说，直接称呼职业，会不会不太礼貌？比如说售票员啊，出租车司机啊，他们恐怕会不高兴吧":[102.17,115.82],"叫“老师”怎么样？电视节目中，主持人就经常叫别人“老师”，他们不见得都是老师吧":[116.87,126.0],"对那些年龄大、有知识的人，我们叫“老师”也可以":[127.27,133.24],"那我以后不知道怎么称呼的时候，我就称呼“老师”，反正他们的汉语都比我的汉语好":[134.25,143.56],"那也不见得，对那些有官职的人，你称呼职业、称呼“老师”，不如称呼他的官职":[144.41,154.26],"哦，难怪我经常听到“张经理”“李厂长”“王总（经理）”什么的呢":[155.33,162.38],"另外，副的官职，你叫他“副厂长”“副经理”，不如把“副”字去掉，这样更合适":[163.47,173.4],"哎呀，那我将来跟中国人打交道的时候，说什么也得记住他们的官职":[174.43,181.64],"不过，我还是有个问题":[182.77,185.62],"什么问题":[186.03,187.16],"又是官职，又是职业，又是年龄，这么复杂，我不出错才怪呢":[188.37,196.72],"这是中国的叫法，还有一种西方的叫法，直接叫名字，反正你是西方人":[197.23,205.24],"王丽，我还是担心":[249.01,251.58],"你担心什么呀":[252.01,253.42],"你告诉我，最好称呼官职，可我是外国人，怎么知道谁是什么官儿":[254.05,262.3],"什么也不称呼，这样能行吗":[282.47,286.12],"能行，不过你得注意，也有不能说的":[286.63,291.36],"什么不能说":[291.95,293.3],"不能说：“喂，购物中心怎么走？”也不能说：“哎，电影院在哪儿？”":[293.67,301.56],"看你说的，我哪儿会那么没礼貌":[302.21,306.06],"要有礼貌，那你就入乡随俗，称呼“叔叔”“阿姨”“大哥”“大姐”“大爷”“大妈”吧":[306.97,317.06],"入乡随俗":[233.17,235.04],"到了新的地方，就得入乡随俗，别人怎么做，你也怎么做":[319.93,326.68],"我又不是中国人，也不认识他们，叫得这么亲热，有必要吗":[327.53,334.32],"你这么叫，别人肯定会说，这个人不光汉语说得好，还特有礼貌":[334.91,342.3],"你一说礼貌，我想到一个问题，我们应该带什么礼物去你家":[343.47,350.44],"称呼":[11.19,12.22],"叔叔":[13.27,14.22],"丢脸":[15.37,16.64],"出错":[17.99,19.14],"售票员":[20.33,21.68],"出租车":[23.01,24.36],"主持人":[25.59,27.12],"不见得":[28.13,29.5],"官职":[30.81,31.78],"难怪":[33.03,33.92],"总":[37.39,38.28],"嗯":[222.99,223.82],"开头":[227.15,228.14],"购物":[229.33,230.32],"大爷":[236.19,237.08],"大妈":[238.37,239.26],"亲热":[240.23,241.22],"王丽，我们应该怎么称呼你的家人":[57.49,61.56],"嗯，你说的也有道理。这样吧，我教你一招儿，肯定不会出错":[262.95,270.52],"什么招儿":[270.99,271.92],"不熟悉的人，你可以不称呼，直接用“你好”“劳驾”“打扰你一下”开头":[272.67,281.48],"厂长":[35.17,36.36],"打交道":[39.55,40.72],"朴东民":[44.81,46.08],"李":[47.33,48.04],"王":[49.13,49.8],"官儿":[221.15,221.82],"招儿":[225.21,226.02],"哎":[231.61,232.12],"入乡随俗？":[317.79,319.52]};
 const KAUD="am/5736472958a4.m4a";
-let KCTX=null,KBUF=null,KSRC=null,KEL=null;try{KEL=new Audio(KAUD);KEL.preload='auto'}catch(e){}
+let KCTX=null,KBUF=null,KSRC=null,KEL=null,KSAN=Promise.resolve(),KURL='';
+/* Thẻ audio KHÔNG bao giờ nạp cả băng rồi tua: iPhone lần đầu chưa tua kịp thì phát từ đầu băng (đề bài, từ mới). Cắt đúng câu từ KBUF thành WAV rồi mới phát. */
+function wavCau(b,tu,den){   // b rỗng: 0,1 giây im lặng để mở khoá loa
+  const R=b?b.sampleRate:8000,i0=b?Math.max(0,Math.floor(tu*R)):0,n=b?Math.max(1,Math.min(b.length,Math.ceil(den*R))-i0):800,C=b?b.numberOfChannels:0,o=new DataView(new ArrayBuffer(44+n*2));
+  const v=(p,t)=>{for(let k=0;k<t.length;k++)o.setUint8(p+k,t.charCodeAt(k))};
+  v(0,'RIFF');o.setUint32(4,36+n*2,true);v(8,'WAVEfmt ');o.setUint32(16,16,true);o.setUint16(20,1,true);o.setUint16(22,1,true);o.setUint32(24,R,true);o.setUint32(28,R*2,true);o.setUint16(32,2,true);o.setUint16(34,16,true);v(36,'data');o.setUint32(40,n*2,true);
+  const D=[];for(let c=0;c<C;c++)D.push(b.getChannelData(c));
+  if(C)for(let k=0;k<n;k++){let x=0;for(let c=0;c<C;c++)x+=D[c][i0+k];x=Math.max(-1,Math.min(1,x/C));o.setInt16(44+k*2,x*32767,true)}
+  return URL.createObjectURL(new Blob([o.buffer],{type:'audio/wav'}))}
+try{KEL=new Audio(wavCau());KEL.preload='auto'}catch(e){}
 try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){KCTX=new AC();
-  fetch(KAUD).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>{const p=KCTX.decodeAudioData(b,ok,no);if(p&&p.then)p.then(ok,no)})).then(b=>{KBUF=b}).catch(()=>{})}}catch(e){}
+  KSAN=fetch(KAUD).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>{const p=KCTX.decodeAudioData(b,ok,no);if(p&&p.then)p.then(ok,no)})).then(b=>{KBUF=b}).catch(()=>{})}}catch(e){}
 /* ---- micro và loa trên iPhone (26/12/2026) ----
    iPhone ngắt Web Audio khi micro bật/tắt (và khi gạt im lặng), nên ở đó tiếng mẫu phát bằng thẻ audio; micro trả lại xong mới phát. */
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
@@ -1260,22 +1269,23 @@ function say(t,sex){
       }catch(e){}
     }
     if(!KEL){f();return}
-    const a=KEL;let iv=0,huy=false,lan=0,tua=0,t0=0;const han=Date.now()+(kg[1]-kg[0])/r*1000+9000;
+    const a=KEL,dai=kg[1]-kg[0];let iv=0,huy=false,lan=0,t0=0,han=0;
     const xong=()=>{huy=true;clearInterval(iv);if(AU===a)try{a.pause()}catch(e){}f()};
     KCAT=()=>{huy=true;clearInterval(iv);f()};
     const phat=()=>{t0=Date.now();const p=a.play();if(p&&p.catch)p.catch(()=>{})};
     const chay=()=>{
       if(huy)return;
-      AU=a;KMO=2;a.muted=false;a.preservesPitch=true;a.webkitPreservesPitch=true;a.mozPreservesPitch=true;a.playbackRate=r;
-      try{a.currentTime=kg[0]}catch(e){}
-      phat();
+      if(!KBUF){huy=true;f();return}   // không giải mã được băng: im lặng, không phát nhầm cả băng
+      const u=wavCau(KBUF,kg[0],kg[1]);AU=a;KMO=2;a.pause();a.src=u;if(KURL)URL.revokeObjectURL(KURL);KURL=u;
+      a.muted=false;a.preservesPitch=true;a.webkitPreservesPitch=true;a.mozPreservesPitch=true;a.defaultPlaybackRate=r;a.playbackRate=r;
+      han=Date.now()+dai/r*1000+9000;phat();
       iv=setInterval(()=>{
-        if(a.currentTime>=kg[1]||a.ended||Date.now()>han)xong();
-        else if(a.readyState>0&&!a.seeking&&a.currentTime<kg[0]-1&&tua++<5)a.currentTime=kg[0];   // file tải chậm nên chưa tua tới câu
+        if(a.ended||Date.now()>han)xong();
         else if(a.paused&&Date.now()-t0>600){if(lan++<2)phat();else xong()}   // máy ngắt giữa chừng: phát tiếp, 2 lần không được mới bỏ qua
       },40)};
     $$('audio.mine').forEach(m=>m.pause());
-    if(MICMO||Date.now()-MICHET<300)choMic().then(chay);else chay();
+    const vao=()=>{if(MICMO||Date.now()-MICHET<300)choMic().then(chay);else chay()};
+    if(KBUF)vao();else{moLoa();Promise.race([KSAN,cho(15000)]).then(vao)}   // băng chưa tải xong: mở khoá loa ngay trong lúc bấm rồi chờ
   });
 }
 function stopAll(){TOKEN++;if(typeof stopRec==='function'&&REC)stopRec();if(KCAT){KCAT();KCAT=null}if(KSRC)try{KSRC.onended=null;KSRC.stop()}catch(e){}if(SS)speechSynthesis.cancel();if(AU)try{AU.pause()}catch(e){}if(PENDING){const p=PENDING;PENDING=null;p()}

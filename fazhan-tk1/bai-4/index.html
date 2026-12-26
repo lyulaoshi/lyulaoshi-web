@@ -1230,9 +1230,18 @@ function ma(t){const k=khoa(t);let h=0x811c9dc5;for(let i=0;i<k.length;i++){h^=k
 let AMSET=null;function coFile(t){if(!AMSET){AMSET=new Set();const s=window.GIONG_AM||'';for(let i=0;i+8<=s.length;i+=8)AMSET.add(s.slice(i,i+8))}const h=ma(t);return AMSET.has(h)?h:''}
 const KSEG={"想是想过，不过拿不定主意":[40.25,44.0],"为什么呀":[45.03,46.04],"回国吧，我已经习惯这儿的生活了；不回吧，估计不好找工作":[47.17,54.36],"在父母身边多好呀，要是我，说什么也要回去":[55.21,60.5],"要是你回国，你女朋友能愿意吗":[61.41,65.16],"是啊，我现在走也不是，留也不是。小林将来肯定回家乡吧":[66.39,74.62],"我也拿不定主意呢":[75.39,76.96],"你们扬州不是挺好的地方吗":[77.91,80.82],"我无所谓，可我妈说，当初好不容易才来了大城市，回去不是白白辛苦了吗":[81.89,91.24],"这么说，你妈想让你在大城市":[92.17,95.6],"对，她想让我以后就在这儿定居":[96.51,100.58],"我有个中国朋友，他有句话经常挂嘴边：买卖做到哪儿，就是哪儿人":[101.45,109.56],"说实在的，留在家乡也有留在家乡的好处":[110.41,115.26],"有什么好处":[116.39,117.54],"有归属感，家人、朋友通通在身边，在别的地方就没这么容易了":[118.21,126.14],"家人是没办法了，朋友嘛，旧的不去，新的不来":[127.37,132.66],"要是老打一枪换一个地方，你受得了吗":[133.59,138.08],"我觉得没什么，我就喜欢过不同的生活，和不同的人打交道，最好天天不重样儿":[138.75,148.12],"要是你未来太太的风俗和生活方式跟你完全不同呢":[148.91,154.52],"蓝蓝的天空，阵阵的花香，怎不叫人为你向往":[228.39,234.76],"啊，问故乡，问故乡是否别来无恙":[336.93,344.62],"我时常时常地想念你":[311.27,315.4],"我愿意，我愿意回到你身旁":[316.51,321.98],"回到你身旁，美丽的村庄，美丽的风光，你常出现我的梦乡":[323.87,335.04],"在梦里，我又回到难忘的故乡，那弯弯的小河，阵阵的花香，使我向往，使我难忘":[268.67,282.82],"难忘的小河，难忘的山冈，难忘的小村庄":[285.37,292.82],"在那里歌唱，在那里成长，怎不叫人为你向往":[293.97,300.52],"父母":[0.95,3.12],"当初":[11.39,12.24],"白白":[13.17,14.28],"归属":[17.37,18.7],"家人":[21.53,22.66],"通通":[24.25,25.3],"方式":[26.09,27.24],"村":[167.17,167.96],"之":[169.35,169.98],"村庄":[179.59,181.22],"叫":[186.31,187.08],"向往":[188.47,189.66],"是否":[190.89,191.96],"难忘":[205.21,206.1],"歌唱":[207.23,208.34],"东民，你想过在这儿工作吗":[35.71,39.2],"无所谓":[8.27,10.18],"定居":[15.55,16.4],"感":[19.85,20.6],"恋":[170.95,171.78],"青":[173.07,174.48],"山冈":[175.01,176.08],"依偎":[177.19,178.36],"天空":[181.89,183.06],"怎":[184.29,185.18],"无恙":[192.85,194.16],"时常":[197.95,199.4],"风光":[200.55,201.62],"梦乡":[203.05,204.12],"弯弯的小河，青青的山冈，依偎着小村庄":[220.95,227.24]};
 const KAUD="am/260acc2d17f2.m4a";
-let KCTX=null,KBUF=null,KSRC=null,KEL=null;try{KEL=new Audio(KAUD);KEL.preload='auto'}catch(e){}
+let KCTX=null,KBUF=null,KSRC=null,KEL=null,KSAN=Promise.resolve(),KURL='';
+/* Thẻ audio KHÔNG bao giờ nạp cả băng rồi tua: iPhone lần đầu chưa tua kịp thì phát từ đầu băng (đề bài, từ mới). Cắt đúng câu từ KBUF thành WAV rồi mới phát. */
+function wavCau(b,tu,den){   // b rỗng: 0,1 giây im lặng để mở khoá loa
+  const R=b?b.sampleRate:8000,i0=b?Math.max(0,Math.floor(tu*R)):0,n=b?Math.max(1,Math.min(b.length,Math.ceil(den*R))-i0):800,C=b?b.numberOfChannels:0,o=new DataView(new ArrayBuffer(44+n*2));
+  const v=(p,t)=>{for(let k=0;k<t.length;k++)o.setUint8(p+k,t.charCodeAt(k))};
+  v(0,'RIFF');o.setUint32(4,36+n*2,true);v(8,'WAVEfmt ');o.setUint32(16,16,true);o.setUint16(20,1,true);o.setUint16(22,1,true);o.setUint32(24,R,true);o.setUint32(28,R*2,true);o.setUint16(32,2,true);o.setUint16(34,16,true);v(36,'data');o.setUint32(40,n*2,true);
+  const D=[];for(let c=0;c<C;c++)D.push(b.getChannelData(c));
+  if(C)for(let k=0;k<n;k++){let x=0;for(let c=0;c<C;c++)x+=D[c][i0+k];x=Math.max(-1,Math.min(1,x/C));o.setInt16(44+k*2,x*32767,true)}
+  return URL.createObjectURL(new Blob([o.buffer],{type:'audio/wav'}))}
+try{KEL=new Audio(wavCau());KEL.preload='auto'}catch(e){}
 try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){KCTX=new AC();
-  fetch(KAUD).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>{const p=KCTX.decodeAudioData(b,ok,no);if(p&&p.then)p.then(ok,no)})).then(b=>{KBUF=b}).catch(()=>{})}}catch(e){}
+  KSAN=fetch(KAUD).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>{const p=KCTX.decodeAudioData(b,ok,no);if(p&&p.then)p.then(ok,no)})).then(b=>{KBUF=b}).catch(()=>{})}}catch(e){}
 /* ---- micro và loa trên iPhone (26/12/2026) ----
    iPhone ngắt Web Audio khi micro bật/tắt (và khi gạt im lặng), nên ở đó tiếng mẫu phát bằng thẻ audio; micro trả lại xong mới phát. */
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
@@ -1272,22 +1281,23 @@ function say(t,sex){
       }catch(e){}
     }
     if(!KEL){f();return}
-    const a=KEL;let iv=0,huy=false,lan=0,tua=0,t0=0;const han=Date.now()+(kg[1]-kg[0])/r*1000+9000;
+    const a=KEL,dai=kg[1]-kg[0];let iv=0,huy=false,lan=0,t0=0,han=0;
     const xong=()=>{huy=true;clearInterval(iv);if(AU===a)try{a.pause()}catch(e){}f()};
     KCAT=()=>{huy=true;clearInterval(iv);f()};
     const phat=()=>{t0=Date.now();const p=a.play();if(p&&p.catch)p.catch(()=>{})};
     const chay=()=>{
       if(huy)return;
-      AU=a;KMO=2;a.muted=false;a.preservesPitch=true;a.webkitPreservesPitch=true;a.mozPreservesPitch=true;a.playbackRate=r;
-      try{a.currentTime=kg[0]}catch(e){}
-      phat();
+      if(!KBUF){huy=true;f();return}   // không giải mã được băng: im lặng, không phát nhầm cả băng
+      const u=wavCau(KBUF,kg[0],kg[1]);AU=a;KMO=2;a.pause();a.src=u;if(KURL)URL.revokeObjectURL(KURL);KURL=u;
+      a.muted=false;a.preservesPitch=true;a.webkitPreservesPitch=true;a.mozPreservesPitch=true;a.defaultPlaybackRate=r;a.playbackRate=r;
+      han=Date.now()+dai/r*1000+9000;phat();
       iv=setInterval(()=>{
-        if(a.currentTime>=kg[1]||a.ended||Date.now()>han)xong();
-        else if(a.readyState>0&&!a.seeking&&a.currentTime<kg[0]-1&&tua++<5)a.currentTime=kg[0];   // file tải chậm nên chưa tua tới câu
+        if(a.ended||Date.now()>han)xong();
         else if(a.paused&&Date.now()-t0>600){if(lan++<2)phat();else xong()}   // máy ngắt giữa chừng: phát tiếp, 2 lần không được mới bỏ qua
       },40)};
     $$('audio.mine').forEach(m=>m.pause());
-    if(MICMO||Date.now()-MICHET<300)choMic().then(chay);else chay();
+    const vao=()=>{if(MICMO||Date.now()-MICHET<300)choMic().then(chay);else chay()};
+    if(KBUF)vao();else{moLoa();Promise.race([KSAN,cho(15000)]).then(vao)}   // băng chưa tải xong: mở khoá loa ngay trong lúc bấm rồi chờ
   });
 }
 function stopAll(){TOKEN++;if(typeof stopRec==='function'&&REC)stopRec();if(KCAT){KCAT();KCAT=null}if(KSRC)try{KSRC.onended=null;KSRC.stop()}catch(e){}if(SS)speechSynthesis.cancel();if(AU)try{AU.pause()}catch(e){}if(PENDING){const p=PENDING;PENDING=null;p()}

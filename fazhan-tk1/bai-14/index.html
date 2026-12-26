@@ -1222,9 +1222,18 @@ function ma(t){const k=khoa(t);let h=0x811c9dc5;for(let i=0;i<k.length;i++){h^=k
 let AMSET=null;function coFile(t){if(!AMSET){AMSET=new Set();const s=window.GIONG_AM||'';for(let i=0;i+8<=s.length;i+=8)AMSET.add(s.slice(i,i+8))}const h=ma(t);return AMSET.has(h)?h:''}
 const KSEG={"王丽，你一般喜欢看什么书":[34.25,37.28],"我一般喜欢看畅销书":[37.69,40.36],"为什么呀":[40.75,41.66],"每年出版的书太多了，根本看不过来，只能看畅销书。你呢":[41.97,48.78],"我喜欢看历史类的。我最喜欢的一本中文书是《中国历史故事》":[49.19,56.48],"《中国历史故事》？作者是谁":[56.95,60.46],"我忘了，不过我知道他写过很多历史方面的书":[61.23,66.56],"你为什么喜欢这本书":[67.07,69.1],"这本书最大的特点就是通俗易懂，把中国历史变成了一个个小故事，又简单又有趣":[69.77,79.78],"它主要是写给什么人看的":[80.41,83.0],"主要是写给中小学生的。这本书有个好处就是容易懂，学一点儿是一点儿":[83.77,92.5],"那我也买一本吧。哎，大卫，是哪个出版社出的":[93.01,98.3],"中国少年儿童出版社2009年出版的":[98.91,103.26],"哪儿能买到这本书":[103.85,105.92],"我是在网上买的，才三十多块钱":[106.73,110.3],"网上还有什么好书":[110.95,113.06],"多着呢，还有畅销书排行榜呢，你上网看看就知道了":[113.41,119.48],"有哪方面的书":[120.11,121.66],"有日常生活类的、爱情类的、财经类的、军事类的、科幻类的，什么书都有":[122.67,132.28],"你喜欢畅销书吗":[132.89,134.94],"说实话，我不喜欢畅销书":[135.71,138.72],"畅销书只顾迎合人们的口味，不见得是好书，有名的不见得就好":[140.43,148.28],"话是这么说，可现在哪有时间读名著呀？还是看畅销书轻松，了解一点儿是一点儿":[148.83,158.0],"我最喜欢的一本书是《小狗钱钱》，这本书是南海出版公司2009年出版的，作者是德国的博多·舍费尔":[209.97,222.16],"这本书是写给孩子看的，它的主要内容是：在一只名叫钱钱的小狗的帮助下，一个12岁的普通小女孩改变观念，成为一名理财高手，获得了财富":[222.81,237.86],"这本书的目的是教孩子们怎样正确认识财富、创造财富，作者用讲故事的方式，让孩子们更容易理解怎样轻松地获得财富和成功":[239.47,253.56],"这本书一出版，就成了德国各地畅销书排行榜的第一名，然后出版了英文版、法文版、日文版、韩文版和中文版":[260.9,272.34],"有新闻报道，人们称赞这本书是成人和孩子的“金钱童话”":[272.79,279.2],"据介绍，这本书在全世界卖出了上百万本，在图书出版量巨大的今天，这不能不说是一个奇迹":[279.91,288.74],"你们知道我为什么喜欢这本书吗":[289.73,293.36],"因为这本中文书我能看懂，它的内容很简单":[293.67,298.36],"你们不知道我看懂这本书有多高兴":[298.85,302.46],"当然，这并不是我最喜欢的书，哪一本书是我最喜欢的书":[303.19,309.42],"畅销":[0.95,2.06],"通俗易懂":[3.21,4.84],"出版社":[6.01,7.96],"排行榜":[8.67,10.12],"财经":[11.31,12.46],"科幻":[13.61,15.28],"实话":[16.17,17.14],"只顾":[18.59,19.4],"口味":[23.01,23.94],"名著":[25.19,26.06],"观念":[172.85,173.74],"理财":[174.79,175.8],"高手":[177.17,178.18],"财富":[179.39,180.38],"成人":[181.53,182.68],"报道":[185.81,186.6],"金钱":[187.75,188.94],"奇迹":[192.19,193.16],"为什么":[138.9,139.82],"据说，这本书出版以后，不光孩子喜欢，就连成人也喜欢":[254.31,260.32],"我也不知道，我还没遇到呢":[309.6,312.38],"迎合":[20.77,21.76],"版":[183.55,184.54],"童话":[189.99,191.02],"德国":[197.31,198.38],"博多·舍费尔":[199.61,201.96],"根本看不过来":[44.37,45.94],"学一点儿是一点儿":[90.77,92.5],"有名的不见得就好":[145.93,148.28]};
 const KAUD="am/daf3b4a4e059.m4a";
-let KCTX=null,KBUF=null,KSRC=null,KEL=null;try{KEL=new Audio(KAUD);KEL.preload='auto'}catch(e){}
+let KCTX=null,KBUF=null,KSRC=null,KEL=null,KSAN=Promise.resolve(),KURL='';
+/* Thẻ audio KHÔNG bao giờ nạp cả băng rồi tua: iPhone lần đầu chưa tua kịp thì phát từ đầu băng (đề bài, từ mới). Cắt đúng câu từ KBUF thành WAV rồi mới phát. */
+function wavCau(b,tu,den){   // b rỗng: 0,1 giây im lặng để mở khoá loa
+  const R=b?b.sampleRate:8000,i0=b?Math.max(0,Math.floor(tu*R)):0,n=b?Math.max(1,Math.min(b.length,Math.ceil(den*R))-i0):800,C=b?b.numberOfChannels:0,o=new DataView(new ArrayBuffer(44+n*2));
+  const v=(p,t)=>{for(let k=0;k<t.length;k++)o.setUint8(p+k,t.charCodeAt(k))};
+  v(0,'RIFF');o.setUint32(4,36+n*2,true);v(8,'WAVEfmt ');o.setUint32(16,16,true);o.setUint16(20,1,true);o.setUint16(22,1,true);o.setUint32(24,R,true);o.setUint32(28,R*2,true);o.setUint16(32,2,true);o.setUint16(34,16,true);v(36,'data');o.setUint32(40,n*2,true);
+  const D=[];for(let c=0;c<C;c++)D.push(b.getChannelData(c));
+  if(C)for(let k=0;k<n;k++){let x=0;for(let c=0;c<C;c++)x+=D[c][i0+k];x=Math.max(-1,Math.min(1,x/C));o.setInt16(44+k*2,x*32767,true)}
+  return URL.createObjectURL(new Blob([o.buffer],{type:'audio/wav'}))}
+try{KEL=new Audio(wavCau());KEL.preload='auto'}catch(e){}
 try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){KCTX=new AC();
-  fetch(KAUD).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>{const p=KCTX.decodeAudioData(b,ok,no);if(p&&p.then)p.then(ok,no)})).then(b=>{KBUF=b}).catch(()=>{})}}catch(e){}
+  KSAN=fetch(KAUD).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>{const p=KCTX.decodeAudioData(b,ok,no);if(p&&p.then)p.then(ok,no)})).then(b=>{KBUF=b}).catch(()=>{})}}catch(e){}
 /* ---- micro và loa trên iPhone (26/12/2026) ----
    iPhone ngắt Web Audio khi micro bật/tắt (và khi gạt im lặng), nên ở đó tiếng mẫu phát bằng thẻ audio; micro trả lại xong mới phát. */
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
@@ -1264,22 +1273,23 @@ function say(t,sex){
       }catch(e){}
     }
     if(!KEL){f();return}
-    const a=KEL;let iv=0,huy=false,lan=0,tua=0,t0=0;const han=Date.now()+(kg[1]-kg[0])/r*1000+9000;
+    const a=KEL,dai=kg[1]-kg[0];let iv=0,huy=false,lan=0,t0=0,han=0;
     const xong=()=>{huy=true;clearInterval(iv);if(AU===a)try{a.pause()}catch(e){}f()};
     KCAT=()=>{huy=true;clearInterval(iv);f()};
     const phat=()=>{t0=Date.now();const p=a.play();if(p&&p.catch)p.catch(()=>{})};
     const chay=()=>{
       if(huy)return;
-      AU=a;KMO=2;a.muted=false;a.preservesPitch=true;a.webkitPreservesPitch=true;a.mozPreservesPitch=true;a.playbackRate=r;
-      try{a.currentTime=kg[0]}catch(e){}
-      phat();
+      if(!KBUF){huy=true;f();return}   // không giải mã được băng: im lặng, không phát nhầm cả băng
+      const u=wavCau(KBUF,kg[0],kg[1]);AU=a;KMO=2;a.pause();a.src=u;if(KURL)URL.revokeObjectURL(KURL);KURL=u;
+      a.muted=false;a.preservesPitch=true;a.webkitPreservesPitch=true;a.mozPreservesPitch=true;a.defaultPlaybackRate=r;a.playbackRate=r;
+      han=Date.now()+dai/r*1000+9000;phat();
       iv=setInterval(()=>{
-        if(a.currentTime>=kg[1]||a.ended||Date.now()>han)xong();
-        else if(a.readyState>0&&!a.seeking&&a.currentTime<kg[0]-1&&tua++<5)a.currentTime=kg[0];   // file tải chậm nên chưa tua tới câu
+        if(a.ended||Date.now()>han)xong();
         else if(a.paused&&Date.now()-t0>600){if(lan++<2)phat();else xong()}   // máy ngắt giữa chừng: phát tiếp, 2 lần không được mới bỏ qua
       },40)};
     $$('audio.mine').forEach(m=>m.pause());
-    if(MICMO||Date.now()-MICHET<300)choMic().then(chay);else chay();
+    const vao=()=>{if(MICMO||Date.now()-MICHET<300)choMic().then(chay);else chay()};
+    if(KBUF)vao();else{moLoa();Promise.race([KSAN,cho(15000)]).then(vao)}   // băng chưa tải xong: mở khoá loa ngay trong lúc bấm rồi chờ
   });
 }
 function stopAll(){TOKEN++;if(typeof stopRec==='function'&&REC)stopRec();if(KCAT){KCAT();KCAT=null}if(KSRC)try{KSRC.onended=null;KSRC.stop()}catch(e){}if(SS)speechSynthesis.cancel();if(AU)try{AU.pause()}catch(e){}if(PENDING){const p=PENDING;PENDING=null;p()}

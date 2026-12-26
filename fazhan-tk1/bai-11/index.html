@@ -1217,9 +1217,18 @@ function ma(t){const k=khoa(t);let h=0x811c9dc5;for(let i=0;i<k.length;i++){h^=k
 let AMSET=null;function coFile(t){if(!AMSET){AMSET=new Set();const s=window.GIONG_AM||'';for(let i=0;i+8<=s.length;i+=8)AMSET.add(s.slice(i,i+8))}const h=ma(t);return AMSET.has(h)?h:''}
 const KSEG={"东民，你一般怎么学习":[31.13,34.24],"我的方法特简单，就是跟着老师走":[34.85,38.9],"跟着老师走？你们去哪儿了":[39.79,43.1],"哪儿都没去，我是说，老师让我学什么，我就学什么，全听老师的":[43.85,51.22],"这样有用吗":[52.29,53.6],"有用。就像去旅游，怎么能看到更多景色？是跟导游，还是自己胡乱走":[54.45,62.7],"这还用说吗？当然是跟导游，省得走冤枉路":[63.79,68.76],"对，老师就相当于导游，他了解情况，知道怎么学最有效，哪儿最重要":[69.79,78.32],"你说的确实有道理。还有呢":[79.17,82.72],"还有就是多读书，找本书读，读着读着就有进步了":[83.57,89.38],"什么样的书":[90.57,91.84],"凡是你熟悉话题又感兴趣的书，都可以":[92.63,97.12],"那我也试试这个办法，我一向喜欢说汉语，但不太习惯看汉语书":[98.31,105.92],"那你呢？有什么好办法？咱们俩交流交流吧":[106.85,111.38],"我觉得关键是多说，抓住一切机会，说出自己的看法":[112.39,118.54],"我也想说，可说错了多丢脸呀":[119.43,123.24],"错就错吧，只要别人能明白，管它什么语法、发音呢":[124.13,129.8],"这倒也是，学了不说，相当于“哑巴”。不过，你跟谁说呢":[130.71,137.26],"跟谁都行，最好是那些除了汉语，别的语言都不会说的人":[138.23,144.44],"你开什么玩笑呀？咱们谁都不认识，到哪儿找这样的人呀":[145.25,151.38],"多的是呢，比如说打扫卫生的大妈呀，开出租车的司机呀，公园里晒太阳的老人呀，都喜欢跟人聊天儿":[152.37,163.34],"难怪你汉语说得好呢，原来用的是这个办法呀":[164.35,169.74],"王丽，考试准备得怎么样了":[206.73,209.92],"还得加油复习呢，不到考试的时候，我就不可能准备好":[210.47,215.98],"什么":[216.51,217.18],"我是说，没谁喜欢考试，除了复习还是复习，太累了":[217.55,223.66],"那也未必，我就喜欢考试":[224.51,227.58],"不可能吧？你开什么玩笑呀":[228.55,231.42],"对我来说，考试很公平，只要付出就有回报，考试让我有自信":[232.53,240.16],"大卫，你呢":[241.23,242.66],"一说考试我就紧张，要是能光学习不考试，那我就更爱学习了":[243.33,251.24],"别逗了，要是不考试，你哪儿知道自己什么地方不懂呢":[252.11,257.92],"是啊，完全取消了考试也不好，最好是改一改考试的方式":[258.93,265.96],"有的同学就特别聪明，平时不学习，考试照样拿高分":[266.85,273.26],"那就更应该取消考试，这证明考试根本没用":[273.99,279.64],"看你说的，考试最起码能让你复习复习，复习也是一种学习方法":[280.45,288.1],"景色":[0.95,2.74],"胡乱":[5.25,6.16],"相当于":[11.73,13.02],"话题":[14.27,15.22],"关键":[15.89,17.38],"加油":[183.09,184.04],"公平":[185.07,186.2],"付出":[187.21,188.24],"回报":[189.27,190.18],"自信":[191.25,192.28],"照样":[195.53,196.54],"导游":[3.11,4.16],"省得":[7.13,8.06],"冤枉路":[67.99,68.72],"抓":[18.71,19.3],"发音":[20.47,21.34],"哑巴":[22.43,23.3],"逗":[193.79,194.28],"起码":[197.73,198.74],"这还用说吗":[63.79,65.02],"抓住一切机会":[115.21,116.54],"你开什么玩笑呀":[145.25,146.9],"多的是呢":[152.37,153.38],"别逗了":[252.11,253.04],"这倒也是，学了不说，相当于“哑巴”":[130.71,134.44],"你怎么学习":[28.11,29.54]};
 const KAUD="am/67e3acb55e3d.m4a";
-let KCTX=null,KBUF=null,KSRC=null,KEL=null;try{KEL=new Audio(KAUD);KEL.preload='auto'}catch(e){}
+let KCTX=null,KBUF=null,KSRC=null,KEL=null,KSAN=Promise.resolve(),KURL='';
+/* Thẻ audio KHÔNG bao giờ nạp cả băng rồi tua: iPhone lần đầu chưa tua kịp thì phát từ đầu băng (đề bài, từ mới). Cắt đúng câu từ KBUF thành WAV rồi mới phát. */
+function wavCau(b,tu,den){   // b rỗng: 0,1 giây im lặng để mở khoá loa
+  const R=b?b.sampleRate:8000,i0=b?Math.max(0,Math.floor(tu*R)):0,n=b?Math.max(1,Math.min(b.length,Math.ceil(den*R))-i0):800,C=b?b.numberOfChannels:0,o=new DataView(new ArrayBuffer(44+n*2));
+  const v=(p,t)=>{for(let k=0;k<t.length;k++)o.setUint8(p+k,t.charCodeAt(k))};
+  v(0,'RIFF');o.setUint32(4,36+n*2,true);v(8,'WAVEfmt ');o.setUint32(16,16,true);o.setUint16(20,1,true);o.setUint16(22,1,true);o.setUint32(24,R,true);o.setUint32(28,R*2,true);o.setUint16(32,2,true);o.setUint16(34,16,true);v(36,'data');o.setUint32(40,n*2,true);
+  const D=[];for(let c=0;c<C;c++)D.push(b.getChannelData(c));
+  if(C)for(let k=0;k<n;k++){let x=0;for(let c=0;c<C;c++)x+=D[c][i0+k];x=Math.max(-1,Math.min(1,x/C));o.setInt16(44+k*2,x*32767,true)}
+  return URL.createObjectURL(new Blob([o.buffer],{type:'audio/wav'}))}
+try{KEL=new Audio(wavCau());KEL.preload='auto'}catch(e){}
 try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){KCTX=new AC();
-  fetch(KAUD).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>{const p=KCTX.decodeAudioData(b,ok,no);if(p&&p.then)p.then(ok,no)})).then(b=>{KBUF=b}).catch(()=>{})}}catch(e){}
+  KSAN=fetch(KAUD).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>{const p=KCTX.decodeAudioData(b,ok,no);if(p&&p.then)p.then(ok,no)})).then(b=>{KBUF=b}).catch(()=>{})}}catch(e){}
 /* ---- micro và loa trên iPhone (26/12/2026) ----
    iPhone ngắt Web Audio khi micro bật/tắt (và khi gạt im lặng), nên ở đó tiếng mẫu phát bằng thẻ audio; micro trả lại xong mới phát. */
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
@@ -1259,22 +1268,23 @@ function say(t,sex){
       }catch(e){}
     }
     if(!KEL){f();return}
-    const a=KEL;let iv=0,huy=false,lan=0,tua=0,t0=0;const han=Date.now()+(kg[1]-kg[0])/r*1000+9000;
+    const a=KEL,dai=kg[1]-kg[0];let iv=0,huy=false,lan=0,t0=0,han=0;
     const xong=()=>{huy=true;clearInterval(iv);if(AU===a)try{a.pause()}catch(e){}f()};
     KCAT=()=>{huy=true;clearInterval(iv);f()};
     const phat=()=>{t0=Date.now();const p=a.play();if(p&&p.catch)p.catch(()=>{})};
     const chay=()=>{
       if(huy)return;
-      AU=a;KMO=2;a.muted=false;a.preservesPitch=true;a.webkitPreservesPitch=true;a.mozPreservesPitch=true;a.playbackRate=r;
-      try{a.currentTime=kg[0]}catch(e){}
-      phat();
+      if(!KBUF){huy=true;f();return}   // không giải mã được băng: im lặng, không phát nhầm cả băng
+      const u=wavCau(KBUF,kg[0],kg[1]);AU=a;KMO=2;a.pause();a.src=u;if(KURL)URL.revokeObjectURL(KURL);KURL=u;
+      a.muted=false;a.preservesPitch=true;a.webkitPreservesPitch=true;a.mozPreservesPitch=true;a.defaultPlaybackRate=r;a.playbackRate=r;
+      han=Date.now()+dai/r*1000+9000;phat();
       iv=setInterval(()=>{
-        if(a.currentTime>=kg[1]||a.ended||Date.now()>han)xong();
-        else if(a.readyState>0&&!a.seeking&&a.currentTime<kg[0]-1&&tua++<5)a.currentTime=kg[0];   // file tải chậm nên chưa tua tới câu
+        if(a.ended||Date.now()>han)xong();
         else if(a.paused&&Date.now()-t0>600){if(lan++<2)phat();else xong()}   // máy ngắt giữa chừng: phát tiếp, 2 lần không được mới bỏ qua
       },40)};
     $$('audio.mine').forEach(m=>m.pause());
-    if(MICMO||Date.now()-MICHET<300)choMic().then(chay);else chay();
+    const vao=()=>{if(MICMO||Date.now()-MICHET<300)choMic().then(chay);else chay()};
+    if(KBUF)vao();else{moLoa();Promise.race([KSAN,cho(15000)]).then(vao)}   // băng chưa tải xong: mở khoá loa ngay trong lúc bấm rồi chờ
   });
 }
 function stopAll(){TOKEN++;if(typeof stopRec==='function'&&REC)stopRec();if(KCAT){KCAT();KCAT=null}if(KSRC)try{KSRC.onended=null;KSRC.stop()}catch(e){}if(SS)speechSynthesis.cancel();if(AU)try{AU.pause()}catch(e){}if(PENDING){const p=PENDING;PENDING=null;p()}

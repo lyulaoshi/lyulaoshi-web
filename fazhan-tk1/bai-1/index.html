@@ -1232,9 +1232,18 @@ function ma(t){const k=khoa(t);let h=0x811c9dc5;for(let i=0;i<k.length;i++){h^=k
 let AMSET=null;function coFile(t){if(!AMSET){AMSET=new Set();const s=window.GIONG_AM||'';for(let i=0;i+8<=s.length;i+=8)AMSET.add(s.slice(i,i+8))}const h=ma(t);return AMSET.has(h)?h:''}
 const KSEG={"你好，请问，附近有吃饭的地方吗":[37.29,41.18],"有啊，学校里有学生食堂、教师餐厅，还有饭馆，吃饭的地方很多":[41.69,49.32],"学校里的食堂和餐厅，哪个好一点儿":[50.35,53.96],"教师餐厅不错，不过有点儿贵":[54.63,58.12],"学生也可以去教师餐厅吗":[59.05,61.8],"当然可以":[62.23,63.34],"学生食堂怎么样":[64.23,65.9],"学生食堂也不错，比较便宜，就是人太多":[66.83,71.68],"谢谢你":[72.59,73.4],"你是新生吧":[73.99,75.24],"对，我是新生，对学校不熟悉，所以不知道去哪儿吃饭":[75.73,82.38],"你是想吃中餐还是想吃西餐":[83.11,86.58],"我刚来中国，想尝尝中餐":[87.29,90.7],"那你还是去教师餐厅吧，那儿的饭菜很有特色":[91.19,96.66],"那儿什么东西好吃":[97.41,99.62],"那儿的小吃最好，贵是贵了点儿，不过味道很不错":[100.35,106.4],"教师餐厅离这儿远吗":[107.17,109.72],"远倒是不远，就是不太好找。这样吧，你跟我走，我也要去那儿":[110.33,117.7],"太好了，谢谢你。我叫大卫，认识你很高兴":[118.19,124.26],"我叫王丽，认识你我也很高兴":[124.79,128.28],"学校里有体育馆吗":[131.57,134.04],"有，新体育馆就在校园西边":[134.71,138.62],"体育设施多吗":[139.45,141.12],"体育设施很多，可以打球，可以健身，还可以游泳":[141.77,147.74],"留学生也可以去吗":[148.63,150.68],"可以去，只要你带着自己的学生证就行":[151.29,155.4],"费用怎么样？贵吗":[156.59,158.9],"贵倒是不贵，就是有的时候人比较多，特别是周末和下午":[159.37,166.14],"什么时候人少":[167.03,168.9],"你最好早上8点以前去，这个时候人少":[169.87,174.8],"哦。不过早上8点太早了":[175.55,179.76],"那你还是晚上去吧，10点以后门票也便宜":[180.11,185.7],"好的":[186.35,187.02],"你看，这就是教师餐厅，我们到了":[187.91,191.86],"怎么样，喜欢吃中餐吗":[226.79,229.52],"很喜欢，就是这个菜有点儿辣":[230.09,233.86],"那你要告诉服务员，你不吃辣的":[234.39,238.24],"没关系，辣是辣了点儿，不过很好吃":[238.93,243.88],"你打算在中国学习多长时间":[244.57,247.72],"六个月":[248.29,249.2],"你还有别的打算吗":[249.95,251.76],"我想去上海、香港和西安旅游。此外，还想学中国画":[252.45,259.6],"哦，那你最好找个中国画老师":[260.15,264.04],"新生":[3.57,4.9],"特色":[5.71,6.64],"小吃":[7.51,9.2],"校园":[9.63,10.74],"设施":[11.87,13.12],"健身":[13.91,14.96],"证":[15.71,17.02],"费用":[17.49,18.78],"哦":[19.13,20.34],"门票":[21.51,22.48],"辣":[205.27,206.14],"旅游":[207.13,208.04],"此外":[208.95,210.08],"上海":[214.31,215.92],"香港":[216.33,217.4],"西安":[217.93,219.5]};
 const KAUD="am/e532e41c8638.m4a";
-let KCTX=null,KBUF=null,KSRC=null,KEL=null;try{KEL=new Audio(KAUD);KEL.preload='auto'}catch(e){}
+let KCTX=null,KBUF=null,KSRC=null,KEL=null,KSAN=Promise.resolve(),KURL='';
+/* Thẻ audio KHÔNG bao giờ nạp cả băng rồi tua: iPhone lần đầu chưa tua kịp thì phát từ đầu băng (đề bài, từ mới). Cắt đúng câu từ KBUF thành WAV rồi mới phát. */
+function wavCau(b,tu,den){   // b rỗng: 0,1 giây im lặng để mở khoá loa
+  const R=b?b.sampleRate:8000,i0=b?Math.max(0,Math.floor(tu*R)):0,n=b?Math.max(1,Math.min(b.length,Math.ceil(den*R))-i0):800,C=b?b.numberOfChannels:0,o=new DataView(new ArrayBuffer(44+n*2));
+  const v=(p,t)=>{for(let k=0;k<t.length;k++)o.setUint8(p+k,t.charCodeAt(k))};
+  v(0,'RIFF');o.setUint32(4,36+n*2,true);v(8,'WAVEfmt ');o.setUint32(16,16,true);o.setUint16(20,1,true);o.setUint16(22,1,true);o.setUint32(24,R,true);o.setUint32(28,R*2,true);o.setUint16(32,2,true);o.setUint16(34,16,true);v(36,'data');o.setUint32(40,n*2,true);
+  const D=[];for(let c=0;c<C;c++)D.push(b.getChannelData(c));
+  if(C)for(let k=0;k<n;k++){let x=0;for(let c=0;c<C;c++)x+=D[c][i0+k];x=Math.max(-1,Math.min(1,x/C));o.setInt16(44+k*2,x*32767,true)}
+  return URL.createObjectURL(new Blob([o.buffer],{type:'audio/wav'}))}
+try{KEL=new Audio(wavCau());KEL.preload='auto'}catch(e){}
 try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){KCTX=new AC();
-  fetch(KAUD).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>{const p=KCTX.decodeAudioData(b,ok,no);if(p&&p.then)p.then(ok,no)})).then(b=>{KBUF=b}).catch(()=>{})}}catch(e){}
+  KSAN=fetch(KAUD).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>{const p=KCTX.decodeAudioData(b,ok,no);if(p&&p.then)p.then(ok,no)})).then(b=>{KBUF=b}).catch(()=>{})}}catch(e){}
 /* ---- micro và loa trên iPhone (26/12/2026) ----
    iPhone ngắt Web Audio khi micro bật/tắt (và khi gạt im lặng), nên ở đó tiếng mẫu phát bằng thẻ audio; micro trả lại xong mới phát. */
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
@@ -1274,22 +1283,23 @@ function say(t,sex){
       }catch(e){}
     }
     if(!KEL){f();return}
-    const a=KEL;let iv=0,huy=false,lan=0,tua=0,t0=0;const han=Date.now()+(kg[1]-kg[0])/r*1000+9000;
+    const a=KEL,dai=kg[1]-kg[0];let iv=0,huy=false,lan=0,t0=0,han=0;
     const xong=()=>{huy=true;clearInterval(iv);if(AU===a)try{a.pause()}catch(e){}f()};
     KCAT=()=>{huy=true;clearInterval(iv);f()};
     const phat=()=>{t0=Date.now();const p=a.play();if(p&&p.catch)p.catch(()=>{})};
     const chay=()=>{
       if(huy)return;
-      AU=a;KMO=2;a.muted=false;a.preservesPitch=true;a.webkitPreservesPitch=true;a.mozPreservesPitch=true;a.playbackRate=r;
-      try{a.currentTime=kg[0]}catch(e){}
-      phat();
+      if(!KBUF){huy=true;f();return}   // không giải mã được băng: im lặng, không phát nhầm cả băng
+      const u=wavCau(KBUF,kg[0],kg[1]);AU=a;KMO=2;a.pause();a.src=u;if(KURL)URL.revokeObjectURL(KURL);KURL=u;
+      a.muted=false;a.preservesPitch=true;a.webkitPreservesPitch=true;a.mozPreservesPitch=true;a.defaultPlaybackRate=r;a.playbackRate=r;
+      han=Date.now()+dai/r*1000+9000;phat();
       iv=setInterval(()=>{
-        if(a.currentTime>=kg[1]||a.ended||Date.now()>han)xong();
-        else if(a.readyState>0&&!a.seeking&&a.currentTime<kg[0]-1&&tua++<5)a.currentTime=kg[0];   // file tải chậm nên chưa tua tới câu
+        if(a.ended||Date.now()>han)xong();
         else if(a.paused&&Date.now()-t0>600){if(lan++<2)phat();else xong()}   // máy ngắt giữa chừng: phát tiếp, 2 lần không được mới bỏ qua
       },40)};
     $$('audio.mine').forEach(m=>m.pause());
-    if(MICMO||Date.now()-MICHET<300)choMic().then(chay);else chay();
+    const vao=()=>{if(MICMO||Date.now()-MICHET<300)choMic().then(chay);else chay()};
+    if(KBUF)vao();else{moLoa();Promise.race([KSAN,cho(15000)]).then(vao)}   // băng chưa tải xong: mở khoá loa ngay trong lúc bấm rồi chờ
   });
 }
 function stopAll(){TOKEN++;if(typeof stopRec==='function'&&REC)stopRec();if(KCAT){KCAT();KCAT=null}if(KSRC)try{KSRC.onended=null;KSRC.stop()}catch(e){}if(SS)speechSynthesis.cancel();if(AU)try{AU.pause()}catch(e){}if(PENDING){const p=PENDING;PENDING=null;p()}
