@@ -8,16 +8,6 @@ X-WR-TIMEZONE:Asia/Ho_Chi_Minh
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:cau-20261125@lyulaoshi.com
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20261125
-DTEND;VALUE=DATE:20261126
-SUMMARY:熟能生巧。
-DESCRIPTION:Shú néng shēng qiǎo.\nQuen tay hay việc.\n\nhttps://lyul
- aoshi.com/#hom-nay
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:cau-20261126@lyulaoshi.com
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20261126
@@ -7909,6 +7899,17 @@ DTEND;VALUE=DATE:20281225
 SUMMARY:朋友多了路好走。
 DESCRIPTION:Péngyou duō le lù hǎo zǒu.\nNhiều bạn thì đường 
  dễ đi.\n\nhttps://lyulaoshi.com/#hom-nay
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cau-20281225@lyulaoshi.com
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20281225
+DTEND;VALUE=DATE:20281226
+SUMMARY:滴水之恩，当涌泉相报。
+DESCRIPTION:Dī shuǐ zhī ēn\, dāng yǒngquán xiāng bào.\nƠn một 
+ giọt nước\, đền bằng cả dòng suối.\n\nhttps://lyulaoshi.co
+ m/#hom-nay
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

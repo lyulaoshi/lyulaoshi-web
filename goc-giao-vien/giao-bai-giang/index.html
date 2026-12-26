@@ -25,6 +25,16 @@
 .phan label:has(input:checked){border-color:var(--teal);background:color-mix(in srgb,var(--teal) 10%,var(--card))}
 .phan small{margin-left:auto;font-weight:800;color:var(--muted);white-space:nowrap}
 .tong{margin:10px 0 0;font-weight:800}
+.phan.theo{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;align-items:start}
+.pb{display:grid;gap:10px;padding:14px;border-radius:20px;border:2px solid var(--line);background:var(--card)}
+.pb.co{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 7%,var(--card))}
+.pb.rong{grid-column:1/-1}
+.pb .dau{display:flex;align-items:flex-start;gap:12px;padding:0;border:0;background:none;cursor:pointer}
+.phan .pb label.dau:has(input:checked){background:none;border:0}.pb .dau span{display:grid;gap:1px;min-width:0}.pb .dau b{font-size:17px}.pb .dau i{font-style:normal;font-size:19px;line-height:1.3}.pb .dau em{font-style:normal;font-size:13.5px;color:var(--muted)}
+.pb .viec{display:grid;gap:6px}.pb .viec label{padding:8px 12px;border-radius:12px;font-size:14.5px}.pb .viec label i{font-style:normal;font-size:17px;margin-right:7px}
+.pb .them{margin:2px 0 -2px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.pb.rong .viec{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.pb summary{cursor:pointer;font-size:17px;font-weight:800}.pb summary small{margin-left:8px;font-weight:600;color:var(--muted)}.pb details[open] summary{margin-bottom:10px}
 .gui{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:18px;align-items:start}
 .lnk{display:flex;gap:8px}.lnk input{flex:1;font-size:13.5px}
 .tin{margin:10px 0;padding:12px 15px;border-radius:16px 16px 16px 4px;background:var(--sky-s);font-size:14.5px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -53,7 +63,7 @@
 <section class="ph">
   <a class="back" href="../"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#tg-trai"></use></svg>Góc giáo viên</a>
   <h1>Giao bài giáo trình<span lang="zh">课后练习</span></h1>
-  <p>Chọn bài 发展汉语 hoặc 汉语教程, chọn các phần bài tập, gửi link. Học viên gõ họ tên, làm bài trong bài giảng, bấm Nộp bài rồi gửi mã lại; thầy cô dán mã vào trang Thu bài để xem kết quả.</p>
+  <p>Chọn bài 发展汉语 hoặc 汉语教程, chọn phần muốn giao, gửi link. Học viên gõ họ tên, học và làm bài trong bài giảng, bấm Nộp bài rồi gửi mã lại; thầy cô dán mã vào trang Thu bài để xem kết quả.</p>
   <a class="btn gh" href="/chung/bai-nop.html?v=f1b0c451" style="justify-self:start"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#thu"></use></svg>Thu bài, xem kết quả</a>
   <a class="lk-kia" href="../giao-bai/">Cần giao trò chơi? Sang <b>Giao trò chơi</b></a>
 </section>
@@ -62,16 +72,16 @@
   <div class="chon"><label class="o">Giáo trình<select id="sS"></select></label><label class="o">Bài<select id="sB"></select></label></div>
 </section>
 <section class="khoi pn">
-  <h2><i>2</i>Chọn phần bài tập</h2>
+  <h2><i>2</i>Chọn phần muốn giao</h2>
   <p class="dang" id="dang">Đang đọc bài giảng…</p>
-  <div class="phan" id="phan" role="group" aria-label="Các phần bài tập"></div>
+  <div class="phan" id="phan" role="group" aria-label="Các phần muốn giao"></div>
   <div class="row" style="margin-top:10px"><button class="btn gh" type="button" id="bTat">Chọn tất cả</button><button class="btn gh" type="button" id="bBo">Bỏ chọn</button></div>
   <p class="tong" id="tong" aria-live="polite"></p>
 </section>
 <section class="khoi pn">
   <h2><i>3</i>Gửi cho lớp</h2>
   <div class="row" style="margin-bottom:12px"><label class="o" style="flex:2 1 260px">Tên bài giao<input type="text" id="tTen" maxlength="60"></label><label class="o" style="flex:1 1 180px">Hạn nộp (không bắt buộc)<input type="text" id="tHan" maxlength="40" placeholder="Ví dụ: tối thứ Sáu"></label></div>
-  <p class="note" id="chuaGui" hidden>Chọn ít nhất một phần bài tập ở bước 2.</p>
+  <p class="note" id="chuaGui" hidden>Chọn ít nhất một phần ở bước 2.</p>
   <div class="gui" id="gui" hidden>
     <div style="min-width:0">
       <div class="lnk"><input type="text" id="lk" readonly aria-label="Link bài giao"><button class="btn tl" type="button" id="bLk"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#chep"></use></svg>Chép link</button></div>
@@ -99,6 +109,7 @@ const luu=()=>store.set('gv-giao-bg',o);
 /* mở từ nút "Giao bài" ở mục lục giáo trình / trong bài giảng: ?sach=fazhan-sc2&bai=8 → lối về đầu trang đổi thành nút "Về mục lục" */
 {const q=new URLSearchParams(location.search),s=SACH.find(x=>x.id===q.get('sach'));if(s){o.sach=s.id;o.bai=q.get('bai')||'';
   const a=document.querySelector('.ph .back');a.className='btn tl ve-ml';a.href='/giao-trinh/#'+s.id;a.innerHTML=GV.IC('truoc')+'Về mục lục '+GV.esc(s.vi.replace('Phát triển Hán ngữ ',''))}}
+let phanSan=new URLSearchParams(location.search).get('phan');   // mở từ nút "Giao phần này" trong bài giảng: chọn sẵn phần đó
 let pg=null,chon=new Set(),tenTuDat=!!o.ten,hien=null,qrTai=null,cho=null;
 const baiCo=id=>{const s=SACH.find(x=>x.id===id),co=(window.GT_CO||{})[id];return (co&&co.length?co:Object.keys((s&&s.t)||{})).map(Number).sort((a,b)=>a-b)};
 $('sS').innerHTML=SACH.map(s=>'<option value="'+s.id+'">'+s.vi+' · '+s.zh+'</option>').join('');
@@ -113,15 +124,52 @@ function docBai(){pg=null;chon=new Set();$('phan').innerHTML='';$('dang').hidden
   $('ifr').src='/'+o.sach+'/bai-'+o.bai+'/?pgdoc=1'}
 addEventListener('message',e=>{const d=e.data&&e.data.pg;if(!d||e.source!==$('ifr').contentWindow)return;
   if(d.duong!==o.sach+'/bai-'+o.bai)return;pg=d;clearTimeout(cho);$('dang').hidden=true;$('ifr').src='about:blank';
-  const nho=(store.get('gv-giao-bg-phan')||{})[d.duong];chon=new Set((nho||[]).filter(k=>d.secs.some(s=>s.k===k)));
+  const nho=(store.get('gv-giao-bg-phan')||{})[d.duong],coPhan=!!(d.parts&&d.parts.length);
+  if(coPhan){const ma=new Set([...d.parts.flatMap(p=>p.ds.map(v=>v.k)),...cuoi(d).map(s=>s.k)]);chon=new Set((nho||[]).filter(k=>ma.has(k)));
+    const p=d.parts.find(p=>String(p.i)===phanSan);if(p)chon=new Set(p.ds.filter(v=>'abc'.includes(v.l)).map(v=>v.k));if(phanSan==='ca')chonCa();phanSan=null;
+    $('phan').classList.add('theo');$('bTat').textContent='Chọn cả bài';vePhan();ve();return}
+  $('phan').classList.remove('theo');$('bTat').textContent='Chọn tất cả';chon=new Set((nho||[]).filter(k=>d.secs.some(s=>s.k===k)));
   $('phan').innerHTML=d.secs.map(s=>'<label><input class="o-tich" type="checkbox" value="'+s.k+'"'+(chon.has(s.k)?' checked':'')+'><span>'+GV.esc(s.n)+'</span><small>'+s.cnt+' câu</small></label>').join('');
   ve()});
-$('phan').onchange=e=>{const c=e.target;if(c.type!=='checkbox')return;c.checked?chon.add(c.value):chon.delete(c.value);nhoPhan();ve()};
-$('bTat').onclick=()=>{if(!pg)return;pg.secs.forEach(s=>chon.add(s.k));$('phan').querySelectorAll('input').forEach(c=>c.checked=true);nhoPhan();ve()};
-$('bBo').onclick=()=>{chon.clear();$('phan').querySelectorAll('input').forEach(c=>c.checked=false);nhoPhan();ve()};
+/* --- chọn theo phần của bài (bài giảng gửi kèm parts): tích Phần N = từ mới + bài khoá + ngữ pháp; việc khác tích thêm --- */
+// cả bài = từ mới + bài khoá + ngữ pháp của mọi phần + bài tập cuối bài (phần luyện thêm tự tích)
+const maCa=()=>[...pg.parts.flatMap(p=>p.ds.filter(v=>'abc'.includes(v.l)).map(v=>v.k)),...cuoi(pg).map(s=>s.k)];
+const laCa=()=>maCa().every(k=>chon.has(k));
+function chonCa(){chon=new Set(maCa())}
+function cuoi(d){return d.secs.filter(s=>s.k!=='tu'&&!/^np/.test(s.k))}
+const soViec=v=>v.doc?v.doc+(v.l==='a'?' từ':' trang')+(v.cnt?' · '+v.cnt+' câu':''):v.cnt?v.cnt+' câu':'không chấm';
+function vePhan(){const o1=v=>'<label><input class="o-tich" type="checkbox" value="'+v.k+'"'+(chon.has(v.k)?' checked':'')+'><span><i lang="zh">'+v.z+'</i>'+v.n+'</span><small>'+soViec(v)+'</small></label>';
+  const bt=cuoi(pg),nBt=bt.filter(s=>chon.has(s.k)).length;
+  $('phan').innerHTML=pg.parts.map(p=>{const ch=p.ds.filter(v=>'abc'.includes(v.l)),th=p.ds.filter(v=>!'abc'.includes(v.l)),du=ch.every(v=>chon.has(v.k)),co=p.ds.some(v=>chon.has(v.k));
+    return '<section class="pb'+(co?' co':'')+'"><label class="dau"><input class="o-tich" type="checkbox" data-p="'+p.i+'"'+(du?' checked':'')+'><span><b>Phần '+p.i+'</b><i lang="zh">'+GV.esc(p.zh)+'</i><em>'+GV.esc([p.vi,p.doan].filter(Boolean).join(' · '))+'</em></span></label><div class="viec">'+ch.map(o1).join('')+'<p class="them">Giao thêm nếu cần</p>'+th.map(o1).join('')+'</div></section>'}).join('')
+    +(bt.length?'<section class="pb rong'+(nBt?' co':'')+'"><details'+(nBt||moBt?' open':'')+'><summary>Bài tập cuối bài<small>'+bt.length+' bài'+(nBt?' · đã chọn '+nBt:'')+'</small></summary><div class="viec">'+bt.map(s=>'<label><input class="o-tich" type="checkbox" value="'+s.k+'"'+(chon.has(s.k)?' checked':'')+'><span>'+GV.esc(s.n)+'</span><small>'+s.cnt+' câu</small></label>').join('')+'</div></details></section>':'');
+  const dt=$('phan').querySelector('details');if(dt)dt.ontoggle=()=>{moBt=dt.open}}
+let moBt=false;
+$('phan').onchange=e=>{const c=e.target;if(c.type!=='checkbox')return;
+  if(pg&&pg.parts&&pg.parts.length){const nh=c.dataset.p?'[data-p="'+c.dataset.p+'"]':'[value="'+c.value+'"]';
+    if(c.dataset.p){const p=pg.parts.find(p=>String(p.i)===c.dataset.p);p.ds.forEach(v=>{if(!c.checked)chon.delete(v.k);else if('abc'.includes(v.l))chon.add(v.k)})}else c.checked?chon.add(c.value):chon.delete(c.value);
+    nhoPhan();vePhan();ve();const m=$('phan').querySelector(nh);if(m)m.focus({preventScroll:true});return}
+  c.checked?chon.add(c.value):chon.delete(c.value);nhoPhan();ve()};
+$('bTat').onclick=()=>{if(!pg)return;if(pg.parts&&pg.parts.length){chonCa();nhoPhan();vePhan();ve();return}pg.secs.forEach(s=>chon.add(s.k));$('phan').querySelectorAll('input').forEach(c=>c.checked=true);nhoPhan();ve()};
+$('bBo').onclick=()=>{chon.clear();if(pg&&pg.parts&&pg.parts.length){nhoPhan();vePhan();ve();return}$('phan').querySelectorAll('input').forEach(c=>c.checked=false);nhoPhan();ve()};
 function nhoPhan(){if(!pg)return;const m=store.get('gv-giao-bg-phan')||{};m[pg.duong]=[...chon];store.set('gv-giao-bg-phan',m)}
-const tenTen=()=>o.ten.trim()||(pg?pg.ten+' · Bài tập':'');
-function ve(){const ks=pg?pg.secs.filter(s=>chon.has(s.k)):[],so=ks.reduce((a,s)=>a+s.cnt,0);
+const tenTen=()=>{if(o.ten.trim())return o.ten.trim();if(!pg)return'';if(!(pg.parts&&pg.parts.length))return pg.ten+' · Bài tập';
+  const ps=pg.parts.filter(p=>p.ds.some(v=>chon.has(v.k))),bt=cuoi(pg).some(s=>chon.has(s.k)),goc=pg.ten.split(' · ')[0];
+  if(laCa())return goc+' · Cả bài';
+  if(ps.length===1&&!bt)return(goc+' · Phần '+ps[0].i+' · '+ps[0].zh).slice(0,60);
+  return goc+' · '+[ps.length?'Phần '+ps.map(p=>p.i).join(', '):'',bt?'Bài tập':''].filter(Boolean).join(' + ')};
+function vePhanTin(){   // phần tổng + link + tin nhắn cho bài chọn theo phần
+  const ps=pg.parts.map(p=>({...p,ds:p.ds.filter(v=>chon.has(v.k))})).filter(p=>p.ds.length),bt=cuoi(pg).filter(s=>chon.has(s.k)),du=!!(ps.length||bt.length);
+  const cau=ps.reduce((a,p)=>a+p.ds.reduce((x,v)=>x+v.cnt,0),0)+bt.reduce((a,s)=>a+s.cnt,0),doc=ps.reduce((a,p)=>a+p.ds.reduce((x,v)=>x+v.doc,0),0);
+  $('tong').textContent=du?'Đã chọn: '+[laCa()?'Cả bài':'',ps.length?'Phần '+ps.map(p=>p.i).join(', '):'',bt.length?bt.length+' bài tập':''].filter(Boolean).slice(0,laCa()?1:9).join(' + ')+' · '+[doc?doc+' trang cần xem':'',cau?cau+' câu cần làm':''].filter(Boolean).join(', '):'Chưa chọn phần nào';
+  if(!tenTuDat)$('tTen').value=du?tenTen():'';$('gui').hidden=!du;$('chuaGui').hidden=du;if(!du){hien=null;return}
+  const phan=[...ps.flatMap(p=>p.ds.map(v=>v.k)),...bt.map(s=>s.k)].join(','),ten=tenTen(),lk=B.linkBG(GOC,pg.duong,ten,phan);
+  hien={lk};$('lk').value=lk;$('aThu').href=B.linkBG(location.origin,pg.duong,ten,phan);
+  const viec=(v,p)=>v.z+': '+({a:'xem '+v.doc+' từ mới',b:'nghe, đọc bài khoá'+(p.doan?' ('+p.doan+')':''),c:'ngữ pháp'+(v.cnt?', '+v.cnt+' câu':''),d:'dịch '+v.cnt+' câu với từ mới',e:'nghe hiểu, '+v.cnt+' câu',f:'nghe viết '+v.cnt+' câu',g:'chuẩn bị nói, lên lớp trình bày'})[v.l];
+  $('tin').textContent=ten+'\n'+ps.map(p=>(ps.length>1||bt.length?'Phần '+p.i+':\n':'')+p.ds.map(v=>'- '+viec(v,p)).join('\n')).join('\n')+(bt.length?(ps.length?'\n':'')+'Bài tập: '+bt.map(s=>s.n.split(/、| · /)[0]).join(', '):'')
+    +'\nCác em bấm link, gõ họ tên rồi học. Trang chỉ hiện phần được giao. Làm xong bấm "Nộp bài", chép mã và dán vào nhóm'+(o.han.trim()?' trước '+o.han.trim():'')+'.\n'+lk;
+  veQR(lk)}
+function ve(){if(pg&&pg.parts&&pg.parts.length)return vePhanTin();const ks=pg?pg.secs.filter(s=>chon.has(s.k)):[],so=ks.reduce((a,s)=>a+s.cnt,0);
   $('tong').textContent=pg?(ks.length?'Đã chọn '+ks.length+' phần · '+so+' câu cần làm':'Chưa chọn phần nào'):'';
   if(!tenTuDat)$('tTen').value=tenTen();
   const du=!!(pg&&ks.length);$('gui').hidden=!du;$('chuaGui').hidden=du||!pg;if(!du){hien=null;return}

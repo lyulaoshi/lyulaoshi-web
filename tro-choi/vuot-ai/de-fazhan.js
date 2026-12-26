@@ -16,10 +16,10 @@ window.VA_SACH=(window.VA_SACH||[]).concat([
 window.VA_BAI=(window.VA_BAI||[]).concat([
 
 B('fazhan-sc2',1,'入乡随俗','Nhập gia tùy tục',{
-  zhe:{zh:'V + 着',vi:'V + 着: trạng thái duy trì',huy:'Đang giữ nguyên đó',ct:'V + 着 (+ O): trạng thái đang duy trì; không dùng chung 着 và 了 sau một động từ.',s:30},
-  bude:{zh:'不得不 / 不能不 / 不会不',vi:'Phủ định kép',huy:'Phủ định hai lần là chắc chắn',ct:'Hai lần phủ định = khẳng định mạnh: 不会不 (chắc chắn), 不能不 (phải), 不得不 (đành phải) + V.',s:31},
-  bushi:{zh:'不是A，而是B',vi:'Không phải A mà là B',huy:'Không A mà là B',ct:'不是 + A，而是 + B: phủ nhận A, nhấn mạnh B mới đúng.',s:52},
-  tu:{zh:'补充词语',vi:'Từ vựng bài bổ sung',huy:'Giỏi từ vựng',ct:'Ôn từ vựng và cấu trúc trong phần bài bổ sung.',s:68}
+  zhe:{zh:'V + 着',vi:'V + 着: trạng thái duy trì',huy:'Đang giữ nguyên đó',ct:'V + 着 (+ O): trạng thái đang duy trì; không dùng chung 着 và 了 sau một động từ.',s:29},
+  bude:{zh:'不得不 / 不能不 / 不会不',vi:'Phủ định kép',huy:'Phủ định hai lần là chắc chắn',ct:'Hai lần phủ định = khẳng định mạnh: 不会不 (chắc chắn), 不能不 (phải), 不得不 (đành phải) + V.',s:30},
+  bushi:{zh:'不是A，而是B',vi:'Không phải A mà là B',huy:'Không A mà là B',ct:'不是 + A，而是 + B: phủ nhận A, nhấn mạnh B mới đúng.',s:50},
+  tu:{zh:'补充词语',vi:'Từ vựng bài bổ sung',huy:'Giỏi từ vựng',ct:'Ôn từ vựng và cấu trúc trong phần bài bổ sung.',s:66}
 },[
   S('s1','我|每天|早上|都|跟邻居|打招呼','Wǒ měitiān zǎoshang dōu gēn línjū dǎ zhāohu.','Mỗi sáng tôi đều chào hỏi hàng xóm.','tu'),
   S('s2','为了|不迟到|，|他|买了|一个|闹钟','Wèile bù chídào, tā mǎi le yí ge nàozhōng.','Để không đến muộn, anh ấy mua một cái đồng hồ báo thức.','tu'),
@@ -48,10 +48,10 @@ B('fazhan-sc2',1,'入乡随俗','Nhập gia tùy tục',{
 ]),
 
 B('fazhan-sc2',2,'儿子要回家','Con trai sắp về nhà',{
-  conglai:{zh:'从来',vi:'从来 + 不 / 没(有)',huy:'Xưa nay chưa từng',ct:'从来不 + V: xưa nay không; 从来没(有) + V + 过: chưa từng.',s:26},
-  bubu:{zh:'不A不B',vi:'不 A 不 B: vừa phải',huy:'Vừa vặn',ct:'不 + A + 不 + B (cặp tính từ trái nghĩa) = vừa phải: 不大不小.',s:27},
-  chusuo:{zh:'处所 + V着 + N',vi:'Câu tồn hiện',huy:'Ở đó có gì',ct:'Nơi chốn đứng đầu câu + V着 + vật: 墙上挂着一幅地图.',s:56},
-  tu:{zh:'补充词语',vi:'Từ vựng bài bổ sung',huy:'Giỏi từ vựng',ct:'Ôn từ vựng và cấu trúc trong phần bài bổ sung.',s:73}
+  conglai:{zh:'从来',vi:'从来 + 不 / 没(有)',huy:'Xưa nay chưa từng',ct:'从来不 + V: xưa nay không; 从来没(有) + V + 过: chưa từng.',s:25},
+  bubu:{zh:'不A不B',vi:'不 A 不 B: vừa phải',huy:'Vừa vặn',ct:'不 + A + 不 + B (cặp tính từ trái nghĩa) = vừa phải: 不大不小.',s:26},
+  chusuo:{zh:'处所 + V着 + N',vi:'Câu tồn hiện',huy:'Ở đó có gì',ct:'Nơi chốn đứng đầu câu + V着 + vật: 墙上挂着一幅地图.',s:54},
+  tu:{zh:'补充词语',vi:'Từ vựng bài bổ sung',huy:'Giỏi từ vựng',ct:'Ôn từ vựng và cấu trúc trong phần bài bổ sung.',s:71}
 },[
   S('s1','他|从来|不|吃|早饭','Tā cónglái bù chī zǎofàn.','Xưa nay anh ấy không ăn sáng.','conglai'),
   S('s2','墙角|放着|一个|垃圾箱','Qiángjiǎo fàng zhe yí ge lājīxiāng.','Ở góc tường đặt một cái thùng rác.','chusuo'),
@@ -80,11 +80,11 @@ B('fazhan-sc2',2,'儿子要回家','Con trai sắp về nhà',{
 ]),
 
 B('fazhan-sc2',3,'卖辣椒的女孩儿','Cô bé bán ớt',{
-  quxiang:{zh:'复合趋向补语',vi:'Bổ ngữ xu hướng kép',huy:'Ra vào đúng hướng',ct:'V + 上/下/进/出/回/过/起 + 来/去: 来 là về phía người nói, 去 là rời xa người nói.',s:28},
-  yiye:{zh:'一……也/都 + 不/没',vi:'Một … cũng không',huy:'Phủ định tuyệt đối',ct:'一 + lượng từ (+ N) + 都/也 + 不/没 + V: nhấn mạnh phủ định hoàn toàn.',s:29},
-  ji:{zh:'既……也/又……',vi:'Vừa … lại …',huy:'Một công đôi việc',ct:'S + 既 + A + 也/又 + B: hai tính chất cùng tồn tại.',s:46},
-  ba:{zh:'把 + O + V + 趋向补语',vi:'Câu 把 chỉ hướng',huy:'Mang đi đúng chỗ',ct:'S + 把 + O (vật xác định) + V + bổ ngữ xu hướng: sau động từ phải có bổ ngữ.',s:47},
-  tu:{zh:'补充词语',vi:'Từ vựng bài bổ sung',huy:'Giỏi từ vựng',ct:'Ôn từ vựng và cấu trúc trong phần bài bổ sung.',s:65}
+  quxiang:{zh:'复合趋向补语',vi:'Bổ ngữ xu hướng kép',huy:'Ra vào đúng hướng',ct:'V + 上/下/进/出/回/过/起 + 来/去: 来 là về phía người nói, 去 là rời xa người nói.',s:27},
+  yiye:{zh:'一……也/都 + 不/没',vi:'Một … cũng không',huy:'Phủ định tuyệt đối',ct:'一 + lượng từ (+ N) + 都/也 + 不/没 + V: nhấn mạnh phủ định hoàn toàn.',s:28},
+  ji:{zh:'既……也/又……',vi:'Vừa … lại …',huy:'Một công đôi việc',ct:'S + 既 + A + 也/又 + B: hai tính chất cùng tồn tại.',s:44},
+  ba:{zh:'把 + O + V + 趋向补语',vi:'Câu 把 chỉ hướng',huy:'Mang đi đúng chỗ',ct:'S + 把 + O (vật xác định) + V + bổ ngữ xu hướng: sau động từ phải có bổ ngữ.',s:45},
+  tu:{zh:'补充词语',vi:'Từ vựng bài bổ sung',huy:'Giỏi từ vựng',ct:'Ôn từ vựng và cấu trúc trong phần bài bổ sung.',s:63}
 },[
   S('s1','顾客|走|过来|问','Gùkè zǒu guòlái wèn.','Người khách đi tới hỏi.','quxiang'),
   S('s2','她|一个|辣椒|都|没卖出去','Tā yí ge làjiāo dōu méi mài chūqù.','Cô bé chẳng bán được quả ớt nào.','yiye'),
@@ -113,10 +113,10 @@ B('fazhan-sc2',3,'卖辣椒的女孩儿','Cô bé bán ớt',{
 ]),
 
 B('fazhan-sc2',4,'我和中国有个约会','Tôi có hẹn với Trung Quốc',{
-  shide:{zh:'（是）……的',vi:'Nhấn mạnh việc đã xảy ra',huy:'Hỏi đúng trọng tâm',ct:'S + (是) + thời gian/nơi chốn/cách thức + V + 的: nhấn mạnh chi tiết của việc đã xảy ra.',s:28},
-  budan:{zh:'不但……而且/还/也……',vi:'Không những … mà còn …',huy:'Đã hay còn hay hơn',ct:'Cùng chủ ngữ: S + 不但 + A，而且/还 + B. Khác chủ ngữ: 不但 + S1……，S2 + 也…….',s:29},
-  qishi:{zh:'其实',vi:'Thật ra',huy:'Nói lời thật lòng',ct:'其实 nói ra tình hình thực tế, đứng đầu câu hoặc sau chủ ngữ.',s:48},
-  tu:{zh:'补充词语',vi:'Từ vựng bài bổ sung',huy:'Giỏi từ vựng',ct:'Ôn từ vựng và cấu trúc trong phần bài bổ sung.',s:66}
+  shide:{zh:'（是）……的',vi:'Nhấn mạnh việc đã xảy ra',huy:'Hỏi đúng trọng tâm',ct:'S + (是) + thời gian/nơi chốn/cách thức + V + 的: nhấn mạnh chi tiết của việc đã xảy ra.',s:27},
+  budan:{zh:'不但……而且/还/也……',vi:'Không những … mà còn …',huy:'Đã hay còn hay hơn',ct:'Cùng chủ ngữ: S + 不但 + A，而且/还 + B. Khác chủ ngữ: 不但 + S1……，S2 + 也…….',s:28},
+  qishi:{zh:'其实',vi:'Thật ra',huy:'Nói lời thật lòng',ct:'其实 nói ra tình hình thực tế, đứng đầu câu hoặc sau chủ ngữ.',s:46},
+  tu:{zh:'补充词语',vi:'Từ vựng bài bổ sung',huy:'Giỏi từ vựng',ct:'Ôn từ vựng và cấu trúc trong phần bài bổ sung.',s:64}
 },[
   S('s1','我|是|从越南|来的','Wǒ shì cóng Yuènán lái de.','Tôi là người từ Việt Nam đến.','shide'),
   S('s2','你|是|怎么|来|学校的','Nǐ shì zěnme lái xuéxiào de?','Bạn đến trường bằng cách nào?','shide'),
@@ -145,8 +145,8 @@ B('fazhan-sc2',4,'我和中国有个约会','Tôi có hẹn với Trung Quốc',
 ]),
 
 B('fazhan-sc2',5,'为什么我一个人站着吃','Sao một mình tôi phải đứng ăn?',{
-  zhe:{zh:'V₁ + 着 + V₂',vi:'Vừa … vừa …',huy:'Một lúc hai việc',ct:'V₁ + 着 nói cách thức hoặc trạng thái đi kèm của động tác chính V₂.',s:24},
-  renzhi:{zh:'疑问代词 + 也/都',vi:'Ai cũng, gì cũng',huy:'Không trừ một ai',ct:'谁/什么/哪儿/什么时候/怎么 + 都/也: bất kỳ, không có ngoại lệ.',s:47}
+  zhe:{zh:'V₁ + 着 + V₂',vi:'Vừa … vừa …',huy:'Một lúc hai việc',ct:'V₁ + 着 nói cách thức hoặc trạng thái đi kèm của động tác chính V₂.',s:23},
+  renzhi:{zh:'疑问代词 + 也/都',vi:'Ai cũng, gì cũng',huy:'Không trừ một ai',ct:'谁/什么/哪儿/什么时候/怎么 + 都/也: bất kỳ, không có ngoại lệ.',s:45}
 },[
   S('s1','我|喜欢|听着音乐|开车','Wǒ xǐhuan tīngzhe yīnyuè kāichē.','Tôi thích vừa nghe nhạc vừa lái xe.','zhe'),
   S('s2','他|拿着伞|走了','Tā názhe sǎn zǒu le.','Anh ấy cầm ô đi rồi.','zhe'),
@@ -175,9 +175,9 @@ B('fazhan-sc2',5,'为什么我一个人站着吃','Sao một mình tôi phải �
 ]),
 
 B('fazhan-sc2',6,'我这里一切都好','Ở chỗ con mọi thứ đều tốt',{
-  yue:{zh:'越 A 越 B',vi:'Càng … càng …',huy:'Càng chơi càng hay',ct:'越 A 越 B: mức độ của B thay đổi theo A.',s:23},
-  keneng:{zh:'V + 得/不 + C',vi:'Bổ ngữ khả năng',huy:'Làm được hay không',ct:'V + 得/不 + bổ ngữ kết quả hoặc xu hướng: có thể hay không thể đạt kết quả.',s:44},
-  tu:{zh:'可能补语词语',vi:'Cụm bổ ngữ khả năng',huy:'Thuộc cụm cố định',ct:'Ôn các cụm V不C hay gặp trong bài bổ sung.',s:62}
+  yue:{zh:'越 A 越 B',vi:'Càng … càng …',huy:'Càng chơi càng hay',ct:'越 A 越 B: mức độ của B thay đổi theo A.',s:22},
+  keneng:{zh:'V + 得/不 + C',vi:'Bổ ngữ khả năng',huy:'Làm được hay không',ct:'V + 得/不 + bổ ngữ kết quả hoặc xu hướng: có thể hay không thể đạt kết quả.',s:42},
+  tu:{zh:'可能补语词语',vi:'Cụm bổ ngữ khả năng',huy:'Thuộc cụm cố định',ct:'Ôn các cụm V不C hay gặp trong bài bổ sung.',s:60}
 },[
   S('s1','汉语|越学|越|有意思','Hànyǔ yuè xué yuè yǒu yìsi.','Tiếng Hán càng học càng thú vị.','yue'),
   S('s2','雨|越下|越大','Yǔ yuè xià yuè dà.','Mưa càng lúc càng to.','yue'),
@@ -207,10 +207,10 @@ B('fazhan-sc2',6,'我这里一切都好','Ở chỗ con mọi thứ đều tốt
 ]),
 
 B('fazhan-sc2',7,'我要去埃及','Tôi muốn đến Ai Cập',{
-  qilai:{zh:'V/Adj + 起来',vi:'Bắt đầu và tiếp diễn',huy:'Khởi động nào',ct:'V/Adj + 起来: bắt đầu và tiếp tục. Có tân ngữ thì đặt giữa 起 và 来.',s:35},
-  shenme:{zh:'V + 什么',vi:'Ngăn cản, phủ định',huy:'Thôi ngay đi',ct:'V + 什么 (+ O): không phải câu hỏi mà là ngăn cản, khuyên đừng làm.',s:36},
-  deliao:{zh:'V + 得了/不了',vi:'Được hay không được',huy:'Lượng sức mình',ct:'V + 得了/不了 (liǎo): có thể hoặc không thể làm, hoặc làm hết.',s:54},
-  xiaqu:{zh:'V/Adj + 下去',vi:'Tiếp tục',huy:'Kiên trì đến cùng',ct:'V/Adj + 下去: việc đã bắt đầu và sẽ còn tiếp tục.',s:55}
+  qilai:{zh:'V/Adj + 起来',vi:'Bắt đầu và tiếp diễn',huy:'Khởi động nào',ct:'V/Adj + 起来: bắt đầu và tiếp tục. Có tân ngữ thì đặt giữa 起 và 来.',s:34},
+  shenme:{zh:'V + 什么',vi:'Ngăn cản, phủ định',huy:'Thôi ngay đi',ct:'V + 什么 (+ O): không phải câu hỏi mà là ngăn cản, khuyên đừng làm.',s:35},
+  deliao:{zh:'V + 得了/不了',vi:'Được hay không được',huy:'Lượng sức mình',ct:'V + 得了/不了 (liǎo): có thể hoặc không thể làm, hoặc làm hết.',s:52},
+  xiaqu:{zh:'V/Adj + 下去',vi:'Tiếp tục',huy:'Kiên trì đến cùng',ct:'V/Adj + 下去: việc đã bắt đầu và sẽ còn tiếp tục.',s:53}
 },[
   S('s1','听了我的话|，|她|笑了起来','Tīngle wǒ de huà, tā xiàole qǐlái.','Nghe tôi nói, cô ấy bật cười.','qilai'),
   S('s2','他|高兴得|唱起|歌来','Tā gāoxìng de chàngqǐ gē lái.','Anh ấy vui đến mức hát lên.','qilai'),
@@ -239,9 +239,9 @@ B('fazhan-sc2',7,'我要去埃及','Tôi muốn đến Ai Cập',{
 ]),
 
 B('fazhan-sc2',8,'旧梦','Giấc mơ xưa',{
-  bi:{zh:'A 比 B + Adj',vi:'Câu so sánh 比',huy:'So đâu trúng đó',ct:'A 比 B + Adj: không thêm 很, 非常, 太. Phủ định: A 没有 B + Adj.',s:29},
-  shuliang:{zh:'A 比 B + Adj + 数量',vi:'Hơn bao nhiêu',huy:'Đo đếm rõ ràng',ct:'Mức chênh lệch đứng sau tính từ: 一点儿, 得多, 多了, 五岁.',s:30},
-  geng:{zh:'A 比 B + 还/更 + Adj',vi:'Còn hơn',huy:'Hơn nữa, hơn mãi',ct:'还/更 + Adj: B đã đạt mức nào đó, A còn hơn thế; không thêm 一点儿, 得多.',s:58}
+  bi:{zh:'A 比 B + Adj',vi:'Câu so sánh 比',huy:'So đâu trúng đó',ct:'A 比 B + Adj: không thêm 很, 非常, 太. Phủ định: A 没有 B + Adj.',s:28},
+  shuliang:{zh:'A 比 B + Adj + 数量',vi:'Hơn bao nhiêu',huy:'Đo đếm rõ ràng',ct:'Mức chênh lệch đứng sau tính từ: 一点儿, 得多, 多了, 五岁.',s:29},
+  geng:{zh:'A 比 B + 还/更 + Adj',vi:'Còn hơn',huy:'Hơn nữa, hơn mãi',ct:'还/更 + Adj: B đã đạt mức nào đó, A còn hơn thế; không thêm 一点儿, 得多.',s:56}
 },[
   S('s1','今天|比|昨天|冷','Jīntiān bǐ zuótiān lěng.','Hôm nay lạnh hơn hôm qua.','bi'),
   S('s2','弟弟|没有|我|高','Dìdi méiyǒu wǒ gāo.','Em trai không cao bằng tôi.','bi'),
@@ -303,10 +303,10 @@ B('fazhan-sc2',9,'爱的教育','Giáo dục bằng tình yêu',{
 ]),
 
 B('fazhan-sc2',10,'快乐，其实很简单','Niềm vui thật ra rất đơn giản',{
-  yimm:{zh:'一M一M（地）+ V',vi:'Lần lượt từng cái một',huy:'Đâu ra đấy',ct:'一 + lượng từ + 一 + lượng từ (+ 地) + V: làm lần lượt từng đơn vị; đứng trước động từ.',s:28},
-  yitian:{zh:'一天比一天 + Adj',vi:'Ngày càng',huy:'Mỗi ngày một khá',ct:'一天/一年/一次 + 比 + 一天/一年/一次 + Adj / VP: thay đổi dần; không thêm 很.',s:29},
-  dongliang:{zh:'V + 动量补语',vi:'Bổ ngữ chỉ số lần',huy:'Đếm không sót',ct:'V (+ 过/了) + đại từ + số lần; V (+ 了) + số lần + danh từ: 见过他两次、看了一遍课文.',s:46},
-  tu:{zh:'补充练习 · 使',vi:'A 使 B + cảm xúc',huy:'Giỏi từ vựng',ct:'A 使 B + Adj / VP: A làm cho B thế nào; không dùng để sai bảo.',s:64}
+  yimm:{zh:'一M一M（地）+ V',vi:'Lần lượt từng cái một',huy:'Đâu ra đấy',ct:'一 + lượng từ + 一 + lượng từ (+ 地) + V: làm lần lượt từng đơn vị; đứng trước động từ.',s:27},
+  yitian:{zh:'一天比一天 + Adj',vi:'Ngày càng',huy:'Mỗi ngày một khá',ct:'一天/一年/一次 + 比 + 一天/一年/一次 + Adj / VP: thay đổi dần; không thêm 很.',s:28},
+  dongliang:{zh:'V + 动量补语',vi:'Bổ ngữ chỉ số lần',huy:'Đếm không sót',ct:'V (+ 过/了) + đại từ + số lần; V (+ 了) + số lần + danh từ: 见过他两次、看了一遍课文.',s:45},
+  tu:{zh:'补充练习 · 使',vi:'A 使 B + cảm xúc',huy:'Giỏi từ vựng',ct:'A 使 B + Adj / VP: A làm cho B thế nào; không dùng để sai bảo.',s:63}
 },[
   S('s1','她|一张一张地|打印|文件','Tā yì zhāng yì zhāng de dǎyìn wénjiàn.','Cô ấy in tài liệu từng tờ một.','yimm'),
   S('s2','请|大家|一个一个地|上车','Qǐng dàjiā yí ge yí ge de shàng chē.','Mời mọi người lên xe từng người một.','yimm'),
@@ -336,10 +336,10 @@ B('fazhan-sc2',10,'快乐，其实很简单','Niềm vui thật ra rất đơn g
 ]),
 
 B('fazhan-sc2',11,'书本里的蚂蚁','Chú kiến trong sách',{
-  shenme:{zh:'谁 / 什么 / 哪儿（不定指）',vi:'Đại từ nghi vấn không để hỏi',huy:'Hỏi mà không hỏi',ct:'谁 / 什么 / 哪儿 / 哪天 chỉ người, vật, nơi, lúc chưa rõ hoặc không cần nói rõ: 想吃点儿什么吗？',s:25},
-  jiu:{zh:'……什么就……什么',vi:'Gì … thì … nấy',huy:'Hô ứng ăn ý',ct:'Hai đại từ nghi vấn giống nhau ở hai vế, cùng chỉ một người / vật / nơi / cách: 你吃什么，我就吃什么。',s:26},
-  chulai:{zh:'V + 出来',vi:'Nhận ra, tạo ra',huy:'Mắt tinh tai thính',ct:'V + 出来: qua hành động mà nhận ra điều chưa rõ hoặc làm cái mới xuất hiện; không làm được thì V + 不 + 出来.',s:46},
-  tu:{zh:'补充练习 · 再也不',vi:'Không bao giờ … nữa',huy:'Nói là làm',ct:'再也不 + V + 了: từ nay không lặp lại nữa.',s:66}
+  shenme:{zh:'谁 / 什么 / 哪儿（不定指）',vi:'Đại từ nghi vấn không để hỏi',huy:'Hỏi mà không hỏi',ct:'谁 / 什么 / 哪儿 / 哪天 chỉ người, vật, nơi, lúc chưa rõ hoặc không cần nói rõ: 想吃点儿什么吗？',s:24},
+  jiu:{zh:'……什么就……什么',vi:'Gì … thì … nấy',huy:'Hô ứng ăn ý',ct:'Hai đại từ nghi vấn giống nhau ở hai vế, cùng chỉ một người / vật / nơi / cách: 你吃什么，我就吃什么。',s:25},
+  chulai:{zh:'V + 出来',vi:'Nhận ra, tạo ra',huy:'Mắt tinh tai thính',ct:'V + 出来: qua hành động mà nhận ra điều chưa rõ hoặc làm cái mới xuất hiện; không làm được thì V + 不 + 出来.',s:44},
+  tu:{zh:'补充练习 · 再也不',vi:'Không bao giờ … nữa',huy:'Nói là làm',ct:'再也不 + V + 了: từ nay không lặp lại nữa.',s:64}
 },[
   S('s1','它|好像|听到|谁|在说话','Tā hǎoxiàng tīngdào shéi zài shuō huà.','Nó dường như nghe thấy ai đó đang nói.','shenme'),
   S('s2','我们|找|哪儿|坐一会儿|吧','Wǒmen zhǎo nǎr zuò yíhuìr ba.','Mình tìm chỗ nào ngồi một lát đi.','shenme'),
@@ -369,10 +369,10 @@ B('fazhan-sc2',11,'书本里的蚂蚁','Chú kiến trong sách',{
 ]),
 
 B('fazhan-sc2',12,'是“枕头”，不是“针头”','Là “cái gối”, không phải “kim tiêm”',{
-  laishuo:{zh:'对……来说',vi:'Đối với … mà nói',huy:'Góc nhìn riêng',ct:'对 + người / đối tượng + 来说: nêu ý kiến từ góc nhìn của đối tượng đó.',s:27},
-  bacheng:{zh:'把 + A + V成 + B',vi:'Biến A thành B',huy:'Biến hoá khéo',ct:'S + 把 + A + V 成 + B: qua hành động, A thành ra B (đổi hoặc nhầm thành).',s:28},
-  fanwen:{zh:'反问句',vi:'Câu hỏi tu từ',huy:'Hỏi mà khẳng định',ct:'不是……吗 = khẳng định; 有这么……吗 / 能……吗 = phủ định. Không cần trả lời.',s:50},
-  tu:{zh:'补充练习 · 明明',vi:'Rõ ràng là … (mà lại)',huy:'Bắt bài tài tình',ct:'S + 明明 + V，却 / 怎么……: sự thật hiển nhiên mà vế sau lại trái ngược.',s:68}
+  laishuo:{zh:'对……来说',vi:'Đối với … mà nói',huy:'Góc nhìn riêng',ct:'对 + người / đối tượng + 来说: nêu ý kiến từ góc nhìn của đối tượng đó.',s:26},
+  bacheng:{zh:'把 + A + V成 + B',vi:'Biến A thành B',huy:'Biến hoá khéo',ct:'S + 把 + A + V 成 + B: qua hành động, A thành ra B (đổi hoặc nhầm thành).',s:27},
+  fanwen:{zh:'反问句',vi:'Câu hỏi tu từ',huy:'Hỏi mà khẳng định',ct:'不是……吗 = khẳng định; 有这么……吗 / 能……吗 = phủ định. Không cần trả lời.',s:48},
+  tu:{zh:'补充练习 · 明明',vi:'Rõ ràng là … (mà lại)',huy:'Bắt bài tài tình',ct:'S + 明明 + V，却 / 怎么……: sự thật hiển nhiên mà vế sau lại trái ngược.',s:66}
 },[
   S('s1','对我来说|汉语的四声|真是|太难了','Duì wǒ lái shuō, Hànyǔ de sìshēng zhēn shì tài nán le.','Đối với tôi, bốn thanh tiếng Trung thật quá khó.','laishuo'),
   S('s2','对孩子们来说|玩儿|是|最高兴的事','Duì háizimen lái shuō, wánr shì zuì gāoxìng de shì.','Với trẻ con, chơi là chuyện vui nhất.','laishuo'),
@@ -404,7 +404,7 @@ B('fazhan-sc2',12,'是“枕头”，不是“针头”','Là “cái gối”, 
 B('fazhan-sc2',13,'中国来信改变了我的生活','Bức thư từ Trung Quốc đổi đời tôi',{
   chule:{zh:'除了……以外',vi:'Ngoài / trừ … ra',huy:'Thêm bớt tài tình',ct:'除了 A（以外），还 / 也……: cộng thêm. 除了 A（以外），都……: loại A ra.',s:22},
   bushi:{zh:'不是 A 就是 B',vi:'Không A thì B',huy:'Đoán trúng một trong hai',ct:'Một trong hai A, B chắc chắn đúng. Khác 不是……而是…….',s:23},
-  chongdie:{zh:'名量词重叠',vi:'Lặp danh từ, lượng từ',huy:'Ai cũng như ai',ct:'人人 / 个个 / 天天 = mỗi, tất cả; thường đi với 都, không làm tân ngữ.',s:45},
+  chongdie:{zh:'名量词重叠',vi:'Lặp danh từ, lượng từ',huy:'Ai cũng như ai',ct:'人人 / 个个 / 天天 = mỗi, tất cả; thường đi với 都, không làm tân ngữ.',s:44},
   tu:{zh:'由于 · 连忙 · 并且',vi:'Do, vội, hơn nữa',huy:'Chữ nghĩa trôi chảy',ct:'由于 + nguyên nhân; 连忙 chỉ việc đã xảy ra; 并且 nối hai động từ.',s:14}
 },[
   S('s1','除了汉语以外|他|还|会|法语','Chúle Hànyǔ yǐwài, tā hái huì Fǎyǔ.','Ngoài tiếng Trung, anh ấy còn biết tiếng Pháp.','chule'),
@@ -435,9 +435,9 @@ B('fazhan-sc2',13,'中国来信改变了我的生活','Bức thư từ Trung Qu�
 ]),
 
 B('fazhan-sc2',14,'第一次打的','Lần đầu đi taxi',{
-cheng:{zh:'百、千、万',vi:'Cách đọc số lớn',huy:'Đếm tiền như thần',ct:'Đếm theo bậc 万: 15.000 = 一万五千; số 0 ở giữa đọc 零.',s:26},
-  bei:{zh:'被字句',vi:'Câu bị động',huy:'Không sợ bị động',ct:'S + 被 / 让 / 叫 + N + V + thành phần khác; phủ định 没 đứng trước 被.',s:52},
-  xinghao:{zh:'幸好……才……',vi:'May mà … mới …',huy:'Gặp may đúng lúc',ct:'幸好 + điều kiện thuận lợi，才 / 就 + kết quả tốt.',s:53},
+cheng:{zh:'百、千、万',vi:'Cách đọc số lớn',huy:'Đếm tiền như thần',ct:'Đếm theo bậc 万: 15.000 = 一万五千; số 0 ở giữa đọc 零.',s:25},
+  bei:{zh:'被字句',vi:'Câu bị động',huy:'Không sợ bị động',ct:'S + 被 / 让 / 叫 + N + V + thành phần khác; phủ định 没 đứng trước 被.',s:50},
+  xinghao:{zh:'幸好……才……',vi:'May mà … mới …',huy:'Gặp may đúng lúc',ct:'幸好 + điều kiện thuận lợi，才 / 就 + kết quả tốt.',s:51},
   tu:{zh:'稍微 · 果然 · 就是',vi:'Một chút, quả nhiên, cứ nhất định',huy:'Dùng từ đắt',ct:'稍微 + V + 一下 / 一点儿; 果然 = đúng như dự đoán; 就是 = kiên quyết.',s:20}
 },[
   S('s1','我|赶紧|借了|一万五千|块钱','Wǒ gǎnjǐn jiè le yíwàn wǔqiān kuài qián.','Tôi vội vay 15.000 tệ.','cheng'),
@@ -468,9 +468,9 @@ cheng:{zh:'百、千、万',vi:'Cách đọc số lớn',huy:'Đếm tiền như
 ]),
 
 B('fazhan-sc2',15,'飞回来的信鸽','Chú bồ câu đưa thư bay về',{
-ashia:{zh:'A是A，可是……',vi:'… thì … thật, nhưng …',huy:'Khen trước chê sau',ct:'A + 是 + A，但是 / 可是 / 就是 + ý ngược lại.',s:27},
-  dang:{zh:'当……的时候',vi:'Khi …',huy:'Đúng thời điểm',ct:'当 + sự việc + 的时候，câu chính.',s:52},
-  beidong:{zh:'无标记被动句',vi:'Bị động không cần 被',huy:'Bị động ẩn',ct:'Vật chịu tác động + (trạng ngữ) + V + kết quả: 伤治好了。',s:53},
+ashia:{zh:'A是A，可是……',vi:'… thì … thật, nhưng …',huy:'Khen trước chê sau',ct:'A + 是 + A，但是 / 可是 / 就是 + ý ngược lại.',s:26},
+  dang:{zh:'当……的时候',vi:'Khi …',huy:'Đúng thời điểm',ct:'当 + sự việc + 的时候，câu chính.',s:50},
+  beidong:{zh:'无标记被动句',vi:'Bị động không cần 被',huy:'Bị động ẩn',ct:'Vật chịu tác động + (trạng ngữ) + V + kết quả: 伤治好了。',s:51},
   tu:{zh:'任何 · 几乎',vi:'Bất cứ, gần như',huy:'Dùng từ đắt',ct:'任何 + N + 都 / 也; 几乎 + V / Adj = gần như.',s:11}
 },[
   S('s1','这件衣服|好看是好看|就是|太贵了','Zhè jiàn yīfu hǎokàn shì hǎokàn, jiùshì tài guì le.','Áo này đẹp thì đẹp, chỉ là đắt quá.','ashia'),
@@ -501,9 +501,9 @@ ashia:{zh:'A是A，可是……',vi:'… thì … thật, nhưng …',huy:'Khen 
 ]),
 
 B('fazhan-sc2',16,'把表拨快三分钟','Vặn đồng hồ nhanh ba phút',{
-ba:{zh:'把…拨快三分钟',vi:'把 + O + V + số lượng',huy:'Chỉnh giờ chuẩn',ct:'S + 把 + O + V + số lượng: 把表拨快三分钟。',s:24},
-  fanwen:{zh:'反问句',vi:'Câu hỏi ngược',huy:'Hỏi mà như khẳng định',ct:'为什么 / 谁 / 怎么 / 哪儿 …呢: phủ định = khẳng định mạnh.',s:51},
-  nandao:{zh:'难道……吗',vi:'Chẳng lẽ … sao',huy:'Phản vấn đỉnh cao',ct:'难道 + S + (不) V + 吗？',s:52},
+ba:{zh:'把…拨快三分钟',vi:'把 + O + V + số lượng',huy:'Chỉnh giờ chuẩn',ct:'S + 把 + O + V + số lượng: 把表拨快三分钟。',s:23},
+  fanwen:{zh:'反问句',vi:'Câu hỏi ngược',huy:'Hỏi mà như khẳng định',ct:'为什么 / 谁 / 怎么 / 哪儿 …呢: phủ định = khẳng định mạnh.',s:49},
+  nandao:{zh:'难道……吗',vi:'Chẳng lẽ … sao',huy:'Phản vấn đỉnh cao',ct:'难道 + S + (不) V + 吗？',s:50},
   tu:{zh:'守时 · 准时 · 当上',vi:'Đúng giờ, được làm',huy:'Dùng từ đắt',ct:'守时 tả tính cách; 准时 tả hành động; 当上 = được làm.',s:13}
 },[
   S('s1','我|把表|拨快了|三分钟','Wǒ bǎ biǎo bōkuài le sān fēnzhōng.','Tôi vặn đồng hồ nhanh ba phút.','ba'),
@@ -534,10 +534,10 @@ ba:{zh:'把…拨快三分钟',vi:'把 + O + V + số lượng',huy:'Chỉnh gi�
 ]),
 
 B('fazhan-sc2',17,'约会','Cuộc hẹn',{
-jinguan:{zh:'尽管……但是……',vi:'Mặc dù … nhưng …',huy:'Dù sao vẫn làm',ct:'尽管 + sự thật，但是 / 可是 / 却 / 还是 + ý chuyển.',s:27},
-  daodi1:{zh:'到底（终于）',vi:'Cuối cùng cũng',huy:'Về đích',ct:'到底 + V + 了 = 终于.',s:28},
-  daodi2:{zh:'到底……？',vi:'Rốt cuộc …?',huy:'Hỏi cho ra lẽ',ct:'到底 + V 不 V / 谁 / 什么; không đi với 吗.',s:54},
-  tu:{zh:'于是 · 特意 · 朝',vi:'Thế là, cất công, về phía',huy:'Dùng từ đắt',ct:'于是 nối việc; 特意 + V; 朝 + hướng + V.',s:39}
+jinguan:{zh:'尽管……但是……',vi:'Mặc dù … nhưng …',huy:'Dù sao vẫn làm',ct:'尽管 + sự thật，但是 / 可是 / 却 / 还是 + ý chuyển.',s:26},
+  daodi1:{zh:'到底（终于）',vi:'Cuối cùng cũng',huy:'Về đích',ct:'到底 + V + 了 = 终于.',s:27},
+  daodi2:{zh:'到底……？',vi:'Rốt cuộc …?',huy:'Hỏi cho ra lẽ',ct:'到底 + V 不 V / 谁 / 什么; không đi với 吗.',s:52},
+  tu:{zh:'于是 · 特意 · 朝',vi:'Thế là, cất công, về phía',huy:'Dùng từ đắt',ct:'于是 nối việc; 特意 + V; 朝 + hướng + V.',s:38}
 },[
   S('s1','尽管下雨|他|还是|来了','Jǐnguǎn xià yǔ, tā háishi lái le.','Dù mưa, anh ấy vẫn đến.','jinguan'),
   S('s2','找了半天|我|到底|找到了','Zhǎo le bàntiān, wǒ dàodǐ zhǎodào le.','Tìm mãi cuối cùng cũng thấy.','daodi1'),
@@ -567,10 +567,10 @@ jinguan:{zh:'尽管……但是……',vi:'Mặc dù … nhưng …',huy:'Dù sa
 ]),
 
 B('fazhan-sc2',18,'听电影','Nghe phim',{
-jishi:{zh:'即使……也……',vi:'Cho dù … cũng …',huy:'Không gì cản nổi',ct:'即使 + giả định，也 + kết quả không đổi.',s:28},
-  lai:{zh:'十来个',vi:'Số ước lượng với 来',huy:'Ước lượng chuẩn',ct:'Số (十/百/千) + 来 + lượng từ: chừng …',s:51},
-  shide:{zh:'好像……似的',vi:'Như là …',huy:'Bậc thầy ví von',ct:'（好）像 + N / VP + 似的.',s:52},
-  tu:{zh:'亲眼 · 不时 · 左右',vi:'Tận mắt, chốc chốc, chừng',huy:'Dùng từ đắt',ct:'亲眼 + 看; 不时（地）+ V; số lượng + 左右.',s:43}
+jishi:{zh:'即使……也……',vi:'Cho dù … cũng …',huy:'Không gì cản nổi',ct:'即使 + giả định，也 + kết quả không đổi.',s:27},
+  lai:{zh:'十来个',vi:'Số ước lượng với 来',huy:'Ước lượng chuẩn',ct:'Số (十/百/千) + 来 + lượng từ: chừng …',s:49},
+  shide:{zh:'好像……似的',vi:'Như là …',huy:'Bậc thầy ví von',ct:'（好）像 + N / VP + 似的.',s:50},
+  tu:{zh:'亲眼 · 不时 · 左右',vi:'Tận mắt, chốc chốc, chừng',huy:'Dùng từ đắt',ct:'亲眼 + 看; 不时（地）+ V; số lượng + 左右.',s:42}
 },[
   S('s1','即使下雨|我们|也|要去','Jíshǐ xià yǔ, wǒmen yě yào qù.','Dù mưa chúng tôi vẫn đi.','jishi'),
   S('s2','教室里|有|二十来个|学生','Jiàoshì li yǒu èrshí lái ge xuésheng.','Lớp có chừng hai mươi học sinh.','lai'),
@@ -600,10 +600,10 @@ jishi:{zh:'即使……也……',vi:'Cho dù … cũng …',huy:'Không gì c�
 ]),
 
 B('fazhan-sc2',19,'笔友','Bạn qua thư',{
-zhiyou:{zh:'只有……才……',vi:'Chỉ có … mới …',huy:'Chìa khoá duy nhất',ct:'只有 + điều kiện duy nhất，才 + kết quả.',s:26},
-  shide:{zh:'是……的',vi:'Nêu nhận xét',huy:'Lời khẳng định',ct:'S + 是 + đánh giá + 的.',s:50},
-  haozai:{zh:'好在',vi:'May mà',huy:'Người may mắn',ct:'Bất lợi，好在 + điều may.',s:51},
-  tu:{zh:'曾经 · 保持 · 接受',vi:'Đã từng, giữ, nhận',huy:'Dùng từ đắt',ct:'曾经 + V + 过; 保持联系; 接受礼物.',s:34}
+zhiyou:{zh:'只有……才……',vi:'Chỉ có … mới …',huy:'Chìa khoá duy nhất',ct:'只有 + điều kiện duy nhất，才 + kết quả.',s:25},
+  shide:{zh:'是……的',vi:'Nêu nhận xét',huy:'Lời khẳng định',ct:'S + 是 + đánh giá + 的.',s:48},
+  haozai:{zh:'好在',vi:'May mà',huy:'Người may mắn',ct:'Bất lợi，好在 + điều may.',s:49},
+  tu:{zh:'曾经 · 保持 · 接受',vi:'Đã từng, giữ, nhận',huy:'Dùng từ đắt',ct:'曾经 + V + 过; 保持联系; 接受礼物.',s:33}
 },[
   S('s1','只有|努力|才能|进步','Zhǐyǒu nǔlì cái néng jìnbù.','Chỉ có cố gắng mới tiến bộ.','zhiyou'),
   S('s2','你的看法|是|对|的','Nǐ de kànfǎ shì duì de.','Ý bạn là đúng.','shide'),
@@ -633,9 +633,9 @@ zhiyou:{zh:'只有……才……',vi:'Chỉ có … mới …',huy:'Chìa khoá
 ]),
 
 B('fazhan-sc2',20,'第一人格','Nhân cách hàng đầu',{
-ba:{zh:'把……V一下',vi:'Làm một lát',huy:'Việc gọn gàng',ct:'S + 把 + O + V（一/了）V / V一下.',s:30},
-  cong:{zh:'从……起',vi:'Kể từ …',huy:'Mốc khởi đầu',ct:'从 + mốc thời gian + 起.',s:50},
-  qian:{zh:'千万',vi:'Nhất định',huy:'Dặn dò chu đáo',ct:'千万 + 别 / 要 + V (câu cầu khiến).',s:51},
+ba:{zh:'把……V一下',vi:'Làm một lát',huy:'Việc gọn gàng',ct:'S + 把 + O + V（一/了）V / V一下.',s:29},
+  cong:{zh:'从……起',vi:'Kể từ …',huy:'Mốc khởi đầu',ct:'从 + mốc thời gian + 起.',s:48},
+  qian:{zh:'千万',vi:'Nhất định',huy:'Dặn dò chu đáo',ct:'千万 + 别 / 要 + V (câu cầu khiến).',s:49},
   tu:{zh:'亲手 · 整整 · 靠',vi:'Tự tay, tròn, dựa vào',huy:'Dùng từ đắt',ct:'亲手 + V; 整整 + V + thời lượng; 靠 + N.',s:18}
 },[
   S('s1','你|把房间|打扫|一下','Nǐ bǎ fángjiān dǎsǎo yíxià.','Cậu dọn phòng chút.','ba'),
@@ -666,9 +666,9 @@ ba:{zh:'把……V一下',vi:'Làm một lát',huy:'Việc gọn gàng',ct:'S + 
 ]),
 
 B('fazhan-sc2',21,'愚公移山','Ngu Công dời núi',{
-buguan:{zh:'不管……都……',vi:'Bất kể … đều …',huy:'Không điều kiện nào cản',ct:'不管 + nghi vấn，S + 都/也 + V.',s:30},
-  zaishuo:{zh:'再说',vi:'Hơn nữa',huy:'Lý lẽ dồi dào',ct:'Lý do 1，再说 + lý do 2.',s:31},
-  daodi:{zh:'V到底',vi:'Đến cùng',huy:'Người kiên trì',ct:'V + 到底.',s:55},
+buguan:{zh:'不管……都……',vi:'Bất kể … đều …',huy:'Không điều kiện nào cản',ct:'不管 + nghi vấn，S + 都/也 + V.',s:29},
+  zaishuo:{zh:'再说',vi:'Hơn nữa',huy:'Lý lẽ dồi dào',ct:'Lý do 1，再说 + lý do 2.',s:30},
+  daodi:{zh:'V到底',vi:'Đến cùng',huy:'Người kiên trì',ct:'V + 到底.',s:53},
   tu:{zh:'赞成 · 带领 · 感动',vi:'Tán thành, dẫn dắt, cảm động',huy:'Dùng từ đắt',ct:'赞成 + 意见; 带领 + 人; 被…感动.',s:16}
 },[
   S('s1','不管|多难|我|都要学','Bùguǎn duō nán, wǒ dōu yào xué.','Khó mấy tôi cũng học.','buguan'),
@@ -699,10 +699,10 @@ buguan:{zh:'不管……都……',vi:'Bất kể … đều …',huy:'Không đ
 ]),
 
 B('fazhan-sc2',22,'卡','Thẻ',{
-bubi:{zh:'不必',vi:'Không cần',huy:'Người thong thả',ct:'不必 + V / Adj.',s:24},
-  zhiyao:{zh:'只要……就……',vi:'Chỉ cần … là …',huy:'Điều kiện đủ',ct:'只要 + điều kiện，就 + kết quả.',s:25},
-  jiran:{zh:'既然……就……',vi:'Đã … thì …',huy:'Người quyết đoán',ct:'既然 + sự thật，就 + kết luận.',s:53},
-  tu:{zh:'代替 · 计划 · 密码',vi:'Thay thế, kế hoạch, mật khẩu',huy:'Dùng từ đắt',ct:'代替 + N; 订计划; 输入密码.',s:34}
+bubi:{zh:'不必',vi:'Không cần',huy:'Người thong thả',ct:'不必 + V / Adj.',s:23},
+  zhiyao:{zh:'只要……就……',vi:'Chỉ cần … là …',huy:'Điều kiện đủ',ct:'只要 + điều kiện，就 + kết quả.',s:24},
+  jiran:{zh:'既然……就……',vi:'Đã … thì …',huy:'Người quyết đoán',ct:'既然 + sự thật，就 + kết luận.',s:51},
+  tu:{zh:'代替 · 计划 · 密码',vi:'Thay thế, kế hoạch, mật khẩu',huy:'Dùng từ đắt',ct:'代替 + N; 订计划; 输入密码.',s:33}
 },[
   S('s1','你|不必|为这件事|担心','Nǐ búbì wèi zhè jiàn shì dānxīn.','Bạn không cần lo chuyện này.','bubi'),
   S('s2','只要|有时间|我就|上网','Zhǐyào yǒu shíjiān, wǒ jiù shàngwǎng.','Có thời gian là tôi lên mạng.','zhiyao'),
@@ -732,10 +732,10 @@ bubi:{zh:'不必',vi:'Không cần',huy:'Người thong thả',ct:'不必 + V / 
 ]),
 
 B('fazhan-sc2',23,'我的低碳生活','Cuộc sống ít các-bon của tôi',{
-qilai:{zh:'V + 起来',vi:'Xét về mặt …',huy:'Nhà thẩm định',ct:'V + 起来 + đánh giá.',s:27},
-  zenme:{zh:'怎么也……不……',vi:'Cách nào cũng không',huy:'Người kiên trì',ct:'怎么也 + V + 不 + kết quả.',s:28},
-  fenshu:{zh:'分数 · 倍数',vi:'Phân số, bội số',huy:'Máy tính sống',ct:'mẫu + 分之 + tử; A 是 B 的 N 倍.',s:29},
-  lian:{zh:'连……都/也……',vi:'Ngay cả … cũng',huy:'Người nhấn mạnh',ct:'连 + X + 都/也 + V.',s:55}
+qilai:{zh:'V + 起来',vi:'Xét về mặt …',huy:'Nhà thẩm định',ct:'V + 起来 + đánh giá.',s:26},
+  zenme:{zh:'怎么也……不……',vi:'Cách nào cũng không',huy:'Người kiên trì',ct:'怎么也 + V + 不 + kết quả.',s:27},
+  fenshu:{zh:'分数 · 倍数',vi:'Phân số, bội số',huy:'Máy tính sống',ct:'mẫu + 分之 + tử; A 是 B 的 N 倍.',s:28},
+  lian:{zh:'连……都/也……',vi:'Ngay cả … cũng',huy:'Người nhấn mạnh',ct:'连 + X + 都/也 + V.',s:53}
 },[
   S('s1','这件衣服|穿起来|很|舒服','Zhè jiàn yīfu chuān qǐlai hěn shūfu.','Áo này mặc dễ chịu.','qilai'),
   S('s2','这个字|我|怎么也|写不好','Zhège zì wǒ zěnme yě xiě bu hǎo.','Chữ này viết mãi không đẹp.','zenme'),
@@ -765,10 +765,10 @@ qilai:{zh:'V + 起来',vi:'Xét về mặt …',huy:'Nhà thẩm định',ct:'V 
 ]),
 
 B('fazhan-sc2',24,'父子长城','Cha con và Vạn Lý Trường Thành',{
-napa:{zh:'哪怕……也……',vi:'Cho dù … cũng …',huy:'Người kiên định',ct:'哪怕 + giả thiết，也 + kết quả.',s:27},
-  wanyi:{zh:'万一',vi:'Lỡ như',huy:'Người lo xa',ct:'万一 + điều xấu có thể xảy ra.',s:58},
-  yong:{zh:'用不着',vi:'Không cần',huy:'Người thong thả',ct:'用不着 + V / mệnh đề.',s:59},
-  tu:{zh:'多亏 · 差点儿 · 以来',vi:'May nhờ, suýt, từ đó đến nay',huy:'Dùng từ đắt',ct:'多亏 + người / việc; 差点儿 + V.',s:45}
+napa:{zh:'哪怕……也……',vi:'Cho dù … cũng …',huy:'Người kiên định',ct:'哪怕 + giả thiết，也 + kết quả.',s:26},
+  wanyi:{zh:'万一',vi:'Lỡ như',huy:'Người lo xa',ct:'万一 + điều xấu có thể xảy ra.',s:56},
+  yong:{zh:'用不着',vi:'Không cần',huy:'Người thong thả',ct:'用不着 + V / mệnh đề.',s:57},
+  tu:{zh:'多亏 · 差点儿 · 以来',vi:'May nhờ, suýt, từ đó đến nay',huy:'Dùng từ đắt',ct:'多亏 + người / việc; 差点儿 + V.',s:44}
 },[
   S('s1','哪怕|再累|他也|要坚持','Nǎpà zài lèi, tā yě yào jiānchí.','Mệt mấy anh ấy cũng kiên trì.','napa'),
   S('s2','带上雨伞吧|万一|下雨|呢','Dàishàng yǔsǎn ba, wànyī xià yǔ ne.','Mang ô đi, lỡ mưa.','wanyi'),
@@ -798,10 +798,10 @@ napa:{zh:'哪怕……也……',vi:'Cho dù … cũng …',huy:'Người kiên 
 ]),
 
 B('fazhan-sc2',25,'搭车去柏林','Đi nhờ xe đến Berlin',{
-jing:{zh:'竟然',vi:'Không ngờ',huy:'Người hay bất ngờ',ct:'S + 竟然 + V.',s:27},
-  you:{zh:'由 + N + V',vi:'Do ai đảm nhận',huy:'Người chịu trách nhiệm',ct:'Việc + 由 + người + V.',s:28},
-  xialai:{zh:'Adj + 下来',vi:'Dần chuyển sang',huy:'Người bình tĩnh',ct:'Adj + 下来.',s:53},
-  yi:{zh:'一……就……',vi:'Vừa … đã …',huy:'Người nhanh nhạy',ct:'一 + V/Adj，就 + kết quả.',s:54}
+jing:{zh:'竟然',vi:'Không ngờ',huy:'Người hay bất ngờ',ct:'S + 竟然 + V.',s:26},
+  you:{zh:'由 + N + V',vi:'Do ai đảm nhận',huy:'Người chịu trách nhiệm',ct:'Việc + 由 + người + V.',s:27},
+  xialai:{zh:'Adj + 下来',vi:'Dần chuyển sang',huy:'Người bình tĩnh',ct:'Adj + 下来.',s:51},
+  yi:{zh:'一……就……',vi:'Vừa … đã …',huy:'Người nhanh nhạy',ct:'一 + V/Adj，就 + kết quả.',s:52}
 },[
   S('s1','他|竟然|忘了|我的生日','Tā jìngrán wàng le wǒ de shēngrì.','Anh ấy lại quên sinh nhật tôi.','jing'),
   S('s2','这件事|由|我来|负责','Zhè jiàn shì yóu wǒ lái fùzé.','Việc này tôi phụ trách.','you'),
