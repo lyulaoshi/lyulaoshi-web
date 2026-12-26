@@ -122,14 +122,12 @@ html.nv-them #luyenthem{margin-top:16px}
 .qa>li::before{content:counter(q);position:absolute;left:12px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
 .q{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.q .hz{font-size:21px}
 .qv{font-size:13.5px;color:var(--muted)}
-/* phần trả lời câu hỏi: bản dịch ẩn sẵn, bấm mới hiện */
-.dn{border:0;background:none;font:inherit;font-size:14px;line-height:1.5;color:var(--muted);text-align:left;cursor:pointer;padding:5px 0;min-height:32px;max-width:100%}
-.dn[aria-expanded="false"]{font-weight:700;color:var(--sky);display:inline-flex;align-items:center;gap:6px}
-.dn .lli{width:16px;height:16px;flex:none}
-.dn[aria-expanded="true"] .dnh,.dn[aria-expanded="false"] .dnd{display:none}
-.dnh{display:inline-flex;align-items:center;gap:6px}
-.dn:focus-visible{outline:2px solid var(--sky);outline-offset:2px;border-radius:8px}
-@media print{.dn .dnh{display:none!important}.dn .dnd{display:inline!important}}
+/* câu ví dụ, câu hỏi, câu mẫu: pinyin + bản dịch ẩn sẵn, bấm vào câu mới hiện */
+.dnd{display:block}.ap .dnd{flex-basis:100%}
+.bamc{cursor:pointer;border-radius:8px;-webkit-tap-highlight-color:transparent}
+@media(hover:hover){.bamc:hover{color:var(--sky)}}
+.bamc:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+@media print{.dnd[hidden]{display:block!important}}
 .ans{margin-top:8px;background:var(--card);border-radius:12px;padding:8px 12px;border-left:4px solid var(--mint)}
 .ans .hz{font-size:21px;margin-right:6px}
 
@@ -1493,12 +1491,19 @@ document.addEventListener('click',e=>{if(e.target.closest('.spk'))return;const l
   });
 })();
 
-/* ---- trả lời câu hỏi: ẩn bản dịch (câu hỏi + câu mẫu), bấm để hiện, bấm lại để ẩn ---- */
-$$('.qa .qv,.qa .ans .vi').forEach(d=>{
-  const b=document.createElement('button');b.type='button';b.className='dn';b.setAttribute('aria-expanded','false');
-  const h=document.createElement('span');h.className='dnh';h.innerHTML=ic('mat')+'Xem dịch';
-  const n=document.createElement('span');n.className='dnd';n.append(...d.childNodes);
-  b.append(h,n);d.append(b);b.onclick=()=>b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true');
+/* ---- câu ví dụ, câu hỏi, câu mẫu: pinyin + bản dịch ẩn sẵn, bấm vào câu tiếng Trung để hiện, bấm lại để ẩn ---- */
+const anDich=(ds,hz)=>{
+  if(!hz)return;
+  const n=document.createElement('span');n.className='dnd';n.hidden=true;ds[0].before(n);n.append(...ds);
+  const doi=()=>{n.hidden=!n.hidden;hz.setAttribute('aria-expanded',!n.hidden)};
+  hz.classList.add('bamc');hz.tabIndex=0;hz.setAttribute('role','button');hz.setAttribute('aria-expanded','false');
+  hz.addEventListener('click',()=>{if(!String(getSelection()))doi()});
+  hz.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();doi()}});
+};
+$$('.qa .qv').forEach(d=>{const s=document.createElement('span');s.className='vi';s.append(...d.childNodes);d.append(s);anDich([s],$('.q .hz',d.closest('li')))});
+$$('.qa .ans,.exs .ex,.say .ap,.say .ans,.sc .ans').forEach(o=>{
+  let ds=[],hz=null;const xong=()=>{if(ds.length)anDich(ds,hz);ds=[]};
+  [...o.children].forEach(c=>{if(c.matches('.py,.vi')){if(c.matches('.py'))xong();ds.push(c)}else{xong();if(c.matches('.hz'))hz=c}});xong();
 });
 
 /* ---- điền chỗ trống ---- */
