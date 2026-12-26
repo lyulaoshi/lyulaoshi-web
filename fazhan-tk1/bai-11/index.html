@@ -1178,7 +1178,7 @@ const WORDS=[{w:"景色",py:"jǐngsè",vi:"phong cảnh, cảnh sắc",ex:[{zh:"
 {w:"起码",py:"qǐmǎ",vi:"ít nhất, chí ít",ex:[{zh:"看你说的，考试最起码能让你复习复习，复习也是一种学习方法。",py:"kàn nǐ shuō de, kǎoshì zuì qǐmǎ néng ràng nǐ fùxí fùxí, fùxí yě shì yì zhǒng xuéxí fāngfǎ.",vi:"Cậu nói gì thế, thi ít nhất cũng khiến cậu ôn lại bài, ôn tập cũng là một cách học."}]}];
 </script>
 
-<script src="/chung/nhiem-vu.js?v=111c390d"></script>
+<script src="/chung/nhiem-vu.js?v=0249c888"></script>
 <script>
 (function(){
 "use strict";
@@ -1225,13 +1225,13 @@ try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){KCTX=new AC()
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
 let MICMO=0,MICHET=0,MICDA=false;
 const phienTieng=t=>{try{if(navigator.audioSession)navigator.audioSession.type=t}catch(e){}};
-if(IOS)phienTieng('playback');
+phienTieng('auto');   // KHÔNG đặt 'playback': iPhone sẽ từ chối micro (InvalidStateError). Đặt 'auto' để xoá chế độ bản cũ còn giữ trong tab
 (function(){const md=navigator.mediaDevices;if(!md||!md.getUserMedia)return;const goc=md.getUserMedia.bind(md);
   md.getUserMedia=async c=>{
-    phienTieng('play-and-record');let s;
-    try{try{s=await goc(c)}catch(e){if(e.name==='NotAllowedError'||e.name==='NotFoundError')throw e;phienTieng('auto');await cho(300);s=await goc(c)}}catch(e){if(!MICMO)phienTieng(IOS?'playback':'auto');throw e}
+    phienTieng('auto');let s;
+    try{s=await goc(c)}catch(e){if(e.name==='NotAllowedError'||e.name==='NotFoundError')throw e;phienTieng('auto');await cho(400);s=await goc(c)}
     MICDA=true;
-    s.getTracks().forEach(t=>{MICMO++;let x=false;const tat=t.stop.bind(t),het=()=>{if(x)return;x=true;MICMO--;MICHET=Date.now();if(!MICMO)phienTieng(IOS?'playback':'auto')};
+    s.getTracks().forEach(t=>{MICMO++;let x=false;const tat=t.stop.bind(t),het=()=>{if(x)return;x=true;MICMO--;MICHET=Date.now()};
       t.stop=()=>{tat();het()};t.addEventListener('ended',het)});
     return s}})();
 const cho=ms=>new Promise(ok=>setTimeout(ok,ms));

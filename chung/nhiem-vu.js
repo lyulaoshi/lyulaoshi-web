@@ -78,6 +78,7 @@ function loiMic(e){
   const ten=e&&e.name||'';let t,b,link=false;
   if(ten==='NotFoundError'){t='Máy không tìm thấy micro';b='<p>Em cắm hoặc kết nối micro rồi bấm Ghi âm lại nhé.</p>'}
   else if(trongApp){t=`Mở bài bằng ${LA_IOS?'Safari':'Chrome'} để ghi âm`;link=true;b='<p>Em đang mở bài ngay trong ứng dụng chat, ở đây không dùng được micro.</p>'+buocMo()}
+  else if(ten==='InvalidStateError'){t='Mở lại bài để ghi âm';link=true;b='<ol class="nv-ds"><li>Bấm <b>Chép link bài này</b>.</li><li><b>Đóng hẳn trang (tab) này</b>, mở trang mới rồi dán link.</li><li>Bấm <b>Ghi âm</b> lại.</li></ol><p>Các câu đã ghi vẫn được giữ nếu em dùng đúng trình duyệt này.</p>'}
   else if(ten&&ten!=='NotAllowedError'&&ten!=='SecurityError'){t='Micro đang bận';b='<p>Em tắt cuộc gọi hoặc ứng dụng đang dùng micro, tải lại trang rồi bấm Ghi âm lại nhé.</p>'}
   else{t='Máy chưa cho dùng micro';b=LA_IOS?`<ol class="nv-ds"><li>Tải lại trang, bấm <b>Ghi âm</b>, chọn <b>Cho phép</b>.</li><li>Máy không hỏi: mở <b>Cài đặt</b> của iPhone, tìm ${/CriOS/.test(UA)?'<b>Chrome</b>, bật <b>Micro</b>':'<b>Safari</b>, vào <b>Micro</b>, chọn <b>Hỏi</b> hoặc <b>Cho phép</b>'}, rồi mở lại bài.</li></ol>`
     :'<ol class="nv-ds"><li>Bấm biểu tượng bên trái thanh địa chỉ.</li><li>Bật <b>Micro</b> (Cho phép), tải lại trang rồi bấm Ghi âm.</li></ol>'}

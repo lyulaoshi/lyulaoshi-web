@@ -1183,7 +1183,7 @@ const WORDS=[{w:"畅销",py:"chàngxiāo",vi:"bán chạy",ex:[{zh:"我一般喜
 {w:"奇迹",py:"qíjì",vi:"kỳ tích, điều kỳ diệu",ex:[{zh:"据介绍，这本书在全世界卖出了上百万本，在图书出版量巨大的今天，这不能不说是一个奇迹。",py:"jù jièshào, zhè běn shū zài quán shìjiè màichūle shàng bǎi wàn běn, zài túshū chūbǎnliàng jùdà de jīntiān, zhè bù néng bù shuō shì yí ge qíjì.",vi:"Theo giới thiệu, sách đã bán được cả triệu bản trên toàn thế giới; thời nay lượng sách xuất bản khổng lồ, phải nói đây là một kỳ tích."}]}];
 </script>
 
-<script src="/chung/nhiem-vu.js?v=111c390d"></script>
+<script src="/chung/nhiem-vu.js?v=0249c888"></script>
 <script>
 (function(){
 "use strict";
@@ -1230,13 +1230,13 @@ try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){KCTX=new AC()
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
 let MICMO=0,MICHET=0,MICDA=false;
 const phienTieng=t=>{try{if(navigator.audioSession)navigator.audioSession.type=t}catch(e){}};
-if(IOS)phienTieng('playback');
+phienTieng('auto');   // KHÔNG đặt 'playback': iPhone sẽ từ chối micro (InvalidStateError). Đặt 'auto' để xoá chế độ bản cũ còn giữ trong tab
 (function(){const md=navigator.mediaDevices;if(!md||!md.getUserMedia)return;const goc=md.getUserMedia.bind(md);
   md.getUserMedia=async c=>{
-    phienTieng('play-and-record');let s;
-    try{try{s=await goc(c)}catch(e){if(e.name==='NotAllowedError'||e.name==='NotFoundError')throw e;phienTieng('auto');await cho(300);s=await goc(c)}}catch(e){if(!MICMO)phienTieng(IOS?'playback':'auto');throw e}
+    phienTieng('auto');let s;
+    try{s=await goc(c)}catch(e){if(e.name==='NotAllowedError'||e.name==='NotFoundError')throw e;phienTieng('auto');await cho(400);s=await goc(c)}
     MICDA=true;
-    s.getTracks().forEach(t=>{MICMO++;let x=false;const tat=t.stop.bind(t),het=()=>{if(x)return;x=true;MICMO--;MICHET=Date.now();if(!MICMO)phienTieng(IOS?'playback':'auto')};
+    s.getTracks().forEach(t=>{MICMO++;let x=false;const tat=t.stop.bind(t),het=()=>{if(x)return;x=true;MICMO--;MICHET=Date.now()};
       t.stop=()=>{tat();het()};t.addEventListener('ended',het)});
     return s}})();
 const cho=ms=>new Promise(ok=>setTimeout(ok,ms));
