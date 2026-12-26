@@ -3,7 +3,7 @@ window.VA_CO={"tttc":[1,2,3,4,5,6,7],"301":[11,12,13,14,15,16,17,18,19,20],"fazh
 ;/* Từ và câu của giáo trình chưa mở cho học viên (tools/khoa_trang.py bai_rieng, 25/12/2026). Gắn cuối bốn file dữ liệu công khai.
    Máy đã nhập mật khẩu: giải mã gói /chung/bai-rieng.khoa.json một lần, giữ trên máy, tải lại trang; các lần sau có ngay. Máy khác: không có gì. */
 (function(){
-var V='b6b16e7a',K='ll-bai-rieng',W=window,ks=['localStorage','sessionStorage'];
+var V='9b24797e',K='ll-bai-rieng',W=window,ks=['localStorage','sessionStorage'];
 function lay(n,k){try{return W[n].getItem(k)}catch(e){return null}}
 function xoa(k){ks.forEach(function(n){try{W[n].removeItem(k)}catch(e){}})}
 function noi(){return ks.filter(function(n){return lay(n,'ll-khoa')})[0]}
