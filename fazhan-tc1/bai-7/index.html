@@ -409,9 +409,9 @@ html.scroll .foot{display:block}
 .nav .cr{font-size:13px;color:var(--muted);white-space:nowrap}
 @media (max-width:980px){.nav .cr{display:none}}
 /* TOC */
-#toc{position:fixed;inset:0;background:rgba(48,52,76,.16);display:flex;justify-content:flex-end;z-index:30}
+#toc{position:fixed;inset:0;background:rgba(48,52,76,.16);display:flex;justify-content:flex-start;z-index:30}body:has(#toc:not([hidden])) .lls-ve{display:none!important}
 #toc[hidden]{display:none}
-#toc .pan{background:var(--surface);width:min(420px,100%);height:100%;overflow:auto;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));box-shadow:-10px 0 34px rgba(48,52,76,.1);display:flex;flex-direction:column;gap:6px}
+#toc .pan{background:var(--surface);width:min(420px,100%);height:100%;overflow:auto;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));box-shadow:10px 0 34px rgba(48,52,76,.1);display:flex;flex-direction:column;gap:6px}
 #toc .ph{margin:0;display:flex;justify-content:space-between;align-items:center}
 #toc .ph b{font-size:18px}
 #toc .x{border:none;background:var(--surface2);border-radius:999px;width:32px;height:32px}
@@ -5357,7 +5357,8 @@ const segb=(i)=>segCo(i)?`<button class="sayb" data-seg="${i}" aria-label="Nghe 
 const BLBL={s:"S",adv:"状语",key:"",o:"O",v:"V",c:"C",p:""};
 const blk=(p)=>`<span class="blk ${p[1]}"><b class="zh">${p[0]}</b>${(p[2]||BLBL[p[1]])?`<small>${p[2]||BLBL[p[1]]}</small>`:"<small>&nbsp;</small>"}</span>`;
 const fmb=(parts)=>`<div class="blks fbar">${parts.map(blk).join('<span class="fp">+</span>')}</div>`;
-const sent=(parts,vi)=>`<div class="sentb"><div class="blks">${parts.map(blk).join("")}</div>${vi?`<div class="vi">${vi}</div>`:""}</div>`;
+const sent=(parts,vi)=>`<div class="sentb"><p class="zh cau">${parts.map(p=>p[1]==="key"?`<mark class="r">${p[0]}</mark>`:p[0]).join("")}${/[。！？]$/.test(parts[parts.length-1][0])?"":"。"}</p>${vi?`<div class="vi">${vi}</div>`:""}</div>`;
+const khungct=B=>`<div class="ct"><div class="dau"><b>公式</b>Công thức<span><em><i class="k"></i>giữ nguyên</em>${B.some(b=>b[0].some(c=>c[1]==="b"))?`<em><i class="b"></i>có thể bỏ</em>`:""}<em><i class="v"></i>thay từ khác vào</em></span></div>${B.map(([cot,hang])=>`<div class="luoi${cot.length>5?" cotn":""}" style="grid-template-columns:repeat(${cot.length},auto)">${cot.map(c=>`<div class="cot ${c[1]}"><span>${c[0]}</span>${c[2]?`<small>${c[2]}</small>`:""}</div>`).join("")}${cot.map(c=>`<div class="n">${c[2]}</div>`).join("")}${hang.map(h=>`<div class="hg" role="button" tabindex="0" aria-expanded="false">${h[0].map((t,i)=>`<div class="t ${cot[i][1]}">${t}</div>`).join("")}<div class="y" hidden>${h[1]}</div></div>`).join("")}</div>`).join("")}</div>`;
 const gtab=(hd,rows)=>`<div class="tw"><table class="ntab gtab"><thead><tr>${hd.map(x=>`<th class="t-${x[1]}">${x[0]}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td class="hz t-${hd[i][1]}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 const bleg=(items)=>`<div class="bleg">${items.map(i=>`<span class="blk ${i[0]}"><b class="zh">${i[1]}</b><small>${i[2]}</small></span>`).join("")}</div>`;
 
@@ -5694,6 +5695,22 @@ const speak=(p,items,chain,model,debate)=>{const sec=SEC(p,"任务","Viết và 
  add(sec,`听写课文 Nghe – viết ${v}`,`<div class="inner">${lab("听写",`Nghe – viết · ${v}`,"blue")}<h2 class="t"><span class="zh">听写课文</span> · ${PART[p].d}</h2><p class="tip">Bấm <b>▶</b> nghe từng câu rồi gõ chữ Hán. <b>Kiểm tra</b> hoặc Enter để chấm (không tính dấu câu); <b>Gợi ý</b> hiện 6 chữ đầu; <b>Đáp án</b> hiện câu đúng kèm pinyin và nghĩa Việt.</p><div class="bkd" id="bkd${p?p+1:""}"></div></div>`);
  add(sec,`用新词说一说 ${v}`,card("说一说",`用新词说一说 · ${v}`,`<p class="tip">Hỏi – đáp theo cặp, dùng đủ các từ trong ô xanh. Nói xong mới bấm vào hàng 答 để xem câu mẫu.</p>`+items.map((q,i)=>`<div class="box">${hoidap(q[0],q[1],q[2],i+1)}</div>`).join("")));
  add(sec,`复述和讨论 ${v}`,card("复述",`复述和讨论 · ${v}`,`${dm(1,"复述课文","Kể lại nội dung","Chỉ nhìn từ khoá.")}<div class="ctx"><p class="zh" style="font-size:25px;line-height:1.8">${chain}</p></div>${more("复述范例 · Bài kể mẫu",`<p class="zh" style="font-size:22px">${model}</p>`)}${dm(2,"讨论","Thảo luận","Nêu ý kiến và lý do.")}<div class="box"><p class="zh" style="font-size:28px">${debate[0]}</p><p class="zh">用上：${debate[1]}</p></div>`));};
+/* khung công thức lớn đầu trang ngữ pháp, bấm câu ví dụ để xem nghĩa */
+(()=>{const st=document.createElement("style");st.textContent=".ct{background:var(--surface);border:1.5px solid color-mix(in srgb,var(--c) 30%,transparent);border-radius:20px;overflow:hidden}\n.ct .dau{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:9px 20px;background:var(--cs);color:var(--c);font-size:17px;font-weight:600}.ct .dau b{font-family:var(--hz);font-size:24px;font-weight:500}\n.ct .dau span{margin-left:auto;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;font-weight:500;color:var(--muted)}.ct .dau i{display:inline-block;width:16px;height:16px;border-radius:5px;margin-right:6px;vertical-align:-2px;box-sizing:border-box}\n.ct .cot.k{background:var(--coral-s)}.ct .cot.v{background:var(--sky-s)}.ct .cot.b{border:2px dashed var(--coral)}.ct .dau .k{background:var(--coral)}.ct .dau .v{background:var(--sky)}.ct .dau .b{background:var(--surface);border:2px dashed var(--coral)}\n.ct .luoi{display:grid;justify-content:start;gap:6px 8px;padding:16px 20px 18px;overflow-x:auto}\n.ct .luoi>*{text-align:center;justify-self:stretch;white-space:nowrap}\n.ct .cot{display:grid;place-items:center;border-radius:12px;padding:5px 16px;font:500 clamp(27px,2.7vw,38px)/1.35 var(--hz);box-sizing:border-box;min-height:58px}\n.ct .cot.k,.ct .cot.b{color:var(--coral)}.ct .cot.v{color:var(--sky)}.ct .cot.p{padding:0 2px}.ct sub{font:600 .55em/1 var(--vi);vertical-align:-.25em}.ct .cot>span{display:block}\n.ct .luoi>.n{font-size:13.5px;line-height:1.3;color:var(--muted);white-space:normal;max-width:9.5em;justify-self:center}\n.ct .luoi>.g{grid-column:1/-1;height:1px;background:var(--line2);margin:7px 0 1px}\n.ct .t{font:500 clamp(24px,2.2vw,31px)/1.4 var(--hz)}.ct .t.k,.ct .t.b{color:var(--coral)}\n.ct .luoi>.y{grid-column:1/-1;text-align:left;font-size:17px;color:var(--muted);white-space:normal}\n@media(max-width:700px){.ct .luoi{gap:5px 4px;padding:12px 10px 14px}.ct .luoi>*{white-space:normal}.ct .cot{padding:3px 5px;line-height:1.2;font-size:19px;min-height:42px;border-radius:9px}.ct .t{font-size:19px}.ct .luoi>.n{font-size:11px;max-width:5.2em}.ct .dau{padding:8px 14px}.ct .dau span{margin-left:0}}\n.ct .dau em{font-style:normal}.ct .luoi+.luoi{border-top:1.5px solid var(--line2)}.ct .hg{grid-column:1/-1;display:grid;grid-template-columns:subgrid;gap:0 8px;align-items:center;position:relative;border-top:1px solid var(--line2);padding:7px 44px 7px 0;margin-right:-44px;cursor:pointer}.ct .hg:hover,.ct .hg:focus-visible{background:var(--cs)}\n.ct .hg::after{content:\"\";position:absolute;right:12px;top:20px;width:10px;height:10px;border:solid var(--c);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);opacity:.55}.ct .hg[aria-expanded=true]::after{transform:rotate(225deg)}.ct .luoi{padding-right:64px;gap:6px clamp(6px,.6vw,8px)}.vdhd+.ct{margin-top:8px}@media(min-width:701px){.ct .cotn{gap:6px 4px}.ct .cotn .cot{font-size:clamp(23px,1.95vw,32px);padding:5px 9px}.ct .cotn .cot.p{padding:0}.ct .cotn .t{font-size:clamp(22px,1.8vw,29px)}.ct .cotn .hg{gap:0 4px}}.ct .hg .t{text-align:center}.ct .hg .t.b{color:var(--ink)}.ct .hg .y{grid-column:1/-1;text-align:left;font-size:17px;color:var(--muted);white-space:normal;padding:2px 0 0 14px}.ct .hg .y[hidden]{display:none}\n.slide .grid:has(>.sentb .cau){display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:6px;border:1px solid var(--line2);border-radius:20px;background:var(--surface)}.slide .sentb:has(.cau){border:0;border-radius:15px;box-shadow:none;background:none;padding:10px 44px 10px 16px;margin:0}.slide .sentb+.sentb:has(.cau){box-shadow:0 -1px 0 var(--line2)}.sentb .cau{margin:0;font-size:clamp(23px,2vw,28px);line-height:1.5}.sentb .cau mark{background:none;padding:0;margin:0;color:var(--coral)}\n.ct .cot small{display:none}\n@media(max-width:700px){.ct .luoi{display:flex;flex-wrap:wrap;align-items:stretch;gap:7px 6px;padding:12px}.ct .luoi>.n{display:none}.ct .luoi .cot{flex:0 1 auto;display:flex;flex-direction:column;justify-content:center;gap:1px;min-width:44px;max-width:100%;padding:5px 11px;font-size:20px;line-height:1.3;white-space:normal;box-sizing:border-box}.ct .luoi .cot.p{min-width:0;padding:0 1px}.ct .cot small{display:block;font:500 13px/1.35 var(--vi);color:var(--muted)}.ct .luoi .hg{flex:0 0 100%;box-sizing:border-box;display:block;margin:0;padding:9px 30px 9px 6px}.ct .luoi .hg .t{display:inline;font-size:21px;line-height:1.5}.ct .hg .y{padding-left:0}.ct .hg::after{right:8px;top:18px;width:8px;height:8px}}";document.head.appendChild(st);const b=e=>{const y=e.querySelector(".y");y.hidden=!y.hidden;e.setAttribute("aria-expanded",String(!y.hidden))};
+addEventListener("load",()=>{const h=document.querySelector(".vdhd"),c=h&&h.closest(".inner").querySelector(".ct");if(c)c.before(h)});document.addEventListener("click",e=>{const h=e.target.closest(".ct .hg");if(h&&!String(getSelection()))b(h)});document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".ct .hg")){e.preventDefault();e.stopPropagation();b(e.target)}},true)})();
+const NHAN=["越", "因为", "而", "就算", "也", "AA制"];
+goalsSlide=o=>{const cat=x=>{x=x.replace(/　/g," · ");const m=x.match(/^(.*?):\s*(<span.*|[\u4e00-\u9fff].*)$/s)||x.match(/^(.*) \(([\u4e00-\u9fff][^)]*)\)$/);return m?[m[1],m[2]]:[x,""]},
+ ngat=t=>t.replace(/[₁₂]/g,c=>c==="₁"?"¹":"²").replace(/>([^<]+)</g,(m,x)=>">"+x.match(/[^，；·]+[，；·]?\s*|[，；·]\s*/g).map(y=>`<i>${y}</i>`).join("").replace(/¹/g,"<sub>1</sub>").replace(/²/g,"<sub>2</sub>")+"<"),zh=t=>ngat(/^</.test(t)?t:`<span class="zh">${t}</span>`),to=t=>NHAN.length?t.replace(new RegExp(NHAN.join("|"),"g"),"<em>$&</em>"):t,dau=(z,v)=>`<h3><b>${z}</b>${v}</h3>`,so=(o.ch[0].match(/^\d+/)||[""])[0];
+ return `<div class="inner mt">${lab("学习目标",`Mục tiêu bài học<span class="mtx"> · Sau bài này, chúng ta có thể…</span>`)}<h2 class="t">Sau bài này, chúng ta có thể…</h2>
+ <div class="doi"><section class="c-coral">${dau("会说","Giao tiếp")}<ol class="noi">${o.gt.map(x=>{const[a,b]=cat(x);return `<li><p>${a}</p>${b?to(zh(b)):""}</li>`}).join("")}</ol></section>
+ <section class="c-sky">${dau("会用","Cấu trúc ngữ pháp")}<ul class="dung">${o.nn.map(x=>{const k=x.indexOf(" — "),e=x.lastIndexOf("</span>",k)+7,ph=x.slice(e,k).trim();return `<li>${ngat(x.slice(0,e))}<p>${x.slice(k+3)}${ph?` (${ph})`:""}</p></li>`}).join("")}</ul></section></div>
+ <section class="c-peach ngang">${dau("会写","Từ và chữ Hán")}<div class="sotu"><strong>${so}</strong><p><b>từ mới</b>Âm Hán Việt, chiết tự, mẹo nhớ, cách dùng</p></div><ul class="viet">${o.ch.slice(1).map(x=>{const[a,b]=cat(x);return `<li><p>${a}</p>${b?zh(b):""}</li>`}).join("")}</ul></section></div>`};
+(()=>{const st=document.createElement("style");st.textContent=".mt sub{font:600 .58em/1 var(--vi);vertical-align:-.2em}.mt li .zh i{font-style:normal;display:inline-block;white-space:pre-wrap}.mt section{background:var(--surface);border:1.5px solid color-mix(in srgb,var(--c) 26%,#fff);border-radius:22px;overflow:hidden}.mt h3{display:flex;align-items:baseline;gap:12px;margin:0;padding:5px 26px;background:var(--cs);font-size:17px;font-weight:600;color:var(--ink)}.mt h3 b{font-family:var(--hz);font-size:25px;font-weight:500;color:var(--c)}.mt p{margin:0}.mt ol,.mt ul{list-style:none;margin:0;padding:0}"
++".mt li>p{font-size:17px;line-height:1.5;color:var(--muted)}.mt .noi{display:grid;gap:9px;padding:11px 24px 13px}.mt .noi li{display:grid;gap:0;align-content:start}.mt .noi li>p{color:var(--ink);font-weight:500}.mt .noi .zh{font-size:clamp(23px,1.8vw,26px);line-height:1.4;color:var(--ink)}.mt .noi em{font-style:normal;color:var(--c)}"
++".mt .doi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(16px,1.8vw,24px)}.inner.mt{gap:clamp(12px,1.2vw,17px)}.mt .dung{padding:4px 26px 8px}.mt .dung li{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:4px 20px;align-items:center;padding:5px 0}.mt .dung li+li{border-top:1px solid var(--line2)}.mt .dung .zh{font-size:clamp(22px,1.75vw,25px);line-height:1.35}"
++".mt .sotu{display:flex;align-items:center;gap:18px;padding:10px 26px}.mt .sotu strong{font-size:clamp(48px,4vw,58px);line-height:1;font-weight:700;color:var(--c);font-variant-numeric:tabular-nums}.mt .sotu p{font-size:16px;line-height:1.5;color:var(--muted)}.mt .sotu b{display:block;font-size:20px;color:var(--ink);font-weight:600}.mt .viet{padding:0 26px 8px}.mt .viet li{padding:7px 0;border-top:1px solid var(--line2)}.mt .viet li>.zh{font-size:clamp(21px,1.6vw,23px);line-height:1.4}"
++".mt .ngang{display:grid;grid-template-columns:auto minmax(0,1.1fr) minmax(0,2fr);align-items:center}.mt .ngang h3{align-self:stretch;display:grid;align-content:center;gap:0}.mt .ngang .viet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;padding:6px 24px}.mt .ngang .viet li{border:0;padding:4px 0}.mt .mtx{display:none}@media(min-width:901px){.mt h2.t{display:none}.mt .mtx{display:inline;color:var(--ink)}.mt .dung li{padding:3px 0}.mt .ngang .sotu{padding:6px 24px}.mt .ngang .sotu strong{font-size:46px}.mt .ngang .sotu p{font-size:15px;line-height:1.4}.mt .noi li>p,.mt .dung li>p{font-size:16px}}@media(max-width:900px){.mt .ngang{display:block}.mt .ngang h3{display:flex;gap:12px}.mt .ngang .viet{grid-template-columns:minmax(0,1fr);padding:0 18px 12px}.mt .doi{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.mt .noi{grid-template-columns:minmax(0,1fr);gap:16px;padding:16px 18px 20px}.mt h3{padding:8px 18px}.mt .dung{padding:4px 18px 10px}.mt .dung li{grid-template-columns:minmax(0,1fr)}.mt .sotu{padding:14px 18px}.mt .viet{padding:0 18px 14px}}";document.head.appendChild(st)})();
+(()=>{const st=document.createElement("style");st.textContent=".mt .noi{grid-template-columns:minmax(0,1fr)}.mt .dung li{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}@media(max-width:600px){.mt .dung li{grid-template-columns:minmax(0,1fr)}}";document.head.appendChild(st)})();
 /* ---------- 开篇 ---------- */
 add("开篇 Mở đầu","封面 Trang bìa",BIA);
 
@@ -5738,16 +5755,9 @@ add(LS(0),"注释 Chú thích",notesSlide([
  ["1","唐装","tángzhuāng","Áo kiểu Trung Hoa truyền thống (cổ đứng, khuy vải), hay mặc dịp lễ Tết, cưới hỏi. "+z("那天我特意穿上了新买的唐装。")],
  ["3","小气鬼","xiǎoqìguǐ","Đồ keo kiệt (khẩu ngữ). Chữ 鬼 đặt sau để chỉ người có tật: "+z("酒鬼、烟鬼、讨厌鬼。")]]));
 add(SEC(0,"语言点","Ngữ pháp"),"反正 Đằng nào / dù sao cũng",`<div class="inner" id="g-fanzheng">${lab("语言点 1","反正","blue")}
- ${glinks([[SITE+"ngu-phap/3-19/","语法盒 · 语气副词：反正……","【三19】"]])}
- ${GLEG}
- ${fmb([["反正","key"],["原因","c"],["，","p"],["结论","o"]])}
- ${fmb([["无论 / 不管 / V不V","adv"],["，","p"],["反正","key"],["结果不变","o"]])}
+ ${khungct([[[["反正", "k", ""], ["原因", "v", "lý do"], ["，", "p", ""], ["结论", "v", "kết luận"]], [[["反正", "都来了", "，", "就好好儿玩儿几天吧"], "Đằng nào cũng đến rồi, chơi vài ngày cho đã đi."], [["反正", "你是我的朋友", "，", "我就不跟你客气了"], "Đằng nào bạn cũng là bạn tôi, tôi không khách sáo nữa."]]], [[["无论 / 不管 / V不V", "v", "mọi hoàn cảnh"], ["，", "p", ""], ["反正", "k", ""], ["结果", "v", "không đổi"]], [[["无论你怎么说", "，", "反正", "我是不会跟你去的"], "Bạn nói gì thì nói, tôi vẫn không đi với bạn đâu."], [["信不信由你", "，", "反正", "我不信"], "Tin hay không tuỳ bạn, tôi thì không tin."]]]])}
  <div class="rule"><b>反正</b> là phó từ, giọng <b>kiên quyết, khẳng định</b>. Hai cách dùng: (1) <b>nêu lý do</b>, gần với 既然 nhưng mạnh hơn; (2) <b>trong hoàn cảnh nào kết quả cũng không đổi</b>, vế trước thường có 无论 / 不论 / 不管 hoặc hai mặt trái ngược.</div>
- ${gt2([
-  ["<mark class='r'>反正</mark>都来了，就好好儿玩儿几天吧。","Đằng nào cũng đến rồi, chơi vài ngày cho đã đi."],
-  ["<mark class='r'>反正</mark>你是我的朋友，我就不跟你客气了。","Đằng nào bạn cũng là bạn tôi, tôi không khách sáo nữa."],
-  ["无论你怎么说，<mark class='r'>反正</mark>我是不会跟你去的。","Bạn nói gì thì nói, tôi vẫn không đi với bạn đâu."],
-  ["信不信由你，<mark class='r'>反正</mark>我不信。","Tin hay không tuỳ bạn, tôi thì không tin."]])}
+ ${glinks([[SITE+"ngu-phap/3-19/","语法盒 · 语气副词：反正……","【三19】"]])}
  ${sub("试一试 · 用“反正”将左右两部分连成一句话（theo sách）")}
  ${DD(["帮你买面包和牛奶","我一定会去","先学好汉语","骑车也行，走路也行"],["他去不去，反正"+dz("我一定会去")+"。","学习什么专业，反正得"+dz("先学好汉语")+"。","反正路不远，"+dz("骑车也行，走路也行")+"。","反正我要去超市，"+dz("帮你买面包和牛奶")+"吧。"])}
  ${sub("Luyện thêm (ngoài sách) · Viết câu với 反正")}
@@ -5769,16 +5779,10 @@ read(1,9,16,"课文 第2段",[
  [9,"你觉得中国人在什么情况下会说“不用”“不要”或是“不客气”？","Theo bạn, khi nào người Trung Quốc nói “không cần / đừng khách sáo”?",z("别人要请客、送礼或者帮忙的时候，常常先客气一下。")],
  [10,"买比较贵的礼物送人，为什么不撕价签呢？","Tặng quà đắt, vì sao không gỡ mác giá?",z("为了让对方知道礼物很贵，这是聪明的小花招。")]]);
 add(SEC(1,"语言点","Ngữ pháp"),"因为……而 / 为……而 Vì … mà …",`<div class="inner" id="g-weier">${lab("语言点 2","因为……而…… · 为……而……","blue")}
- ${GLEG}
- ${fmb([["S","s"],["因为","key"],["原因","c"],["而","key"],["结果","o"]])}
- ${fmb([["S","s"],["为","key"],["原因 / 目的 / 对象","c"],["而","key"],["动作","v"]])}
+ ${khungct([[[["S", "v", ""], ["因为", "k", ""], ["原因", "v", "nguyên nhân"], ["而", "k", ""], ["结果", "v", "kết quả"]], [[["他常常", "因为", "紧张", "而", "头疼"], "Anh ấy hay đau đầu vì căng thẳng."], [["他们", "因为", "经验不足", "而", "失败了"], "Họ thất bại vì thiếu kinh nghiệm."]]], [[["S", "v", ""], ["为", "k", ""], ["原因 / 目的 / 对象", "v", "nguyên nhân, mục đích"], ["而", "k", ""], ["V", "v", "hành động"]], [[["全家人都", "为", "我考上名牌大学", "而", "高兴"], "Cả nhà vui vì tôi đỗ đại học danh tiếng."], [["我要", "为", "实现理想", "而", "奋斗"], "Tôi muốn phấn đấu để thực hiện lý tưởng."]]]])}
  <div class="rule"><b>因为……而……</b>: vì một nguyên nhân mà sinh ra kết quả. <b>为……而……</b>: phần sau 而 là <b>hành động</b>, phần sau 为 nêu <b>nguyên nhân, mục đích hoặc đối tượng</b> của hành động. Thiên về văn viết.</div>
- ${gt2([
-  ["我还<mark class='r'>因为</mark>中国的物价低<mark class='r'>而</mark>感到惊喜。","Tôi còn mừng rỡ vì giá cả Trung Quốc thấp."],
-  ["他常常<mark class='r'>因为</mark>紧张<mark class='r'>而</mark>头疼。","Anh ấy hay đau đầu vì căng thẳng."],
-  ["他们<mark class='r'>因为</mark>经验不足<mark class='r'>而</mark>失败了。","Họ thất bại vì thiếu kinh nghiệm."],
-  ["全家人都<mark class='r'>为</mark>我考上名牌大学<mark class='r'>而</mark>高兴。","Cả nhà vui vì tôi đỗ đại học danh tiếng."],
-  ["我要<mark class='r'>为</mark>实现理想<mark class='r'>而</mark>奋斗。","Tôi muốn phấn đấu để thực hiện lý tưởng."]])}
+ ${dm(0,"例句","Câu ví dụ")}
+ <div class="grid g1"><div class="sentb"><p class="zh cau">我还<mark class="r">因为</mark>中国的物价低<mark class="r">而</mark>感到惊喜。</p><div class="vi">Tôi còn mừng rỡ vì giá cả Trung Quốc thấp.</div></div></div>
  ${sub("试一试 · 根据语境和提示，完成下面的句子（theo sách）")}
  ${Q([BQ("我们因为","有共同的爱好",["住在一个宿舍","一起参加一个活动"])+z("而成为好朋友。"),BQ("他因为工作认真负责而","受到大家的欢迎",["得到了经理的表扬","让大家很满意"])+z("。"),BQ("她为","自己迟到",["昨天的事","自己的错误"])+z("而向大家道歉。"),BQ("同学们都为考试而","紧张地准备着",["忙碌","努力复习"])+z("。")])}</div>`);
 
@@ -5801,28 +5805,21 @@ read(2,16,23,"课文 第3–6段",[
 add(LS(2),"注释 Chú thích",notesSlide([
  ["2","AA制","AA zhì","Cách chia đều tiền ăn, ai nấy trả phần mình. "+z("今天我们AA制吧。")]]));
 add(SEC(2,"语言点","Ngữ pháp"),"就算……，也…… Dù … cũng …",`<div class="inner" id="g-jiusuan">${lab("语言点 3","就算……，也……","blue")}
- ${glinks([[SITE+"ngu-phap/m6-45/","语法盒 · 就算……，也……","【新6.45】"]])}
- ${GLEG}
- ${fmb([["就算","key"],["假设的情况","c"],["，","p"],["S","s"],["也","key"],["不变的结果","o"]])}
+ ${khungct([[[["就算", "k", ""], ["假设的情况", "v", "giả định"], ["，", "p", ""], ["S", "v", ""], ["也", "k", ""], ["结果", "v", "không đổi"]], [[["就算", "下雨", "，", "我", "也", "要去"], "Dù mưa tôi cũng đi."], [["就算", "你不告诉我", "，", "别人", "也", "会跟我说的"], "Dù bạn không nói, người khác cũng sẽ nói cho tôi."]]]])}
  <div class="rule">Sau <b>就算</b> là một <b>tình huống giả định</b> (hoặc nhượng bộ), sau <b>也</b> là <b>kết quả không thay đổi</b>. Khẩu ngữ; văn viết dùng <b>即使……，也……</b>.</div>
- ${gt2([
-  ["<mark class='r'>就算</mark>他很有能力，<mark class='r'>也</mark>没有朋友。","Dù anh ta rất có năng lực cũng không có bạn."],
-  ["<mark class='r'>就算</mark>你不告诉我，别人<mark class='r'>也</mark>会跟我说的。","Dù bạn không nói, người khác cũng sẽ nói cho tôi."],
-  ["<mark class='r'>就算</mark>下雨，我<mark class='r'>也</mark>要去。","Dù mưa tôi cũng đi."],
-  ["<mark class='r'>就算</mark>是发生在30年前的事，他<mark class='r'>也</mark>记得清清楚楚。","Dù là chuyện 30 năm trước, ông ấy vẫn nhớ rõ mồn một."]])}
+ ${glinks([[SITE+"ngu-phap/m6-45/","语法盒 · 就算……，也……","【新6.45】"]])}
+ ${dm(0,"例句","Câu ví dụ")}
+ <div class="grid g1"><div class="sentb"><p class="zh cau"><mark class="r">就算</mark>他很有能力，<mark class="r">也</mark>没有朋友。</p><div class="vi">Dù anh ta rất có năng lực cũng không có bạn.</div></div><div class="sentb"><p class="zh cau"><mark class="r">就算</mark>是发生在30年前的事，他<mark class="r">也</mark>记得清清楚楚。</p><div class="vi">Dù là chuyện 30 năm trước, ông ấy vẫn nhớ rõ mồn một.</div></div></div>
  <div class="err"><span class="x">✗</span>${z("就算下雨，也我要去。")}<span class="why">也 đứng sau chủ ngữ.</span><span class="ok">✓</span>${z("就算下雨，我<mark class='r'>也</mark>要去。")}</div>
  ${sub("试一试 · 根据语境，完成下面的句子（theo sách）")}
  ${Q([BQ("就算","天气不好",["下雨","工作很忙"])+z("，爸爸也会去锻炼身体。"),BQ("就算","天气很冷",["是冬天","下大雪"])+z("，他也一直洗冷水澡。"),BQ("就算这台电脑的价格再便宜一些，","我也不买",["我也买不起","我也不想要"])+z("。"),BQ("就算你很生气，也不应该","打人",["骂人","对父母这样说话"])+z("。")])}</div>`);
 
 add(SEC(2,"语言点","Ngữ pháp"),"要不然 Không thì",`<div class="inner" id="g-yaoburan">${lab("语言点 4","要不然","blue")}
- ${glinks([[SITE+"ngu-phap/m5-36/","语法盒 · 假设复句：……不然……","【新5.36】"]])}
- ${GLEG}
- ${fmb([["应该做的事","c"],["，","p"],["要不然 / 要不 / 不然","key"],["不好的结果","o"]])}
+ ${khungct([[[["应该做的事", "v", "việc nên làm"], ["，", "p", ""], ["要不然 / 要不 / 不然", "k", "không thì"], ["不好的结果", "v", "kết quả xấu"]], [[["谢谢你的提醒", "，", "要不然", "我早把这件事忘了"], "Cảm ơn bạn đã nhắc, không thì tôi quên lâu rồi."], [["你应该穿棉衣", "，", "要不然", "会感冒的"], "Bạn nên mặc áo bông, không thì cảm đấy."]]]])}
  <div class="rule"><b>要不然</b> là liên từ, nghĩa là <b>“nếu không như thế (thì)”</b>, sau nó là kết quả hoặc kết luận. Cũng nói <b>要不</b>, <b>不然</b>.</div>
- ${gt2([
-  ["天气太冷，你应该穿棉衣，<mark class='r'>要不然</mark>会感冒的。","Trời lạnh quá, nên mặc áo bông, không thì cảm đấy."],
-  ["谢谢你的提醒，<mark class='r'>要不然</mark>我早把这件事忘了。","Cảm ơn bạn đã nhắc, không thì tôi quên lâu rồi."],
-  ["我必须每星期给妈妈打一次电话，<mark class='r'>要不然</mark>她会担心的。","Tuần nào tôi cũng phải gọi cho mẹ một lần, không thì mẹ lo."]])}
+ ${glinks([[SITE+"ngu-phap/m5-36/","语法盒 · 假设复句：……不然……","【新5.36】"]])}
+ ${dm(0,"例句","Câu ví dụ")}
+ <div class="grid g1"><div class="sentb"><p class="zh cau">天气太冷，你应该穿棉衣，<mark class="r">要不然</mark>会感冒的。</p><div class="vi">Trời lạnh quá, nên mặc áo bông, không thì cảm đấy.</div></div><div class="sentb"><p class="zh cau">我必须每星期给妈妈打一次电话，<mark class="r">要不然</mark>她会担心的。</p><div class="vi">Tuần nào tôi cũng phải gọi cho mẹ một lần, không thì mẹ lo.</div></div></div>
  ${sub("试一试 · 用“要不然”改写下面的句子（theo sách）")}
  ${Q([BQ("我得早点儿睡觉，要是不这样，我明天早上会迟到的。","我得早点儿睡觉，要不然明天早上会迟到的。",["我得早点儿睡，要不然我明天早上会迟到的。"]),BQ("你最好相信我的话，如果你不相信，你会后悔的。","你最好相信我的话，要不然你会后悔的。"),BQ("你们快打电话告诉他，如果不告诉他，他就赶不上飞机了。","你们快打电话告诉他，要不然他就赶不上飞机了。"),BQ("你最好去医院看病，要是不这样，你的病可能会越来越严重。","你最好去医院看病，要不然你的病可能会越来越严重。")])}</div>`);
 
@@ -6232,6 +6229,35 @@ addEventListener("load",()=>setTimeout(()=>{const S=[...document.querySelectorAl
   const s=S[cur];if(!D.includes(s)||s.dataset.vua||!s.clientHeight||s.scrollHeight<=s.clientHeight+1)return;const z=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--zs"))||1;if(z>1.001)return;
   s.classList.add("vua");for(let f=.98;f>=.8;f-=.02){s.style.setProperty("--vua",f.toFixed(2));if(s.scrollHeight<=s.clientHeight+1)break}s.dataset.vua=1};
  const o=new MutationObserver(()=>setTimeout(vua,0));S.forEach(s=>o.observe(s,{attributes:true,attributeFilter:["class"]}));o.observe(document.documentElement,{attributes:true,attributeFilter:["class"]});addEventListener("resize",vua);document.fonts&&document.fonts.ready.then(vua);vua()},50));
+/* thanh trên gọn: nút mục lục ở góc trái (mục lục trượt ra từ trái); máy tính: cuộn trang thì mục lục luôn hiện, trình chiếu thì ẩn, bấm ☰ mới hiện; một nút hình tivi (trình chiếu ⇄ thoát), một nút Aa mở bảng nhỏ (cỡ chữ, toàn màn hình) */
+(()=>{const st=document.createElement("style");
+st.textContent=`.bar .mode,.bar #zctl{display:none!important}
+.bar .tools{flex-wrap:nowrap}.tcg{display:grid;place-items:center;width:44px;height:38px;padding:0;border:0;border-radius:999px;background:var(--coral);color:#fff}
+.tcg svg{width:22px;height:22px}html:not(.scroll) .tcg{background:var(--coral-s);color:var(--coral)}
+.bar>#tToc{flex:none;display:grid;place-items:center;width:40px;height:40px;padding:0;font-size:18px;color:var(--ink)}.bar>#tToc .tl{display:none}
+.cog{position:relative}.cog>button{width:38px;height:38px;border:0;border-radius:50%;background:var(--surface2);color:var(--ink);font-size:15px;font-weight:700;line-height:1;font-family:inherit}.cog>button[aria-expanded=true]{background:var(--coral-s);color:var(--coral)}
+.cobang{position:absolute;right:0;top:46px;width:228px;padding:14px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:0 10px 30px rgba(48,52,76,.14);z-index:20}.cobang[hidden]{display:none}
+.cobang p{margin:0 0 8px;font-size:14px;font-weight:600;color:var(--muted)}.cobang .hang{display:flex;align-items:center;justify-content:space-between;background:var(--surface2);border-radius:999px;padding:4px}
+.cobang .ic{width:40px;height:40px;color:var(--ink)}.cobang .zv{font-size:16px;font-weight:700;min-width:56px;text-align:center}
+.cobang #fsBtn{display:flex;width:100%;height:42px;margin-top:10px;border-radius:999px;align-items:center;justify-content:center;gap:8px;background:var(--surface2);font-size:14.5px;font-weight:600}
+.tcg:focus-visible,.cog button:focus-visible{outline:3px solid var(--sky,#4A84CF);outline-offset:2px}
+@media(max-width:600px){.cog{display:none}}
+@media(min-width:1100px){html:not(.scroll) body #cotml:not(.keo){display:none!important}html:not(.scroll) .bar>#tToc{display:grid!important}
+html:not(.scroll) body #cotml.keo{max-height:none;left:0;top:0;width:340px}html:not(.scroll) #deck,html:not(.scroll) .nav{margin-left:0!important}
+html:not(.scroll) .mophan .hoi1{max-width:none}}`;document.head.appendChild(st);
+addEventListener("load",()=>{const T=document.querySelector(".bar .tools"),$=i=>document.getElementById(i),R=document.documentElement;
+ const c=document.createElement("div");c.className="cog";c.innerHTML='<button type="button" aria-expanded="false" aria-label="Cỡ chữ" title="Cỡ chữ (phím + và −)">Aa</button><div class="cobang" hidden><p>Cỡ chữ</p><div class="hang"></div></div>';
+ T.prepend(c);const n=c.firstElementChild,b=c.lastElementChild;b.querySelector(".hang").append($("zOut"),$("zVal"),$("zIn"));$("fsBtn").insertAdjacentHTML("beforeend","<span>Toàn màn hình</span>");b.append($("fsBtn"));
+ const dat=o=>{b.hidden=!o;n.setAttribute("aria-expanded",o)};n.onclick=()=>dat(b.hidden);
+ document.addEventListener("pointerdown",e=>{if(!c.contains(e.target))dat(false)});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!b.hidden){dat(false);n.focus()}});
+ c.addEventListener("keydown",e=>{if(e.key===" ")e.stopPropagation()});
+ $("fsBtn").addEventListener("click",()=>dat(false));
+ const t=document.createElement("button");t.type="button";t.className="tcg";
+ const ve=()=>{const cuon=R.classList.contains("scroll");if(t.dataset.k===String(cuon))return;t.dataset.k=cuon;$("toc").hidden=true;
+  t.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2.5"/><path d="M8 21h8M12 17v4'+(cuon?'':'M9.6 8.1l4.8 4.8M14.4 8.1l-4.8 4.8')+'"/></svg>';
+  t.title=cuon?"Trình chiếu từng trang":"Thoát trình chiếu, về cuộn trang";t.setAttribute("aria-label",cuon?"Trình chiếu":"Thoát trình chiếu")};
+ t.onclick=()=>{$(R.classList.contains("scroll")?"mSlide":"mScroll").click()};t.addEventListener("keydown",e=>{if(e.key===" ")e.stopPropagation()});
+ new MutationObserver(ve).observe(R,{attributes:true,attributeFilter:["class"]});ve();c.after(t);T.parentElement.prepend($("tToc"))})})();
 
 /* ================= STROKE RENDERING ================= */
 const NS="http://www.w3.org/2000/svg";
