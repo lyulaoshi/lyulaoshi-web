@@ -449,3 +449,7 @@ html.nv-xemthu .nvg{top:calc(54px + env(safe-area-inset-top))}
 /* đọc đoạn văn: mọi câu một cột, rộng hết khung */
 .nvg.doc .nvg-ds li[data-i]{align-self:stretch;align-items:stretch;width:auto;max-width:none}
 .nvg.doc .nvg-bb{width:100%}
+
+/* đang mở trong app chat: nhắc mở bằng trình duyệt trước khi làm bài nói */
+.nvg-moapp{margin:12px 0;padding:12px 14px;border:2px solid #E0545F;border-radius:14px}.nvg-moapp p{margin:0 0 6px}
+.nv-nen.nv-loimic{z-index:1100}

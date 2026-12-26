@@ -69,6 +69,22 @@ let NHIEM=null;try{if(P){const o=un64(P);if(o&&o.i)NHIEM=o}}catch(e){}
 function mau(){const m=(getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g)||[]).map(Number);
   const toi=m.length>=3&&m[3]!==0&&(m[0]*.3+m[1]*.6+m[2]*.1)<110;document.documentElement.classList.toggle('nv-toi',toi)}
 function hop(html,cls){mau();const d=document.createElement('div');d.className='nv-nen '+(cls||'');d.innerHTML=`<div class="nv-hop" role="dialog" aria-modal="true">${html}</div>`;document.body.appendChild(d);return d}
+// ----- không dùng được micro (26/12/2026): nói đúng chỗ phải bấm. App chat (Zalo, Facebook…) mở link ngay bên trong, ở đó thường không có chỗ cho phép micro -----
+const UA=navigator.userAgent,LA_IOS=/iP(hone|ad|od)/.test(UA)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
+const LA_APP=navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;   // web cài như ứng dụng
+const trongApp=!LA_APP&&(/Zalo|FBAN|FBAV|FB_IAB|FBIOS|Instagram|Messenger|MicroMessenger|Line\/|TikTok|musical_ly|Bytedance/i.test(UA)||(LA_IOS?!/Safari\//.test(UA):/; wv\)/.test(UA)));
+const buocMo=()=>`<ol class="nv-ds"><li>Bấm <b>Chép link bài này</b> bên dưới.</li><li>Mở <b>${LA_IOS?'Safari':'Chrome'}</b>, dán link vào thanh địa chỉ.</li><li>Bấm <b>Ghi âm</b>, máy hỏi dùng micro thì chọn <b>Cho phép</b>.</li></ol><p class="nv-nho">Cách khác: bấm dấu <b>···</b> ở góc trên bên phải, chọn mở bằng ${LA_IOS?'Safari':'trình duyệt'} nếu có.</p>`;
+function loiMic(e){
+  const ten=e&&e.name||'';let t,b,link=false;
+  if(ten==='NotFoundError'){t='Máy không tìm thấy micro';b='<p>Em cắm hoặc kết nối micro rồi bấm Ghi âm lại nhé.</p>'}
+  else if(trongApp){t=`Mở bài bằng ${LA_IOS?'Safari':'Chrome'} để ghi âm`;link=true;b='<p>Em đang mở bài ngay trong ứng dụng chat, ở đây không dùng được micro.</p>'+buocMo()}
+  else if(ten&&ten!=='NotAllowedError'&&ten!=='SecurityError'){t='Micro đang bận';b='<p>Em tắt cuộc gọi hoặc ứng dụng đang dùng micro, tải lại trang rồi bấm Ghi âm lại nhé.</p>'}
+  else{t='Máy chưa cho dùng micro';b=LA_IOS?`<ol class="nv-ds"><li>Tải lại trang, bấm <b>Ghi âm</b>, chọn <b>Cho phép</b>.</li><li>Máy không hỏi: mở <b>Cài đặt</b> của iPhone, tìm ${/CriOS/.test(UA)?'<b>Chrome</b>, bật <b>Micro</b>':'<b>Safari</b>, vào <b>Micro</b>, chọn <b>Hỏi</b> hoặc <b>Cho phép</b>'}, rồi mở lại bài.</li></ol>`
+    :'<ol class="nv-ds"><li>Bấm biểu tượng bên trái thanh địa chỉ.</li><li>Bật <b>Micro</b> (Cho phép), tải lại trang rồi bấm Ghi âm.</li></ol>'}
+  document.querySelectorAll('.nv-loimic').forEach(x=>x.remove());
+  const h=hop(`<h2>${t}</h2>${b}<div class="nv-nut">${link?'<button type="button" class="nv-btn chinh" data-chep>Chép link bài này</button>':''}<button type="button" class="nv-btn" data-dong>Đóng</button></div>${ten?`<p class="nv-nho">Mã lỗi: ${esc(ten)}</p>`:''}`,'nv-loimic');
+  h.addEventListener('click',x=>{const c=x.target.closest('[data-chep]');if(c)chep(location.href,c);else if(x.target===h||x.target.closest('[data-dong]'))h.remove()});
+  h.querySelector('button').focus()}
 async function chep(text,btn){let ok=false;try{await navigator.clipboard.writeText(text);ok=true}catch(e){const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();try{ok=document.execCommand('copy')}catch(_){}t.remove()}
   if(btn){const c=btn.innerHTML;btn.innerHTML=ok?ic('tick')+' Đã chép':'Chưa chép được, hãy bôi đen rồi chép';setTimeout(()=>btn.innerHTML=c,1800)}}
 
@@ -231,5 +247,5 @@ function khungSlide(){
     else{const o=it.f||it.o;if(o)o.value=r.v!==undefined?r.v:r.t||''}});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',khungSlide);else setTimeout(khungSlide,0);
-return {dangLam:!!NHIEM,laCo,bat,ghi,daLam:id=>!!S&&daLam(id),chep,loiRieng,_:{hop,esc,ic,ngay,iso,b64,un64,nenMa,bam,mau,nguonNghe,nguonAm,nhiem:()=>NHIEM}};
+return {loiMic,trongApp,buocMo,dangLam:!!NHIEM,laCo,bat,ghi,daLam:id=>!!S&&daLam(id),chep,loiRieng,_:{hop,esc,ic,ngay,iso,b64,un64,nenMa,bam,mau,nguonNghe,nguonAm,nhiem:()=>NHIEM}};
 })();

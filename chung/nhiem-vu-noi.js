@@ -153,9 +153,9 @@ function cong(){
   const soCau=v=>CAU.filter(c=>phanVai(c.who)===v).length;
   const h=hop(`<div class="nv-xong">${ic('mic')}</div><h2>${DOC?'Bài nói: đọc đoạn văn <span>朗读</span>':`Bài nói: đóng vai${BA?' nhóm ba':CAP?' theo cặp':''} <span>角色扮演</span>`}</h2><p class="nv-bai">${esc(TEN_BAI)} · ${DOAN}</p>
     ${NV.l||NV.h?`<p>${NV.l?`<b>${esc(NV.l)}</b>`:''}${NV.l&&NV.h?' · ':''}${NV.h?`Hạn nộp <b>${ngay(NV.h)}</b>`:''}</p>`:''}
+    ${N.trongApp?`<div class="nvg-moapp" role="alert"><p><b>Em đang mở bài ngay trong ứng dụng chat, thường không ghi âm được.</b> Hãy làm trước khi gõ tên:</p>${N.buocMo()}<button type="button" class="nv-btn chinh" data-link>${ic('link')} Chép link bài này</button></div>`:''}
     ${huongDan()}${SUCO()}
     ${coGhi?'':'<p role="alert"><b>Trình duyệt này không ghi âm được.</b> Em chép link rồi mở bằng Safari (iPhone) hoặc Chrome (Android) nhé.</p>'}
-    ${/Zalo|FBAN|FBAV|Instagram/i.test(navigator.userAgent)&&coGhi?'<p class="nv-nho">Em đang mở trong ứng dụng. Nếu không ghi âm được, hãy mở link bằng Safari hoặc Chrome.</p>':''}
     ${CAP?`<span class="nv-lb">${BA?'Bạn cùng nhóm':'Bạn cùng cặp'} đã gửi file cho em?</span><label class="nv-btn nvg-chon">${ic('tai-ve')} <span>Chọn file của bạn</span><input type="file" accept=".wav,audio/wav,audio/x-wav" data-file></label><p class="nv-nho" data-ban>Chưa có file thì em là người ghi trước: chọn vai bên dưới.</p>`:''}
     ${DOC?'':chon?`<p>Em đóng vai <b>${esc(TENP[chon])}</b> (${soCau(chon)} câu).</p>`:`<span class="nv-lb" data-lbvai>Em chọn vai</span><div class="nv-chon" role="group" aria-label="Chọn vai">${vai.map(v=>`<button type="button" data-vai="${v}" aria-pressed="false">${esc(TENP[v])} · ${soCau(v)} câu</button>`).join('')}</div>`}
     <label class="nv-lb" for="nvTen">Họ và tên của em</label><input id="nvTen" class="nv-in" maxlength="40" autocomplete="name" placeholder="Nguyễn Văn A">
@@ -253,7 +253,7 @@ async function ghiAm(i){
   if(!coGhi){alert('Trình duyệt này không ghi âm được. Em mở link bằng Safari hoặc Chrome nhé.');return}
   dungHet();REC={i,r:{stop(){}}};   // giữ chỗ trong lúc chờ máy cho dùng micro
   let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}
-  catch(e){REC=null;alert('Chưa ghi âm được vì máy chưa cho dùng micro. Em cho phép dùng micro trong cài đặt trình duyệt rồi thử lại nhé.');return}
+  catch(e){REC=null;N.loiMic(e);return}
   const b=li.querySelector('[data-ghi]'),manh=[];let r;
   try{r=new MediaRecorder(stream)}catch(e){stream.getTracks().forEach(t=>t.stop());REC=null;alert('Máy này chưa ghi âm được. Em thử bằng Safari hoặc Chrome nhé.');return}
   const hen=setTimeout(()=>{if(r.state!=='inactive')r.stop()},60000);

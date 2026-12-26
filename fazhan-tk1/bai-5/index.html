@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="/chung/ic.css?v=0fb5dc3e">
 <link rel="stylesheet" href="/chung/hero.css?v=f1ff4577">
 <link rel="stylesheet" href="/chung/chu-viet.css?v=69d18d68">
-<link rel="stylesheet" href="/chung/nhiem-vu.css?v=31eeb4bc">
+<link rel="stylesheet" href="/chung/nhiem-vu.css?v=cda760a6">
 <script>try{const t=localStorage.getItem('cb-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 @font-face{font-family:"LyuKai";font-display:swap;src:url(kai.woff?v=0ee3b447) format("woff")}
@@ -1171,7 +1171,7 @@ const WORDS=[{w:"靠近",py:"kàojìn",vi:"lại gần, ở sát",ex:[{zh:"人�
 {w:"资料",py:"zīliào",vi:"tài liệu, dữ liệu",ex:[{zh:"我在网上聊天儿，我在网上看电影，我在网上查资料、做作业。",py:"wǒ zài wǎngshang liáotiānr, wǒ zài wǎngshang kàn diànyǐng, wǒ zài wǎngshang chá zīliào, zuò zuòyè.",vi:"Mình trò chuyện trên mạng, xem phim trên mạng, tra tài liệu, làm bài tập trên mạng."}]}];
 </script>
 
-<script src="/chung/nhiem-vu.js?v=14450349"></script>
+<script src="/chung/nhiem-vu.js?v=111c390d"></script>
 <script>
 (function(){
 "use strict";
@@ -1222,7 +1222,7 @@ if(IOS)phienTieng('playback');
 (function(){const md=navigator.mediaDevices;if(!md||!md.getUserMedia)return;const goc=md.getUserMedia.bind(md);
   md.getUserMedia=async c=>{
     phienTieng('play-and-record');let s;
-    try{s=await goc(c)}catch(e){if(!MICMO)phienTieng(IOS?'playback':'auto');throw e}
+    try{try{s=await goc(c)}catch(e){if(e.name==='NotAllowedError'||e.name==='NotFoundError')throw e;phienTieng('auto');await cho(300);s=await goc(c)}}catch(e){if(!MICMO)phienTieng(IOS?'playback':'auto');throw e}
     MICDA=true;
     s.getTracks().forEach(t=>{MICMO++;let x=false;const tat=t.stop.bind(t),het=()=>{if(x)return;x=true;MICMO--;MICHET=Date.now();if(!MICMO)phienTieng(IOS?'playback':'auto')};
       t.stop=()=>{tat();het()};t.addEventListener('ended',het)});
@@ -1293,7 +1293,7 @@ async function toggleRec(btn){
   // mỗi lần ghi mở micro mới, ghi xong trả lại ngay: điện thoại giữ micro mở rồi phát tiếng thì các lần ghi sau ra file rỗng
   if(DANGXIN)return;DANGXIN=true;
   let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}
-  catch(e){alert('Chưa ghi âm được vì máy chưa cho dùng micro. Em bấm vào biểu tượng ổ khoá bên trái thanh địa chỉ để cho phép rồi thử lại nhé.');return}
+  catch(e){NV.loiMic(e);return}
   finally{DANGXIN=false}
   const tat=()=>stream.getTracks().forEach(t=>t.stop());
   if(!btn.isConnected||REC){tat();return}
@@ -1646,7 +1646,7 @@ if(NVON)$('#dock').hidden=true;
 upd();
 if(NVON&&window.NV._.nhiem().v==='noi'){   // giao bài nói: đóng vai bài khoá
   window.NVNOI={say:(t,sex)=>{stopAll();return say(t,sex)},stop:stopAll,co:t=>!!(KSEG[t]||KSEG[khoa(t)])};
-  const s=document.createElement('script');s.src='/chung/nhiem-vu-noi.js?v=156fc7bc';document.head.append(s);
+  const s=document.createElement('script');s.src='/chung/nhiem-vu-noi.js?v=460e3e7f';document.head.append(s);
 }else if(NVON&&REG.length){
   const them=window.NV._.nhiem().v==='them';   // giao riêng mục Luyện tập thêm: giấu các phần khác
   if(them)document.documentElement.classList.add('nv-them');
