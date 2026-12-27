@@ -38,7 +38,7 @@
 <link rel="stylesheet" href="/chung/chu-viet.css?v=69d18d68">
 <style>
 :root{
-  --ground:#F7F5FB; --ground2:#EFEBF7; --ink:#2B2E45; --muted:#6B6E86; --faint:#A3A5B8; --line:#E3DFEE;
+  --ground:#F7F5FB; --ground2:#EFEBF7; --ink:#2B2E45; --muted:#64677D; --faint:#A3A5B8; --line:#E3DFEE;
   --card:#FFFFFF; --kraft:#D9B98C; --kraft-d:#B8925F; --tape:rgba(217,185,140,.72);
   --coral:#E0545F; --coral-s:#FDE6E7; --sky:#3B87D6; --sky-s:#E3EFFB; --mint:#2E9E73; --mint-s:#DDF3EA;
   --lav:#7C6BD6; --lav-s:#ECE8FB; --peach:#E7823A; --peach-s:#FDEBDD; --butter:#C99A14; --butter-s:#FBF1CF;
@@ -176,13 +176,13 @@ nav.menu a.mn-gv:hover .an{background:#fff;color:var(--teal)}
 .course .n:focus-visible::after{outline:3px solid var(--c);outline-offset:-4px;border-radius:15px}
 .course .v{grid-area:v;margin-top:2px;font-size:12px;line-height:1.4;color:var(--muted);font-weight:500}
 .course .chan{grid-area:chan;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-top:8px}
-.course .ml{font-size:12px;font-weight:700;color:var(--c);white-space:nowrap;text-underline-offset:3px}
+.course .ml{font-size:12px;font-weight:700;color:color-mix(in srgb,var(--c) 58%,var(--ink));white-space:nowrap;text-underline-offset:3px}
 .course:has(.n:hover) .ml,.course:has(.n:focus-visible) .ml{text-decoration:underline}
 .course .go{position:relative;z-index:1;display:inline-flex;align-items:center;gap:4px;margin-left:auto;padding:5px 8px 5px 11px;border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;white-space:nowrap;font-size:12px;line-height:1.3;border:1.5px solid color-mix(in srgb,var(--c) 30%,transparent);transition:background .2s,color .2s,border-color .2s}
-.course .go i{font-style:normal;font-weight:600;color:var(--c)}
+.course .go i{font-style:normal;font-weight:600;color:color-mix(in srgb,var(--c) 58%,var(--ink))}
 .course .go b{font-weight:800}
 .course .go .lli{width:14px;height:14px}
-.course .go.dd,.course .go:hover,.course .go:focus-visible{background:var(--c);border-color:var(--c);color:#fff}
+.course .go.dd,.course .go:hover,.course .go:focus-visible{background:color-mix(in srgb,var(--c) 72%,#1D1E30);border-color:color-mix(in srgb,var(--c) 72%,#1D1E30);color:#fff}
 .course .go.dd i,.course .go:hover i,.course .go:focus-visible i{color:inherit}
 .course .go:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 .course .bia{position:relative}
@@ -216,13 +216,13 @@ nav.menu a.mn-gv:hover .an{background:#fff;color:var(--teal)}
 .nl.sky{--c:var(--sky);--cs:var(--sky-s)} .nl.mint{--c:var(--mint);--cs:var(--mint-s)} .nl.teal{--c:var(--teal);--cs:var(--teal-s)} .nl.peach{--c:var(--peach);--cs:var(--peach-s)} .nl.rose{--c:var(--rose);--cs:var(--rose-s)} .nl.lav{--c:var(--lav);--cs:var(--lav-s)} .nl.butter{--c:var(--butter);--cs:var(--butter-s)}
 /* ba vạch nhấn đánh dấu tin mới nhất (tin đứng đầu), cùng màu với viền bong bóng đó */
 .news .nl:first-child::before{content:"";position:absolute;left:-12px;top:-15px;width:24px;height:24px;background:var(--c);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 16l6 2M7 7l6 7M17 3l1 8' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 16l6 2M7 7l6 7M17 3l1 8' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
-.nl .ic{flex:none;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-family:var(--hz);font-size:20px;background:var(--cs);color:var(--c)}
+.nl .ic{flex:none;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-family:var(--hz);font-size:20px;background:var(--cs);color:color-mix(in srgb,var(--c) 58%,var(--ink))}
 .nl .ic+span{flex:1;min-width:0}
-.nl .tg{display:block;font-style:normal;font-size:11.5px;font-weight:800;color:var(--c)}
+.nl .tg{display:block;font-style:normal;font-size:11.5px;font-weight:800;color:color-mix(in srgb,var(--c) 58%,var(--ink))}
 .nl b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14.5px;line-height:1.35}
 .nl span{font-size:12.5px;color:var(--muted)}
 .nl .tg+b+span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nl .go{flex:none;font-weight:800;font-size:12.5px;color:var(--c);white-space:nowrap}
+.nl .go{flex:none;font-weight:800;font-size:12.5px;color:color-mix(in srgb,var(--c) 58%,var(--ink));white-space:nowrap}
 @media (max-width:720px){.news{grid-template-columns:minmax(0,1fr)}}
 
 /* Về cô Lã = một đoạn trò chuyện (cô chọn 01/12/2026): trên là bong bóng cô tự giới thiệu (đủ nguyên văn, cuối là chữ ký 吕老师 đóng con dấu),
@@ -363,7 +363,7 @@ body{margin:0}
 <link rel="stylesheet" href="/chung/ic.css?v=0fb5dc3e">
 <link rel="stylesheet" href="/chung/lich-hom-nay.css?v=55d3ee13">
 <link rel="stylesheet" href="/chung/lich-dang-ky.css?v=9a825f8f">
-<link rel="stylesheet" href="/chung/ke-hop.css?v=d22aeafa">
+<link rel="stylesheet" href="/chung/ke-hop.css?v=0f5652e8">
 <link rel="stylesheet" href="/chung/cai-app.css?v=e5aae24e">
 <link rel="stylesheet" href="/chung/mua-le.css?v=644e5fe9">
 <script src="/chung/mua-le.js?v=937c0d59" defer></script>

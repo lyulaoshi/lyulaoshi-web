@@ -15,7 +15,7 @@
 <!-- Trang 404 của lyulaoshi.com (21/11/2026): GitHub Pages tự dùng file /404.html khi gõ sai đường link.
      Mọi đường dẫn phải bắt đầu bằng / vì trang này hiện ở bất kỳ địa chỉ sai nào. -->
 <style>
-:root{--ground:#F7F5FB;--card:#FFFFFF;--ink:#2B2E45;--muted:#6B6E86;--line:#E3DFEE;--kraft:#D9B98C;--kraft-d:#B8925F;
+:root{--ground:#F7F5FB;--card:#FFFFFF;--ink:#2B2E45;--muted:#64677D;--line:#E3DFEE;--kraft:#D9B98C;--kraft-d:#B8925F;
 --coral:#E0545F;--coral-s:#FDE6E7;--sky:#3B87D6;--sky-s:#E3EFFB;--mint:#2E9E73;--mint-s:#DDF3EA;--lav:#7C6BD6;--lav-s:#ECE8FB;--peach:#E7823A;--peach-s:#FDEBDD}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ground:#1B1C27;--card:#232534;--ink:#ECEBF5;--muted:#A9AAC0;--line:#34364A;
 --coral-s:#3A2329;--sky-s:#1F2C3F;--mint-s:#1C3229;--lav-s:#2A2742;--peach-s:#3A2A1F}}
@@ -27,10 +27,10 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;pad
 .logo{width:min(220px,56vw);height:auto;margin-bottom:8px;animation:lac 3.2s ease-in-out infinite}
 @keyframes lac{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 @media (prefers-reduced-motion:reduce){.logo{animation:none}}
-.k{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:13px;letter-spacing:.12em;color:var(--kraft-d);text-transform:uppercase}
+.k{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:13px;letter-spacing:.12em;color:color-mix(in srgb,var(--kraft-d) 58%,var(--ink));text-transform:uppercase}
 .k:before{content:"";width:30px;height:8px;border-radius:2px;background:var(--kraft)}
 h1{font-size:clamp(28px,7vw,44px);font-weight:800;line-height:1.15;margin:12px 0 6px;letter-spacing:-.01em}
-.zh{font:400 clamp(22px,5vw,30px)/1.3 "ZCOOL KuaiLe",sans-serif;color:var(--coral)}
+.zh{font:400 clamp(22px,5vw,30px)/1.3 "ZCOOL KuaiLe",sans-serif;color:color-mix(in srgb,var(--coral) 75%,var(--ink))}
 p{max-width:30em;margin:14px auto 0;color:var(--muted);font-size:16px;line-height:1.6}
 .nut{display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:13px 24px;border-radius:999px;background:var(--ink);color:var(--ground);
 font-weight:700;font-size:16px;text-decoration:none}
@@ -40,7 +40,7 @@ font-weight:700;font-size:16px;text-decoration:none}
 .hop a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 8px;border-radius:16px;background:var(--cs);border:1.5px solid var(--line);
 color:var(--c)!important;text-decoration:none;font-weight:700;font-size:13px;transition:transform .15s}
 .hop a:hover{transform:translateY(-2px)}
-.hop b{font:400 24px/1.2 "ZCOOL KuaiLe",sans-serif}
+.hop b{font:400 24px/1.2 "ZCOOL KuaiLe",sans-serif;color:color-mix(in srgb,var(--c) 58%,var(--ink))}
 .hop span{color:var(--muted)}
 a:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
 </style>

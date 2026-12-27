@@ -1,7 +1,7 @@
 @import url("/chung/chu-viet.css?v=69d18d68");
 /* Hộp Trò chơi 游戏盒 — giao diện chung (cùng bảng màu với trang chủ) */
 :root{
-  --ground:#F7F5FB; --ground2:#EFEBF7; --ink:#2B2E45; --muted:#6B6E86; --faint:#A3A5B8; --line:#E3DFEE;
+  --ground:#F7F5FB; --ground2:#EFEBF7; --ink:#2B2E45; --muted:#64677D; --faint:#A3A5B8; --line:#E3DFEE;
   --card:#FFFFFF; --coral:#E0545F; --coral-s:#FDE6E7; --sky:#3B87D6; --sky-s:#E3EFFB; --mint:#2E9E73; --mint-s:#DDF3EA;
   --lav:#7C6BD6; --lav-s:#ECE8FB; --peach:#E7823A; --peach-s:#FDEBDD; --butter:#C99A14; --butter-s:#FBF1CF;
   --teal:#16949E; --teal-s:#D9F1F2; --rose:#D24E86; --rose-s:#FBE3EE;

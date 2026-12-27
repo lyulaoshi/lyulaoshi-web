@@ -820,7 +820,7 @@ const CH = {
 "走":{py:"zǒu",hv:"tẩu",r:"走",rn:"bộ 走",st:"Trên – dưới",cz:"土 + 止",tip:"Đất (土) dưới đôi chân đang chạy → chạy, đi.",conf:""},
 "廊":{py:"láng",hv:"lang",r:"广",rn:"bộ Nghiễm (mái nhà)",st:"Bao (trên – trái)",cz:"广 + 郎",tip:"Mái (广) che dọc như dòng sông (郎 gợi âm) → hành lang.",conf:""},
 "嘘":{py:"xū",hv:"hư",r:"口",rn:"bộ Khẩu (miệng)",st:"Trái – phải",cz:"口 + 虚",tip:"Miệng (口) thở ra hơi rỗng (虚) → thở ra.",conf:""},
-"屏":{py:"bǐng",hv:"bính",r:"户",rn:"bộ Hộ (cửa)",st:"Bao (trên – trái)",cz:"户 + 并",tip:"Thân (尸) đứng song song (并) che chắn → bình phong; nín.",conf:""},
+"屏":{py:"bǐng",hv:"bính",r:"尸",rn:"bộ Thi (thân người)",st:"Bao (trên – trái)",cz:"尸 + 并",tip:"Thân (尸) đứng song song (并) che chắn → bình phong; nín.",conf:""},
 "仅":{py:"jǐn",hv:"cận",r:"亻",rn:"bộ Nhân đứng (người)",st:"Trái – phải",cz:"亻 + 又",tip:"Người (亻) chỉ có tay (又) → chỉ.",conf:""},
 "宁":{py:"nìng",hv:"ninh",r:"宀",rn:"bộ Miên (mái nhà)",st:"Trên – dưới",cz:"宀 + 丁",tip:"Dưới mái nhà (宀) có đinh (丁) yên ổn → yên; thà.",conf:""},
 "可":{py:"kě",hv:"khả",r:"口",rn:"bộ Khẩu (miệng)",st:"Chồng lên nhau",cz:"丁 + 口",tip:"Miệng (口) nói được, móc (丁) đồng ý → có thể.",conf:""},
@@ -886,7 +886,7 @@ const CZ = {
 "走":[["土", "bộ Thổ – đất"], ["止", "bộ Chỉ – dừng"]],
 "廊":[["广", "bộ Nghiễm – mái nhà"], ["郎", "láng – gợi âm"]],
 "嘘":[["口", "bộ Khẩu – miệng"], ["虚", "xū – gợi âm"]],
-"屏":[["户", "bộ Hộ – cửa"], ["并", "bìng – gợi âm"]],
+"屏":[["尸", "bộ Thi – thân người"], ["并", "bìng – gợi âm"]],
 "仅":[["亻", "bộ Nhân đứng – người"], ["又", "bộ Hựu – bàn tay"]],
 "宁":[["宀", "bộ Miên – mái nhà"], ["丁", "dīng – gợi âm"]],
 "可":[["丁", "dīng"], ["口", "bộ Khẩu – miệng"]],
@@ -898,7 +898,7 @@ const CZ = {
 "为":[["丶", "nét chấm"], ["力", "lì"], ["丶", "nét chấm"]],
 "熬":[["敖", "áo – gợi âm"], ["灬", "bộ Hỏa – lửa"]],
 "机":[["木", "bộ Mộc – cây"], ["几", "jǐ"]],
-"灵":[["彐", "jì – gợi âm"], ["火", "bộ Hỏa – lửa"]],
+"灵":[["彐", "jì"], ["火", "bộ Hỏa – lửa"]],
 "害":[["宀", "bộ Miên – mái nhà"], ["丰", "fēng"], ["口", "bộ Khẩu – miệng"]],
 "羞":[["羊", "bộ Dương – dê"], ["丑", "chǒu"]],
 "等":[["⺮", "bộ Trúc – tre"], ["寺", "sì"]],
@@ -907,7 +907,7 @@ const CZ = {
 "吸":[["口", "bộ Khẩu – miệng"], ["及", "jí – gợi âm"]],
 "精":[["米", "bộ Mễ – gạo"], ["青", "qīng – gợi âm"]],
 "彩":[["采", "cǎi – gợi âm"], ["彡", "shān"]],
-"鼓":[["壴", "zhù"], ["支", "zhī – gợi âm"]],
+"鼓":[["壴", "zhù"], ["支", "zhī"]],
 "励":[["厉", "lì – gợi âm"], ["力", "lì"]],
 };
 function czHTML(ch){const p=CZ[ch];if(!p||!p.length)return `<span class="cz">${ch}</span> là chữ độc thể, không tách thành bộ phận.`;return `<span class="cz">${ch} =</span> `+p.map(x=>`<span class="czp"><b class="zh">${x[0]}</b><small>${x[1]}</small></span>`).join('<span class="plus">+</span>');}
@@ -1353,7 +1353,7 @@ const W1 = [
    [
     "Từ này đối với tôi còn rất lạ, bạn cho tôi một ví dụ được không?",
     "这个词对我来说还很陌生，你能给我举个例子吗？",
-    "这个词对我来说还很陌生，请给我举个例子？"
+    "这个词对我来说还很陌生，可以给我举个例子吗？"
    ]
   ],
   "fm": [
@@ -2114,9 +2114,9 @@ const W1 = [
     "phòng nào"
    ],
    [
-    "市场部",
-    "shìchǎngbù",
-    "phòng thị trường"
+    "市场部门",
+    "shìchǎng bùmén",
+    "bộ phận thị trường"
    ],
    [
     "销售部门",
@@ -2434,7 +2434,7 @@ const W1 = [
     "别吞吞吐吐的，有话就说吧。"
    ],
    [
-    "Hỏi bạn ấy ở đâu, nó ấp úng không trả lời.",
+    "Hỏi nó đi đâu, nó ấp úng không trả lời.",
     "问他去哪儿了，他支支吾吾不回答。",
     "问他去哪儿了，他说不清楚。",
     "问他去了哪儿，他支支吾吾的。"
@@ -2615,7 +2615,7 @@ const W1 = [
    [
     "Đừng chen lấn, hãy để người già và trẻ em ưu tiên lên xe trước.",
     "大家别挤，请让老人和孩子优先上车。",
-    "大家别挤，先让老人和孩子优先上车。"
+    "大家别挤，让老人和孩子优先上车。"
    ],
    [
     "Dù kinh tế có khó khăn, nhà nước vẫn nên ưu tiên phát triển giáo dục.",
@@ -3140,8 +3140,8 @@ const W1 = [
    ],
    [
     "Đề lần này khó quá, cả lớp chỉ có ba người đạt yêu cầu.",
-    "这次考试太难了，全班仅仅三个人及格。",
-    "这次考试难极了，全班仅仅三个人及格。"
+    "这次考试太难了，全班仅仅有三个人及格。",
+    "这次考试难极了，全班仅仅有三个人及格。"
    ]
   ],
   "fm": [
@@ -3405,8 +3405,7 @@ const W1 = [
    [
     "Leo đến tầng mười, tôi thở hổn hển.",
     "爬到十楼，我气喘吁吁的。",
-    "爬到十楼，我累得直喘气。",
-    "爬到十楼，我气喘吁吁的。"
+    "爬到十楼，我累得直喘气。"
    ],
    [
     "Sắp đóng cửa rồi thì anh ấy mới thở hổn hển chạy tới.",
@@ -4036,7 +4035,6 @@ const W1 = [
    [
     "Tối qua ngài có xem giải quần vợt không? Hay lắm.",
     "您昨晚看网球比赛了吗？很精彩的。",
-    "昨晚的网球赛太精彩了。",
     "您昨晚看网球比赛了吗？非常精彩。"
    ],
    [
@@ -4922,7 +4920,7 @@ add(SEC(1,"语言点","Ngữ pháp"),"没有比……更……的了 Không gì 
  ${sub("试一试 · 用“没有比……更 / 再……的（N）了”改写句子（theo sách）")}
  <div class="box"><div class="q">
   ${qi("(1)",`<span class="zh">在我看来，教师这个职业最重要。</span>${Bo("在我看来，没有比教师更重要的职业了。","wide",["在我看来，没有比教师这个职业更重要的了。","在我看来，没有比教师再重要的职业了。"])}`)}
-  ${qi("(2)",`<span class="zh">他的汉语水平最好。</span>${Bo("没有比他的汉语水平更好的了。","wide",["没有比他汉语水平更好的人了。","没有人比他的汉语水平更好了。"])}`)}
+  ${qi("(2)",`<span class="zh">他的汉语水平最好。</span>${Bo("没有比他的汉语水平更好的了。","wide",["没有比他汉语水平更好的人了。"])}`)}
   ${qi("(3)",`<span class="zh">家是最安全、最温暖的地方。</span>${Bo("没有比家更安全、更温暖的地方了。","wide",["没有比家再安全、再温暖的地方了。"])}`)}
   ${qi("(4)",`<span class="zh">她觉得失恋是最难过的事情。</span>${Bo("她觉得没有比失恋更难过的事情了。","wide",["她觉得没有比失恋再难过的事情了。","她觉得没有比失恋更难过的了。"])}`)}
  </div></div>
@@ -4995,7 +4993,7 @@ add(SEC(2,"语言点","Ngữ pháp"),"V来V去 … đi … lại",`<div class="i
  <div class="box"><span class="stag">Bài bổ sung</span>${xtra([
   `<span class="zh">这个字我……，还是写不好。</span><span class="hint zh">（写来写去）</span>${Bo("写来写去","",["我写来写去"])}`,
   `<span class="zh">他……，最后决定去北京留学。</span><span class="hint zh">（考虑来考虑去）</span>${Bo("考虑来考虑去","",["想来想去"])}`,
-  `<span class="zh">钥匙不见了，我……也没找到。</span><span class="hint zh">（找来找去）</span>${Bo("找来找去","",["找了半天"])}`])}</div></div>`);
+  `<span class="zh">钥匙不见了，我……也没找到。</span><span class="hint zh">（找来找去）</span>${Bo("找来找去")}`])}</div></div>`);
 
 speak(2,[["你宁可做什么，也不想做什么？", "宁可　以为", "我宁可自己做饭，也不想天天吃外卖。以前我以为做饭很麻烦，现在觉得很有意思。"], ["你小时候害羞吗？现在呢？", "害羞　机灵", "我小时候很害羞，也不太机灵，见到陌生人就不敢说话。现在好多了。"], ["别人的鼓励对你有什么帮助？", "鼓励　气喘吁吁", "我第一次跑五公里的时候累得气喘吁吁，朋友一直在旁边鼓励我，最后终于跑完了。"]],"（用“我”的口气说）我决定不坐电梯，宁可爬十七楼 → 爬了一个月，同事们以为我在减肥 → 想来想去，决定改变自己 → 我等候在电梯口，深呼吸 → 聊网球，聊得很愉快 → 李总的鼓励 → 令人难忘的1分27秒","我决定不坐电梯了，宁可爬十七楼，也不想再遭遇这样难受的事。同事们以为我在运动减肥。想来想去，我还是决定改变自己。一个月后的早晨，我等候在电梯口，看到李总，深呼吸，微笑着和他打招呼。我们聊起网球，聊得很愉快。他最后还鼓励了我。这一次的1分27秒，令人难忘。",["害羞的人应该改变自己吗？", "害羞 · 宁可 · 以为 · 鼓励"]);
 
@@ -6132,7 +6130,7 @@ document.addEventListener("click",ev=>{const o=ev.target.closest&&ev.target.clos
 </script>
 <script>(()=>{const r=document.documentElement,b=document.getElementById("tNen"),ve=()=>{b.title=r.dataset.theme==="dark"?"Bật nền sáng":"Bật nền tối";b.setAttribute("aria-label",b.title)};ve();
 b.onclick=()=>{const t=r.dataset.theme==="dark"?"light":"dark";r.dataset.theme=t;try{localStorage.setItem("bai-nen",t)}catch(e){}ve()};b.addEventListener("keydown",e=>{if(e.key===" ")e.stopPropagation()})})()</script>
-<!-- Học tiếp: ghi nhớ bài này trên máy học viên, do tools/build_site.py gắn khi ghép -->
+<!-- dien thoai 2 --><style>@media(max-width:600px){.slide .lab{flex-wrap:nowrap;border-radius:22px;max-width:100%;box-sizing:border-box;padding-right:14px}.slide .lab>*{flex:none}.slide .lab>.vn{flex:0 1 auto;min-width:0;font-size:16px;line-height:1.35;text-wrap:balance}.slide .lab>.pg-cnt:not(.giao){display:none}html.nutbia #pg-chip{opacity:0;pointer-events:none;transform:translateY(80px)}}</style><script>addEventListener("load",()=>{const b=document.querySelector(".cover-slide button");if(b&&window.IntersectionObserver)new IntersectionObserver(e=>document.documentElement.classList.toggle("nutbia",e[e.length-1].isIntersecting)).observe(b)})</script><!-- /dien thoai 2 --><!-- Học tiếp: ghi nhớ bài này trên máy học viên, do tools/build_site.py gắn khi ghép -->
 <script>(function(){var m=location.pathname.match(/^\/([^\/]+)\/(bai-\d+)\/$/);if(!m)return;try{var k='llTiep',s=JSON.parse(localStorage.getItem(k)||'{}');s[m[1]]=s._cuoi=m[1]+'/'+m[2]+'/';localStorage.setItem(k,JSON.stringify(s))}catch(e){}})();</script>
 <!-- 语法盒: mở điểm ngữ pháp theo #np-…, do tools/build_site.py gắn khi ghép -->
 <style>.lls-np{outline:3px solid #16949E!important;outline-offset:4px;border-radius:14px;transition:outline-color 1.2s}.lls-np.off{outline-color:transparent!important}</style>

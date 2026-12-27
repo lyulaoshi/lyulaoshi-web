@@ -835,7 +835,7 @@ const CH = {
 "热":{py:"rè",hv:"nhiệt",r:"灬",rn:"bộ Hỏa (lửa)",st:"Trên – dưới",cz:"执 + 灬",tip:"执 + 灬 (lửa): lửa ở dưới → nóng.",conf:""},
 "传":{py:"chuán",hv:"truyền",r:"亻",rn:"bộ Nhân đứng (người)",st:"Trái – phải",cz:"亻 + 专",tip:"Người (亻) chuyển tiếp (专) → truyền.",conf:""},
 "来":{py:"lái",hv:"lai",r:"木",rn:"bộ Mộc (cây)",st:"Chồng lên nhau",cz:"未 + 丷",tip:"Cây lúa mạch chưa kết hạt → đến.",conf:""},
-"锁":{py:"suǒ",hv:"tỏa",r:"钅",rn:"bộ Kim (kim loại)",st:"Trái – phải",cz:"钅 + ⺌ + 贝",tip:"钅 (kim loại) + phần trên gợi âm → ổ khóa.",conf:""},
+"锁":{py:"suǒ",hv:"tỏa",r:"钅",rn:"bộ Kim (kim loại)",st:"Trái – phải",cz:"钅 + ⺌ + 贝",tip:"Vật bằng kim loại (钅) giữ của quý (贝) → ổ khóa.",conf:""},
 "起":{py:"qǐ",hv:"khởi",r:"走",rn:"bộ 走",st:"Bao (trái – dưới)",cz:"走 + 己",tip:"Bộ 走 (đi) + 己: bắt đầu bước, dậy, nổi lên.",conf:""},
 "码":{py:"mǎ",hv:"mã",r:"石",rn:"bộ 石",st:"Trái – phải",cz:"石 + 马",tip:"石 (đá) + 马 (âm mǎ): quả cân đá → số, mã.",conf:""},
 "七":{py:"qī",hv:"thất",r:"一",rn:"bộ Nhất (một)",st:"Chồng lên nhau",cz:"一 + 乚",tip:"Nét ngang bị nét móc cắt → số 7.",conf:""},
@@ -879,7 +879,7 @@ const CZ = {
 "婆":[["波", "bō – gợi âm"], ["女", "bộ Nữ – phụ nữ"]],
 "偏":[["亻", "bộ Nhân đứng – người"], ["扁", "biǎn – gợi âm"]],
 "催":[["亻", "bộ Nhân đứng – người"], ["崔", "cuī – gợi âm"]],
-"没":[["氵", "bộ Thủy – nước"], ["殳", "shū – gợi âm"]],
+"没":[["氵", "bộ Thủy – nước"], ["殳", "shū"]],
 "准":[["冫", "bīng"], ["隹", "zhuī – gợi âm"]],
 "儿":[["丿", "piě"], ["乚", "nét móc"]],
 "替":[["夫", "fū"], ["夫", "fū"], ["日", "bộ Nhật – mặt trời"]],
@@ -902,7 +902,7 @@ const CZ = {
 "热":[["执", "zhí – gợi âm"], ["灬", "bộ Hỏa – lửa"]],
 "传":[["亻", "bộ Nhân đứng – người"], ["专", "zhuān – gợi âm"]],
 "来":[["未", "wèi"], ["丷", "nét chấm đôi"]],
-"锁":[["钅", "bộ Kim – kim loại"], ["⺌", "gợi âm"], ["贝", "bèi"]],
+"锁":[["钅", "bộ Kim – kim loại"], ["⺌", "phần trên"], ["贝", "bèi"]],
 "起":[["走", "zǒu"], ["己", "jǐ – gợi âm"]],
 "码":[["石", "shí"], ["马", "mǎ – gợi âm"]],
 "七":[["一", "bộ Nhất – một"], ["乚", "nét móc"]],
@@ -3277,7 +3277,7 @@ const W1 = [
    [
     "Chúng ta là anh em tốt, bạn gặp khó khăn sao tôi có thể mặc kệ?",
     "我们是好兄弟，你有困难我怎么能不管？",
-    "我们是好兄弟，你有困难我一定会帮？"
+    "我们是好兄弟，你有困难我一定会帮。"
    ]
   ],
   "fm": [
@@ -5870,7 +5870,7 @@ document.addEventListener("click",ev=>{const o=ev.target.closest&&ev.target.clos
 </script>
 <script>(()=>{const r=document.documentElement,b=document.getElementById("tNen"),ve=()=>{b.title=r.dataset.theme==="dark"?"Bật nền sáng":"Bật nền tối";b.setAttribute("aria-label",b.title)};ve();
 b.onclick=()=>{const t=r.dataset.theme==="dark"?"light":"dark";r.dataset.theme=t;try{localStorage.setItem("bai-nen",t)}catch(e){}ve()};b.addEventListener("keydown",e=>{if(e.key===" ")e.stopPropagation()})})()</script>
-<!-- Học tiếp: ghi nhớ bài này trên máy học viên, do tools/build_site.py gắn khi ghép -->
+<!-- dien thoai 2 --><style>@media(max-width:600px){.slide .lab{flex-wrap:nowrap;border-radius:22px;max-width:100%;box-sizing:border-box;padding-right:14px}.slide .lab>*{flex:none}.slide .lab>.vn{flex:0 1 auto;min-width:0;font-size:16px;line-height:1.35;text-wrap:balance}.slide .lab>.pg-cnt:not(.giao){display:none}html.nutbia #pg-chip{opacity:0;pointer-events:none;transform:translateY(80px)}}</style><script>addEventListener("load",()=>{const b=document.querySelector(".cover-slide button");if(b&&window.IntersectionObserver)new IntersectionObserver(e=>document.documentElement.classList.toggle("nutbia",e[e.length-1].isIntersecting)).observe(b)})</script><!-- /dien thoai 2 --><!-- Học tiếp: ghi nhớ bài này trên máy học viên, do tools/build_site.py gắn khi ghép -->
 <script>(function(){var m=location.pathname.match(/^\/([^\/]+)\/(bai-\d+)\/$/);if(!m)return;try{var k='llTiep',s=JSON.parse(localStorage.getItem(k)||'{}');s[m[1]]=s._cuoi=m[1]+'/'+m[2]+'/';localStorage.setItem(k,JSON.stringify(s))}catch(e){}})();</script>
 <!-- 语法盒: mở điểm ngữ pháp theo #np-…, do tools/build_site.py gắn khi ghép -->
 <style>.lls-np{outline:3px solid #16949E!important;outline-offset:4px;border-radius:14px;transition:outline-color 1.2s}.lls-np.off{outline-color:transparent!important}</style>
