@@ -4,7 +4,7 @@
 .mna{display:none}
 @media (max-width:760px){
   body.co-mna .mna.nam{grid-template-columns:repeat(5,1fr)}
-  .pn-h .gh{display:flex}
+  body .pn-h .gh{display:flex}
   body.co-mna{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))!important}
   body.co-mna .mna{position:fixed;left:0;right:0;bottom:0;z-index:25;display:grid;grid-template-columns:repeat(4,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));background:var(--n);border-top:1px solid var(--l);transition:translate .18s}
   body.co-mna.dang-go .mna{translate:0 110%}
@@ -23,11 +23,11 @@
 .mna .g b{display:grid;place-items:center;width:25px;height:25px;border-radius:5px;background:#C0303B;color:#fff;font:400 16px/1 "KaiSub","LXGW WenKai","STKaiti","Kaiti SC",serif}
 .mna .g span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 /* kệ sách: nút Ghim + Học tiếp trong khối tên sách; lời gợi ý ghim (ghim.js) */
-.pn-h .gh{display:none;position:relative;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pn-h .gh{display:none;position:relative;gap:8px;margin-top:14px}
 .gh .ht,.gh .gm,.mna-gy button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border:0;border-radius:14px;font:700 14.5px/1.3 "Be Vietnam Pro",system-ui,sans-serif;text-decoration:none;cursor:pointer}
-.gh .ht{flex:1 1 auto;min-width:0;background:var(--ink);color:var(--ground)}
+.gh .ht{flex:1 1 0;min-width:0;background:var(--ink);color:var(--ground)}
 .gh .ht b{white-space:nowrap}.gh .ht span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
-.gh .gm{background:var(--card);color:var(--ink)}
+.gh .gm{flex:none;background:var(--card);color:var(--ink)}
 .gh .gm[aria-pressed="true"]{background:#C0303B;color:#fff}
 .gh .lli,.mna-gy .lli{flex:none;width:19px;height:19px}
 .mna-gy{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:24;display:flex;flex-wrap:wrap;align-items:center;gap:12px;max-width:480px;margin:0 auto;padding:14px 16px;border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 10px 34px rgba(18,16,40,.28);animation:mna-len .2s ease-out}

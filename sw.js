@@ -4,7 +4,7 @@
 // Riêng ảnh, tiếng, phim của bài đã tải thì lấy trong máy luôn (đỡ tốn 4G); bài đổi thì chung/tai.js tự tải lại phần đổi.
 const KHO='ll-7',KHO_TAI='ll-tai',KHO_PHONG='ll-phong';
 const TRANG_CHU='/?app=1',CHO=4000;
-const SAN=['/tai-ve/','/tai-ve/goi.json','/chung/ic.svg?v=caede0ec','/chung/ic.css?v=0fb5dc3e','/chung/menu-app.css?v=1967fcb2','/chung/menu-app.js?v=810102d4','/chung/tai.js?v=58a8a126','/chung/dau-trang.css?v=8f80d16d','/chung/chu-viet.css?v=69d18d68','/giao-trinh/sach.js','/img/logo-hallo-128.png'];
+const SAN=['/tai-ve/','/tai-ve/goi.json','/chung/ic.svg?v=caede0ec','/chung/ic.css?v=0fb5dc3e','/chung/menu-app.css?v=630ab0cd','/chung/menu-app.js?v=810102d4','/chung/tai.js?v=58a8a126','/chung/dau-trang.css?v=8f80d16d','/chung/chu-viet.css?v=69d18d68','/giao-trinh/sach.js','/img/logo-hallo-128.png'];
 
 self.addEventListener('install',e=>{
   self.skipWaiting();
