@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="/chung/nhiem-vu.css?v=cda760a6">
 <script>try{const t=localStorage.getItem('cb-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
-@font-face{font-family:"LyuKai";font-display:swap;src:url(kai.woff?v=27c33837) format("woff")}
+@font-face{font-family:"LyuKai";font-display:swap;src:url(kai.woff?v=32b66975) format("woff")}
 :root{--kai:"KhViet","LyuKai","STKaiti","KaiTi","Kaiti SC",serif}
 [hidden]{display:none!important}
 .zh,.hz{font-family:var(--kai)}
@@ -970,6 +970,21 @@ main .blk .hd h3.tt1.zh,main .blk .hd h3.tt1.zh *{font-family:var(--kai);font-we
 </style>
 <style id="bia-css">.lh-art .q{font-family:var(--hz)}.lh-art .k{font-family:var(--kai)}.lh-art .v{font-family:var(--vi);font-weight:600}</style>
 <style id="canh-css">.canh{flex:0 0 auto;width:min(100%,400px);margin:4px 0 0;line-height:0}.canh svg{display:block;width:100%;height:auto}.canh .q{font-family:var(--hz)}.canh .k{font-family:var(--kai)}@media (min-width:900px){.canh{margin:0 12px 0 auto}}:root[data-theme="dark"] .canh{filter:brightness(.88)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .canh{filter:brightness(.88)}}@media print{.canh{display:none}}</style>
+<style id="phim-css">
+.phim-th{display:flex;align-items:center;gap:16px;width:100%;margin:0 0 14px;padding:7px 14px 7px 7px;border:2px solid color-mix(in srgb,var(--coral) 45%,transparent);border-radius:18px;background:var(--coral-s);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.phim-th img{width:130px;height:60px;object-fit:cover;border-radius:12px;flex:none;display:block}
+.phim-th .pt{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;line-height:1.35}.phim-th b{font-size:17px}.phim-th b.zh{font-family:"KhViet","LyuKai",serif;font-weight:400;font-size:23px}
+.phim-th small{flex:1 1 100%;font-size:14px;opacity:.8}
+.phim-th .pn{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#C9404C;color:#fff}.phim-th .pn .lli{width:24px;height:24px}
+.phim-th:hover{border-color:var(--coral)}.phim-th:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+@media(max-width:560px){.phim-th{gap:10px;padding:6px 9px 6px 6px}.phim-th img{width:84px;height:62px}.phim-th b{font-size:15px}.phim-th b.zh{font-size:20px;flex:1 1 100%;line-height:1.15}.phim-th small{display:none}}
+body.nvn-on .phim-th,body.nvg-on .phim-th{display:none}
+@media print{.phim-th{display:none}}
+#phimLop{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;background:#1d1d28}
+#phimLop .naThanh{display:flex;align-items:center;gap:14px;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));background:#262633;color:#c9c9d6;font:600 14px/1.3 "Be Vietnam Pro",system-ui,sans-serif}
+#phimLop button{border:0;border-radius:999px;padding:12px 18px;background:#C9404C;color:#fff;font:700 15px/1.2 "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+#phimLop iframe{flex:1;width:100%;border:0;min-height:0}
+</style>
 <link rel="stylesheet" href="/chung/dau-trang.css?v=8f80d16d">
 <script src="/chung/ban-day-du.js?v=ad69273e"></script>
 <link rel="stylesheet" href="/chung/mua-le.css?v=644e5fe9">
@@ -1039,6 +1054,7 @@ main .blk .hd h3.tt1.zh,main .blk .hd h3.tt1.zh *{font-family:var(--kai);font-we
     <div class="vgrid"><div class="vc"><span class="hz">官儿</span><span class="py">guānr</span><span class="pos">n.</span><span class="vi">chức, chức quan (khẩu ngữ)</span><button type="button" class="spk" data-say="官儿" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#loa"></use></svg></button></div><div class="vc"><span class="hz">嗯</span><span class="py">ǹg</span><span class="pos">interj.</span><span class="vi">ừ, ừm</span><button type="button" class="spk" data-say="嗯" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#loa"></use></svg></button></div><div class="vc"><span class="hz">招儿</span><span class="py">zhāor</span><span class="pos">n.</span><span class="vi">chiêu, cách, mẹo</span><button type="button" class="spk" data-say="招儿" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#loa"></use></svg></button></div><div class="vc"><span class="hz">开头</span><span class="py">kāitóu</span><span class="pos">n.</span><span class="vi">phần mở đầu, lúc bắt đầu</span><button type="button" class="spk" data-say="开头" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#loa"></use></svg></button></div><div class="vc"><span class="hz">购物</span><span class="py">gòuwù</span><span class="pos">v.</span><span class="vi">mua sắm</span><button type="button" class="spk" data-say="购物" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#loa"></use></svg></button></div><div class="vc"><span class="hz">哎</span><span class="py">āi</span><span class="pos">interj.</span><span class="vi">này, ê</span><button type="button" class="spk" data-say="哎" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#loa"></use></svg></button></div><div class="vc"><span class="hz">入乡随俗</span><span class="py">rù xiāng suí sú</span><span class="pos">idm.</span><span class="vi">nhập gia tuỳ tục</span><button type="button" class="spk" data-say="入乡随俗" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#loa"></use></svg></button></div><div class="vc"><span class="hz">大爷</span><span class="py">dàye</span><span class="pos">n.</span><span class="vi">bác (trai lớn tuổi, cách gọi tôn trọng)</span><button type="button" class="spk" data-say="大爷" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#loa"></use></svg></button></div><div class="vc"><span class="hz">大妈</span><span class="py">dàmā</span><span class="pos">n.</span><span class="vi">bác (gái lớn tuổi, cách gọi tôn trọng)</span><button type="button" class="spk" data-say="大妈" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#loa"></use></svg></button></div><div class="vc"><span class="hz">亲热</span><span class="py">qīnrè</span><span class="pos">adj.</span><span class="vi">thân mật, nồng nhiệt</span><button type="button" class="spk" data-say="亲热" aria-label="Nghe đọc"><svg class="lli " aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#loa"></use></svg></button></div></div>
     <div class="blinks"><a href="../../tu-vung/#fazhan-tk1/bai-2"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#the-bai"></use></svg><span class="bt"><b>Ôn từ mới bằng thẻ nhớ</b><small>词汇盒 · lật thẻ, nghe, tự kiểm tra</small></span></a><a href="../../tro-choi/?bo=bai:fazhan-tk1:bai-2&amp;loai=tu"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#xuc-xac"></use></svg><span class="bt"><b>Chơi trò chơi với từ mới</b><small>游戏盒 · nối, ghép, thi nhanh</small></span></a></div>
     <h3 class="sub">课文 <small>Hội thoại · nghe và đóng vai</small></h3>
+    <button type="button" class="phim-th" id="phimTh" aria-haspopup="dialog"><img src="phim/nho.jpg" alt="" width="320" height="148" loading="lazy"><span class="pt"><b class="zh">看动画</b><b>Xem phim bài khoá</b><small>1 phút 24 giây · bật, tắt được phụ đề</small></span><span class="pn"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#phat"></use></svg></span></button>
     <div class="tools tmini" role="group" aria-label="Hiển thị cho bài hội thoại"><div class="tts" role="group" aria-label="Hiện hay ẩn">
       <button class="tt tp" type="button" data-t="py" aria-pressed="true"><span class="ti"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#thanh-dieu"></use></svg></span><span class="tl">Pinyin</span><span class="ts"></span></button>
       <button class="tt tv" type="button" data-t="vi" aria-pressed="true"><span class="ti"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#hoi-thoai"></use></svg></span><span class="tl">Tiếng Việt</span><span class="ts"></span></button>
@@ -1731,6 +1747,21 @@ const b=document.createElement('button');b.type='button';b.className='snst';b.se
 const ve=()=>{b.innerHTML=tb.innerHTML};ve();new MutationObserver(ve).observe(tb,{childList:true,subtree:true});
 b.onclick=()=>tb.click();sn.append(b);
 })();</script>
+<script id="phim-js">(function(){
+var nut=document.getElementById('phimTh'),lop=null,ghi=false;if(!nut)return;
+try{if(/^(nghe|dich|noi)$/.test(NV._.nhiem().v||'')){nut.remove();return}}catch(e){}   // bài giao nghe viết, dịch, đóng vai: ẩn vì phụ đề lộ lời
+function dong(lui){if(!lop)return;lop.remove();lop=null;document.documentElement.style.overflow='';removeEventListener('keydown',phim,true);
+ if(ghi){ghi=false;if(!lui&&history.state&&history.state.phimMo)history.back()}nut.focus({preventScroll:true})}
+function phim(e){if(e.key==='Escape'){e.preventDefault();dong()}else if(e.key!=='Tab'&&e.key!=='Enter'&&e.key!==' ')e.preventDefault();e.stopImmediatePropagation()}
+nut.onclick=function(){if(lop)return;try{stopAll()}catch(e){}document.querySelectorAll('audio,video').forEach(function(m){m.pause()});
+ lop=document.createElement('div');lop.id='phimLop';lop.setAttribute('role','dialog');lop.setAttribute('aria-modal','true');lop.setAttribute('aria-label','Phim bài khoá');
+ lop.innerHTML='<div class="naThanh"><button type="button">&larr; Về bài giảng</button><span>Phim bài khoá 2</span></div><iframe allow="autoplay; fullscreen" allowfullscreen title="Phim bài khoá 2"></iframe>';
+ var f=lop.querySelector('iframe'),b=lop.querySelector('button');b.onclick=function(){dong()};
+ f.addEventListener('load',function(){try{f.contentWindow.addEventListener('keydown',function(e){if(e.key==='Escape'&&!f.contentDocument.fullscreenElement)dong()});f.contentWindow.phatPhim();f.contentWindow.focus()}catch(x){}});
+ f.src='phim/index.html';(document.fullscreenElement||document.body).appendChild(lop);document.documentElement.style.overflow='hidden';addEventListener('keydown',phim,true);
+ history.pushState({phimMo:1},'');ghi=true;b.focus()};
+addEventListener('popstate',function(){dong(true)});
+})()</script>
 <!-- Học tiếp: ghi nhớ bài này trên máy học viên, do tools/build_site.py gắn khi ghép -->
 <script>(function(){var m=location.pathname.match(/^\/([^\/]+)\/(bai-\d+)\/$/);if(!m)return;try{var k='llTiep',s=JSON.parse(localStorage.getItem(k)||'{}');s[m[1]]=s._cuoi=m[1]+'/'+m[2]+'/';localStorage.setItem(k,JSON.stringify(s))}catch(e){}})();</script>
 <!-- Nút về mục lục giáo trình, do tools/build_site.py gắn khi ghép -->
