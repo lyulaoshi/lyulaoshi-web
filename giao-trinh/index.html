@@ -239,12 +239,13 @@ body.has-bar{padding-bottom:120px}
 @media (max-width:560px){.brand .t b{display:none}.crumb .hide-s{display:none}}
 footer{padding:18px 0 32px;margin-top:32px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
 </style>
-<link rel="stylesheet" href="/chung/ic.css?v=0fb5dc3e">
+<link rel="stylesheet" href="/chung/ic.css?v=c3d49ee5">
 <link rel="stylesheet" href="/chung/hero.css?v=f1ff4577">
 <link rel="stylesheet" href="/chung/dau-trang.css?v=8f80d16d">
 <script src="/chung/ban-day-du.js?v=ad69273e"></script>
 <link rel="stylesheet" href="/chung/mua-le.css?v=644e5fe9">
 <script src="/chung/mua-le.js?v=937c0d59" defer></script>
+<link rel="stylesheet" href="/chung/menu-app.css?v=1967fcb2">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="吕老师汉语盒"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <link rel="canonical" href="https://lyulaoshi.com/giao-trinh/">
@@ -275,12 +276,12 @@ footer{padding:18px 0 32px;margin-top:32px;color:var(--muted);font-size:13px;bor
 <div class="wrap"><footer>吕老师汉语盒 · Lyu Laoshi Chinese Box — ThS. Lã Thị Thuỳ Phương</footer></div>
 <div class="bar" id="bar" hidden role="region" aria-label="Ôn gộp các bài đã chọn"></div>
 
-<script src="/chung/cap-nhat.js?v=27e8b241" defer></script>
-<script src="sach.js?v=1f44acf2"></script>
+<script src="/chung/cap-nhat.js?v=c03c2a81" defer></script>
+<script src="sach.js?v=ba1cf20c"></script>
 <script src="bai-co.js?v=710b1093"></script><!-- tools/build_site.py tạo khi ghép: bài nào đã có trên web -->
-<script src="../tro-choi/vuot-ai/co-de.js?v=28"></script>
-<script src="../tu-vung/bai-data.js"></script>
-<script src="../ngu-phap/bai-data.js"></script>
+<script src="../tro-choi/vuot-ai/co-de.js?v=cfb23cd2"></script>
+<script src="../tu-vung/bai-data.js?v=5044467c"></script>
+<script src="../ngu-phap/bai-data.js?v=574e64cc"></script>
 <script>
 const SITE="../";
 const BOOKS=window.GT_SACH||[],CO=window.GT_CO||{},DIRS=window.GT_DIR||{},KHOA=window.GT_KHOA||[],CHUAMO=window.GT_CHUAMO||[];
@@ -335,7 +336,7 @@ function covers(){
     return `<button type="button" class="cv ${B.c}" data-id="${B.id}" aria-pressed="${B.id===cur}" aria-controls="pn" aria-label="${esc(B.zh)} · ${esc(B.vi)}${L&&L.b===B.id?` · đang học dở Bài ${L.n}`:""}">
       <span class="bk"><span class="fc"><span class="dv" aria-hidden="true"></span>
       ${L&&L.b===B.id?`<span class="rb" title="Đang học dở Bài ${L.n}"></span>`:""}
-      <span class="seal">${B.seal}</span>${KHOA.includes(B.id)?'<span class="kh" title="'+(CHUAMO.includes(B.id)?"Chưa mở, cần mật khẩu":"Đã dạy xong, đã khoá")+'"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#khoa-mem"/></svg></span>':""}<span class="ttl">${esc(B.spine).replace("|","<br>")}${B.en?`<em class="en">${esc(B.en)}</em>`:""}<small>${esc(B.vi)}</small></span>
+      <span class="seal">${B.seal}</span>${KHOA.includes(B.id)?'<span class="kh" title="'+(CHUAMO.includes(B.id)?"Chưa mở, cần mật khẩu":"Đã dạy xong, đã khoá")+'"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#khoa-mem"/></svg></span>':""}<span class="ttl">${esc(B.spine).replace("|","<br>")}${B.en?`<em class="en">${esc(B.en)}</em>`:""}<small>${esc(B.vi)}</small></span>
       <span class="meta"><b>${range(B)}</b>${tot?`<small>${n.length}/${tot} bài đã lên web</small>`:`<small>${n.length} bài đã lên web</small>`}</span></span><span class="pg"></span></span></button>`}).join("");
   $("#ke").querySelectorAll(".cv").forEach(b=>b.onclick=()=>choose(b.dataset.id,true));
   centerCover();
@@ -364,7 +365,7 @@ function panel(){
   const B=book(),P=$("#pn");if(!B)return;
   P.className="pn "+B.c;
   const pickable=nums(B).filter(n=>wc(B,n));
-  P.innerHTML=`<div class="pn-h"><span class="wm" aria-hidden="true">${B.seal}</span><p class="no">Đang xem</p><h2>${esc(B.zh)}</h2><p class="vi">${esc(B.vi)}</p>${KHOA.includes(B.id)?'<p class="khoa-nd"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#khoa-mem"/></svg>'+(CHUAMO.includes(B.id)?"Cuốn này chưa mở. Bạn cần học thì nhắn cô Phương nhé!":"Cuốn này đã được cất vào tủ rồi nè. Cần ôn lại thì bạn nhắn cô Phương nhé!")+'</p>':""}${facts(B)}</div>
+  P.innerHTML=`<div class="pn-h"><span class="wm" aria-hidden="true">${B.seal}</span><p class="no">Đang xem</p><h2>${esc(B.zh)}</h2><p class="vi">${esc(B.vi)}</p>${KHOA.includes(B.id)?'<p class="khoa-nd"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#khoa-mem"/></svg>'+(CHUAMO.includes(B.id)?"Cuốn này chưa mở. Bạn cần học thì nhắn cô Phương nhé!":"Cuốn này đã được cất vào tủ rồi nè. Cần ôn lại thì bạn nhắn cô Phương nhé!")+'</p>':""}${facts(B)}</div>
     <div class="tb"><label class="search"><span>找</span><input id="q" type="search" placeholder="Tìm bài: 了, 换钱, sinh nhật…" value="${esc(q)}" aria-label="Tìm bài trong cuốn này"></label>
       ${pickable.length>1?`<p class="hint"><b>Ôn gộp:</b> tích ô tròn đầu mỗi bài để ôn nhiều bài cùng lúc.</p><button type="button" class="btn" id="pkAll"></button>`:""}</div>
     <div id="lessons"></div>`;
@@ -460,9 +461,13 @@ if(hashBook()&&((performance.getEntriesByType("navigation")[0]||{}).type||"navig
 addEventListener("pageshow",e=>{if(e.persisted){covers();panel();bar();resume()}});
 (function(){const r=document.documentElement,b=$("#themeBtn");
  const cur=()=>r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
- const paint=()=>{b.innerHTML='<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#'+(cur()==='dark'?'mattroi':'trang')+'"/></svg>'};paint();
+ const paint=()=>{b.innerHTML='<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#'+(cur()==='dark'?'mattroi':'trang')+'"/></svg>'};paint();
  b.addEventListener('click',()=>{r.dataset.theme=cur()==='dark'?'light':'dark';try{localStorage.setItem('cb-theme',r.dataset.theme)}catch(e){};paint()});})();
 </script>
+<script src="/chung/menu-app.js?v=9ce719a1"></script>
+<script src="/chung/tai.js?v=58a8a126"></script>
+<script src="/chung/tai-nut.js?v=cb155733"></script>
+<script src="/chung/ghim.js?v=775e711f"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>
 <!-- Thống kê lượt xem GoatCounter, do tools/build_site.py gắn khi ghép -->
 <script>window.goatcounter={path:function(){return location.pathname}}</script><script data-goatcounter="https://lyulaoshi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script>addEventListener('load',function(){try{if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone)||sessionStorage.getItem('gcApp'))return;sessionStorage.setItem('gcApp','1');var n=0,t=setInterval(function(){if(window.goatcounter&&goatcounter.count){clearInterval(t);goatcounter.count({path:'mo-bang-app',title:'Mở bằng app',event:true})}else if(++n>20)clearInterval(t)},500)}catch(e){}})</script>

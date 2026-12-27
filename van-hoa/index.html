@@ -9,7 +9,7 @@
 <link rel="icon" href="../img/logo-hallo-128.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=ZCOOL+KuaiLe&display=swap">
-<link rel="stylesheet" href="../tro-choi/game.css?v=4">
+<link rel="stylesheet" href="../tro-choi/game.css?v=b390ab0d">
 <link rel="stylesheet" href="/chung/hero.css?v=f1ff4577">
 <script>try{const t=localStorage.getItem('cb-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="/chung/chu-viet.css?v=69d18d68">
@@ -375,6 +375,7 @@ dialog#hc::backdrop{background:rgba(24,16,10,.62)}
 <script src="/chung/ban-day-du.js?v=ad69273e"></script>
 <link rel="stylesheet" href="/chung/mua-le.css?v=644e5fe9">
 <script src="/chung/mua-le.js?v=937c0d59" defer></script>
+<link rel="stylesheet" href="/chung/menu-app.css?v=1967fcb2">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="吕老师汉语盒"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <link rel="canonical" href="https://lyulaoshi.com/van-hoa/">
@@ -410,12 +411,12 @@ dialog#hc::backdrop{background:rgba(24,16,10,.62)}
 
 <a class="moi-bj" href="thu-thanh-pho.html">
   <span class="anh-bj"><img src="anh/jingshan-farview-of-beijing-cbd-flickr.webp" alt="Mái đình cổ trên đồi Cảnh Sơn, phía xa là cao ốc Bắc Kinh"></span>
-  <span class="chu-bj"><em>Mới</em><b><span class="zh">北京</span>Dạo phố Bắc Kinh</b><small>Sảnh ga, bản đồ dạo phố, 4 điểm tham quan ảnh thật (故宫, 长城, 天坛, 颐和园) và 4 trải nghiệm: gọi món, đi taxi, nhà tứ hợp viện, hội chùa.</small><span class="nut-bj">Vào ga Bắc Kinh <svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#sau"></use></svg></span></span>
+  <span class="chu-bj"><em>Mới</em><b><span class="zh">北京</span>Dạo phố Bắc Kinh</b><small>Sảnh ga, bản đồ dạo phố, 4 điểm tham quan ảnh thật (故宫, 长城, 天坛, 颐和园) và 4 trải nghiệm: gọi món, đi taxi, nhà tứ hợp viện, hội chùa.</small><span class="nut-bj">Vào ga Bắc Kinh <svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#sau"></use></svg></span></span>
 </a>
 
 <div class="hc-bar">
   <div class="hc-rank"><span class="huy" id="rkHuy">客</span><div style="flex:1"><b id="rkTen"></b><small id="rkSau"></small><div class="vach"><i id="rkVach"></i></div></div></div>
-  <button class="btn sec" type="button" id="hcBtn"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#sotay"></use></svg>Hộ chiếu &amp; Sổ từ</button>
+  <button class="btn sec" type="button" id="hcBtn"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#sotay"></use></svg>Hộ chiếu &amp; Sổ từ</button>
 </div>
 
 <h2 class="kh" id="tuyen-tau"><span class="zh">旅行路线</span>Tuyến tàu</h2>
@@ -432,7 +433,7 @@ dialog#hc::backdrop{background:rgba(24,16,10,.62)}
 </main>
 
 <div id="choi" hidden>
-  <div class="dau-c"><button class="nut-tron" id="veBtn" type="button" aria-label="Về tuyến tàu"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#truoc"></use></svg></button>
+  <div class="dau-c"><button class="nut-tron" id="veBtn" type="button" aria-label="Về tuyến tàu"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#truoc"></use></svg></button>
     <div class="ve-ten" id="cTen"></div><div class="tim" id="cTim" aria-label="Số tim còn lại"></div></div>
   <div class="vach-c" id="cVach"></div>
   <div class="khung" id="cKhung" aria-live="polite"></div>
@@ -440,8 +441,8 @@ dialog#hc::backdrop{background:rgba(24,16,10,.62)}
 
 <dialog id="hc" aria-label="Hộ chiếu du hành và Sổ từ"><div class="hc-sach">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="hcMuc"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/></filter></svg>
-  <button class="nut-tron hc-dong" type="button" id="hcDong" aria-label="Đóng"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#sai"></use></svg></button>
-  <button class="nut-tron hc-chia" type="button" id="hcChia" aria-label="Lưu ảnh hoặc chia sẻ hộ chiếu" title="Lưu ảnh / chia sẻ hộ chiếu"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#gui"></use></svg></button>
+  <button class="nut-tron hc-dong" type="button" id="hcDong" aria-label="Đóng"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#sai"></use></svg></button>
+  <button class="nut-tron hc-chia" type="button" id="hcChia" aria-label="Lưu ảnh hoặc chia sẻ hộ chiếu" title="Lưu ảnh / chia sẻ hộ chiếu"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#gui"></use></svg></button>
   <p class="hc-bao" id="hcBao" role="status" hidden></p>
   <div class="hc-bia" aria-hidden="true"><div class="bia-truoc"><svg viewBox="0 0 240 300"><g fill="none" stroke="#E8C46A"><rect x="8" y="8" width="224" height="284" rx="10" stroke-width="1.5" stroke-dasharray="2 5"/><circle cx="120" cy="104" r="52" stroke-width="4"/><circle cx="120" cy="104" r="42" stroke-width="1.2" stroke-dasharray="3 3"/></g><path d="M120 66c8 10 22 12 30 8-2 12 4 24 14 30-10 6-16 18-14 30-8-4-22-2-30 8-8-10-22-12-30-8 2-12-4-24-14-30 10-6 16-18 14-30 8 4 22 2 30-8z" fill="#E8C46A" opacity=".18"/><text x="120" y="124" text-anchor="middle" font-family="STKaiti,KaiTi,VHKai,serif" font-size="56" fill="#E8C46A">文</text><text x="120" y="208" text-anchor="middle" font-family="STKaiti,KaiTi,VHKai,serif" font-size="40" letter-spacing="10" fill="#E8C46A">护照</text><text x="120" y="236" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-weight="800" font-size="13" letter-spacing="6" fill="#E8C46A">PASSPORT</text><text x="120" y="270" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-weight="700" font-size="8.5" letter-spacing="2.5" fill="#E8C46A" opacity=".8">文化盒 · LYU LAOSHI CHINESE BOX</text></svg></div><div class="bia-sau"></div></div>
   <div class="hc-mo">
@@ -449,31 +450,31 @@ dialog#hc::backdrop{background:rgba(24,16,10,.62)}
     <section class="hc-trang phai" aria-label="Trang dấu">
       <div class="vs-tab" role="tablist" id="hcTab"></div>
       <div class="vs-dau-trang" id="hcTrang" role="tabpanel"></div>
-      <div class="vs-chan"><button type="button" id="hcTruoc" aria-label="Trang trước"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#truoc"></use></svg></button><span id="hcSo"></span><button type="button" id="hcSau" aria-label="Trang sau"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#sau"></use></svg></button></div>
+      <div class="vs-chan"><button type="button" id="hcTruoc" aria-label="Trang trước"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#truoc"></use></svg></button><span id="hcSo"></span><button type="button" id="hcSau" aria-label="Trang sau"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#sau"></use></svg></button></div>
     </section>
   </div></div>
   <div class="hc-xem" id="hcXem" hidden role="group" aria-label="Ảnh thẻ hộ chiếu"><div class="hc-xem-h">
     <img id="hcXemAnh" alt="Ảnh thẻ hộ chiếu du hành của em">
     <p class="hc-xem-goi">Trên điện thoại: nhấn giữ vào ảnh để lưu vào thư viện ảnh.</p>
-    <div class="hc-xem-nut"><button class="btn m" type="button" id="hcLuu"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#tai-ve"></use></svg>Lưu ảnh</button><button class="btn sec" type="button" id="hcGui" hidden><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#gui"></use></svg>Chia sẻ</button><button class="btn sec" type="button" id="hcDongXem">Đóng</button></div>
+    <div class="hc-xem-nut"><button class="btn m" type="button" id="hcLuu"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#tai-ve"></use></svg>Lưu ảnh</button><button class="btn sec" type="button" id="hcGui" hidden><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#gui"></use></svg>Chia sẻ</button><button class="btn sec" type="button" id="hcDongXem">Đóng</button></div>
   </div></div></dialog>
 
 <footer class="wrap">吕老师汉语盒 · Lyu Laoshi Chinese Box — ThS. Lã Thị Thuỳ Phương</footer>
 
-<script src="../tro-choi/tts.js"></script>
-<script src="../tro-choi/vuot-ai/am.js"></script>
-<script src="du-lich.js?v=6"></script>
-<script src="hinh-ga.js?v=2"></script>
-<script src="canh-3d.js?v=3"></script>
-<script src="le-hoi.js?v=2"></script>
-<script src="bac-kinh.js?v=6"></script><script src="thien-tan.js?v=8"></script><script src="thua-duc.js?v=3"></script><script src="binh-dao.js?v=2"></script><script src="dai-dong.js?v=2"></script><script src="noi-mong.js?v=2"></script><script src="thuong-hai.js?v=2"></script><script src="to-chau.js?v=1"></script><script src="o-tran.js?v=1"></script><script src="hang-chau.js?v=1"></script><script src="thieu-hung.js?v=1"></script><script src="nam-kinh.js?v=1"></script><script src="tay-an.js?v=1"></script><script src="ngan-xuyen.js?v=1"></script><script src="lan-chau.js?v=1"></script><script src="thanh-hai.js?v=1"></script><script src="truong-dich.js?v=1"></script><script src="don-hoang.js?v=1"></script><script src="thanh-do.js?v=1"></script><script src="lac-son.js?v=1"></script><script src="trung-khanh.js?v=1"></script><script src="quy-chau.js?v=1"></script><script src="van-nam.js?v=1"></script><script src="le-giang.js?v=1"></script><script src="cap-nhi-tan.js?v=1"></script>
-<script src="tien-do.js?v=3"></script>
+<script src="../tro-choi/tts.js?v=06b75c2e"></script>
+<script src="../tro-choi/vuot-ai/am.js?v=323a528d"></script>
+<script src="du-lich.js?v=33a7332e"></script>
+<script src="hinh-ga.js?v=59fda2ca"></script>
+<script src="canh-3d.js?v=04ba17f3"></script>
+<script src="le-hoi.js?v=9e1c854a"></script>
+<script src="bac-kinh.js?v=9c0aae28"></script><script src="thien-tan.js?v=7621ce2d"></script><script src="thua-duc.js?v=dc96c4d0"></script><script src="binh-dao.js?v=31c70b3f"></script><script src="dai-dong.js?v=4a68ea0a"></script><script src="noi-mong.js?v=572211a0"></script><script src="thuong-hai.js?v=fbe58276"></script><script src="to-chau.js?v=95f1f4cb"></script><script src="o-tran.js?v=e332aff7"></script><script src="hang-chau.js?v=060349c0"></script><script src="thieu-hung.js?v=ebd90b3a"></script><script src="nam-kinh.js?v=c3e2c2f4"></script><script src="tay-an.js?v=047ceae0"></script><script src="ngan-xuyen.js?v=3d855f3d"></script><script src="lan-chau.js?v=e175c0bb"></script><script src="thanh-hai.js?v=d3db85a7"></script><script src="truong-dich.js?v=3b51359c"></script><script src="don-hoang.js?v=7a746be2"></script><script src="thanh-do.js?v=09f035e6"></script><script src="lac-son.js?v=40fd6e36"></script><script src="trung-khanh.js?v=e5fde9fc"></script><script src="quy-chau.js?v=ed5581bd"></script><script src="van-nam.js?v=0831b653"></script><script src="le-giang.js?v=9ab8efb0"></script><script src="cap-nhi-tan.js?v=605f641d"></script>
+<script src="tien-do.js?v=e3a57671"></script>
 <script>
 (function(){
 const TT=window.VH_TUYEN,BY={},$=s=>document.querySelector(s);window.VH_TRAM.forEach(t=>BY[t.id]=t);
 const T=TT.flatMap(u=>u.ga.map(id=>BY[id]));
 const LE=window.VH_LE;LE.forEach(f=>{f.le=1;BY[f.id]=f});
-const ic=(n,c)=>'<svg class="lli'+(c?' '+c:'')+'" aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#'+n+'"></use></svg>';
+const ic=(n,c)=>'<svg class="lli'+(c?' '+c:'')+'" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#'+n+'"></use></svg>';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const am=n=>{try{window.AM&&AM.play(n)}catch(e){}};
 const get=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
@@ -1064,6 +1065,7 @@ tb.addEventListener('click',()=>{r.dataset.theme=cur()==='dark'?'light':'dark';t
 paint();paintAm();veTuyen();
 })();
 </script>
+<script src="/chung/menu-app.js?v=9ce719a1"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>
 <!-- Thống kê lượt xem GoatCounter, do tools/build_site.py gắn khi ghép -->
 <script>window.goatcounter={path:function(){return location.pathname}}</script><script data-goatcounter="https://lyulaoshi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script>addEventListener('load',function(){try{if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone)||sessionStorage.getItem('gcApp'))return;sessionStorage.setItem('gcApp','1');var n=0,t=setInterval(function(){if(window.goatcounter&&goatcounter.count){clearInterval(t);goatcounter.count({path:'mo-bang-app',title:'Mở bằng app',event:true})}else if(++n>20)clearInterval(t)},500)}catch(e){}})</script>

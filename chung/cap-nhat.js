@@ -4,7 +4,7 @@
 (function(){
   var dangHoi=false;
   var laApp=function(){return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true};
-  var dangDo=function(){return Array.prototype.some.call(document.querySelectorAll('input,textarea'),function(o){
+  var dangDo=function(){return !!(window.LLTai&&LLTai.dangTai())||Array.prototype.some.call(document.querySelectorAll('input,textarea'),function(o){
     if(o.type==='checkbox'||o.type==='radio')return o.checked;
     return o.type!=='hidden'&&o.value.trim()!=='';})};
   function hoi(){
@@ -20,7 +20,8 @@
   }
   document.addEventListener('visibilitychange',hoi);
   // mở app: service worker hiện trang đã lưu rồi tự tải bản mới, khác thì nhắn về đây (sw.js ll-4)
-  var sw=navigator.serviceWorker, moApp=sw&&sw.controller&&location.pathname==='/'&&/[?&]app=/.test(location.search);
+  var sw=navigator.serviceWorker, moApp=sw&&sw.controller&&laApp();   // trong app, sw.js (ll-7) tự so bản mới cho trang mục lục
+ 
   if(sw)sw.addEventListener('message',function(e){if(e.data==='ll-trang-moi'&&!dangDo())location.reload()});
   addEventListener('pageshow',function(e){if(!moApp||e.persisted)hoi()});
 })();

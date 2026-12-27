@@ -8,7 +8,7 @@
 <script>/*nen-sang*/(function(){var t='light';try{if(localStorage.getItem('cb-theme')==='dark')t='dark'}catch(e){}document.documentElement.dataset.theme=t})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=ZCOOL+KuaiLe&display=swap">
-<link rel="stylesheet" href="../tro-choi/game.css?v=4">
+<link rel="stylesheet" href="../tro-choi/game.css?v=b390ab0d">
 <link rel="stylesheet" href="/chung/hero.css?v=f1ff4577">
 <script>try{const t=localStorage.getItem('cb-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="/chung/chu-viet.css?v=69d18d68">
@@ -290,11 +290,12 @@ rt i{font-style:normal}.t1{color:var(--coral)}.t2{color:var(--mint)}.t3{color:va
 .kt-nut{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
 @media (max-width:560px){.thanh-cu{padding:4px 5px}.thanh-cu button{min-width:44px;padding:6px 5px 5px}.thanh-cu .gach{margin:0}#van{font-size:calc(25px*var(--co))}}
 </style>
-<link rel="stylesheet" href="/chung/ic.css?v=0fb5dc3e">
+<link rel="stylesheet" href="/chung/ic.css?v=c3d49ee5">
 <link rel="stylesheet" href="/chung/dau-trang.css?v=8f80d16d">
 <script src="/chung/ban-day-du.js?v=ad69273e"></script>
 <link rel="stylesheet" href="/chung/mua-le.css?v=644e5fe9">
 <script src="/chung/mua-le.js?v=937c0d59" defer></script>
+<link rel="stylesheet" href="/chung/menu-app.css?v=1967fcb2">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" href="/img/favicon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="吕老师汉语盒"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -332,9 +333,9 @@ rt i{font-style:normal}.t1{color:var(--coral)}.t2{color:var(--mint)}.t3{color:va
     <button type="button" data-mang="lang" aria-pressed="false"><b class="zh">朗读</b><span>Đọc thành tiếng</span></button>
   </div>
   <div class="ml-tab" id="mlTab" role="group" aria-label="Xem bài đọc theo">
-    <button type="button" data-tab="cap" aria-pressed="true"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#sach"></use></svg>Theo cấp HSK</button>
-    <button type="button" data-tab="cd" aria-pressed="false"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#manh-ghep"></use></svg>Theo chủ đề</button>
-    <button type="button" data-tab="gt" aria-pressed="false"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#cuon-giay"></use></svg>Theo giáo trình</button>
+    <button type="button" data-tab="cap" aria-pressed="true"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#sach"></use></svg>Theo cấp HSK</button>
+    <button type="button" data-tab="cd" aria-pressed="false"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#manh-ghep"></use></svg>Theo chủ đề</button>
+    <button type="button" data-tab="gt" aria-pressed="false"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#cuon-giay"></use></svg>Theo giáo trình</button>
   </div>
   <div id="ke"></div>
 </section>
@@ -342,12 +343,12 @@ rt i{font-style:normal}.t1{color:var(--coral)}.t2{color:var(--mint)}.t3{color:va
 </main>
 
 <main id="doc" hidden>
-  <div class="d-dau"><a href="#"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#truoc"></use></svg> Mục lục 阅读盒</a>
+  <div class="d-dau"><a href="#"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#truoc"></use></svg> Mục lục 阅读盒</a>
     <h1 id="dTen"></h1><div id="dMeta"></div><div id="dTn" hidden></div></div>
-  <div id="batDau" class="bd"><button type="button" id="bdGio" class="bd-chinh"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#dong-ho"></use></svg>Bắt đầu đọc</button>
-    <button type="button" id="bdKa" class="bd-ka"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#lap-lanh"></use></svg>Đọc karaoke</button>
-    <button type="button" id="bdGhi"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#mic"></use></svg>Đọc to và ghi âm</button>
-    <a id="bdPod" class="bd-pod" href="#"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#loa-to"></use></svg>播客 Làm podcast</a>
+  <div id="batDau" class="bd"><button type="button" id="bdGio" class="bd-chinh"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#dong-ho"></use></svg>Bắt đầu đọc</button>
+    <button type="button" id="bdKa" class="bd-ka"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#lap-lanh"></use></svg>Đọc karaoke</button>
+    <button type="button" id="bdGhi"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#mic"></use></svg>Đọc to và ghi âm</button>
+    <a id="bdPod" class="bd-pod" href="#"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#loa-to"></use></svg>播客 Làm podcast</a>
     <span>Bắt đầu đọc: máy bấm giờ khi em đọc thầm. Đọc karaoke: chữ sáng dần, em đọc theo, máy ghi âm. Làm podcast: em đọc như người dẫn, có nhạc và ảnh bìa.</span></div>
   <div id="van" lang="zh-CN"></div>
   <div id="ketThuc"></div>
@@ -356,8 +357,8 @@ rt i{font-style:normal}.t1{color:var(--coral)}.t2{color:var(--mint)}.t3{color:va
 <main id="pod" class="pod" hidden></main>
 <div id="pdTele" class="pd-tele" hidden></div>
 <div id="the" role="dialog" aria-label="Thẻ từ"></div>
-<div id="gioBar" hidden role="timer"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#dong-ho"></use></svg><span>Đang đọc</span><b id="gioGio">0:00</b><button type="button" id="gioXong"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#tick"></use></svg>Đọc xong</button></div>
-<div id="ghiBar" hidden role="status"><i class="cham-do"></i><span>Đang ghi âm</span><b id="ghiGio">0:00</b><button type="button" id="ghiDung"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#dung"></use></svg>Dừng</button></div>
+<div id="gioBar" hidden role="timer"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#dong-ho"></use></svg><span>Đang đọc</span><b id="gioGio">0:00</b><button type="button" id="gioXong"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#tick"></use></svg>Đọc xong</button></div>
+<div id="ghiBar" hidden role="status"><i class="cham-do"></i><span>Đang ghi âm</span><b id="ghiGio">0:00</b><button type="button" id="ghiDung"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#dung"></use></svg>Dừng</button></div>
 <div id="ghiKq" role="dialog" aria-label="Bản đọc của em"></div>
 <div id="kaBox" role="dialog" aria-label="Đọc karaoke"></div>
 <div id="demNguoc" hidden aria-live="assertive"></div>
@@ -366,7 +367,7 @@ rt i{font-style:normal}.t1{color:var(--coral)}.t2{color:var(--mint)}.t3{color:va
   <button type="button" id="bPy" aria-pressed="false" title="Hiện pinyin trên chữ"><svg class="ico" viewBox="0 0 30 24" aria-hidden="true"><text x="15" y="20" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor" style="font-family:var(--vi)">a</text><path d="M9.5 5.5h11" stroke="#E0545F" stroke-width="2.2" stroke-linecap="round"/></svg><span>Pinyin</span></button>
   <button type="button" id="bVi" aria-pressed="false" title="Hiện nghĩa tiếng Việt từng câu"><svg class="ico" viewBox="0 0 30 24" aria-hidden="true"><rect x="1.5" y="3" width="11" height="11" rx="3" class="vt"/><text x="7" y="12" text-anchor="middle" font-size="8.5" fill="currentColor">中</text><rect x="17.5" y="10" width="11" height="11" rx="3" fill="currentColor"/><text x="23" y="18.3" text-anchor="middle" font-size="6.6" font-weight="800" fill="var(--card)" style="font-family:var(--vi)">Vi</text><path class="vt" d="M9 17.5c1.5 2.2 3.8 2.8 6.5 2.3M14 18.2l1.6 1.6-1.9 1"/></svg><span>Nghĩa</span></button>
   <span class="gach" aria-hidden="true"></span>
-  <button type="button" id="bNghe" aria-pressed="false" title="Nghe máy đọc (dùng trong chế độ Đọc karaoke)"><span class="nghe-o"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#phat"></use></svg></span><span>Nghe</span></button>
+  <button type="button" id="bNghe" aria-pressed="false" title="Nghe máy đọc (dùng trong chế độ Đọc karaoke)"><span class="nghe-o"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#phat"></use></svg></span><span>Nghe</span></button>
   <button type="button" id="bDoc" aria-pressed="false" title="Ghi âm cả bài và tính giờ"><svg class="ico" viewBox="0 0 30 24" aria-hidden="true">
     <rect x="11.5" y="2.5" width="7" height="12" rx="3.5" class="vt"/><path class="vt" d="M8 11.5a7 7 0 0 0 14 0M15 18.5v3"/><circle cx="23.5" cy="4.5" r="2.4" fill="#E0545F"/></svg><span>Ghi âm</span></button>
   <span class="gach" aria-hidden="true"></span>
@@ -376,23 +377,24 @@ rt i{font-style:normal}.t1{color:var(--coral)}.t2{color:var(--mint)}.t3{color:va
     <span class="cham" id="coCham" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Cỡ chữ</span></button>
 </nav>
 
-<script src="../tro-choi/hsk-words.js"></script>
-<script src="../ngu-phap/hsk-ngu-phap.js"></script>
-<script src="/chung/thanh-dieu.js?v=ef5bcc40"></script>
-<script src="/chung/ic-ve.js?v=2c87194d"></script>
-<script src="../tu-vung/chu-de.js"></script>
-<script src="../giao-trinh/sach.js"></script>
-<script src="bai-doc.js?v=6"></script>
-<script src="podcast.js?v=15"></script>
-<script src="doc.js?v=25"></script>
+<script src="../tro-choi/hsk-words.js?v=e9d5284f"></script>
+<script src="../ngu-phap/hsk-ngu-phap.js?v=b931c514"></script>
+<script src="/chung/thanh-dieu.js?v=1361880e"></script>
+<script src="/chung/ic-ve.js?v=e6e6d19b"></script>
+<script src="../tu-vung/chu-de.js?v=7fec0d0a"></script>
+<script src="../giao-trinh/sach.js?v=ba1cf20c"></script>
+<script src="bai-doc.js?v=7ed9350e"></script>
+<script src="podcast.js?v=2ec237ef"></script>
+<script src="doc.js?v=fad25037"></script>
 <script>
 (function(){const r=document.documentElement,b=document.getElementById('themeBtn');
  const cur=()=>r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
- const paint=()=>{b.innerHTML='<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=32eea333#'+(cur()==='dark'?'mattroi':'trang')+'"></use></svg>'};paint();
+ const paint=()=>{b.innerHTML='<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#'+(cur()==='dark'?'mattroi':'trang')+'"></use></svg>'};paint();
  b.addEventListener('click',()=>{r.dataset.theme=cur()==='dark'?'light':'dark';try{localStorage.setItem('cb-theme',r.dataset.theme)}catch(e){};paint()});
  // thanh công cụ chỉ hiện khi đang đọc
  const tc=document.querySelector('.thanh-cu');const f=()=>tc.hidden=!document.body.classList.contains('dang-doc');new MutationObserver(f).observe(document.body,{attributes:true});f()})();
 </script>
+<script src="/chung/menu-app.js?v=9ce719a1"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>
 <!-- Thống kê lượt xem GoatCounter, do tools/build_site.py gắn khi ghép -->
 <script>window.goatcounter={path:function(){return location.pathname}}</script><script data-goatcounter="https://lyulaoshi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script>addEventListener('load',function(){try{if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone)||sessionStorage.getItem('gcApp'))return;sessionStorage.setItem('gcApp','1');var n=0,t=setInterval(function(){if(window.goatcounter&&goatcounter.count){clearInterval(t);goatcounter.count({path:'mo-bang-app',title:'Mở bằng app',event:true})}else if(++n>20)clearInterval(t)},500)}catch(e){}})</script>
