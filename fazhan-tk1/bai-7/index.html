@@ -904,11 +904,6 @@ html.la-gv #dock{display:none!important}
 body>header.top{padding-top:calc(10px + env(safe-area-inset-top,0px))}
 #secnav{top:calc(56px + env(safe-area-inset-top,0px))}
 @media (max-width:560px){#secnav{top:calc(52px + env(safe-area-inset-top,0px))}}
-/* nút sáng/tối thứ hai trên khung mục lục, chỉ có khi mở bằng app */
-.snst{flex:none;border:0;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--ground2);color:var(--ink);cursor:pointer;margin-left:auto}
-.snst .lli{width:18px;height:18px}
-.snst:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
-@media (min-width:1100px){.snst{position:absolute;top:8px;right:10px;margin:0;background:var(--card)}}
 /* máy tính bảng: kéo quá đầu/cuối trang thì trang không nảy, mục lục không bị kéo theo */
 @media (min-width:700px){html{overscroll-behavior-y:none}}
 @media (min-width:1100px){
@@ -1729,13 +1724,6 @@ addEventListener('scroll',ve,{passive:true});addEventListener('load',ve);ve();
 <script>(function(){
 const t=document.querySelector('#secnav .snay'),b=document.getElementById('snT');if(!t||!b)return;
 t.addEventListener('click',()=>b.click());
-})();</script>
-<script>(function(){   /* app: nút sáng/tối ngay trên khung mục lục */
-const sn=document.getElementById('secnav'),tb=document.getElementById('themeBtn');
-if(!sn||!tb||!(navigator.standalone||matchMedia('(display-mode: standalone)').matches))return;
-const b=document.createElement('button');b.type='button';b.className='snst';b.setAttribute('aria-label','Chuyển giao diện sáng / tối');
-const ve=()=>{b.innerHTML=tb.innerHTML};ve();new MutationObserver(ve).observe(tb,{childList:true,subtree:true});
-b.onclick=()=>tb.click();sn.append(b);
 })();</script>
 <!-- Học tiếp: ghi nhớ bài này trên máy học viên, do tools/build_site.py gắn khi ghép -->
 <script>(function(){var m=location.pathname.match(/^\/([^\/]+)\/(bai-\d+)\/$/);if(!m)return;try{var k='llTiep',s=JSON.parse(localStorage.getItem(k)||'{}');s[m[1]]=s._cuoi=m[1]+'/'+m[2]+'/';localStorage.setItem(k,JSON.stringify(s))}catch(e){}})();</script>
