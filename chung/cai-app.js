@@ -2,7 +2,8 @@
 // - Đăng ký service worker /sw.js (không lưu bài, chỉ báo khi mất mạng).
 // - Nút nào có data-cai-app sẽ: Android/Chrome máy tính → hiện hộp cài của trình duyệt;
 //   iPhone/iPad, Zalo/Facebook, trình duyệt khác → mở hộp hướng dẫn từng bước.
-// - Đang mở bằng app rồi thì ẩn nút.
+// - Đang mở bằng app rồi thì nút đổi thành "Cách dùng app" (28/12/2026): hướng dẫn menu, ghim, cập nhật.
+//   Hộp cài app cũng có link mở hướng dẫn này. Sửa menu-app.js / ghim.js thì soát lại hàm cachDung().
 (function(){
   if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
   const ua=navigator.userAgent;
@@ -18,12 +19,19 @@
   const tenApp=/Zalo/i.test(ua)?'Zalo':/Instagram/i.test(ua)?'Instagram':/musical_ly|TikTok|Bytedance/i.test(ua)?'TikTok':/Line\//.test(ua)?'Line':'Facebook / Messenger';
   const nut=[...document.querySelectorAll('[data-cai-app]')];
   const hien=b=>nut.forEach(n=>n.hidden=!b);
-  if(daCai()){hien(false);return}
+  const trongMay=daCai(),NHO=trongMay?'llDungBam':'llAppBam';
   hien(true);
   // nút ở đầu trang gợn sóng gọi chú ý, cho tới khi học viên bấm lần đầu
-  let daBam=false;try{daBam=localStorage.getItem('llAppBam')==='1'}catch(_){}
+  let daBam=false;try{daBam=localStorage.getItem(NHO)==='1'}catch(_){}
   if(!daBam)document.querySelectorAll('.appbtn[data-cai-app]').forEach(n=>n.classList.add('goi'));
-  nut.forEach(n=>n.addEventListener('click',()=>{document.querySelectorAll('.appbtn.goi').forEach(x=>x.classList.remove('goi'));try{localStorage.setItem('llAppBam','1')}catch(_){}}));
+  nut.forEach(n=>n.addEventListener('click',()=>{document.querySelectorAll('.appbtn.goi').forEach(x=>x.classList.remove('goi'));try{localStorage.setItem(NHO,'1')}catch(_){}}));
+
+  if(trongMay)nut.forEach(n=>{   // đã ở trong app: nút cài thành nút hướng dẫn
+    n.title='Cách dùng app';
+    if(n.classList.contains('appbtn')){n.setAttribute('aria-label','Cách dùng app');n.querySelector('span').textContent='Cách dùng'}
+    else n.lastChild.textContent='Cách dùng app';
+    n.querySelector('use').setAttribute('href',n.querySelector('use').getAttribute('href').replace('#cai-app','#sotay'));
+  });
 
   let hoan=null;   // sự kiện "có thể cài" của Chrome/Edge, giữ lại để bấm nút mới hiện
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();hoan=e});
@@ -105,33 +113,58 @@
          'Muốn học trên điện thoại: mở '+K('lyulaoshi.com')+' trên điện thoại rồi bấm Cài app.'],
       note:'Firefox chưa hỗ trợ cài app, em mở bằng Chrome, Edge hoặc Safari nhé.'};
   }
+  /* ---- cách dùng app: hình vẽ sơ đồ menu dưới đáy, kệ sách ---- */
+  const oMenu=(ds,y)=>R(12,y,256,46,14)+ds.map(([n,t,c],i)=>{const w=256/ds.length,x=12+w*(i+.5);
+    return (n==='口'?'<rect x="'+(x-10)+'" y="'+(y+6)+'" width="20" height="20" rx="4" fill="#C0303B"/><text x="'+x+'" y="'+(y+21)+'" text-anchor="middle" fill="#fff" style="font:400 13px KaiSub,STKaiti,serif">口</text>':ic(n,x-10,y+6,20,c?'x':''))
+      +T(x,y+39,t,(ds.length>4?'be':'nho')+(c||n==='口'?' dam':''))}).join('');
+  const MN=[['nha','Trang chủ'],['sach','Giáo trình'],['the-bai','Luyện tập'],['xuc-xac','Trò chơi']];
+  const nutHinh=(x,y,w,n,t)=>ic(n,x+9,y+5,18,'x')+T(x+33,y+19,t,'dam nho','start');
+  function cachDung(){
+    const buoc=[];
+    if(!trongMay||matchMedia('(max-width:760px)').matches)buoc.push(
+      {h:khung(trang(18)+R(24,68,110,20,10,'hv-mo')+oMenu(MN,96)+sangR(12,96,256,46)),
+       x:'Menu dưới đáy có 4 ô: Trang chủ, Giáo trình, Luyện tập và Trò chơi.',
+       p:'Luyện tập gồm từ vựng, ngữ pháp, ngữ âm, nghe – nói, luyện đọc và văn hoá. Lúc đang học một bài thì menu tự ẩn cho thoáng.'},
+      {h:khung(R(12,12,256,72,14)+T(26,34,'发展汉语 口语 I','dam','start')+R(26,48,118,26,9,'hv-mo')+nutHinh(168,47,82,'ghim-giay','Ghim')+sangR(164,43,90,36)
+         +oMenu([MN[0],MN[1],['口','口语 I'],MN[2],MN[3]],96)),
+       x:'Vào '+K('Giáo trình')+', chọn cuốn đang học rồi bấm '+I('ghim-giay',' Ghim')+'.',
+       p:'Lần sau bấm ô ở giữa menu là vào thẳng cuốn đó. Bấm Học tiếp để mở lại bài gần nhất.'});
+    buoc.push(
+      {h:khung('<image href="'+A+'" x="106" y="22" width="68" height="68"/>'+sang(186,84,17)+ic('lai',175,73,22,'x')+T(140,126,'Bài mới tự có trong app','dam')),
+       x:'Cô thêm bài mới thì app tự cập nhật, em không phải cài lại.',
+       p:'Chưa thấy bài mới hoặc thấy gì lạ? Em đóng hẳn app rồi mở lại nhé.'});
+    return {t:'Cách dùng app',s:'吕老师汉语盒',buoc,xong:'Em biết rồi'};
+  }
   let hop=null;
   function dong(){if(hop&&hop.open)hop.close()}
   const dau=(t,s)=>'<div class="hd"><img src="'+A+'" alt=""><h2 id="llappT">'+t+'<small>'+s+'</small></h2></div>';
+  const XEM='<button type="button" class="xem" data-xem>Cài xong rồi thì dùng thế nào?</button>';
+  const ganXem=()=>{const x=hop.querySelector('[data-xem]');if(x)x.onclick=()=>veBuoc(cachDung(),0)};
   function veBuoc(d,i){
     const n=d.buoc.length,b=d.buoc[i];
     hop.innerHTML='<div class="in">'+dau(d.t,d.s+' · Bước '+(i+1)+'/'+n)
       +'<div class="cham" aria-hidden="true">'+d.buoc.map((_,k)=>'<i'+(k===i?' class="on"':k<i?' class="qua"':'')+'></i>').join('')+'</div>'
       +'<figure class="hv">'+b.h+'</figure>'
       +'<p class="bx"><b>'+(i+1)+'</b><span>'+b.x+'</span></p>'
-      +(b.p?'<p class="note">'+b.p+'</p>':'')+(i===n-1&&d.note?'<p class="note">'+d.note+'</p>':'')
+      +(b.p?'<p class="note">'+b.p+'</p>':'')+(i===n-1&&d.note?'<p class="note">'+d.note+'</p>':'')+(i===n-1&&!d.xong?XEM:'')
       +'<div class="act">'+(i?'<button type="button" data-lui>Quay lại</button>':'<button type="button" data-dong>Đóng</button>')
-      +(i<n-1?'<button type="button" class="chinh" data-tiep>Tiếp</button>':'<button type="button" class="chinh" data-dong>Em làm xong rồi</button>')+'</div></div>';
+      +(i<n-1?'<button type="button" class="chinh" data-tiep>Tiếp</button>':'<button type="button" class="chinh" data-dong>'+(d.xong||'Em làm xong rồi')+'</button>')+'</div></div>';
     hop.querySelectorAll('[data-dong]').forEach(x=>x.onclick=dong);
     const l=hop.querySelector('[data-lui]'),t=hop.querySelector('[data-tiep]');
     if(l)l.onclick=()=>veBuoc(d,i-1);
     if(t){t.onclick=()=>veBuoc(d,i+1);t.focus()}
+    ganXem();hop.scrollTop=0;
   }
   function moHuongDan(){
-    const d=noiDung();
+    const d=trongMay?cachDung():noiDung();
     if(!hop){hop=document.createElement('dialog');hop.className='llapp';hop.setAttribute('aria-labelledby','llappT');document.body.appendChild(hop);
       hop.addEventListener('click',e=>{if(e.target===hop)dong()})}
     if(d.buoc){veBuoc(d,0);if(hop.showModal)hop.showModal();else hop.setAttribute('open','');return}
     hop.innerHTML='<div class="in">'+dau(d.t,d.s)
       +'<ol>'+d.b.map(x=>'<li><span>'+x+'</span></li>').join('')+'</ol>'
-      +(d.note?'<p class="note">'+d.note+'</p>':'')
+      +(d.note?'<p class="note">'+d.note+'</p>':'')+XEM
       +'<div class="act">'+(d.chep?'<button type="button" data-chep>Chép link</button>':'')+'<button type="button" class="chinh" data-dong>Em biết rồi</button></div></div>';
-    hop.querySelector('[data-dong]').onclick=dong;
+    hop.querySelector('[data-dong]').onclick=dong;ganXem();
     const c=hop.querySelector('[data-chep]');
     if(c)c.onclick=async()=>{try{await navigator.clipboard.writeText('https://lyulaoshi.com/');c.textContent='Đã chép!'}catch(_){c.textContent='lyulaoshi.com'}};
     if(hop.showModal)hop.showModal();else hop.setAttribute('open','');

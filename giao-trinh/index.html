@@ -319,14 +319,18 @@ footer{padding:18px 0 32px;margin-top:32px;color:var(--muted);font-size:13px;bor
 .tr{object-fit:cover;object-position:50% 50%}
 </style>
 <style>
-/* ô tên kiểu B: chữ thẳng trên tường, số bài trong viên trắng (cô chọn 28/12/2026) */
-.nhan{display:flex;flex-direction:column;align-items:center;gap:1px;padding:2px 2px 4px;border-radius:0;background:none;box-shadow:none}
-.nhan em{font-style:normal;font-size:13px;font-weight:600;line-height:1.35;color:var(--muted)}
-.nhan b{font-size:18px;line-height:1.25;color:color-mix(in srgb,var(--c) 78%,var(--ink));text-wrap:balance}
-.nhan small{margin-top:5px;padding:3px 11px 4px;border-radius:99px;background:var(--the);color:var(--ink);font-size:13px;font-weight:700;line-height:1.3}
-.cv[aria-pressed=true] .nhan{background:none}.cv[aria-pressed=true] .nhan::before{display:none}
-.cv[aria-pressed=true] .nhan small{background:var(--b);color:#fff}
-.cv[aria-pressed=true] .nhan b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+/* tên sách: thẻ treo hàng dưới mép kệ, lỗ xỏ dây, góc trên vát (cô chọn 28/12/2026) */
+.ks{--lb:68px}.ng h3{padding-top:13px}
+.nhan{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:calc(100% - 10px);max-width:172px;margin-top:24px;padding:20px 4px 8px;border-radius:0;background:none;box-shadow:none;filter:drop-shadow(0 2px 2.5px rgba(70,40,10,.26))}
+.nhan em{font-style:normal;font-size:12.5px;font-weight:600;line-height:1.3;color:var(--muted)}
+.nhan b{font-size:15px;line-height:1.3;color:color-mix(in srgb,var(--c) 78%,var(--ink));text-wrap:balance}
+.nhan small{margin-top:1px;font-size:12.5px;font-weight:600;line-height:1.3}
+.cv[aria-pressed=true] .nhan{background:none}
+/* ::after = tấm thẻ (vát góc, khoét lỗ, viền lỗ màu sách), ::before = sợi dây vòng qua lỗ */
+.nhan::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:0 0 8px 8px;background:radial-gradient(circle at 50% 11px,color-mix(in srgb,var(--b) 62%,var(--the)) 7px,transparent 7.6px),var(--the);clip-path:polygon(20px 0,calc(100% - 20px) 0,100% 15px,100% 100%,0 100%,0 15px);-webkit-mask:radial-gradient(circle at 50% 11px,transparent 4px,#000 4.6px);mask:radial-gradient(circle at 50% 11px,transparent 4px,#000 4.6px)}
+.cv[aria-pressed=true] .nhan::after{background:radial-gradient(circle at 50% 11px,#fff 7px,transparent 7.6px),var(--b)}
+.nhan::before,.cv[aria-pressed=true] .nhan::before{content:"";position:absolute;left:50%;top:-12px;width:7px;height:25px;margin:0 0 0 -3.5px;border:solid var(--go-chu);border-width:0 1.5px 1.5px;border-radius:0 0 4px 4px}
+.cv[aria-pressed=true] .nhan :is(em,b,small){color:#fff}
 /* nhóm theo môn: Nói, Đọc cạnh tên trang; Tổng hợp trọn kệ dưới */
 .ng:nth-child(3)::after{display:none}
 @media (min-width:761px){.ks .ng,.ks .ng:first-child{grid-column:span 4}.ks .ng:last-child{grid-column:span 12}
@@ -334,7 +338,9 @@ footer{padding:18px 0 32px;margin-top:32px;color:var(--muted);font-size:13px;bor
 @media (max-width:1100px) and (min-width:761px){.ks .ng,.ks .ng:first-child{grid-column:span 6}}
 @media (max-width:760px){.ks .ng .kn{grid-template-columns:repeat(2,minmax(0,1fr))}.ks .ng:last-child .kn{grid-template-columns:repeat(3,minmax(0,1fr))}
  .ng:last-child .ten span+span{letter-spacing:-.05em}
- .nhan em{font-size:12px}.nhan b{font-size:16px}.nhan small{font-size:12.5px}}
+ .ks{--lb:50px}.ks .kn{gap:14px 0}.ng h3{padding-top:9px}
+ .nhan{width:calc(100% - 6px);margin-top:21px;padding:19px 2px 6px}.nhan::before,.cv[aria-pressed=true] .nhan::before{top:-9px;height:22px}
+ .nhan em{font-size:12px}.nhan b{font-size:14px}.nhan small{font-size:12px}}
 </style>
 <link rel="stylesheet" href="/chung/mau-bia.css?v=c6ce61e1">
 <link rel="stylesheet" href="/chung/dau-trang.css?v=8f80d16d">
@@ -366,7 +372,7 @@ footer{padding:18px 0 32px;margin-top:32px;color:var(--muted);font-size:13px;bor
 <div class="wrap"><footer>吕老师汉语盒 · Lyu Laoshi Chinese Box — ThS. Lã Thị Thuỳ Phương</footer></div>
 <div class="bar" id="bar" hidden role="region" aria-label="Ôn gộp các bài đã chọn"></div>
 
-<script src="/chung/cap-nhat.js?v=c03c2a81" defer></script>
+<script src="/chung/cap-nhat.js?v=e9eb8cb8" defer></script>
 <script src="sach.js?v=ba1cf20c"></script>
 <script src="bai-co.js?v=710b1093"></script><!-- tools/build_site.py tạo khi ghép: bài nào đã có trên web -->
 <script src="../tro-choi/vuot-ai/co-de.js?v=cfb23cd2"></script>
@@ -564,9 +570,7 @@ addEventListener("pageshow",e=>{if(e.persisted){covers();panel();bar();resume()}
  const paint=()=>{b.innerHTML='<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#'+(cur()==='dark'?'mattroi':'trang')+'"/></svg>'};paint();
  b.addEventListener('click',()=>{r.dataset.theme=cur()==='dark'?'light':'dark';try{localStorage.setItem('cb-theme',r.dataset.theme)}catch(e){};paint()});})();
 </script>
-<script src="/chung/menu-app.js?v=9ce719a1"></script>
-<script src="/chung/tai.js?v=58a8a126"></script>
-<script src="/chung/tai-nut.js?v=cb155733"></script>
+<script src="/chung/menu-app.js?v=de36e27c"></script>
 <script src="/chung/ghim.js?v=775e711f"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>
 <!-- Thống kê lượt xem GoatCounter, do tools/build_site.py gắn khi ghép -->

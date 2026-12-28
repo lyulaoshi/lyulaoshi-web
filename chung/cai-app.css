@@ -1,4 +1,4 @@
-/* Nút "Cài app" + hộp hướng dẫn thêm web vào màn hình chính (website/chung/cai-app.js?v=7d8b479f) */
+/* Nút "Cài app" + hộp hướng dẫn thêm web vào màn hình chính (website/chung/cai-app.js?v=4572f157) */
 /* nổi bật (09/11/2026): nền xanh nhạt, viền xanh, gợn sóng 3 lần khi mở trang cho tới khi học viên bấm lần đầu */
 .appbtn{display:inline-flex;align-items:center;gap:6px;width:auto;padding:0 13px 0 10px;font:700 14px/1 var(--vi,system-ui,sans-serif);white-space:nowrap;
   background:var(--sky-s,#E3EFFB);color:var(--sky,#3B87D6);box-shadow:inset 0 0 0 1.5px var(--sky,#3B87D6);transition:background .2s,color .2s}
@@ -33,6 +33,7 @@
 .llapp .act{display:flex;justify-content:flex-end;gap:8px}
 .llapp .act button{font:700 14px/1 var(--vi,system-ui,sans-serif);border:0;border-radius:999px;padding:11px 18px;cursor:pointer;background:var(--ground2,#EFEBF7);color:var(--ink,#2B2E45)}
 .llapp .act button.chinh{background:var(--coral,#E0545F);color:#fff}
+.llapp .xem{justify-self:start;min-height:36px;padding:4px 0;border:0;background:none;color:color-mix(in srgb,var(--sky,#3B87D6) 78%,var(--ink,#2B2E45));font:700 14px/1.4 var(--vi,system-ui,sans-serif);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .llapp-toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:50;background:var(--ink,#2B2E45);color:var(--ground,#fff);
   padding:10px 16px;border-radius:999px;font:600 14px/1.3 var(--vi,system-ui,sans-serif);box-shadow:0 8px 24px rgba(0,0,0,.2);max-width:calc(100vw - 32px)}
 
@@ -56,7 +57,7 @@
 .hv-ic.x{stroke:var(--sky,#3B87D6);color:var(--sky,#3B87D6);stroke-width:2.2}
 .hv-ic.mo{opacity:.55}
 .hv-chu{fill:var(--ink,#2B2E45);font:500 12px var(--vi,system-ui,sans-serif)}
-.hv-chu.nho{font-size:10.5px}.hv-chu.dam{font-weight:700}.hv-chu.nhat{fill:var(--muted,#6B6E86)}.hv-chu.xanh{fill:var(--sky,#3B87D6)}
+.hv-chu.nho{font-size:10.5px}.hv-chu.be{font-size:9px}.hv-chu.dam{font-weight:700}.hv-chu.nhat{fill:var(--muted,#6B6E86)}.hv-chu.xanh{fill:var(--sky,#3B87D6)}
 .hv-sang{fill:color-mix(in srgb,var(--sky,#3B87D6) 14%,transparent);stroke:var(--sky,#3B87D6);stroke-width:2.5}
 .hv-song{fill:none;stroke:var(--sky,#3B87D6);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:hv-song 1.6s ease-out infinite}
 @keyframes hv-song{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.45);opacity:0}}

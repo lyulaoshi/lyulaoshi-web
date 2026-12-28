@@ -1,4 +1,4 @@
-/* Menu dưới đáy (27/12/2026). Chỉ hiện khi mở bằng app, ở các trang mục lục (danh sách MENU trong tools/goi_tai.py). */
+/* Menu dưới đáy (27/12/2026). Chỉ hiện khi mở bằng app, ở các trang mục lục (danh sách MENU trong tools/menu_app.py). */
 (function(){
 if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true))return;
 const ic=n=>'<i><svg class="lli" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><use href="/chung/ic.svg?v=caede0ec#'+n+'"></use></svg></i>';
@@ -10,11 +10,11 @@ if(sw){
   addEventListener('load',()=>setTimeout(()=>sw.ready.then(r=>r.active&&r.active.postMessage({app:1,tietKiem:!!(navigator.connection&&navigator.connection.saveData)})),2500));
   /* trang vừa hiện là bản cũ: học viên chưa đụng vào thì tải lại, đang dùng thì để lần sau (trang có cap-nhat.js tự lo) */
   let dung=false;['pointerdown','keydown','scroll'].forEach(k=>addEventListener(k,()=>dung=true,{passive:true,once:true}));
-  if(!document.querySelector('script[src*="cap-nhat.js"]'))sw.addEventListener('message',e=>{if(e.data==='ll-trang-moi'&&!dung&&!(window.LLTai&&LLTai.dangTai()))location.reload()});
+  if(!document.querySelector('script[src*="cap-nhat.js"]'))sw.addEventListener('message',e=>{if(e.data==='ll-trang-moi'&&!dung)location.reload()});
 }
 const lt=LT.some(x=>x[0]===o),nay=x=>x?' aria-current="page"':'';
 const n=document.createElement('nav');n.className='mna';n.setAttribute('aria-label','Menu app');
-n.innerHTML='<a href="/?app=1"'+nay(!o)+'>'+ic('nha')+'Trang chủ</a><a href="/giao-trinh/"'+nay(o==='giao-trinh'||o==='tai-ve')+'>'+ic('sach')+'Giáo trình</a>'
+n.innerHTML='<a href="/?app=1"'+nay(!o)+'>'+ic('nha')+'Trang chủ</a><a href="/giao-trinh/"'+nay(o==='giao-trinh')+'>'+ic('sach')+'Giáo trình</a>'
  +'<button type="button" aria-haspopup="dialog" aria-expanded="false"'+nay(lt)+'>'+ic('the-bai')+'Luyện tập</button>'
  +'<a href="/tro-choi/"'+nay(o==='tro-choi')+'>'+ic('xuc-xac')+'Trò chơi</a>';
 /* ô thứ 5 ở giữa: giáo trình học viên đã ghim (chung/ghim.js) */

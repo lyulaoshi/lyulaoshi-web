@@ -61,7 +61,7 @@ input[type=text]{width:100%;max-width:420px;height:46px;border-radius:14px;borde
  <div id="ban"><div class="loi" id="loi"></div>
  <div class="hang"><button id="mau"><svg class="lli" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor" stroke="none"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18.3 6.6a7.8 7.8 0 0 1 0 10.8"/></svg> Nghe mẫu</button><button class="chinh ghi" id="ghi"><svg class="lli" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3h0a3 3 0 0 1 3 3v5a3 3 0 0 1 -3 3h0a3 3 0 0 1 -3 -3v-5a3 3 0 0 1 3 -3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/></svg> <span>Ghi âm</span></button><button id="nghe"><svg class="lli" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/></svg> Nghe lại</button><button id="sau">Câu tiếp <svg class="lli" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
  <p class="bao" id="bao" role="status" style="text-align:center;margin-top:6px"></p>
- <div class="hang"><div class="toc" role="group" aria-label="Tốc độ khi ghi"><span>Tốc độ</span><button data-toc="1">Như phim</button><button data-toc="0.8">Chậm</button><button data-toc="0.65">Rất chậm</button></div></div>
+ <div class="hang"><div class="toc" role="group" aria-label="Tốc độ khi ghi"><span>Tốc độ</span><button data-toc="1">Như phim</button><button data-toc="0.8">Chậm</button><button data-toc="0.65">Rất chậm</button></div><div class="toc" role="group" aria-label="Nhạc nền"><span>Nhạc nền</span><button data-nhac="1">Bật</button><button data-nhac="0">Tắt</button></div></div>
  <div class="cau" id="cau" role="group" aria-label="Các câu trong phim"></div>
  <div class="cuoi"><span class="nho" id="dem2"></span><span class="gian"></span><button id="xem"><svg class="lli" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/></svg> Xem cả phim</button><button class="chinh" id="gui"></button></div></div>
  <div id="chieu" hidden><p class="bao" id="bao2" role="status" style="text-align:center;margin:8px 0"></p><div class="hang" id="nut2"></div></div>
@@ -77,8 +77,8 @@ const VAI={d:'大卫',w:'王丽'},KIA={d:'w',w:'d'},NHOM=[[5, 6], [8, 9], [12, 1
 const U=[];PD.forEach((c,k)=>{if(!c.v)return;const p=NHOM.some(n=>n.indexOf(k)>0);if(p){const u=U[U.length-1];u.p.push(k);u.b=c.e}else U.push({v:c.v,a:c.t,b:c.e,p:[k]})});
 const IC={mic:`<svg class="lli" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3h0a3 3 0 0 1 3 3v5a3 3 0 0 1 -3 3h0a3 3 0 0 1 -3 -3v-5a3 3 0 0 1 3 -3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/></svg>`,dung:`<svg class="lli" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.0 6.5h6.0a2.5 2.5 0 0 1 2.5 2.5v6.0a2.5 2.5 0 0 1 -2.5 2.5h-6.0a2.5 2.5 0 0 1 -2.5 -2.5v-6.0a2.5 2.5 0 0 1 2.5 -2.5z" fill="currentColor" stroke="none"/></svg>`,gui:`<svg class="lli" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 13v6.5h14V13"/></svg>`,phat:`<svg class="lli" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/></svg>`,tai:`<svg class="lli" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5V15M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>`,may:`<svg class="lli" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM8.5 13a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0 -7.0 0z"/></svg>`};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),cho=ms=>new Promise(o=>setTimeout(o,ms));
-let S=null,AM={},k=0,luot=0,REC=null,PHAT=null,ctx=null,GOC=null,NEN=null,VIDEO=null,BIA='',TEP=null,toc=.8;
-try{S=JSON.parse(localStorage.getItem('ll-lt:'+KHOA));toc=+localStorage.getItem('ll-lt-toc')||.8}catch(e){}
+let S=null,AM={},k=0,luot=0,REC=null,PHAT=null,ctx=null,GOC=null,NEN=null,LOI=null,nhac=true,VIDEO=null,BIA='',TEP=null,toc=.8;
+try{S=JSON.parse(localStorage.getItem('ll-lt:'+KHOA));toc=+localStorage.getItem('ll-lt-toc')||.8;nhac=localStorage.getItem('ll-lt-nhac')!=='0'}catch(e){}
 const luu=()=>{try{localStorage.setItem('ll-lt:'+KHOA,JSON.stringify(S))}catch(e){}};
 const kho=()=>new Promise((ok,loi)=>{const q=indexedDB.open('ll-long-tieng',1);q.onupgradeneeded=()=>q.result.createObjectStore('am');q.onsuccess=()=>ok(q.result);q.onerror=()=>loi(q.error)});
 let khongCat=false;
@@ -161,7 +161,7 @@ const giaiMa=(c,ab)=>new Promise((ok,loi)=>{const p=c.decodeAudioData(ab,ok,loi)
 async function moTieng(){const AC=window.AudioContext||window.webkitAudioContext;if(!ctx||ctx.state==='closed')ctx=new AC();
  const thu=async()=>{try{await Promise.race([ctx.resume(),cho(1200)])}catch(e){}const a=ctx.currentTime;await cho(120);return ctx.currentTime>a};
  if(!await thu()){try{ctx.close()}catch(e){}ctx=new AC();if(!await thu())throw 'Máy chưa phát được tiếng. Em bấm lại lần nữa nhé.'}
- if(!GOC){const l=async n=>{const r=await fetch(n);if(!r.ok)throw 'Chưa tải được tiếng của phim. Em kiểm tra mạng rồi bấm lại nhé.';return giaiMa(ctx,await r.arrayBuffer())};[GOC,NEN]=await Promise.all([l('tieng.m4a'),l('nen.m4a')])}}
+ if(nhac?!GOC:!LOI){const l=async n=>{const r=await fetch(n);if(!r.ok)throw 'Chưa tải được tiếng của phim. Em kiểm tra mạng rồi bấm lại nhé.';return giaiMa(ctx,await r.arrayBuffer())};if(nhac)[GOC,NEN]=await Promise.all([l('tieng.m4a'),l('nen.m4a')]);else LOI=await l('loi.m4a')}}   // tắt nhạc: chỉ còn lời băng gốc và giọng học viên
 async function lamSach(blob,bo){   // về 24 kHz mono, bỏ phần trước khi hình chạy, cắt đuôi lặng, chỉnh âm lượng
  const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext,b=await giaiMa(new OC(1,1,HZ),await blob.arrayBuffer());   // không mở thêm máy phát: iPhone dễ kẹt
  bo=Math.max(0,Math.min(bo,b.duration-.3));const o=new OC(1,Math.max(1,Math.ceil((b.duration-bo)*HZ)),HZ),n=o.createBufferSource();n.buffer=b;n.connect(o.destination);n.start(0,Math.max(0,bo));
@@ -195,8 +195,8 @@ async function phat(a,b,o){   // o: {goc:true chỉ nghe băng gốc, ra: nút �
  dung();const P=PHAT={},het=()=>PHAT!==P;await moTieng();if(het())return false;const luuAM=AM;let ds;if(o.goc){AM={};ds=doan(a,b);AM=luuAM}else ds=doan(a,b);
  await toiKhung(a);if(het())return false;if(o.san)o.san();
  const nguon=[],T0=ctx.currentTime+.12,tong=ds.dai+(o.the||0),noi=(buf,t,tu,dai,r)=>{const n=ctx.createBufferSource(),h=ctx.createGain();n.buffer=buf;n.playbackRate.value=r;n.connect(h);h.connect(ctx.destination);if(o.ra)h.connect(o.ra);const F=.008;h.gain.setValueAtTime(0,t);h.gain.linearRampToValueAtTime(1,t+F);h.gain.setValueAtTime(1,Math.max(t+F,t+dai-F));h.gain.linearRampToValueAtTime(0,t+dai);n.start(t,tu);n.stop(t+dai+.01);nguon.push(n)};
- for(let i=0;i<ds.length;i++){const s=ds[i];if(s.x){noi(NEN,T0+s.t,s.a,(s.b-s.a)/s.r,s.r);const bf=ctx.createBuffer(1,s.x.d.length,HZ),c=bf.getChannelData(0);for(let j=0;j<c.length;j++)c[j]=s.x.d[j]/32768;noi(bf,T0+s.t,0,bf.duration,1)}
-  else{let j=i;while(ds[j+1]&&!ds[j+1].x)j++;noi(GOC,T0+s.t,s.a,ds[j].t+ds[j].d-s.t,1);i=j}}
+ for(let i=0;i<ds.length;i++){const s=ds[i];if(s.x){if(nhac)noi(NEN,T0+s.t,s.a,(s.b-s.a)/s.r,s.r);const bf=ctx.createBuffer(1,s.x.d.length,HZ),c=bf.getChannelData(0);for(let j=0;j<c.length;j++)c[j]=s.x.d[j]/32768;noi(bf,T0+s.t,0,bf.duration,1)}
+  else{let j=i;while(ds[j+1]&&!ds[j+1].x)j++;noi(nhac?GOC:LOI,T0+s.t,s.a,ds[j].t+ds[j].d-s.t,1);i=j}}
  const tre=o.ra?0:Math.min(.3,ctx.outputLatency||ctx.baseLatency||0);   // nghe qua loa thì hình chờ tiếng ra loa
  return new Promise(ok=>{let cu=-1,moi=Date.now(),hen=0,kep=0;
   P.dung=kq=>{clearTimeout(hen);P.dung=null;nguon.forEach(n=>{try{n.stop()}catch(e){}});v.pause();if(PHAT===P)PHAT=null;ok(kq)};
@@ -212,7 +212,7 @@ function veLoi(t){const u=U[k],ch=[...$('loi').querySelectorAll('.zh i')];if(t==
 function ve(){const u=U[k],em=cuaEm(k),r=u.v,ds=DS(),con=thieu().length,g_=x=>u.p.map(p=>PD[p][x]).join(' ');
  $('loi').innerHTML=`<p class="ai ${r}">${em?(S.kieu==='chung'?'Đến lượt '+esc(nguoi(r)):'Lượt của em'):AM[k]?'Giọng của '+esc(nguoi(r)):'Băng gốc'} · <span class="zh" style="font-size:19px">${VAI[r]}</span></p><p class="py">${g_('py')}</p><p class="zh ${r}${em?'':' het'}" lang="zh">${u.p.map(p=>[...PD[p].zh].map(c=>`<i>${c}</i>`).join('')).join('')}</p><p class="vi">${g_('vi')}</p>`;
  $('ghi').hidden=!em;$('ghi').disabled=false;$('ghi').lastElementChild.textContent=AM[k]?'Ghi lại':'Ghi âm';$('ghi').classList.toggle('chinh',!AM[k]);$('nghe').hidden=!AM[k];const tiep=buocTiep();$('sau').hidden=tiep<0;$('sau').classList.toggle('chinh',!em||!!AM[k]);
- document.querySelectorAll('[data-toc]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.toc===toc));
+ document.querySelectorAll('[data-toc]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.toc===toc));document.querySelectorAll('[data-nhac]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.nhac==='1')===nhac));
  $('cau').innerHTML=U.map((x,i)=>`<button data-i="${i}" class="${x.v}${cuaEm(i)?' em':''}${cuaEm(i)&&AM[i]?' co':''}" ${i===k?'aria-current="true"':''} aria-label="Lượt ${i+1}, ${VAI[x.v]}${cuaEm(i)?AM[i]?', đã ghi':', chưa ghi':''}">${i+1}</button>`).join('');
  $('dem2').textContent=`Đã ghi ${ds.length-con}/${ds.length} lượt`+(khongCat?' · máy không lưu được, em làm xong trong một lần':'');
  $('gui').innerHTML=guiBan()?IC.gui+' Gửi cho bạn':IC.may+' Tạo video';$('gui').classList.toggle('chinh',!con);$('gui').disabled=con>0;$('xem').disabled=ds.length===con}
@@ -226,7 +226,8 @@ $('sau').onclick=async()=>{if(REC)return;dung();const i=buocTiep(),tu=k;if(i<0)r
 $('cau').onclick=e=>{const b=e.target.closest('[data-i]');if(b&&!REC)toi(+b.dataset.i)};
 document.querySelectorAll('[data-toc]').forEach(b=>b.onclick=()=>{if(REC)return;toc=+b.dataset.toc;try{localStorage.setItem('ll-lt-toc',toc)}catch(e){}ve()});
 function loiMic(e){const n=e&&e.name||'';bao(n==='NotFoundError'?'Máy không tìm thấy micro. Em cắm micro rồi bấm lại nhé.':trongApp?`Ở đây không dùng được micro. Em mở bài bằng ${IOS?'Safari':'Chrome'} nhé.`:n==='InvalidStateError'?'Em đóng hẳn trang này, mở lại rồi ghi tiếp. Câu đã ghi vẫn còn.':n==='NotAllowedError'||n==='SecurityError'?(IOS?'Máy chưa cho dùng micro. Em tải lại trang, bấm Ghi âm rồi chọn Cho phép.':'Máy chưa cho dùng micro. Em bấm biểu tượng bên trái thanh địa chỉ, bật Micro rồi thử lại.'):'Micro đang bận. Em tắt cuộc gọi hoặc ứng dụng khác rồi thử lại. ('+n+')')}
-const khoa=x=>{['mau','nghe','sau','xem','gui','lamlai','ve'].forEach(i=>$(i).disabled=x);document.querySelectorAll('#cau button,[data-toc]').forEach(b=>b.disabled=x)};
+document.querySelectorAll('[data-nhac]').forEach(b=>b.onclick=()=>{const m=b.dataset.nhac==='1';if(REC||m===nhac)return;dung();nhac=m;VIDEO=null;try{localStorage.setItem('ll-lt-nhac',m?1:0)}catch(e){}ve()});
+const khoa=x=>{['mau','nghe','sau','xem','gui','lamlai','ve'].forEach(i=>$(i).disabled=x);document.querySelectorAll('#cau button,[data-toc],[data-nhac]').forEach(b=>b.disabled=x)};
 let hut=0;   // số lần liền nhau không thu được tiếng
 $('ghi').onclick=async()=>{   // mọi bước chờ đều có hạn, bấm Huỷ lúc nào cũng thoát: không bao giờ để đứng máy
  if(REC){REC.dung('huy');return}
