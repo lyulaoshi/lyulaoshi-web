@@ -7,7 +7,7 @@ const ve=document.querySelector('.lichve');if(!ve||!window.LV_LE)return;
 const KHOA='llSoVe',VI=['Chủ Nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'],WK='日一二三四五六';
 const HIEM=['元旦','春节','中秋节','越南教师节'];   // vé hiếm: tên lễ trong bảng LE của lich-hom-nay.js
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const ic=n=>'<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#'+n+'"></use></svg>';
+const ic=n=>'<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=5ed4bfb2#'+n+'"></use></svg>';
 const ma=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const ngay=k=>{const p=k.split('-');return new Date(+p[0],p[1]-1,+p[2])};
 const doc=()=>{if(window.LV_MAU)return window.LV_MAU;try{const o=JSON.parse(localStorage.getItem(KHOA));return o&&typeof o==='object'?o:{}}catch(e){return{}}};

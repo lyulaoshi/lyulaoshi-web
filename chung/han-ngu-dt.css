@@ -20,3 +20,13 @@
   html body .pyt.hep .sayb.pyc{font-size:10.5px}
   html body .pyt.hep thead th:first-child{width:22px}
 }
+/* bìa: bong bóng lời thoại không lòi khỏi khung trên điện thoại nhỏ (Bài 5, 6 — sửa 28/12/2026) */
+@media (max-width:600px){
+  html body .cover.cv2 .cv-line{max-width:100%;min-width:0}
+  html body .cover.cv2 .cv-bub{min-width:0;white-space:normal}
+  html body .cover.cv2 .cv-bub .cv-hz{white-space:normal}
+  html body .cover.cv2 .cv-face{flex:none;width:44px;height:44px}
+}
+@media (max-width:400px){
+  html body .cover.cv2 .cv-bub .cv-hz{font-size:21px}
+}

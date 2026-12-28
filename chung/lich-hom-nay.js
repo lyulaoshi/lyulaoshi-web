@@ -66,7 +66,7 @@ function baiHtml(d,lech){
   const B=window.TD_BAI;if(lech||!B||!B.length)return '';
   const s=B[mod(dayNo(d),B.length)],q=s[0]+' '+s[3].replace(' 作词','');
   return '<a class="nhan bai" href="https://www.youtube.com/results?search_query='+encodeURIComponent(q)+'" target="_blank" rel="noopener" title="Nghe trên YouTube: '+esc(s[0]+' ('+s[2]+') – '+s[3])+'">'+
-    '<span class="ve"><i><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#nhac"/></svg></i><span class="tl" lang="zh">今日一曲</span></span>'+
+    '<span class="ve"><i><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=5ed4bfb2#nhac"/></svg></i><span class="tl" lang="zh">今日一曲</span></span>'+
     '<span class="ve"><b lang="zh">'+s[0]+'</b><span class="ca" lang="zh">'+esc(s[3])+'</span></span></a>';
 }
 // Vé ngày lễ: khoá giống bảng LE; giao diện ở CSS .lichve[data-le="…"]. Câu nháp, chờ cô duyệt.
@@ -99,15 +99,15 @@ function veTo(d,lech){
   if(t){
     const may=t.cung>=0?'<span class="may">幸运色 <i style="--m:'+t.mau[3]+'"></i><b lang="zh">'+t.mau[0]+'</b> · 幸运字 <b lang="zh">'+t.chu[0]+'</b></span>':'';
     tdHtml='<div class="tdg'+(lech?' an':'')+'"><p><span class="tz'+(cau[0].length>22?' rat-dai':cau[0].length>13?' dai':'')+'" lang="zh">'+cau[0]+'</span><span class="tp">'+esc(cau[1])+'</span><span class="tv">'+esc(cau[2])+'</span></p>'+
-      '<div class="tdd">'+may+'<button type="button" class="cung" title="Chọn cung hoàng đạo"'+(t.cung<0?' aria-label="Chọn cung hoàng đạo"':'')+' aria-haspopup="true" aria-expanded="false"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#sao"/></svg>'+
-      (t.cung>=0?'<b lang="zh">'+G[t.cung][0]+'</b>'+G[t.cung][2]:'Cung')+'<svg class="lli mui" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#xuong"/></svg></button></div>'+
+      '<div class="tdd">'+may+'<button type="button" class="cung" title="Chọn cung hoàng đạo"'+(t.cung<0?' aria-label="Chọn cung hoàng đạo"':'')+' aria-haspopup="true" aria-expanded="false"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=5ed4bfb2#sao"/></svg>'+
+      (t.cung>=0?'<b lang="zh">'+G[t.cung][0]+'</b>'+G[t.cung][2]:'Cung')+'<svg class="lli mui" aria-hidden="true"><use href="/chung/ic.svg?v=5ed4bfb2#xuong"/></svg></button></div>'+
       (lech?'<span class="khoa" lang="zh">明天揭晓<small>Mai mới mở</small></span>':'')+'</div>';
   }
   ve.innerHTML=
     '<div class="cuong"><span class="cz" lang="zh" title="'+esc(g[1])+'">'+g[0]+'</span>'+(L&&!lech?'<span class="cv">'+g[1]+'</span>':'')+'<span class="cvui">'+g[2]+'</span>'+
       '<b class="so">'+d.getDate()+'</b><span class="thu"><b lang="zh">'+(d.getMonth()+1)+'月 星期'+WK[wk]+'</b>'+VI[wk]+', '+(d.getMonth()+1)+'/'+d.getFullYear()+'</span>'+
       '<span class="seri">No.'+String(soNgay).padStart(3,'0')+' / '+(soNam(d.getFullYear()))+'</span>'+
-      (lech?'<button type="button" class="ve-lai"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#lai"/></svg>Về hôm nay</button>':'')+
+      (lech?'<button type="button" class="ve-lai"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=5ed4bfb2#lai"/></svg>Về hôm nay</button>':'')+
     '</div>'+
     '<div class="than">'+(L?phaoHoa():'')+(lech?'<span class="tem" lang="zh">明日</span>':'')+
       (L?'<p class="ten-le"><b lang="zh">'+L.zh+'</b> '+L.py+' · '+L.vi+' '+d.getFullYear()+'</p>':'')+

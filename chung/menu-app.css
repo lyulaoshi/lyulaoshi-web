@@ -10,7 +10,7 @@
   body.co-mna.dang-go .mna{translate:0 110%}
   body.co-mna:has(#doc:not([hidden])):has(.thanh-cu) .mna{display:none}   /* đang đọc bài ở 阅读盒: bài có thanh công cụ riêng */
   body.co-mna #bar.bar{bottom:calc(62px + env(safe-area-inset-bottom,0px));padding-bottom:10px}
-  body.co-mna.has-bar{padding-bottom:calc(210px + env(safe-area-inset-bottom,0px))!important}
+  body.co-mna.has-bar{padding-bottom:calc(180px + env(safe-area-inset-bottom,0px))!important}
   body.co-mna .toast{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 }
 .mna a,.mna button{display:grid;justify-items:center;gap:2px;min-width:0;min-height:50px;padding:3px 0;border:0;background:none;color:var(--m);font-family:inherit;font-size:12px;font-weight:600;line-height:1.25;white-space:nowrap;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -20,7 +20,6 @@
 .mna [aria-current],.mna [aria-expanded="true"]{color:var(--d);font-weight:700}
 .mna [aria-current] i,.mna [aria-expanded="true"] i{background:var(--ds)}
 .mna :focus-visible,.mna-tam :focus-visible{outline:3px solid #3B87D6;outline-offset:-2px;border-radius:14px}
-.mna .g b{display:grid;place-items:center;width:25px;height:25px;border-radius:5px;background:#C0303B;color:#fff;font:400 16px/1 "KaiSub","LXGW WenKai","STKaiti","Kaiti SC",serif}
 .mna .g span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 /* kệ sách: nút Ghim + Học tiếp trong khối tên sách; lời gợi ý ghim (ghim.js) */
 .pn-h .gh{display:none;position:relative;gap:8px;margin-top:14px}
@@ -47,3 +46,12 @@
 .mna-tam a b{display:block;font-size:15px}
 .mna-tam a span{display:block;margin-bottom:2px;font:20px/1.25 "ZCOOL KuaiLe","STKaiti","Kaiti SC",sans-serif;color:color-mix(in srgb,var(--h) 72%,var(--c))}
 @media (prefers-reduced-motion:reduce){.mna,.mna-gy,.mna-tam[open]{transition:none;animation:none}}
+/* Chuyển trang mượt trong app (28/12/2026): trang cũ mờ dần sang trang mới, menu dưới đáy đứng yên. Chỉ giữa các trang mục lục (trang nào cũng phải nạp file này);
+   máy đời cũ không hiểu thì chuyển trang như thường. Menu do script dựng nên có lúc trang mới hiện trước menu: giữ hình menu cũ trên màn hình cho khỏi nháy. */
+@media (display-mode:standalone) and (max-width:760px) and (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  body.co-mna:not(.dang-go) .mna{view-transition-name:ll-menu}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.2s;animation-timing-function:ease-out}
+  ::view-transition-group(ll-menu){animation:none}
+  ::view-transition-old(ll-menu),::view-transition-new(ll-menu){animation:none;mix-blend-mode:normal}
+}

@@ -2,7 +2,7 @@
 // Đổi file này thì tăng số ở KHO. Bài học luôn lấy bản mới nhất trên mạng; chỉ trang mục lục và phần dùng chung được lưu trong máy.
 const KHO='ll-8',KHO_PHONG='ll-phong';
 const TRANG_CHU='/?app=1';
-const SAN=['/chung/ic.svg?v=caede0ec','/chung/ic.css?v=0fb5dc3e','/chung/menu-app.css?v=630ab0cd','/chung/menu-app.js?v=598749f5','/chung/dau-trang.css?v=8f80d16d','/chung/chu-viet.css?v=69d18d68','/giao-trinh/sach.js','/img/logo-hallo-128.png'];
+const SAN=['/chung/ic.svg?v=5ed4bfb2','/chung/ic.css?v=0fb5dc3e','/chung/menu-app.css?v=1e856c4f','/chung/menu-app.js?v=73b259b3','/chung/dau-trang.css?v=8f80d16d','/chung/chu-viet.css?v=69d18d68','/giao-trinh/sach.js','/img/logo-hallo-128.png'];
 
 self.addEventListener('install',e=>{
   self.skipWaiting();
@@ -120,7 +120,7 @@ self.addEventListener('fetch',e=>{
     if(MUC.includes(p))return e.respondWith(laApp().then(a=>a?moMuc(e,url):moTrang(e,url)));
     return e.respondWith(moTrang(e,url));
   }
-  if(nha&&url.searchParams.has('v')&&(/^(style|script)$/.test(e.request.destination)||url.pathname==='/chung/ic.svg?v=caede0ec'))return e.respondWith(coMa(e.request,url));
+  if(nha&&url.searchParams.has('v')&&(/^(style|script)$/.test(e.request.destination)||url.pathname==='/chung/ic.svg?v=5ed4bfb2'))return e.respondWith(coMa(e.request,url));
   if(nha&&/^\/img\/[^/]+\.(png|jpe?g|webp|svg)$/.test(url.pathname))return e.respondWith(hinhChung(e,url));
   if(nha)return e.respondWith(thuong(e.request,url));
   if(/^(fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net)$/.test(url.hostname))return e.respondWith(tuPhong(e.request));

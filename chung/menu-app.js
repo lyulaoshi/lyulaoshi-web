@@ -1,7 +1,7 @@
 /* Menu dưới đáy (27/12/2026). Chỉ hiện khi mở bằng app, ở các trang mục lục (danh sách MENU trong tools/menu_app.py). */
 (function(){
 if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true))return;
-const ic=n=>'<i><svg class="lli" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><use href="/chung/ic.svg?v=caede0ec#'+n+'"></use></svg></i>';
+const ic=n=>'<i><svg class="lli" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><use href="/chung/ic.svg?v=5ed4bfb2#'+n+'"></use></svg></i>';
 const o=location.pathname.split('/')[1]||'';
 const LT=[['tu-vung','词汇盒','Từ vựng','#7C6BD6'],['ngu-phap','语法盒','Ngữ pháp','#16949E'],['ngu-am','拼音盒','Ngữ âm','#3B87D6'],['nghe-noi','听说盒','Nghe – nói','#E7823A'],['luyen-doc','阅读盒','Luyện đọc','#2E9E73'],['van-hoa','文化盒','Văn hoá','#C99A14']];
 const sw=navigator.serviceWorker;
@@ -24,8 +24,8 @@ function ghim(){
   let a=n.querySelector('.g');
   if(!g||!/^[\w-]+$/.test(g.id||'')){if(a)a.remove();n.classList.remove('nam')}
   else{
-    if(!a){a=document.createElement('a');a.className='g';a.innerHTML='<i><b lang="zh"></b></i><span></span>';gt.after(a);n.classList.add('nam')}
-    a.href='/giao-trinh/#'+g.id;a.querySelector('b').textContent=g.seal;a.querySelector('span').textContent=g.ten;a.setAttribute('aria-label','Giáo trình đã ghim: '+g.ten);
+    if(!a){a=document.createElement('a');a.className='g';a.innerHTML=ic('sach-mo')+'<span></span>';gt.after(a);n.classList.add('nam')}
+    a.href='/giao-trinh/#'+g.id;a.querySelector('span').textContent=g.ten;a.setAttribute('aria-label','Giáo trình đã ghim: '+g.ten);
   }
   if(o!=='giao-trinh')return;
   const o5=!!g&&location.hash==='#'+g.id;[[a,o5],[gt,!o5]].forEach(([x,y])=>{if(x)y?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current')});

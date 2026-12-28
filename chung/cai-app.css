@@ -1,4 +1,4 @@
-/* Nút "Cài app" + hộp hướng dẫn thêm web vào màn hình chính (website/chung/cai-app.js?v=4572f157) */
+/* Nút "Cài app" + hộp hướng dẫn thêm web vào màn hình chính (website/chung/cai-app.js?v=ba369124) */
 /* nổi bật (09/11/2026): nền xanh nhạt, viền xanh, gợn sóng 3 lần khi mở trang cho tới khi học viên bấm lần đầu */
 .appbtn{display:inline-flex;align-items:center;gap:6px;width:auto;padding:0 13px 0 10px;font:700 14px/1 var(--vi,system-ui,sans-serif);white-space:nowrap;
   background:var(--sky-s,#E3EFFB);color:var(--sky,#3B87D6);box-shadow:inset 0 0 0 1.5px var(--sky,#3B87D6);transition:background .2s,color .2s}

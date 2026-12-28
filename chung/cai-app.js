@@ -37,11 +37,11 @@
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();hoan=e});
   addEventListener('appinstalled',()=>{hoan=null;hien(false);dong();bao('Cài xong rồi! App 吕老师汉语盒 đã nằm trên màn hình chính.')});
 
-  const I=(n,t)=>'<span class="k"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#'+n+'"></use></svg>'+(t||'')+'</span>';
+  const I=(n,t)=>'<span class="k"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=5ed4bfb2#'+n+'"></use></svg>'+(t||'')+'</span>';
   const K=t=>'<span class="k">'+t+'</span>';
   // ---- hình minh hoạ màn hình iPhone cho từng bước (vẽ sơ đồ, không phải ảnh chụp) ----
   const A='/img/apple-touch-icon.png';
-  const ic=(n,x,y,z,c)=>'<use href="/chung/ic.svg?v=caede0ec#'+n+'" x="'+x+'" y="'+y+'" width="'+z+'" height="'+z+'" class="hv-ic'+(c?' '+c:'')+'"/>';
+  const ic=(n,x,y,z,c)=>'<use href="/chung/ic.svg?v=5ed4bfb2#'+n+'" x="'+x+'" y="'+y+'" width="'+z+'" height="'+z+'" class="hv-ic'+(c?' '+c:'')+'"/>';
   const sang=(cx,cy,r)=>'<circle class="hv-song" cx="'+cx+'" cy="'+cy+'" r="'+r+'"/><circle class="hv-sang" cx="'+cx+'" cy="'+cy+'" r="'+r+'"/>';
   const sangR=(x,y,w,h)=>'<rect class="hv-song" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="9"/><rect class="hv-sang" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="9"/>';
   const T=(x,y,t,c,a)=>'<text x="'+x+'" y="'+y+'" class="hv-chu'+(c?' '+c:'')+'" text-anchor="'+(a||'middle')+'">'+t+'</text>';
@@ -115,8 +115,8 @@
   }
   /* ---- cách dùng app: hình vẽ sơ đồ menu dưới đáy, kệ sách ---- */
   const oMenu=(ds,y)=>R(12,y,256,46,14)+ds.map(([n,t,c],i)=>{const w=256/ds.length,x=12+w*(i+.5);
-    return (n==='口'?'<rect x="'+(x-10)+'" y="'+(y+6)+'" width="20" height="20" rx="4" fill="#C0303B"/><text x="'+x+'" y="'+(y+21)+'" text-anchor="middle" fill="#fff" style="font:400 13px KaiSub,STKaiti,serif">口</text>':ic(n,x-10,y+6,20,c?'x':''))
-      +T(x,y+39,t,(ds.length>4?'be':'nho')+(c||n==='口'?' dam':''))}).join('');
+    return ic(n,x-10,y+6,20,c||n==='sach-mo'?'x':'')
+      +T(x,y+39,t,(ds.length>4?'be':'nho')+(c||n==='sach-mo'?' dam':''))}).join('');
   const MN=[['nha','Trang chủ'],['sach','Giáo trình'],['the-bai','Luyện tập'],['xuc-xac','Trò chơi']];
   const nutHinh=(x,y,w,n,t)=>ic(n,x+9,y+5,18,'x')+T(x+33,y+19,t,'dam nho','start');
   function cachDung(){
@@ -126,7 +126,7 @@
        x:'Menu dưới đáy có 4 ô: Trang chủ, Giáo trình, Luyện tập và Trò chơi.',
        p:'Luyện tập gồm từ vựng, ngữ pháp, ngữ âm, nghe – nói, luyện đọc và văn hoá. Lúc đang học một bài thì menu tự ẩn cho thoáng.'},
       {h:khung(R(12,12,256,72,14)+T(26,34,'发展汉语 口语 I','dam','start')+R(26,48,118,26,9,'hv-mo')+nutHinh(168,47,82,'ghim-giay','Ghim')+sangR(164,43,90,36)
-         +oMenu([MN[0],MN[1],['口','口语 I'],MN[2],MN[3]],96)),
+         +oMenu([MN[0],MN[1],['sach-mo','口语 I'],MN[2],MN[3]],96)),
        x:'Vào '+K('Giáo trình')+', chọn cuốn đang học rồi bấm '+I('ghim-giay',' Ghim')+'.',
        p:'Lần sau bấm ô ở giữa menu là vào thẳng cuốn đó. Bấm Học tiếp để mở lại bài gần nhất.'});
     buoc.push(

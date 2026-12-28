@@ -72,10 +72,10 @@ header>*{pointer-events:auto}
 <canvas id="canh" tabindex="0" aria-label="Ảnh 360 độ. Kéo hoặc dùng phím mũi tên để nhìn quanh."></canvas>
 <div id="lop"></div>
 <header>
-  <a class="tron" id="ve" href="./" aria-label="Về trang điểm tham quan" title="Về trang điểm tham quan"><svg class="i"><use href="/chung/ic.svg?v=caede0ec#truoc"/></svg></a>
+  <a class="tron" id="ve" href="./" aria-label="Về trang điểm tham quan" title="Về trang điểm tham quan"><svg class="i"><use href="/chung/ic.svg?v=5ed4bfb2#truoc"/></svg></a>
   <div class="ten"><img src="../img/logo-hallo-128.png" alt=""><div><h1 class="zh" id="tenZh"></h1><small id="tenVi"></small></div></div>
   <div class="cong">
-    <button class="tron" id="xoay" aria-pressed="false" aria-label="Xoay điện thoại để nhìn quanh" title="Xoay điện thoại để nhìn quanh" hidden><svg class="i"><use href="/chung/ic.svg?v=caede0ec#dien-thoai"/></svg></button>
+    <button class="tron" id="xoay" aria-pressed="false" aria-label="Xoay điện thoại để nhìn quanh" title="Xoay điện thoại để nhìn quanh" hidden><svg class="i"><use href="/chung/ic.svg?v=5ed4bfb2#dien-thoai"/></svg></button>
   </div>
 </header>
 <div id="duoi"><section class="the" id="the" aria-live="polite"></section></div>
@@ -88,7 +88,7 @@ const HOI=new URLSearchParams(location.search).get('d'),ID=Object.keys(VH_360).i
 const KHAC=Object.keys(VH_360).filter(k=>k!==ID&&VH_360[k].c===CANH.c)[0],VE='thu-diem.html?c='+CANH.c+'&d='+ID;
 const get=(k,m)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?m:v}catch(e){return m}},set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const $=s=>document.querySelector(s),the=$('#the'),lop=$('#lop'),cv=$('#canh'),R=Math.PI/180;
-const ic=n=>'<svg class="i" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#'+n+'"/></svg>';
+const ic=n=>'<svg class="i" aria-hidden="true"><use href="/chung/ic.svg?v=5ed4bfb2#'+n+'"/></svg>';
 const giam=matchMedia('(prefers-reduced-motion:reduce)').matches;
 document.title=CANH.zh+' · '+CANH.ten+' 360° – 文化盒';$('#tenZh').textContent=CANH.zh;$('#tenVi').textContent=CANH.py+' · '+CANH.ten;$('#tac').textContent=CANH.tac;$('#ve').href=VE;
 /* ---- giọng đọc: tts.js (kho Gemini, chưa có thì giọng máy) ---- */
@@ -193,7 +193,7 @@ function dungRoi(p,chi){xongCau=true;const v=VAT[de[so]];lop.innerHTML='<div cla
  the.querySelector('.dong-nut').innerHTML='<p class="bao dung" style="margin:0;flex:1">'+(chi?'Ở đây này: ':'Đúng rồi: ')+v.vi+'</p>'+(so+1<de.length?'<button class="tiep" data-lam="sau" aria-label="Câu tiếp">'+ic('sau')+'</button>':'<button class="nut chinh" data-lam="sau">Xem kết quả</button>')}
 function cauSau(){so++;so<de.length?cau():ketQua()}
 function ketQua(){cheDo='xong';the.className='the';veDiem();const s=sai===0?3:sai<=2?2:1,S=get('vh-360',{});if(s>(S[ID]||0)){S[ID]=s;set('vh-360',S)}
- the.innerHTML='<div class="dong"><div><div class="zh cau">'+(s===3?'太棒了！':'不错！')+'</div><div class="nghia">'+(sai?'Tìm xong cả 5 câu, có '+sai+' lần cần thử lại hoặc nhờ chỉ.':'Tìm đúng cả 5 câu ngay lần đầu.')+'</div></div><div class="sao" role="img" aria-label="'+s+' trên 3 sao">'+[1,2,3].map(n=>'<svg class="i'+(n<=s?' co':'')+'"><use href="/chung/ic.svg?v=caede0ec#'+(n<=s?'sao':'sao-rong')+'"/></svg>').join('')+'</div></div><div class="dong dong-nut"><button class="nut" data-lam="dao">'+CANH.lai+'</button><a class="nut" href="canh-360.html?d='+KHAC+'">Sang '+VH_360[KHAC].ten+'</a><button class="nut chinh" data-lam="choi" style="margin-left:auto">Chơi lại</button></div>'}
+ the.innerHTML='<div class="dong"><div><div class="zh cau">'+(s===3?'太棒了！':'不错！')+'</div><div class="nghia">'+(sai?'Tìm xong cả 5 câu, có '+sai+' lần cần thử lại hoặc nhờ chỉ.':'Tìm đúng cả 5 câu ngay lần đầu.')+'</div></div><div class="sao" role="img" aria-label="'+s+' trên 3 sao">'+[1,2,3].map(n=>'<svg class="i'+(n<=s?' co':'')+'"><use href="/chung/ic.svg?v=5ed4bfb2#'+(n<=s?'sao':'sao-rong')+'"/></svg>').join('')+'</div></div><div class="dong dong-nut"><button class="nut" data-lam="dao">'+CANH.lai+'</button><a class="nut" href="canh-360.html?d='+KHAC+'">Sang '+VH_360[KHAC].ten+'</a><button class="nut chinh" data-lam="choi" style="margin-left:auto">Chơi lại</button></div>'}
 the.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.noi)return noi(b.dataset.noi);
  const L=b.dataset.lam,v=VAT[de[so]];
  if(L==='ke'){diTiep()||choi()}

@@ -3,7 +3,7 @@
 (function(){
 if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true))return;
 const doc=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},ghi=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const ic=n=>'<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#'+n+'"></use></svg>',ten=B=>B.pin||B.short,pn=document.getElementById('pn');
+const ic=n=>'<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=5ed4bfb2#'+n+'"></use></svg>',ten=B=>B.pin||B.short,pn=document.getElementById('pn');
 const tim=id=>BOOKS.find(B=>B.id===id),dang=()=>(doc('ll-ghim',{})||{}).id;
 function dat(B){ghi('ll-ghim',B?{id:B.id,seal:B.seal,ten:ten(B)}:null);if(B){ghi('ll-ghim-hoi',1);tat()}dispatchEvent(new Event('ll-ghim'));ve()}
 const cu=dang();if(cu){const B=tim(cu);if(!B)dat(null);else ghi('ll-ghim',{id:B.id,seal:B.seal,ten:ten(B)})}   // sách đổi tên hoặc bị bỏ

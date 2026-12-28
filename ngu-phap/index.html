@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=ZCOOL+KuaiLe&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
-<link rel="stylesheet" href="../tro-choi/game.css?v=b390ab0d">
+<link rel="stylesheet" href="../tro-choi/game.css?v=777ae878">
 <script>try{const t=localStorage.getItem('cb-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="/chung/chu-viet.css?v=69d18d68">
 <style>
@@ -105,6 +105,8 @@ a.pc:hover,a.pc:focus-visible{transform:translateY(-2px);border-color:var(--c)}
 .pc.soon{background:color-mix(in srgb,var(--card) 55%,transparent);box-shadow:none;border:2px dashed var(--line)}
 .pc.soon .vn{color:var(--muted)}
 .pc.soon .cd b{background:var(--ground2);color:var(--muted)}
+/* điện thoại (28/12/2026): nhãn "Bài chung" ôm sát chữ, chừa chỗ cho mũi tên ở góc thẻ */
+@media (max-width:600px){.pc .bc{justify-self:start;max-width:calc(100% - 26px)}}
 .pc.ready::after{content:"→";position:absolute;right:14px;bottom:10px;color:var(--c);font-weight:800}
 mark{background:color-mix(in srgb,var(--butter) 35%,transparent);color:inherit;border-radius:3px}
 
@@ -140,13 +142,13 @@ a.tag{border:1.5px solid var(--c)}
 </style>
 <script>const NP_IN=false; if(NP_IN)document.documentElement.classList.add('np-in'); // tạm gác việc in (28/09/2026)
 if(NP_IN){const s=document.createElement('script');s.src='/chung/nhiem-vu.js?v=0249c888';s.onload=()=>NV.laCo.then(co=>co&&document.documentElement.classList.add('gv'));document.head.append(s)}</script>
-<link rel="stylesheet" href="/chung/ic.css?v=c3d49ee5">
-<link rel="stylesheet" href="/chung/hero.css?v=f1ff4577">
+<link rel="stylesheet" href="/chung/ic.css?v=1cdac283">
+<link rel="stylesheet" href="/chung/hero.css?v=98ef19eb">
 <link rel="stylesheet" href="/chung/dau-trang.css?v=8f80d16d">
 <script src="/chung/ban-day-du.js?v=ad69273e"></script>
 <link rel="stylesheet" href="/chung/mua-le.css?v=644e5fe9">
 <script src="/chung/mua-le.js?v=937c0d59" defer></script>
-<link rel="stylesheet" href="/chung/menu-app.css?v=630ab0cd">
+<link rel="stylesheet" href="/chung/menu-app.css?v=1e856c4f">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" href="/img/favicon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="吕老师汉语盒"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -162,10 +164,11 @@ if(NP_IN){const s=document.createElement('script');s.src='/chung/nhiem-vu.js?v=0
 <main class="wrap">
 <section class="lh" style="--c:var(--teal);--c2:var(--coral);--cs:var(--teal-s)">
   <div><span class="lh-eyebrow">Hộp học tiếng Trung của cô Lã</span>
-    <h1><span class="lh-big"><i>语法</i><u>盒</u></span>Ngữ pháp<br>HSK 3.0</h1>
+    <h1><span class="lh-big"><i>语法</i><u>盒</u></span>Ngữ pháp <br>HSK 3.0</h1>
+    <p class="lh-lead lh-ngan">Mỗi điểm một bài: công thức khối màu, ví dụ và bài luyện.</p>
     <p class="lh-lead">Xếp theo <b>đề cương thi HSK mới</b> (《HSK考试大纲》, 汉考国际 2025, áp dụng từ 07/2026). Mỗi điểm một bài: <b>công thức khối màu</b>, câu ví dụ, lỗi người Việt hay mắc và bài luyện có đáp án.</p>
     <div class="lh-acts"><a class="lh-btn pri" href="#ban-do">Mở bản đồ HSK ↓</a></div>
-    <div class="lh-stats"><div><b>420</b>bài ngữ pháp</div><div><b>396</b>điểm HSK 1–9</div><div><b>9</b>cấp HSK</div><div><b>100%</b>điểm có bài</div></div>
+    <div class="lh-stats"><div><b>420</b>bài ngữ pháp</div><div><b>396</b>điểm HSK<span class="lh-may"> 1–9</span></div><div><b>9</b>cấp HSK</div><div><b>100%</b>điểm có bài</div></div>
     <div class="stat" id="stat" hidden></div></div>
   <div class="lh-art" aria-hidden="true"><svg viewBox="0 0 400 420"><ellipse cx="200" cy="398" rx="160" ry="13" fill="currentColor" opacity=".09"/><rect x="40" y="50" width="320" height="320" rx="26" fill="#fff" stroke="#E3DFEE" stroke-width="2"/><path d="M40 126V76a26 26 0 0 1 26-26h268a26 26 0 0 1 26 26v50z" fill="#16949E"/><text x="72" y="98" font-family="ZCOOL KuaiLe,STKaiti,serif" font-size="34" fill="#fff">“是”字句</text><text x="330" y="96" text-anchor="end" font-family="Be Vietnam Pro,sans-serif" font-weight="800" font-size="14" fill="#fff" fill-opacity=".85">HSK 1</text><rect x="64" y="156" width="86" height="46" rx="12" fill="#E0545F"/><text x="107.0" y="186" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-weight="700" font-size="15" fill="#fff">Chủ ngữ</text><rect x="160" y="156" width="62" height="46" rx="12" fill="#16949E"/><text x="191.0" y="186" text-anchor="middle" font-family="STKaiti,serif" font-weight="700" font-size="26" fill="#fff">是</text><rect x="232" y="156" width="104" height="46" rx="12" fill="#7C6BD6"/><text x="284.0" y="186" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-weight="700" font-size="15" fill="#fff">Danh từ</text><text x="64" y="252" font-family="STKaiti,KaiTi,serif" font-size="34" fill="#2B2E45"><tspan fill="#E0545F">我</tspan><tspan fill="#16949E">是</tspan><tspan fill="#7C6BD6">学生</tspan>。</text><text x="64" y="282" font-family="Be Vietnam Pro,sans-serif" font-size="15" fill="#6B6E86">Wǒ shì xuésheng. · Tôi là học sinh.</text><rect x="64" y="304" width="272" height="42" rx="12" fill="#FDE6E7"/><path d="M78 318l12 12M90 318l-12 12" stroke="#E0545F" stroke-width="3" stroke-linecap="round"/><text x="98" y="331" font-family="STKaiti,serif" font-size="18" fill="#E0545F">我是很高</text><path d="M206 325l5 5 10-12" fill="none" stroke="#2E9E73" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="228" y="331" font-family="STKaiti,serif" font-size="18" fill="#2E9E73">我很高</text></svg><span class="lh-pop a">了</span><span class="lh-pop b">比</span><span class="lh-pop c">把</span><span class="lh-pop d py">shì</span></div>
 </section>
@@ -193,7 +196,7 @@ if(NP_IN){const s=document.createElement('script');s.src='/chung/nhiem-vu.js?v=0
 <script>
 (function(){const r=document.documentElement,b=document.getElementById('themeBtn');
  const cur=()=>r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
- const paint=()=>{b.innerHTML='<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#'+(cur()==='dark'?'mattroi':'trang')+'"/></svg>'};paint();
+ const paint=()=>{b.innerHTML='<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=5ed4bfb2#'+(cur()==='dark'?'mattroi':'trang')+'"/></svg>'};paint();
  b.addEventListener('click',()=>{r.dataset.theme=cur()==='dark'?'light':'dark';try{localStorage.setItem('cb-theme',r.dataset.theme)}catch(e){};paint()});})();
 
 (function(){
@@ -248,7 +251,7 @@ function card(d,lv){ // d = [mã 2025, nhóm, nội dung, tên Việt, [bài]]
   const more=rd.length>1?`<div class="bl">${rd.map(c=>`<a href="${linkBai(c,lv)}" title="${esc((OFF[c]||[])[3]||"")}">【${esc(c)}】${esc(nm21(c))}</a>`).join('')}</div>`:"";
   const g=glyphOf(codes,zh), gn=Array.from(g).length, hard=rd.some(c=>HARD.has(c));
   const i=zh.indexOf("："), head=i>0?zh.slice(0,i):zh, items=i>0?zh.slice(i+1):"";
-  const inner=`<div class="gl${gn>1?" n"+Math.min(gn,4):""}" aria-hidden="true">${esc(g)}</div><div class="bd"><div class="cd"><b>HSK ${LVN(String(lv))} · ${esc(id.split(".")[1])}</b><span class="st ${main?"ok":"soon"}">${main?"Bài giảng":"Sắp có"}</span></div>${hard?`<span class="hd"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#sao"/></svg> Luyện thêm</span>`:""}
+  const inner=`<div class="gl${gn>1?" n"+Math.min(gn,4):""}" aria-hidden="true">${esc(g)}</div><div class="bd"><div class="cd"><b>HSK ${LVN(String(lv))} · ${esc(id.split(".")[1])}</b><span class="st ${main?"ok":"soon"}">${main?"Bài giảng":"Sắp có"}</span></div>${hard?`<span class="hd"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=5ed4bfb2#sao"/></svg> Luyện thêm</span>`:""}
     <div class="vn">${hl(vi)}</div><div class="nm">${hl(head)}</div>${items?`<div class="it">${hl(items)}</div>`:""}${main&&chung(main)?`<div class="bc">Bài chung HSK ${[...CAPS[main]].sort((a,b)=>a-b).map(k=>LVN(String(k))).join(' · ')}</div>`:""}</div>`;
   return main?`<div class="pc ready" style="cursor:pointer"><a href="${linkBai(main,lv)}" style="position:absolute;inset:0;border-radius:20px" aria-label="Học ${esc(vi)}"></a>${inner}${more}${chips}</div>`
              :`<div class="pc soon">${inner}${chips}</div>`;
@@ -274,7 +277,7 @@ function renderLv(lv){
   return ds.length||th.length?html+`</section>`:"";
 }
 function cardO(c){const o=OFF[c]||[c,c,"",""],g=GL[c]||"",gn=Array.from(g).length;
-    return `<div class="pc ready" style="cursor:pointer"><a href="${READY[c]}/" style="position:absolute;inset:0;border-radius:20px" aria-label="Học ${esc(o[3]||o[1])}"></a><div class="gl${gn>1?" n"+Math.min(gn,4):""}" aria-hidden="true">${esc(g)}</div><div class="bd"><div class="cd"><b>${esc(lvName(c))}</b><span class="st ok">Bài giảng</span></div>${HARD.has(c)?`<span class="hd"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#sao"/></svg> Luyện thêm</span>`:""}<div class="vn">${hl(o[3]||"")}</div><div class="nm">${hl(o[1].split("：")[0])}</div></div></div>`}
+    return `<div class="pc ready" style="cursor:pointer"><a href="${READY[c]}/" style="position:absolute;inset:0;border-radius:20px" aria-label="Học ${esc(o[3]||o[1])}"></a><div class="gl${gn>1?" n"+Math.min(gn,4):""}" aria-hidden="true">${esc(g)}</div><div class="bd"><div class="cd"><b>${esc(lvName(c))}</b><span class="st ok">Bài giảng</span></div>${HARD.has(c)?`<span class="hd"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=5ed4bfb2#sao"/></svg> Luyện thêm</span>`:""}<div class="vn">${hl(o[3]||"")}</div><div class="nm">${hl(o[1].split("：")[0])}</div></div></div>`}
 function renderCD(){
   const cs=CDZ.filter(c=>hit(c.vi,c.zh,c.d,c.games,...c.codes));
   if(!cs.length)return "";
@@ -317,7 +320,7 @@ render();
 })();
 </script>
 <script src="/chung/ve-gv.js?v=ef0825a9" defer></script>
-<script src="/chung/menu-app.js?v=de36e27c"></script>
+<script src="/chung/menu-app.js?v=ece709e7"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>
 <!-- Thống kê lượt xem GoatCounter, do tools/build_site.py gắn khi ghép -->
 <script>window.goatcounter={path:function(){return location.pathname}}</script><script data-goatcounter="https://lyulaoshi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script>addEventListener('load',function(){try{if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone)||sessionStorage.getItem('gcApp'))return;sessionStorage.setItem('gcApp','1');var n=0,t=setInterval(function(){if(window.goatcounter&&goatcounter.count){clearInterval(t);goatcounter.count({path:'mo-bang-app',title:'Mở bằng app',event:true})}else if(++n>20)clearInterval(t)},500)}catch(e){}})</script>

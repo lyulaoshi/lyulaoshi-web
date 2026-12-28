@@ -179,13 +179,14 @@ p{margin:0}
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.4 2.4 4.6-5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 .pk input:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 
-.rvr{display:flex;align-items:center;gap:12px;padding:12px 18px;text-decoration:none;color:inherit;
-  background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 7%,transparent) 0 8px,transparent 8px 16px)}
-a.rvr:hover{background-color:color-mix(in srgb,var(--c) 12%,transparent)}
-.rvr .k{flex:none;font-family:var(--kai);font-size:19px;color:var(--c)}
-.rvr .t{min-width:0;font-size:14px;color:var(--muted)}
-.rvr .g{margin-left:auto;flex:none;font-weight:800;font-size:13.5px;color:var(--c);white-space:nowrap}
-.rvr.off{opacity:.5}
+/* dòng ôn tập cuối đợt: giữ dáng cũ một dòng nền sọc, chỉ đậm màu và to chữ hơn (cô chọn 28/12/2026) */
+.rvr{display:flex;align-items:center;gap:14px;padding:14px 18px;text-decoration:none;color:inherit;
+  background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 9%,transparent) 0 8px,transparent 8px 16px),var(--cs)}
+a.rvr:hover{background-color:color-mix(in srgb,var(--c) 14%,var(--cs))}
+.rvr .k{flex:none;font-family:var(--kai);font-size:24px;line-height:1.3;color:color-mix(in srgb,var(--c) 72%,var(--ink));-webkit-text-stroke:.5px currentColor}
+.rvr .t{min-width:0;font-size:15.5px;font-weight:700;color:var(--ink)}
+.rvr .g{margin-left:auto;flex:none;padding:8px 16px;border-radius:12px;background:var(--c);color:var(--on-c);font-weight:800;font-size:14px;white-space:nowrap}
+.rvr.off{opacity:.6}
 .more{padding:14px 18px;text-align:center;color:var(--muted);font-size:14px;letter-spacing:.2em}
 .empty{margin-top:14px;padding:22px;text-align:center;color:var(--muted);background:var(--ground2);border-radius:16px}
 
@@ -203,9 +204,14 @@ a.rvr:hover{background-color:color-mix(in srgb,var(--c) 12%,transparent)}
   .lr .num{height:56px;margin-top:2px;border-radius:13px}.lr .pk{margin-top:13px}
   .lr .num small{font-size:9.5px}.lr .num b{font-size:24px}
   .lr h3{font-size:23px}
-  .lr .ac{grid-column:1/-1;justify-content:flex-start}
+  /* nút của mỗi bài (28/12/2026): "Học bài" trọn hàng, các nút phụ chia đều; bốn nút phụ thì xếp 2 × 2 */
+  .lr .ac{grid-column:1/-1;justify-content:flex-start;gap:7px}
+  .lr .ac a{justify-content:center;min-height:40px;padding:6px 4px}
+  .lr .ac .go{flex:1 0 100%;min-height:44px;font-size:15px;border-radius:14px}
+  .lr .ac .s{flex:1 1 28%;gap:4px;font-size:13px}
+  .lr .ac:has(.s:nth-child(5):last-child) .s{flex-basis:40%}
   .lr.off .soon{grid-column:1/-1;justify-self:start;margin-left:96px}
-  .uh,.rvr{padding-inline:14px}}
+  .uh,.rvr{padding-inline:14px}.rvr{gap:4px 10px}.rvr .k{font-size:21px}.rvr .t{font-size:14px}.rvr .g{padding:8px 12px;font-size:13.5px}}
 
 /* ===== thanh ôn gộp ===== */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(43,46,69,.12);--bc:var(--coral)}
@@ -223,6 +229,16 @@ a.rvr:hover{background-color:color-mix(in srgb,var(--c) 12%,transparent)}
 .bar a i{font-style:normal;font-family:var(--hz)}
 .bar .clr{border:0;background:none;font:700 13.5px var(--vi);color:var(--muted);text-decoration:underline;cursor:pointer;padding:8px 4px}
 body.has-bar{padding-bottom:120px}
+/* điện thoại (28/12/2026): "Bỏ chọn" nằm cùng hàng tên sách, các nút chia đều một hàng cho thanh thấp lại */
+@media (max-width:640px){
+  .bar .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+  .bar .what b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14.5px}
+  .bar .clr{grid-area:1/2;align-self:start;min-height:40px;margin:-8px 0 -8px;padding:0 4px}
+  .bar .acts{grid-area:2/1/3/-1;flex-wrap:nowrap;gap:7px}
+  .bar a{flex:1 1 0;justify-content:center;min-width:0;min-height:40px;padding:4px;gap:4px;font-size:13px;white-space:nowrap}
+  .bar a:nth-child(4):last-child,.bar .acts:has(a:nth-child(4)) a{font-size:12.5px}.bar .acts:has(a:nth-child(4)) :is(i,.ch){display:none}
+}
+@media (max-width:389px){.bar .ch{display:none}}
 
 /* thanh đầu trang chung của các hộp */
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;margin:0 -16px;padding:10px 16px;background:color-mix(in srgb,var(--ground) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -236,11 +252,12 @@ body.has-bar{padding-bottom:120px}
 .crumb a{text-decoration:none;padding:6px 10px;border-radius:999px}
 .crumb a:hover{background:var(--ground2);color:var(--ink)}
 .themebtn{border:0;background:var(--ground2);color:var(--ink);width:36px;height:36px;border-radius:999px;font-size:16px;cursor:pointer;flex:none}
+@media (max-width:389px){.lr .ac .ch{display:none}}
 @media (max-width:560px){.brand .t b{display:none}.crumb .hide-s{display:none}}
 footer{padding:18px 0 32px;margin-top:32px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
 </style>
-<link rel="stylesheet" href="/chung/ic.css?v=c3d49ee5">
-<link rel="stylesheet" href="/chung/hero.css?v=f1ff4577">
+<link rel="stylesheet" href="/chung/ic.css?v=1cdac283">
+<link rel="stylesheet" href="/chung/hero.css?v=98ef19eb">
 <style>
 /* ===== kệ bìa tranh (cô chọn 27/12/2026) ===== */
 :root{--go1:#DDB583;--go2:#B98450;--go3:#F0D3AA;--tuong:#FBF3E6;--tuong2:#F3E5CF;--the:#FFFFFF;--go-chu:#7A5228}
@@ -298,10 +315,12 @@ footer{padding:18px 0 32px;margin-top:32px;color:var(--muted);font-size:13px;bor
  .nhan{width:calc(100% - 4px);margin-top:18px;padding:5px 2px 6px;font-size:13px}}
 .pn{margin-top:18px}
 /* đầu cuốn đang xem: tranh bìa thay chữ mờ */
-.pn-h{padding-right:240px}.pn-h .tr{position:absolute;right:0;top:0;width:220px;height:100%;background:var(--c)}
-:root[data-theme="dark"] .pn-h .tr{background:color-mix(in srgb,var(--c) 68%,#000)}
+/* bìa sách đứng nghiêng trong khối, chân sách khuất dưới mép (28/12/2026: trước là mảng tranh vuông, cô thấy rời) */
+.pn{--b:var(--bi,var(--c))}.pn-h{padding-right:272px}
+.pn-h>.bi{--ch:290px;--cw:200px;position:absolute;z-index:0;right:40px;top:20px;width:200px;transform:rotate(5deg);transform-origin:50% 0}
+.pn-h>.bi .ten{height:108px;padding:24px 4px 8px 22px;align-content:start;font-size:25px}.pn-h>.bi .ten span+span{font-size:21px}
 .pn-h h2,.pn-h .vi{text-wrap:balance}
-@media (max-width:640px){.pn-h{padding-right:16px}.pn-h .tr{display:none}}
+@media (max-width:640px){.pn-h{padding-right:16px}.pn-h>.bi{display:none}}
 @media (prefers-reduced-motion:reduce){.cv *{transition:none!important}}
 @media (max-width:760px){.bien .so{gap:0 10px;font-size:13px}.bien .so b{margin-right:3px}}
 /* 28/12/2026 cô bảo tên giáo trình chưa rõ: tên to, đậm, dòng cấp / quyển tô màu sách */
@@ -347,7 +366,7 @@ footer{padding:18px 0 32px;margin-top:32px;color:var(--muted);font-size:13px;bor
 <script src="/chung/ban-day-du.js?v=ad69273e"></script>
 <link rel="stylesheet" href="/chung/mua-le.css?v=644e5fe9">
 <script src="/chung/mua-le.js?v=937c0d59" defer></script>
-<link rel="stylesheet" href="/chung/menu-app.css?v=630ab0cd">
+<link rel="stylesheet" href="/chung/menu-app.css?v=1e856c4f">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="吕老师汉语盒"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <link rel="canonical" href="https://lyulaoshi.com/giao-trinh/">
@@ -375,8 +394,8 @@ footer{padding:18px 0 32px;margin-top:32px;color:var(--muted);font-size:13px;bor
 <script src="/chung/cap-nhat.js?v=e9eb8cb8" defer></script>
 <script src="sach.js?v=ba1cf20c"></script>
 <script src="bai-co.js?v=710b1093"></script><!-- tools/build_site.py tạo khi ghép: bài nào đã có trên web -->
-<script src="../tro-choi/vuot-ai/co-de.js?v=cfb23cd2"></script>
-<script src="../tu-vung/bai-data.js?v=5044467c"></script>
+<script src="../tro-choi/vuot-ai/co-de.js?v=8e7dbdeb"></script>
+<script src="../tu-vung/bai-data.js?v=42d1a829"></script>
 <script src="../ngu-phap/bai-data.js?v=574e64cc"></script>
 <script>
 const SITE="../";
@@ -444,7 +463,7 @@ function covers(){
       const so=tot&&n.length<tot?`${n.length}/${tot} bài`:range(B);
       return `<button type="button" class="cv ${B.c} bia-${B.id}" data-id="${B.id}" aria-pressed="${B.id===cur}" aria-controls="pn" title="${esc(B.zh)}${k?" · "+kt:""}" aria-label="${esc(B.zh)} · ${esc(B.vi)} · ${so}${doc?` · đang học dở Bài ${L.n}`:""}${k?" · "+kt:""}">
       <span class="bi"><span class="mat">${tranh(B)}<span class="ten" lang="zh">${(CAT[B.id]||B.spine).split("|").map(x=>`<span>${esc(x)}</span>`).join("")}</span></span>${doc?'<span class="rb"></span>':""}</span>
-      <span class="nhan"><em>${esc(nhan(B)[0])}</em><b>${esc(nhan(B)[1])}</b><small>${k?'<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#khoa-mem"/></svg>':""}${so}</small></span></button>`}).join("")+`</div></div>`}).join("");
+      <span class="nhan"><em>${esc(nhan(B)[0])}</em><b>${esc(nhan(B)[1])}</b><small>${k?'<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=5ed4bfb2#khoa-mem"/></svg>':""}${so}</small></span></button>`}).join("")+`</div></div>`}).join("");
   $("#ke").querySelectorAll(".cv").forEach(b=>b.onclick=()=>choose(b.dataset.id,true));
 }
 function centerCover(){const c=$("#ke"),b=c.querySelector('[aria-pressed="true"]');if(b&&c.scrollWidth>c.clientWidth)c.scrollLeft=b.offsetLeft-(c.clientWidth-b.offsetWidth)/2}
@@ -467,11 +486,12 @@ function facts(B){
   if(lv.length)li+=`<li>ngữ pháp <b>HSK ${lv[0]}${lv.length>1?"–"+lv[lv.length-1]:""}</b></li>`;
   return `<ul class="facts">${li}</ul>`;
 }
+const bia=B=>`<span class="bi" aria-hidden="true"><span class="mat">${tranh(B)}<span class="ten" lang="zh">${(CAT[B.id]||B.spine).split("|").map(x=>`<span>${esc(x)}</span>`).join("")}</span></span></span>`;
 function panel(){
   const B=book(),P=$("#pn");if(!B)return;
   P.className="pn "+B.c+" bia-"+B.id;
   const pickable=nums(B).filter(n=>wc(B,n));
-  P.innerHTML=`<div class="pn-h">${tranh(B)}<p class="no">Đang xem</p><h2>${esc(B.zh)}</h2><p class="vi">${esc(B.vi)}</p>${KHOA.includes(B.id)?'<p class="khoa-nd"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#khoa-mem"/></svg>'+(CHUAMO.includes(B.id)?"Cuốn này chưa mở. Bạn cần học thì nhắn cô Phương nhé!":"Cuốn này đã được cất vào tủ rồi nè. Cần ôn lại thì bạn nhắn cô Phương nhé!")+'</p>':""}${facts(B)}</div>
+  P.innerHTML=`<div class="pn-h">${bia(B)}<p class="no">Đang xem</p><h2>${esc(B.zh)}</h2><p class="vi">${esc(B.vi)}</p>${KHOA.includes(B.id)?'<p class="khoa-nd"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=5ed4bfb2#khoa-mem"/></svg>'+(CHUAMO.includes(B.id)?"Cuốn này chưa mở. Bạn cần học thì nhắn cô Phương nhé!":"Cuốn này đã được cất vào tủ rồi nè. Cần ôn lại thì bạn nhắn cô Phương nhé!")+'</p>':""}${facts(B)}</div>
     <div class="tb"><label class="search"><span>找</span><input id="q" type="search" placeholder="Tìm bài: 了, 换钱, sinh nhật…" value="${esc(q)}" aria-label="Tìm bài trong cuốn này"></label>
       ${pickable.length>1?`<p class="hint"><b>Ôn gộp:</b> tích ô tròn đầu mỗi bài để ôn nhiều bài cùng lúc.</p><button type="button" class="btn" id="pkAll"></button>`:""}</div>
     <div id="lessons"></div>`;
@@ -496,16 +516,16 @@ function row(B,n){
     ${w?`<label class="pk" title="Chọn để ôn gộp"><input type="checkbox" data-n="${n}" aria-label="Chọn Bài ${n} để ôn gộp"${S.has(n)?" checked":""}></label>`:"<span></span>"}
     <div class="num"><small>Bài</small><b>${n}</b></div>
     <div class="tx"><h3>${esc(zh)}</h3>${vi?`<p class="vi">${esc(vi)}</p>`:""}${chips?`<div class="gp">${chips}</div>`:""}</div>
-    <div class="ac"><a class="go" data-r="${B.id}|${n}" href="${SITE}${B.id}/bai-${n}/">Học bài →</a>${w?`<a class="s" href="${SITE}tu-vung/#${B.id}/bai-${n}"><i>词</i>Thẻ từ</a><a class="s" href="${SITE}tro-choi/?bo=bai:${B.id}:bai-${n}&loai=tu"><i>玩</i>Chơi từ</a><a class="s" href="${SITE}tro-choi/?bo=bai:${B.id}:bai-${n}&loai=chu"><i>字</i>Chơi Hán tự</a>`:""}${(window.VA_CO&&VA_CO[B.id]||[]).includes(n)?`<a class="s" href="${SITE}tro-choi/?bo=bai:${B.id}:bai-${n}&loai=cau"><i>句</i>Chơi câu</a>`:""}${(window.GT_NN&&GT_NN[B.id]||[]).includes(n)?`<a class="s" href="${SITE}nghe-noi/#${B.id}/bai-${n}/1"><i>听</i>Nghe – nói</a>`:""}${GV&&/^(fazhan-|hanyu-jiaocheng$)/.test(B.id)?`<a class="s gv" href="${SITE}goc-giao-vien/giao-bai-giang/?sach=${B.id}&bai=${n}" title="Giao bài tập của bài này cho học viên (chỉ giáo viên thấy)"><i>布</i>Giao bài</a>`:""}</div>
+    <div class="ac"><a class="go" data-r="${B.id}|${n}" href="${SITE}${B.id}/bai-${n}/">Học bài →</a>${w?`<a class="s" href="${SITE}tu-vung/#${B.id}/bai-${n}"><i>词</i>Thẻ từ</a><a class="s" href="${SITE}tro-choi/?bo=bai:${B.id}:bai-${n}&loai=tu"><i>玩</i>Chơi từ</a><a class="s" href="${SITE}tro-choi/?bo=bai:${B.id}:bai-${n}&loai=chu" aria-label="Chơi Hán tự"><i>字</i><span><span class="ch">Chơi </span>Hán tự</span></a>`:""}${(window.VA_CO&&VA_CO[B.id]||[]).includes(n)?`<a class="s" href="${SITE}tro-choi/?bo=bai:${B.id}:bai-${n}&loai=cau"><i>句</i>Chơi câu</a>`:""}${(window.GT_NN&&GT_NN[B.id]||[]).includes(n)?`<a class="s" href="${SITE}nghe-noi/#${B.id}/bai-${n}/1"><i>听</i>Nghe – nói</a>`:""}${GV&&/^(fazhan-|hanyu-jiaocheng$)/.test(B.id)?`<a class="s gv" href="${SITE}goc-giao-vien/giao-bai-giang/?sach=${B.id}&bai=${n}" title="Giao bài tập của bài này cho học viên (chỉ giáo viên thấy)"><i>布</i>Giao bài</a>`:""}</div>
   </article>`;
 }
 // bài ôn tập: có thư mục trên web thì mở trang ôn; chưa có thì mở 词汇盒 ôn gộp từ các bài trong đợt
 function review(B,o){
-  const dirs=DIRS[B.id]||[],k=`<span class="k">${esc(o.zh)}</span>`,ns=[];
+  const dirs=DIRS[B.id]||[],k=`<span class="k" lang="zh">${esc(o.zh)}</span><span class="t">${esc(o.vi)}</span>`,ns=[];
   for(let j=o.tu;j<=o.sau;j++)if(wc(B,j))ns.push(j);
-  if(dirs.includes(o.id))return `<a class="rvr" href="${SITE}${B.id}/${o.id}/">${k}<span class="t">${esc(o.vi)}</span><span class="g">Ôn tập →</span></a>`;
-  if(ns.length)return `<a class="rvr" href="${SITE}tu-vung/#${B.id}/${ns.map(j=>"bai-"+j).join("+")}" title="Bài ôn chưa lên web — ôn từ vựng các bài này trong 词汇盒">${k}<span class="t">${esc(o.vi)}</span><span class="g">Ôn từ →</span></a>`;
-  return `<div class="rvr off">${k}<span class="t">${esc(o.vi)}</span><span class="g">sắp mở</span></div>`;
+  if(dirs.includes(o.id))return `<a class="rvr" href="${SITE}${B.id}/${o.id}/">${k}<span class="g">Ôn tập →</span></a>`;
+  if(ns.length)return `<a class="rvr" href="${SITE}tu-vung/#${B.id}/${ns.map(j=>"bai-"+j).join("+")}" title="Bài ôn chưa lên web — ôn từ vựng các bài này trong 词汇盒">${k}<span class="g">Ôn từ →</span></a>`;
+  return `<div class="rvr off">${k}<span class="g">sắp mở</span></div>`;
 }
 function list(B){
   const k=q.trim().toLowerCase(),multi=(B.on||[]).length>0;
@@ -538,7 +558,7 @@ function bar(){
   el.className="bar "+B.c+" bia-"+B.id;
   el.innerHTML=`<div class="in"><div class="what"><b>${esc(B.short)} · ôn gộp ${ns.length} bài${words?` · ${words} từ`:""}</b>
       <div class="chips">${ns.map(n=>`<button type="button" data-n="${n}" aria-label="Bỏ Bài ${n} khỏi danh sách ôn gộp">Bài ${n} ×</button>`).join("")}</div></div>
-    <div class="acts"><a href="${SITE}tu-vung/#${B.id}/${ids}"><i>词</i>Thẻ từ</a><a class="alt" href="${SITE}tro-choi/?bo=${encodeURIComponent('bai:'+B.id+':'+ids)}&loai=tu"><i>玩</i>Chơi từ</a><a class="alt" href="${SITE}tro-choi/?bo=${encodeURIComponent('bai:'+B.id+':'+ids)}&loai=chu"><i>字</i>Chơi Hán tự</a>${ns.some(n=>(window.VA_CO&&VA_CO[B.id]||[]).includes(n))?`<a class="alt" href="${SITE}tro-choi/?bo=${encodeURIComponent('bai:'+B.id+':'+ids)}&loai=cau"><i>句</i>Chơi câu</a>`:""}<button type="button" class="clr" id="pkClr">Bỏ chọn</button></div></div>`;
+    <div class="acts"><a href="${SITE}tu-vung/#${B.id}/${ids}"><i>词</i>Thẻ từ</a><a class="alt" href="${SITE}tro-choi/?bo=${encodeURIComponent('bai:'+B.id+':'+ids)}&loai=tu"><i>玩</i>Chơi từ</a><a class="alt" href="${SITE}tro-choi/?bo=${encodeURIComponent('bai:'+B.id+':'+ids)}&loai=chu" aria-label="Chơi Hán tự"><i>字</i><span><span class="ch">Chơi </span>Hán tự</span></a>${ns.some(n=>(window.VA_CO&&VA_CO[B.id]||[]).includes(n))?`<a class="alt" href="${SITE}tro-choi/?bo=${encodeURIComponent('bai:'+B.id+':'+ids)}&loai=cau"><i>句</i>Chơi câu</a>`:""}</div><button type="button" class="clr" id="pkClr">Bỏ chọn</button></div>`;
   el.hidden=false;document.body.classList.add("has-bar");
   $("#pkClr").onclick=()=>{S.clear();syncSel(B)};
   el.querySelectorAll(".chips button").forEach(b=>b.onclick=()=>{S.delete(+b.dataset.n);syncSel(B)});
@@ -567,11 +587,11 @@ if(hashBook()&&((performance.getEntriesByType("navigation")[0]||{}).type||"navig
 addEventListener("pageshow",e=>{if(e.persisted){covers();panel();bar();resume()}});
 (function(){const r=document.documentElement,b=$("#themeBtn");
  const cur=()=>r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
- const paint=()=>{b.innerHTML='<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#'+(cur()==='dark'?'mattroi':'trang')+'"/></svg>'};paint();
+ const paint=()=>{b.innerHTML='<svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=5ed4bfb2#'+(cur()==='dark'?'mattroi':'trang')+'"/></svg>'};paint();
  b.addEventListener('click',()=>{r.dataset.theme=cur()==='dark'?'light':'dark';try{localStorage.setItem('cb-theme',r.dataset.theme)}catch(e){};paint()});})();
 </script>
-<script src="/chung/menu-app.js?v=de36e27c"></script>
-<script src="/chung/ghim.js?v=775e711f"></script>
+<script src="/chung/menu-app.js?v=ece709e7"></script>
+<script src="/chung/ghim.js?v=63761191"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>
 <!-- Thống kê lượt xem GoatCounter, do tools/build_site.py gắn khi ghép -->
 <script>window.goatcounter={path:function(){return location.pathname}}</script><script data-goatcounter="https://lyulaoshi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script>addEventListener('load',function(){try{if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone)||sessionStorage.getItem('gcApp'))return;sessionStorage.setItem('gcApp','1');var n=0,t=setInterval(function(){if(window.goatcounter&&goatcounter.count){clearInterval(t);goatcounter.count({path:'mo-bang-app',title:'Mở bằng app',event:true})}else if(++n>20)clearInterval(t)},500)}catch(e){}})</script>

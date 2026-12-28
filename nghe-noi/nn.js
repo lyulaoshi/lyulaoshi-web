@@ -7,8 +7,8 @@ const BUOC=[["nghe","听","Nghe hiểu"],["nhai","跟读","Shadowing"],["vai","�
 const NOI=window.NN_NOI||{};                   // câu hỏi bước 5 (noi.js); đoạn chưa có câu hỏi thì không hiện bước này
 const buocCua=k=>BUOC.filter(x=>x[0]!=="noi"||NOI[k]);
 
-/* ---------- icon tự vẽ dùng chung cả web: /chung/ic.svg?v=caede0ec (không dùng emoji hệ thống) ---------- */
-const ic=(n,c="")=>`<svg class="ic lli ${c}" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#${n}"/></svg>`;
+/* ---------- icon tự vẽ dùng chung cả web: /chung/ic.svg?v=5ed4bfb2 (không dùng emoji hệ thống) ---------- */
+const ic=(n,c="")=>`<svg class="ic lli ${c}" aria-hidden="true"><use href="/chung/ic.svg?v=5ed4bfb2#${n}"/></svg>`;
 
 /* ---------- tiến độ ---------- */
 let TD={};try{TD=JSON.parse(localStorage.getItem("nn-tien-do")||"{}")}catch(e){}
