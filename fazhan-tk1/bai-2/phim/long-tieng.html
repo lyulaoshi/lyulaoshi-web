@@ -163,14 +163,14 @@ async function moTieng(){const AC=window.AudioContext||window.webkitAudioContext
  if(!await thu()){try{ctx.close()}catch(e){}ctx=new AC();if(!await thu())throw 'Máy chưa phát được tiếng. Em bấm lại lần nữa nhé.'}
  if(!GOC){const l=async n=>{const r=await fetch(n);if(!r.ok)throw 'Chưa tải được tiếng của phim. Em kiểm tra mạng rồi bấm lại nhé.';return giaiMa(ctx,await r.arrayBuffer())};[GOC,NEN]=await Promise.all([l('tieng.m4a'),l('nen.m4a')])}}
 async function lamSach(blob,bo){   // về 24 kHz mono, bỏ phần trước khi hình chạy, cắt đuôi lặng, chỉnh âm lượng
- const AC=window.AudioContext||window.webkitAudioContext,c=new AC();let b;try{b=await giaiMa(c,await blob.arrayBuffer())}finally{if(c.close)c.close()}
- const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext,o=new OC(1,Math.max(1,Math.ceil((b.duration-bo)*HZ)),HZ),n=o.createBufferSource();n.buffer=b;n.connect(o.destination);n.start(0,Math.max(0,bo));
+ const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext,b=await giaiMa(new OC(1,1,HZ),await blob.arrayBuffer());   // không mở thêm máy phát: iPhone dễ kẹt
+ bo=Math.max(0,Math.min(bo,b.duration-.3));const o=new OC(1,Math.max(1,Math.ceil((b.duration-bo)*HZ)),HZ),n=o.createBufferSource();n.buffer=b;n.connect(o.destination);n.start(0,Math.max(0,bo));
  const x=(await new Promise((ok,loi)=>{o.oncomplete=e=>ok(e.renderedBuffer);const p=o.startRendering();if(p&&p.catch)p.catch(loi)})).getChannelData(0),K=HZ*.02|0,e=[];
  for(let i=0;i+K<=x.length;i+=K){let s=0;for(let j=i;j<i+K;j++)s+=x[j]*x[j];e.push(Math.sqrt(s/K))}
- const s=[...e].sort((p,q)=>p-q),cao=s[s.length*.95|0]||0,san=s[s.length*.1|0]||0,ng=Math.max(.004,cao*.12,Math.min(san*2.2,cao*.5)),noi=e.map((y,i)=>y>ng?i:-1).filter(i=>i>=0);
- if(cao<.006||noi.length<8)return null;
+ const s=[...e].sort((p,q)=>p-q),cao=s[s.length*.95|0]||0,san=s[s.length*.1|0]||0,ng=Math.max(.0004,cao*.12,Math.min(san*2.2,cao*.5)),noi=e.map((y,i)=>y>ng?i:-1).filter(i=>i>=0);lamSach.muc=cao;
+ if(cao<.0007||noi.length<5||(cao<.006&&cao<san*2.5))return null;   // micro câm, hoặc chỉ có tiếng ồn đều; nói nhỏ vẫn nhận rồi tự tăng tiếng
  const L=Math.min(x.length,(noi[noi.length-1]+9)*K);let q=0,m=0;noi.forEach(i=>q+=e[i]*e[i]);for(let i=0;i<L;i++)m=Math.max(m,Math.abs(x[i]));
- const h=Math.min(8,.13/Math.sqrt(q/noi.length),.95/m),d=new Int16Array(L),R=HZ*.01|0;for(let i=0;i<L;i++)d[i]=x[i]*h*Math.min(1,i/R,(L-i)/R)*32767;return d}
+ const h=Math.min(40,.13/Math.sqrt(q/noi.length),.95/m),d=new Int16Array(L),R=HZ*.01|0;for(let i=0;i<L;i++)d[i]=x[i]*h*Math.min(1,i/R,(L-i)/R)*32767;return d}
 // ----- hình -----
 async function toiKhung(t,lai){v.pause();if(v.readyState<1){v.load();await Promise.race([new Promise(o=>v.addEventListener('loadedmetadata',o,{once:true})),cho(15000)]);if(v.readyState<1)throw 'Chưa tải được phim. Em kiểm tra mạng rồi bấm lại nhé.'}
  if(Math.abs(v.currentTime-t)>.02||v.seeking){const q=new Promise(o=>v.addEventListener('seeked',o,{once:true}));v.currentTime=t;await Promise.race([q,cho(6000)]);
@@ -227,25 +227,32 @@ $('cau').onclick=e=>{const b=e.target.closest('[data-i]');if(b&&!REC)toi(+b.data
 document.querySelectorAll('[data-toc]').forEach(b=>b.onclick=()=>{if(REC)return;toc=+b.dataset.toc;try{localStorage.setItem('ll-lt-toc',toc)}catch(e){}ve()});
 function loiMic(e){const n=e&&e.name||'';bao(n==='NotFoundError'?'Máy không tìm thấy micro. Em cắm micro rồi bấm lại nhé.':trongApp?`Ở đây không dùng được micro. Em mở bài bằng ${IOS?'Safari':'Chrome'} nhé.`:n==='InvalidStateError'?'Em đóng hẳn trang này, mở lại rồi ghi tiếp. Câu đã ghi vẫn còn.':n==='NotAllowedError'||n==='SecurityError'?(IOS?'Máy chưa cho dùng micro. Em tải lại trang, bấm Ghi âm rồi chọn Cho phép.':'Máy chưa cho dùng micro. Em bấm biểu tượng bên trái thanh địa chỉ, bật Micro rồi thử lại.'):'Micro đang bận. Em tắt cuộc gọi hoặc ứng dụng khác rồi thử lại. ('+n+')')}
 const khoa=x=>{['mau','nghe','sau','xem','gui','lamlai','ve'].forEach(i=>$(i).disabled=x);document.querySelectorAll('#cau button,[data-toc]').forEach(b=>b.disabled=x)};
-$('ghi').onclick=async()=>{
- if(REC){REC.huy=true;if(REC.thoi)REC.thoi();return}
- dung();bao('');const R=REC={},u=U[k],i=k;let luong=null;khoa(true);veLoi(0);$('ghi').innerHTML=IC.dung+' <span>Huỷ</span>';
- const xong=()=>{if(luong)luong.getTracks().forEach(t=>t.stop());REC=null;$('dem').hidden=$('den').hidden=true;v.pause();khoa(false);$('ghi').innerHTML=IC.mic+' <span></span>';ve()};
+let hut=0;   // số lần liền nhau không thu được tiếng
+$('ghi').onclick=async()=>{   // mọi bước chờ đều có hạn, bấm Huỷ lúc nào cũng thoát: không bao giờ để đứng máy
+ if(REC){REC.dung('huy');return}
+ dung();bao('');const R=REC={},u=U[k],i=k,HUY={};let luong=null,r=null,h=0;const cat_=new Promise((_,loi)=>{R.dung=()=>loi(HUY)});cat_.catch(()=>{});
+ const han=(p,ms,het)=>Promise.race([p,cat_,new Promise((ok,loi)=>setTimeout(()=>typeof het==='string'?loi(het):ok(),ms))]);
+ khoa(true);veLoi(0);$('ghi').innerHTML=IC.dung+' <span>Huỷ</span>';
+ const xong=()=>{clearInterval(h);if(r&&r.state!=='inactive')try{r.stop()}catch(e){}if(luong)luong.getTracks().forEach(t=>t.stop());if(REC===R)REC=null;$('dem').hidden=$('den').hidden=true;v.pause();khoa(false);$('ghi').innerHTML=IC.mic+' <span></span>';ve()};
  try{
-  try{luong=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){xong();loiMic(e);return}
-  await toiKhung(u.a);
-  for(const s of['3','2','1']){if(R.huy){xong();return}$('dem').textContent=s;$('dem').hidden=false;await cho(650)}
-  $('dem').hidden=true;if(R.huy){xong();return}
-  const r=new MediaRecorder(luong),manh=[];r.ondataavailable=e=>{if(e.data&&e.data.size)manh.push(e.data)};
-  const batDau=new Promise(o=>{r.onstart=()=>o(performance.now());setTimeout(()=>o(performance.now()),1500)});r.start();const t0=await batDau;
-  v.playbackRate=toc;await v.play();const t1=performance.now();$('den').hidden=false;
-  await new Promise(o=>{let h=0;R.thoi=()=>{clearInterval(h);o()};const dai=(u.b-u.a)/toc*1000;let hetHinh=0;
-   h=setInterval(()=>{const t=v.currentTime,q=performance.now();veLoi(t);if(!hetHinh&&(t>=u.b-.04||q-t1>dai+1500)){v.pause();hetHinh=q}if(hetHinh&&q-hetHinh>650)R.thoi()},30)});
-  await new Promise(o=>{r.onstop=o;r.stop()});if(R.huy){xong();return}
-  const d=await lamSach(new Blob(manh,{type:r.mimeType||'audio/webm'}),(t1-t0)/1000);
-  if(!d){xong();bao('Chưa thu được tiếng. Em nói gần máy hơn rồi ghi lại nhé.');return}
-  AM[i]={d,r:toc};VIDEO=TEP=null;await cat(i,AM[i]);xong();bao(thieu().length?'':guiBan()?'Đủ rồi! Em xem lại rồi gửi tệp cho bạn.':'Đủ rồi! Em xem lại cả phim rồi tạo video.');
- }catch(e){xong();bao(typeof e==='string'?e:'Chưa ghi được. Em thử lại nhé.')}};
+  if(ctx){try{ctx.close().catch(()=>{})}catch(e){}ctx=null}   // iPhone: nhả loa trước khi mở micro, không thì có lúc micro câm
+  let mic;try{const q=navigator.mediaDevices.getUserMedia({audio:true});q.then(l=>{if(REC!==R)l.getTracks().forEach(t=>t.stop())},()=>{});luong=await Promise.race([q,cat_])}catch(e){xong();if(e!==HUY)loiMic(e);return}
+  mic=luong.getAudioTracks()[0];if(mic&&mic.muted)await han(new Promise(o=>mic.addEventListener('unmute',o,{once:true})),2500);
+  bao('Đang chuẩn bị phim…');await han(toiKhung(u.a),12000);
+  if(v.readyState<3)await han(new Promise(o=>v.addEventListener('canplay',o,{once:true})),5000);bao('');
+  for(const s of['3','2','1']){$('dem').textContent=s;$('dem').hidden=false;await han(cho(650),2000)}
+  $('dem').hidden=true;
+  const manh=[];r=new MediaRecorder(luong);r.ondataavailable=e=>{if(e.data&&e.data.size)manh.push(e.data)};
+  const batDau=new Promise(o=>{r.onstart=()=>o()});r.start(250);await han(batDau,1000);const t0=performance.now();
+  v.playbackRate=toc;const chay=v.play();if(chay)chay.catch(()=>{});await han(chay||cho(0),400);const t1=performance.now();$('den').hidden=false;
+  const dai=(u.b-u.a)/toc*1000;   // hết giờ là dừng, dù phim có chạy hay không
+  await han(new Promise(o=>{h=setInterval(()=>{const q=performance.now()-t1,dh=u.a+q/1000*toc,t=Math.abs(v.currentTime-dh)>.6?dh:v.currentTime;veLoi(Math.min(t,u.b));if(v.currentTime>=u.b-.04||q>=dai)v.pause();if(q>=dai+650){clearInterval(h);o()}},30)}),dai+4000);
+  clearInterval(h);$('den').hidden=true;bao('Đang lưu…');
+  await han(new Promise(o=>{r.onstop=o;r.stop()}),3000);luong.getTracks().forEach(t=>t.stop());
+  const tep=new Blob(manh,{type:r.mimeType||'audio/webm'});lamSach.muc=0;let d=null;if(tep.size>400)d=await han(lamSach(tep,(t1-t0)/1000),8000,'Máy xử lý tiếng quá lâu. Em ghi lại câu này nhé.');
+  if(!d){hut++;xong();bao((lamSach.muc<.0007?'Micro chưa gửi tiếng vào.':'Chưa nghe rõ giọng em.')+(hut>1?' Em tắt tai nghe không dây, đóng ứng dụng khác đang dùng micro rồi ghi lại.':' Em nói gần máy hơn rồi ghi lại nhé.')+` (mã ${Math.round(tep.size/1024)}K-${(lamSach.muc*1000).toFixed(1)})`);return}
+  hut=0;AM[i]={d,r:toc};VIDEO=TEP=null;await Promise.race([cat(i,AM[i]),cho(4000)]);xong();bao(thieu().length?'':guiBan()?'Đủ rồi! Em xem lại rồi gửi tệp cho bạn.':'Đủ rồi! Em xem lại cả phim rồi tạo video.');
+ }catch(e){xong();bao(e===HUY?'':typeof e==='string'?e:'Chưa ghi được. Em thử lại nhé.')}};
 $('lamlai').onclick=async e=>{const b=e.currentTarget;if(!b.dataset.chac){b.dataset.chac=1;b.textContent='Bấm lần nữa để xoá';setTimeout(()=>{delete b.dataset.chac;b.textContent='Làm lại từ đầu'},4000);return}
  dung();await Promise.all(U.map((u,i)=>cat(i,null)));try{localStorage.removeItem('ll-lt:'+KHOA)}catch(x){}location.reload()};
 // ----- xem cả phim, tạo video, gửi -----

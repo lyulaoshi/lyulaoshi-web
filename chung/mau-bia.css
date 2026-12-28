@@ -1,0 +1,44 @@
+/* Màu từng giáo trình theo bìa sách thật (cô chọn 28/12/2026): kệ sách giao-trinh/ + thẻ trang chủ. --bi: màu bìa, không đổi theo nền tối.
+   Tranh bìa: /img/bia-<id>.svg. Sách mới: thêm một dòng ở cả ba khối. */
+.bia-tttc.bia-tttc{--bi:#C6322C}
+.bia-hanyu-jiaocheng.bia-hanyu-jiaocheng{--bi:#2F74BA}
+.bia-boya.bia-boya{--bi:#1D7A4C}
+.bia-fazhan-sc2.bia-fazhan-sc2{--bi:#77691F}
+.bia-fazhan-tc1.bia-fazhan-tc1{--bi:#23808C}
+.bia-fazhan-tc2.bia-fazhan-tc2{--bi:#56509A}
+.bia-fazhan-tk1.bia-fazhan-tk1{--bi:#1A5478}
+.bia-ledu.bia-ledu{--bi:#A8690A}
+.bia-yuedu.bia-yuedu{--bi:#4C8A2C}
+.bia-301.bia-301{--bi:#CB4E1B}
+.bia-tttc.bia-tttc{--c:#C6322C;--cs:#FCE6E3;--bc:#C6322C}
+.bia-hanyu-jiaocheng.bia-hanyu-jiaocheng{--c:#2F74BA;--cs:#E2EEF9;--bc:#2F74BA}
+.bia-boya.bia-boya{--c:#1D7A4C;--cs:#DDF1E6;--bc:#1D7A4C}
+.bia-fazhan-sc2.bia-fazhan-sc2{--c:#77691F;--cs:#F3EED6;--bc:#77691F}
+.bia-fazhan-tc1.bia-fazhan-tc1{--c:#23808C;--cs:#DCF0F2;--bc:#23808C}
+.bia-fazhan-tc2.bia-fazhan-tc2{--c:#56509A;--cs:#E9E7F6;--bc:#56509A}
+.bia-fazhan-tk1.bia-fazhan-tk1{--c:#1A5478;--cs:#DFEAF1;--bc:#1A5478}
+.bia-ledu.bia-ledu{--c:#A8690A;--cs:#FBEFD3;--bc:#A8690A}
+.bia-yuedu.bia-yuedu{--c:#4C8A2C;--cs:#E7F2DE;--bc:#4C8A2C}
+.bia-301.bia-301{--c:#CB4E1B;--cs:#FCE8DD;--bc:#CB4E1B}
+:root[data-theme="dark"] .bia-tttc.bia-tttc{--c:#F2857D;--cs:#3F2422;--bc:#F2857D}
+:root[data-theme="dark"] .bia-hanyu-jiaocheng.bia-hanyu-jiaocheng{--c:#74B0EC;--cs:#1D2E42;--bc:#74B0EC}
+:root[data-theme="dark"] .bia-boya.bia-boya{--c:#55C48D;--cs:#18362A;--bc:#55C48D}
+:root[data-theme="dark"] .bia-fazhan-sc2.bia-fazhan-sc2{--c:#CDBB62;--cs:#353018;--bc:#CDBB62}
+:root[data-theme="dark"] .bia-fazhan-tc1.bia-fazhan-tc1{--c:#5CC2CD;--cs:#17363B;--bc:#5CC2CD}
+:root[data-theme="dark"] .bia-fazhan-tc2.bia-fazhan-tc2{--c:#A9A2EA;--cs:#2A2745;--bc:#A9A2EA}
+:root[data-theme="dark"] .bia-fazhan-tk1.bia-fazhan-tk1{--c:#7DB6DA;--cs:#1B303F;--bc:#7DB6DA}
+:root[data-theme="dark"] .bia-ledu.bia-ledu{--c:#E9B455;--cs:#3A2D17;--bc:#E9B455}
+:root[data-theme="dark"] .bia-yuedu.bia-yuedu{--c:#95CC72;--cs:#243519;--bc:#95CC72}
+:root[data-theme="dark"] .bia-301.bia-301{--c:#F39A6C;--cs:#3D281C;--bc:#F39A6C}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) .bia-tttc.bia-tttc{--c:#F2857D;--cs:#3F2422;--bc:#F2857D}
+:root:not([data-theme="light"]) .bia-hanyu-jiaocheng.bia-hanyu-jiaocheng{--c:#74B0EC;--cs:#1D2E42;--bc:#74B0EC}
+:root:not([data-theme="light"]) .bia-boya.bia-boya{--c:#55C48D;--cs:#18362A;--bc:#55C48D}
+:root:not([data-theme="light"]) .bia-fazhan-sc2.bia-fazhan-sc2{--c:#CDBB62;--cs:#353018;--bc:#CDBB62}
+:root:not([data-theme="light"]) .bia-fazhan-tc1.bia-fazhan-tc1{--c:#5CC2CD;--cs:#17363B;--bc:#5CC2CD}
+:root:not([data-theme="light"]) .bia-fazhan-tc2.bia-fazhan-tc2{--c:#A9A2EA;--cs:#2A2745;--bc:#A9A2EA}
+:root:not([data-theme="light"]) .bia-fazhan-tk1.bia-fazhan-tk1{--c:#7DB6DA;--cs:#1B303F;--bc:#7DB6DA}
+:root:not([data-theme="light"]) .bia-ledu.bia-ledu{--c:#E9B455;--cs:#3A2D17;--bc:#E9B455}
+:root:not([data-theme="light"]) .bia-yuedu.bia-yuedu{--c:#95CC72;--cs:#243519;--bc:#95CC72}
+:root:not([data-theme="light"]) .bia-301.bia-301{--c:#F39A6C;--cs:#3D281C;--bc:#F39A6C}
+}
