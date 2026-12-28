@@ -5,7 +5,6 @@
 const ve=document.querySelector('.lichve');if(!ve)return;
 const YJ=window.LICH_YJ||[['学汉字','học chữ Hán','偷懒','lười biếng']];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const loa=(w,nhan)=>'<button type="button" class="spk" data-say="'+esc(w)+'" aria-label="'+esc(nhan||('Nghe đọc '+w))+'" hidden><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#loa"/></svg></button>';
 const mod=(a,n)=>((a%n)+n)%n,dayNo=d=>Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,0,1))/864e5);
 const SO='〇一二三四五六七八九十',PY=['líng','yī','èr','sān','sì','wǔ','liù','qī','bā','jiǔ','shí'];
 const WK='日一二三四五六',WKPY=['rì','yī','èr','sān','sì','wǔ','liù'],VI=['Chủ Nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
@@ -19,7 +18,10 @@ const CHI={'子':['Tý','鼠','chuột'],'丑':['Sửu','牛','trâu'],'寅':['D
 // âm lịch bằng Intl (lịch Trung Quốc có sẵn trong trình duyệt): {m, d, nhuan, canchi}. Dùng "en" để có tháng dạng số;
 // can chi tính từ năm âm (relatedYear) vì Chrome không trả tên năm.
 const GAN='甲乙丙丁戊己庚辛壬癸',ZHI='子丑寅卯辰巳午未申酉戌亥';
+// Bộ lịch của trình duyệt tính lệch 1 ngày ở hai tháng Giêng (sóc sát nửa đêm giờ Bắc Kinh): [năm,tháng,ngày bắt đầu, số ngày, tháng âm, ngày âm đầu, năm âm]
+const SUA_AM=[[2027,2,6,30,1,1,2027],[2030,2,2,1,12,30,2029],[2030,2,3,29,1,1,2030]];
 function am(d){
+  for(const x of SUA_AM){const i=dayNo(d)-dayNo(new Date(x[0],x[1]-1,x[2]));if(i>=0&&i<x[3])return{m:x[4],d:x[5]+i,nhuan:false,canchi:GAN[mod(x[6]-4,10)]+ZHI[mod(x[6]-4,12)]}}
   try{
     const p=new Intl.DateTimeFormat('en-u-ca-chinese',{year:'numeric',month:'numeric',day:'numeric'}).formatToParts(d);
     const g=t=>(p.find(x=>x.type===t)||{}).value||'';
@@ -42,6 +44,7 @@ function leNgay(d){
   if(a&&!a.nhuan){k='a'+a.m+'-'+a.d;if(LE[k])ra.push(LE[k])}
   return ra;
 }
+window.LV_LE=leNgay;   // Sổ vé dùng để biết vé hiếm
 // lễ hôm nay + 2 lễ sắp tới (dò tối đa 1 năm)
 function le(d){
   const hom=leNgay(d),toi=[];
@@ -66,44 +69,53 @@ function baiHtml(d,lech){
     '<span class="ve"><i><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#nhac"/></svg></i><span class="tl" lang="zh">今日一曲</span></span>'+
     '<span class="ve"><b lang="zh">'+s[0]+'</b><span class="ca" lang="zh">'+esc(s[3])+'</span></span></a>';
 }
+// Vé ngày lễ: khoá giống bảng LE; giao diện ở CSS .lichve[data-le="…"]. Câu nháp, chờ cô duyệt.
+const VE_LE={'1-1':{ma:'nguyen-dan',zh:'元旦',py:'Yuándàn',vi:'Tết Dương lịch',chao:['新年快乐！','Chúc mừng năm mới!','Tờ lịch đầu tiên của năm nè!'],
+  mai:'Mai là năm mới rồi đó!',cau:['新年新气象。','Xīnnián xīn qìxiàng.','Năm mới, khí thế mới.']}};
+// pháo hoa nét mảnh ở góc thân vé (trang trí)
+function phaoHoa(){
+  const no=(x,y,r,n)=>{let p='';for(let i=0;i<n;i++){const a=i/n*Math.PI*2,c=Math.cos(a),s=Math.sin(a),k=i%2?.72:1;
+    p+='M'+(x+c*r*.34).toFixed(1)+' '+(y+s*r*.34).toFixed(1)+'L'+(x+c*r*k).toFixed(1)+' '+(y+s*r*k).toFixed(1)}return p};
+  return '<svg class="phao" viewBox="0 0 170 110" aria-hidden="true"><path class="p1" d="'+no(112,42,36,16)+'"/><path class="p2" d="'+no(48,30,20,12)+'"/><path class="p3" d="'+no(66,82,15,10)+'"/></svg>';
+}
 function veTo(d,lech){
+  const L=VE_LE[(d.getMonth()+1)+'-'+d.getDate()]||null;
+  if(L)ve.dataset.le=L.ma;else delete ve.dataset.le;
   const a=am(d),l=le(d),y=YJ[mod(dayNo(d),YJ.length)],wk=d.getDay();
   const soNgay=Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,0))/864e5),
     soNam=y=>(y%4===0&&y%100!==0)||y%400===0?366:365;   // số vé: ngày thứ mấy trong năm
   ve.dataset.thu=wk;   // màu tờ lịch theo thứ (CSS .lichve[data-thu])
   const gc=CHAO.filter(x=>x[0]<=new Date().getHours()).pop();
-  const g=lech?['明天见！','Xem trước ngày mai','Mai ghé lại xé lịch tiếp nha!']:[gc[1],gc[2],gc[3][lanChao%gc[3].length]];
-  const ngayZh=d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日';
-  let amHtml='';
-  if(a){const ch=a.canchi?(CHI[a.canchi[1]]||['','',''])[1]:'';amHtml='<p class="am" lang="zh">农历'+amChu(a)+(a.canchi?' · '+a.canchi+'年'+ch:'')+'<span lang="vi"> · '+VI[wk]+', '+d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()+'</span></p>';}
+  const g=lech?['明天见！','Xem trước ngày mai',L?L.mai:'Mai ghé lại xé lịch tiếp nha!']:L?L.chao:[gc[1],gc[2],gc[3][lanChao%gc[3].length]];
+  // ngày dương chỉ ghi ở cuống; thân vé chỉ còn ngày âm
+  const amHtml=a?'<span class="nhan am" lang="zh"><b>农历'+amChu(a)+'</b>'+(a.canchi?a.canchi+'年'+(CHI[a.canchi[1]]||['',''])[1]:'')+'</span>':'';
   // hàng nhãn nhỏ: ngày lễ (hôm nay hoặc gần nhất) + 宜 + 忌
-  const lh=l.hom[0],lt=l.toi[0];
+  const lh=L?null:l.hom[0],lt=l.toi[0];
   const leHtml=lh?'<span class="nhan le nay"><b lang="zh">'+lh[0]+'</b>'+lh[1]+' · hôm nay</span>'
-    :lt?'<span class="nhan le" title="'+lt[1].getDate()+'/'+(lt[1].getMonth()+1)+'"><b lang="zh">'+lt[0][0]+'</b>'+lt[0][1]+' · còn '+lt[2]+' ngày</span>':'';
+    :lt&&lt[2]<=30?'<span class="nhan le" title="'+lt[1].getDate()+'/'+(lt[1].getMonth()+1)+'"><b lang="zh">'+lt[0][0]+'</b>'+lt[0][1]+' · còn '+lt[2]+' ngày</span>':'';
   // thông điệp
-  const t=window.TD_CHON?window.TD_CHON(d):null,G=window.TD_CUNG||[];
+  const t=window.TD_CHON?window.TD_CHON(d):null,cau=L?L.cau:t&&t.cau,G=window.TD_CUNG||[];
   let tdHtml='';
   if(t){
-    const may=t.cung>=0?'<span class="may"><b lang="zh">'+G[t.cung][0]+'</b> · 幸运色 <i style="--m:'+t.mau[3]+'"></i><b lang="zh">'+t.mau[0]+'</b> · 幸运字 <b lang="zh">'+t.chu[0]+'</b></span>':'';
-    tdHtml='<div class="tdg'+(lech?' an':'')+'"><p><span class="tz" lang="zh">「'+t.cau[0]+'」</span><span class="tp">'+esc(t.cau[1])+'</span><span class="tv">'+esc(t.cau[2])+'</span></p>'+
-      '<div class="tdd">'+may+'<button type="button" class="cung" aria-haspopup="true" aria-expanded="false"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#sao"/></svg>'+
-      (t.cung>=0?'<b lang="zh">'+G[t.cung][0]+'</b>'+G[t.cung][2]:'Chọn cung của bạn')+'<svg class="lli mui" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#xuong"/></svg></button></div>'+
+    const may=t.cung>=0?'<span class="may">幸运色 <i style="--m:'+t.mau[3]+'"></i><b lang="zh">'+t.mau[0]+'</b> · 幸运字 <b lang="zh">'+t.chu[0]+'</b></span>':'';
+    tdHtml='<div class="tdg'+(lech?' an':'')+'"><p><span class="tz'+(cau[0].length>22?' rat-dai':cau[0].length>13?' dai':'')+'" lang="zh">'+cau[0]+'</span><span class="tp">'+esc(cau[1])+'</span><span class="tv">'+esc(cau[2])+'</span></p>'+
+      '<div class="tdd">'+may+'<button type="button" class="cung" title="Chọn cung hoàng đạo"'+(t.cung<0?' aria-label="Chọn cung hoàng đạo"':'')+' aria-haspopup="true" aria-expanded="false"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#sao"/></svg>'+
+      (t.cung>=0?'<b lang="zh">'+G[t.cung][0]+'</b>'+G[t.cung][2]:'Cung')+'<svg class="lli mui" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#xuong"/></svg></button></div>'+
       (lech?'<span class="khoa" lang="zh">明天揭晓<small>Mai mới mở</small></span>':'')+'</div>';
   }
   ve.innerHTML=
-    '<div class="cuong"><span class="cz" lang="zh">'+g[0]+'</span><span class="cv">'+g[1]+'</span><span class="cvui">'+g[2]+'</span>'+
-      '<b class="so">'+d.getDate()+'</b><span class="thu" lang="zh">星期'+WK[wk]+'</span>'+
-      '<span class="seri">No.'+String(soNgay).padStart(3,'0')+' / '+(soNam(d.getFullYear()))+'</span><i class="nen" lang="zh" aria-hidden="true">'+WK[wk]+'</i>'+
+    '<div class="cuong"><span class="cz" lang="zh" title="'+esc(g[1])+'">'+g[0]+'</span>'+(L&&!lech?'<span class="cv">'+g[1]+'</span>':'')+'<span class="cvui">'+g[2]+'</span>'+
+      '<b class="so">'+d.getDate()+'</b><span class="thu"><b lang="zh">'+(d.getMonth()+1)+'月 星期'+WK[wk]+'</b>'+VI[wk]+', '+(d.getMonth()+1)+'/'+d.getFullYear()+'</span>'+
+      '<span class="seri">No.'+String(soNgay).padStart(3,'0')+' / '+(soNam(d.getFullYear()))+'</span>'+
       (lech?'<button type="button" class="ve-lai"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=caede0ec#lai"/></svg>Về hôm nay</button>':'')+
     '</div>'+
-    '<div class="than"><span class="tem" lang="zh">'+(lech?'明日':'今日')+'</span>'+
-      '<p class="nz" lang="zh">'+ngayZh+' <span>星期'+WK[wk]+'</span>'+'</p>'+
-      amHtml+
-      '<div class="hang">'+leHtml+'<span class="nhan yj"><span class="ve"><i lang="zh">宜</i><b lang="zh">'+y[0]+'</b>'+y[1]+'</span><span class="vach" aria-hidden="true"></span><span class="ve"><i class="ji" lang="zh">忌</i><b lang="zh">'+y[2]+'</b>'+y[3]+'</span></span>'+baiHtml(d,lech)+'</div>'+
+    '<div class="than">'+(L?phaoHoa():'')+(lech?'<span class="tem" lang="zh">明日</span>':'')+
+      (L?'<p class="ten-le"><b lang="zh">'+L.zh+'</b> '+L.py+' · '+L.vi+' '+d.getFullYear()+'</p>':'')+
       tdHtml+
-      (lech?'':'<button type="button" class="goc" aria-label="Xé tờ này, xem ngày mai" title="Xé tờ này"></button>')+
+      '<div class="hang">'+amHtml+'<span class="nhan yj"><span class="ve"><i lang="zh">宜</i><b lang="zh">'+y[0]+'</b>'+y[1]+'</span><span class="ve"><i class="ji" lang="zh">忌</i><b lang="zh">'+y[2]+'</b>'+y[3]+'</span></span>'+baiHtml(d,lech)+leHtml+'</div>'+
+      (lech?'':'<button type="button" class="goc" aria-label="Xé tờ này, xem ngày mai" title="Xé tờ này"><span aria-hidden="true">Xé</span></button>')+
     '</div>';
-  hienLoa();
+  ve._to={d,lech:!!lech,cau};ve.dispatchEvent(new Event('lv-to'));   // so-ve.js gắn con dấu
   // bảng chọn cung: 12 ô + "Theo ngày", mở ngay dưới tờ lịch
   const nutCung=ve.querySelector('.cung');
   if(nutCung&&t){
@@ -143,7 +155,7 @@ function rangCua(tren){   // mép xé: tren = cạnh trên (điện thoại, cu�
 function xeDuongCham(){
   const cs=getComputedStyle(ve),lop=document.createElement('div'),manh=document.createElement('div');
   lop.className='xe-lop';lop.setAttribute('aria-hidden','true');lop.inert=true;
-  ['--lv','--lv-s','--lv-d'].forEach(k=>lop.style.setProperty(k,cs.getPropertyValue(k)));   // giữ màu của hôm nay
+  ['--lv','--lv-s','--lv-d','--lv-c','--lv-c2','--giay','--chu-c','--line','--ground2','--muted','--ink'].forEach(k=>lop.style.setProperty(k,cs.getPropertyValue(k)));   // giữ màu của hôm nay
   const than=ve.querySelector('.than').cloneNode(true);
   than.style.clipPath=rangCua(matchMedia('(max-width:600px)').matches);
   manh.className='manh';manh.appendChild(than);
@@ -156,11 +168,8 @@ function xeDuongCham(){
   setTimeout(xong,1600);
   const n=ve.querySelector('.ve-lai');if(n)n.focus({preventScroll:true});
 }
-// nút loa chỉ hiện khi máy có giọng tiếng Trung
-function hienLoa(){if(!window.TTS)return;ve.querySelectorAll('.spk').forEach(b=>b.hidden=!TTS.can(b.dataset.say))}
-if('speechSynthesis' in window)speechSynthesis.addEventListener('voiceschanged',hienLoa);setTimeout(hienLoa,800);
-const nay=new Date();veTo(nay,0);
+let nay=window.LV_NAY||new Date();veTo(nay,0);
 // quay lại tab: chỉ vẽ lại khi đã sang ngày khác hoặc sang buổi khác (không làm đóng bảng chọn cung)
 const moc=()=>{const x=new Date();return dayNo(x)+'-'+CHAO.filter(c=>c[0]<=x.getHours()).pop()[1]};let mocCu=moc();
-document.addEventListener('visibilitychange',()=>{if(document.hidden||ve.querySelector('.ve-lai'))return;const m=moc();if(m!==mocCu){mocCu=m;veTo(new Date(),0)}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden||ve.querySelector('.ve-lai'))return;const m=moc();if(m!==mocCu){mocCu=m;nay=window.LV_NAY||new Date();veTo(nay,0)}});
 })();

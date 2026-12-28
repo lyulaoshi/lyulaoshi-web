@@ -362,9 +362,9 @@ UID:cau-20270101@lyulaoshi.com
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
-SUMMARY:忙里偷闲，喘口气。
-DESCRIPTION:Máng lǐ tōu xián\, chuǎn kǒu qì.\nBận mấy cũng tra
- nh thủ thở một hơi.\n\nhttps://lyulaoshi.com/#hom-nay
+SUMMARY:新年新气象。
+DESCRIPTION:Xīnnián xīn qìxiàng.\nNăm mới\, khí thế mới.\n\nh
+ ttps://lyulaoshi.com/#hom-nay
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -4154,9 +4154,9 @@ UID:cau-20280101@lyulaoshi.com
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20280101
 DTEND;VALUE=DATE:20280102
-SUMMARY:热茶一杯，烦恼减半。
-DESCRIPTION:Rè chá yì bēi\, fánnǎo jiǎn bàn.\nMột chén trà nó
- ng\, vơi nửa muộn phiền.\n\nhttps://lyulaoshi.com/#hom-nay
+SUMMARY:新年新气象。
+DESCRIPTION:Xīnnián xīn qìxiàng.\nNăm mới\, khí thế mới.\n\nh
+ ttps://lyulaoshi.com/#hom-nay
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
