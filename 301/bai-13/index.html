@@ -1401,6 +1401,8 @@ border:1.5px solid #E3DFEE;text-decoration:none!important;font:700 13px/1 "Be Vi
 .lls-ve:focus-visible{opacity:1;padding-right:12px}.lls-ve:focus-visible span{max-width:220px;opacity:1;margin-left:7px}
 /* điện thoại: cuộn xuống đọc thì nút lui đi cho khỏi che chữ, cuộn lên hoặc tới cuối bài thì hiện lại (28/12/2026) */
 @media (max-width:760px){.lls-ve{transition:opacity .2s,padding .3s,translate .2s}.lls-ve.an:not(:focus-visible){opacity:0;translate:0 14px;pointer-events:none}}
+/* bìa 中级综合: nút "Bắt đầu học" nằm góc trái thì nút này sang phải */
+@media (max-width:760px){.lls-ve.phai{left:auto!important;right:14px}}
 @media (prefers-reduced-motion:reduce){.lls-ve,.lls-ve span{transition:none}}
 @media print{.lls-ve{display:none}}</style>
 <script>(function(){const b=document.querySelector('.lls-ve');if(!b)return;
@@ -1418,6 +1420,7 @@ function fit(){b.style.left=b.style.bottom='';
   for(let p=e;p&&p!==document.body;p=p.parentElement){const c=getComputedStyle(p).position;if(c==='fixed'||c==='sticky'){const q=p.getBoundingClientRect();if(q.width<innerWidth*.6)x=Math.max(x,q.right+14);break}}});
  b.style.left=x+'px'}
 addEventListener('load',fit);addEventListener('resize',fit);setTimeout(fit,1500);
+const vao=document.querySelector('button.vao');if(vao&&window.IntersectionObserver)new IntersectionObserver(e=>{b.classList.toggle('phai',e[e.length-1].isIntersecting);setTimeout(fit,350)}).observe(vao);
 new MutationObserver(()=>setTimeout(fit,350)).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 new MutationObserver(()=>setTimeout(fit,100)).observe(document.body,{childList:true})})();</script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>
