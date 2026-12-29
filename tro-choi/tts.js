@@ -44,6 +44,7 @@ window.TTS=(function(){
   }
   return{
     ready:()=>(ok&&!!voice)||bang().size>0,
+    file:w=>{const h=w&&coFile(w);return h?'/chung/am/'+h+'.mp3':''},
     co:w=>!!w&&!!coFile(w),          // câu này đã có file giọng Gemini chưa
     can:w=>!!w&&!(w.length===1&&POLY.includes(w))&&(!!coFile(w)||(ok&&!!voice)),
     say(w,rate){
@@ -64,3 +65,19 @@ window.TTS=(function(){
   };
 })();
 document.addEventListener('click',e=>{const b=e.target.closest('.spk');if(b){e.preventDefault();TTS.say(b.dataset.say)}});
+/* Trong app: lấy sẵn tiếng của các nút loa đang thấy trên màn hình (mỗi file chừng 17KB) để bấm là đọc ngay; sw.js cất lại (29/12/2026) */
+(function(){
+  if(!(navigator.standalone===true||matchMedia('(display-mode: standalone)').matches)||!navigator.serviceWorker||(navigator.connection&&navigator.connection.saveData))return;
+  const da=new Set();let hen;
+  const lay=()=>{
+    if(document.hidden||!navigator.serviceWorker.controller)return;
+    let n=0;
+    for(const b of document.querySelectorAll('.spk[data-say]')){
+      const u=TTS.file&&TTS.file(b.dataset.say);if(!u||da.has(u))continue;
+      const r=b.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight)continue;
+      da.add(u);fetch(u).then(x=>x.arrayBuffer()).catch(()=>da.delete(u));if(++n>=12)break;
+    }
+  };
+  const doi=()=>{clearTimeout(hen);hen=setTimeout(lay,500)};
+  addEventListener('load',doi);addEventListener('scroll',doi,{passive:true});document.addEventListener('click',doi);
+})();

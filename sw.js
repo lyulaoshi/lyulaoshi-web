@@ -1,8 +1,8 @@
-// Service worker của lyulaoshi.com: cài web như ứng dụng (09/11/2026), mở app nhanh (ll-8, 28/12/2026: bỏ phần tải bài về máy theo ý cô).
+// Service worker của lyulaoshi.com: cài web như ứng dụng (09/11/2026), mở app nhanh (ll-9, 29/12/2026: tiếng đã nghe phát ngay, phông bài học lưu trong máy, bớt hỏi lại hình).
 // Đổi file này thì tăng số ở KHO. Bài học luôn lấy bản mới nhất trên mạng; chỉ trang mục lục và phần dùng chung được lưu trong máy.
-const KHO='ll-8',KHO_PHONG='ll-phong';
+const KHO='ll-9',KHO_PHONG='ll-phong',KHO_TIENG='ll-tieng';
 const TRANG_CHU='/?app=1';
-const SAN=['/chung/ic.svg?v=5ed4bfb2','/chung/ic.css?v=0fb5dc3e','/chung/menu-app.css?v=1e856c4f','/chung/menu-app.js?v=73b259b3','/chung/dau-trang.css?v=8f80d16d','/chung/chu-viet.css?v=69d18d68','/giao-trinh/sach.js','/img/logo-hallo-128.png'];
+const SAN=['/chung/ic.svg?v=5ed4bfb2','/chung/ic.css?v=0fb5dc3e','/chung/menu-app.css?v=bdfb16f0','/chung/menu-app.js?v=77d53f45','/chung/dau-trang.css?v=8f80d16d','/chung/chu-viet.css?v=69d18d68','/giao-trinh/sach.js','/img/logo-hallo-128.png'];
 
 self.addEventListener('install',e=>{
   self.skipWaiting();
@@ -11,7 +11,7 @@ self.addEventListener('install',e=>{
   })());
 });
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
-  for(const k of await caches.keys())if(![KHO,KHO_PHONG].includes(k))await caches.delete(k);
+  for(const k of await caches.keys())if(![KHO,KHO_PHONG,KHO_TIENG].includes(k))await caches.delete(k);
   if(self.registration.navigationPreload)await self.registration.navigationPreload.disable();
   await self.clients.claim();
 })()));
@@ -99,12 +99,37 @@ async function tuPhong(req){
   const k=await caches.open(KHO_PHONG),c=await k.match(req.url,{ignoreVary:true});if(c)return c;
   const r=await fetch(req.url,{mode:'cors',credentials:'omit'});if(r.ok)await k.put(req.url,r.clone());return r;
 }
-// logo, hình dùng chung (/img/): hiện ngay bản trong máy, hỏi bản mới ở phía sau
+// logo, hình dùng chung (/img/): hiện ngay bản trong máy, hỏi bản mới ở phía sau (mỗi hình nhiều nhất 30 phút một lần, khỏi tranh mạng với trang đang mở)
+const hoiHinh=new Map();
 function hinhChung(e,url){
+  if(Date.now()-(hoiHinh.get(url.pathname)||0)<18e5)return caches.open(KHO).then(k=>k.match(url.pathname)).then(c=>c||fetch(e.request));
   const kho=caches.open(KHO),cu=kho.then(k=>k.match(url.pathname));
-  const moi=fetch(e.request).then(async r=>{if(r.status===200)await(await kho).put(url.pathname,r.clone());return r});
+  const moi=fetch(e.request).then(async r=>{if(r.status===200){await(await kho).put(url.pathname,r.clone());hoiHinh.set(url.pathname,Date.now())}return r});
   e.waitUntil(moi.catch(()=>{}));
   return cu.then(c=>c||moi);
+}
+/* Tiếng ngắn (từ, câu; ≤ 200KB) trong app: lần đầu lấy từ mạng và cất lại, lần sau phát ngay. File trong bài mang mã theo nội dung nên không bao giờ cũ;
+   kho giọng /chung/am/ mang mã theo chữ, có thể được đọc lại, nên mỗi lần app chạy thì hỏi lại một lần ở phía sau. Giữ 500 file gần nhất. */
+const TIENG=/^\/(chung\/am\/[0-9a-f]{8}|.+\/am\/[0-9a-f]{12})\.(mp3|m4a)$/,hoiTieng=new Set();
+async function catTieng(p,r){
+  const k=await caches.open(KHO_TIENG);
+  if(!r)r=await fetch(p);
+  if(r.status!==200)return;
+  await k.put(p,r);
+  const ds=await k.keys();for(const q of ds.slice(0,Math.max(0,ds.length-500)))await k.delete(q);
+}
+async function phatTieng(e,url){
+  const p=url.pathname,rg=e.request.headers.get('range'),c=await caches.open(KHO_TIENG).then(k=>k.match(p)).catch(()=>null);
+  if(!c){
+    const r=await fetch(e.request),cr=r.headers.get('content-range'),dai=+(cr?cr.split('/')[1]:r.headers.get('content-length'));
+    if(r.ok&&dai>0&&dai<=204800&&!hoiTieng.has(p)){hoiTieng.add(p);e.waitUntil(catTieng(p,r.status===200?r.clone():null).catch(()=>hoiTieng.delete(p)))}
+    return r;
+  }
+  if(p.startsWith('/chung/am/')&&!hoiTieng.has(p)){hoiTieng.add(p);e.waitUntil(catTieng(p).catch(()=>{}))}
+  const m=rg&&/^bytes=(\d+)-(\d*)$/.exec(rg);if(!m)return c;
+  const b=await c.arrayBuffer(),n=b.byteLength,x=+m[1],y=Math.min(m[2]?+m[2]:n-1,n-1);
+  if(x>y)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+n}});
+  return new Response(b.slice(x,y+1),{status:206,headers:{'Content-Type':c.headers.get('content-type')||'audio/mpeg','Content-Range':`bytes ${x}-${y}/${n}`,'Content-Length':String(y-x+1),'Accept-Ranges':'bytes'}});
 }
 async function thuong(req,url){
   try{return await fetch(req)}catch(x){const s=await sanCo(url);if(s)return s;throw x}
@@ -121,6 +146,8 @@ self.addEventListener('fetch',e=>{
     return e.respondWith(moTrang(e,url));
   }
   if(nha&&url.searchParams.has('v')&&(/^(style|script)$/.test(e.request.destination)||url.pathname==='/chung/ic.svg?v=5ed4bfb2'))return e.respondWith(coMa(e.request,url));
+  if(nha&&/\.woff2?$/.test(url.pathname)&&(url.searchParams.has('v')||url.pathname.startsWith('/chung/phong/')))return e.respondWith(tuPhong(e.request));   // phông của bài: tên hoặc ?v= theo nội dung
+  if(nha&&TIENG.test(url.pathname))return e.respondWith(laApp().then(a=>a?phatTieng(e,url):thuong(e.request,url)));
   if(nha&&/^\/img\/[^/]+\.(png|jpe?g|webp|svg)$/.test(url.pathname))return e.respondWith(hinhChung(e,url));
   if(nha)return e.respondWith(thuong(e.request,url));
   if(/^(fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net)$/.test(url.hostname))return e.respondWith(tuPhong(e.request));

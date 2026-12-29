@@ -44,4 +44,18 @@ const go=e=>e.matches&&e.matches('textarea,[contenteditable=true],input:not([typ
 addEventListener('focusin',e=>{if(go(e.target))document.body.classList.add('dang-go')});
 addEventListener('focusout',()=>document.body.classList.remove('dang-go'));
 addEventListener('pageshow',e=>{if(e.persisted&&d.open)d.close()});
+/* đỡ giật trên iPhone (29/12/2026): hình trang trí động chỉ chạy khi đang thấy trên màn hình và không cuộn */
+if(document.getAnimations&&window.IntersectionObserver){
+  const nhom=new Map();let cuon=0,hen;   // khung chứa hình → {thay, ds}
+  const dat=(g,chay)=>g.ds.forEach(a=>{try{chay?a.playState==='paused'&&a.play():a.playState==='running'&&a.pause()}catch(e){}});
+  const io=new IntersectionObserver(ds=>ds.forEach(x=>{const g=nhom.get(x.target);g.thay=x.isIntersecting;dat(g,g.thay&&!cuon)}),{rootMargin:'40px'});
+  const gom=()=>document.getAnimations().forEach(a=>{
+    const f=a.effect,t=f&&f.target;if(!t||f.getTiming().iterations!==Infinity)return;
+    const s=t.closest('.art,.lh-art,svg'),k=(s&&s.closest('.art,.lh-art'))||s||t.parentElement||t;
+    let g=nhom.get(k);if(!g){g={thay:true,ds:new Set()};nhom.set(k,g);io.observe(k)}
+    g.ds.add(a);
+  });
+  addEventListener('load',()=>setTimeout(gom,1200));
+  addEventListener('scroll',()=>{if(!cuon){cuon=1;nhom.forEach(g=>dat(g,false))}clearTimeout(hen);hen=setTimeout(()=>{cuon=0;nhom.forEach(g=>dat(g,g.thay))},180)},{passive:true});
+}
 })();

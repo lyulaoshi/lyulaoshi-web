@@ -4252,7 +4252,8 @@ const BLBL={s:"S",adv:"状语",key:"",o:"O",v:"V",c:"C",p:""};
 const blk=(p)=>`<span class="blk ${p[1]}"><b class="zh">${p[0]}</b>${(p[2]||BLBL[p[1]])?`<small>${p[2]||BLBL[p[1]]}</small>`:"<small>&nbsp;</small>"}</span>`;
 const fmb=(parts)=>`<div class="blks fbar">${parts.map(blk).join('<span class="fp">+</span>')}</div>`;
 const sent=(parts,vi)=>`<div class="sentb"><p class="zh cau">${parts.map(p=>p[1]==="key"?`<mark class="r">${p[0]}</mark>`:p[0]).join("")}${/[。！？]$/.test(parts[parts.length-1][0])?"":"。"}</p>${vi?`<div class="vi">${vi}</div>`:""}</div>`;
-const khungct=B=>`<div class="ct"><div class="dau"><b>公式</b>Công thức<span><em><i class="k"></i>giữ nguyên</em>${B.some(b=>b[0].some(c=>c[1]==="b"))?`<em><i class="b"></i>có thể bỏ</em>`:""}<em><i class="v"></i>thay từ khác vào</em></span></div>${B.map(([cot,hang])=>`<div class="luoi${cot.length>5?" cotn":""}" style="grid-template-columns:repeat(${cot.length},auto)">${cot.map(c=>`<div class="cot ${c[1]}"><span>${c[0]}</span>${c[2]?`<small>${c[2]}</small>`:""}</div>`).join("")}${cot.map(c=>`<div class="n">${c[2]}</div>`).join("")}${hang.map(h=>`<div class="hg" role="button" tabindex="0" aria-expanded="false">${h[0].map((t,i)=>`<div class="t ${cot[i][1]}">${t}</div>`).join("")}<div class="y" hidden>${h[1]}</div></div>`).join("")}</div>`).join("")}</div>`;
+/*dmc*/const DMC={"S明明事实，相反的情况": "S <b>rõ ràng</b> …, <b>vậy mà / sao lại</b> …", "S出于N，做某事": "S <b>vì / xuất phát từ</b> N <b>mà</b> …", "S之所以结果，是因为原因": "<b>Sở dĩ</b> S … <b>là vì</b> …", "N1被 / 让 / 叫N2给V + 其他": "N1 <b>bị / được</b> N2 V …", "A，至于B，说明": "A, <b>còn về / còn</b> B <b>thì</b> …"};/*/dmc*/
+const khungct=B=>`<div class="ct"><div class="dau"><b>公式</b>Công thức<span><em><i class="k"></i>giữ nguyên</em>${B.some(b=>b[0].some(c=>c[1]==="b"))?`<em><i class="b"></i>có thể bỏ</em>`:""}<em><i class="v"></i>thay từ khác vào</em></span></div>${B.map(([cot,hang])=>`<div class="luoi${cot.length>5?" cotn":""}" style="grid-template-columns:repeat(${cot.length},auto)">${cot.map(c=>`<div class="cot ${c[1]}"><span>${c[0]}</span>${c[2]?`<small>${c[2]}</small>`:""}</div>`).join("")}${cot.map(c=>`<div class="n">${c[2]}</div>`).join("")}<div class="dmc"><i>Dịch</i><span>${DMC[cot.map(c=>c[0]).join("")]}</span></div>${hang.map(h=>`<div class="hg" role="button" tabindex="0" aria-expanded="false">${h[0].map((t,i)=>`<div class="t ${cot[i][1]}">${t}</div>`).join("")}<div class="y" hidden>${h[1]}</div></div>`).join("")}</div>`).join("")}</div>`;
 const gtab=(hd,rows)=>`<div class="tw"><table class="ntab gtab"><thead><tr>${hd.map(x=>`<th class="t-${x[1]}">${x[0]}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td class="hz t-${hd[i][1]}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 const bleg=(items)=>`<div class="bleg">${items.map(i=>`<span class="blk ${i[0]}"><b class="zh">${i[1]}</b><small>${i[2]}</small></span>`).join("")}</div>`;
 
@@ -4591,7 +4592,7 @@ const speak=(p,items,chain,model,debate)=>{const sec=SEC(p,"任务","Viết và 
  add(sec,`用新词说一说 ${v}`,card("说一说",`用新词说一说 · ${v}`,`<p class="tip">Hỏi – đáp theo cặp, dùng đủ các từ trong ô xanh. Nói xong mới bấm vào hàng 答 để xem câu mẫu.</p>`+items.map((q,i)=>`<div class="box">${hoidap(q[0],q[1],q[2],i+1)}</div>`).join("")));
  add(sec,`复述和讨论 ${v}`,card("复述",`复述和讨论 · ${v}`,`${dm(1,"复述课文","Kể lại nội dung","Chỉ nhìn từ khoá.")}<div class="ctx"><p class="zh" style="font-size:25px;line-height:1.8">${chain}</p></div>${more("复述范例 · Bài kể mẫu",`<p class="zh" style="font-size:22px">${model}</p>`)}${dm(2,"讨论","Thảo luận","Nêu ý kiến và lý do.")}<div class="box"><p class="zh" style="font-size:28px">${debate[0]}</p><p class="zh">用上：${debate[1]}</p></div>`));};
 /* khung công thức lớn đầu trang ngữ pháp, bấm câu ví dụ để xem nghĩa */
-(()=>{const st=document.createElement("style");st.textContent=".ct{background:var(--surface);border:1.5px solid color-mix(in srgb,var(--c) 30%,transparent);border-radius:20px;overflow:hidden}\n.ct .dau{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:9px 20px;background:var(--cs);color:var(--c);font-size:17px;font-weight:600}.ct .dau b{font-family:var(--hz);font-size:24px;font-weight:500}\n.ct .dau span{margin-left:auto;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;font-weight:500;color:var(--muted)}.ct .dau i{display:inline-block;width:16px;height:16px;border-radius:5px;margin-right:6px;vertical-align:-2px;box-sizing:border-box}\n.ct .cot.k{background:var(--coral-s)}.ct .cot.v{background:var(--sky-s)}.ct .cot.b{border:2px dashed var(--coral)}.ct .dau .k{background:var(--coral)}.ct .dau .v{background:var(--sky)}.ct .dau .b{background:var(--surface);border:2px dashed var(--coral)}\n.ct .luoi{display:grid;justify-content:start;gap:6px 8px;padding:16px 20px 18px;overflow-x:auto}\n.ct .luoi>*{text-align:center;justify-self:stretch;white-space:nowrap}\n.ct .cot{display:grid;place-items:center;border-radius:12px;padding:5px 16px;font:500 clamp(27px,2.7vw,38px)/1.35 var(--hz);box-sizing:border-box;min-height:58px}\n.ct .cot.k,.ct .cot.b{color:var(--coral)}.ct .cot.v{color:var(--sky)}.ct .cot.p{padding:0 2px}.ct sub{font:600 .55em/1 var(--vi);vertical-align:-.25em}.ct .cot>span{display:block}\n.ct .luoi>.n{font-size:13.5px;line-height:1.3;color:var(--muted);white-space:normal;max-width:9.5em;justify-self:center}\n.ct .luoi>.g{grid-column:1/-1;height:1px;background:var(--line2);margin:7px 0 1px}\n.ct .t{font:500 clamp(24px,2.2vw,31px)/1.4 var(--hz)}.ct .t.k,.ct .t.b{color:var(--coral)}\n.ct .luoi>.y{grid-column:1/-1;text-align:left;font-size:17px;color:var(--muted);white-space:normal}\n@media(max-width:700px){.ct .luoi{gap:5px 4px;padding:12px 10px 14px}.ct .luoi>*{white-space:normal}.ct .cot{padding:3px 5px;line-height:1.2;font-size:19px;min-height:42px;border-radius:9px}.ct .t{font-size:19px}.ct .luoi>.n{font-size:11px;max-width:5.2em}.ct .dau{padding:8px 14px}.ct .dau span{margin-left:0}}\n.ct .dau em{font-style:normal}.ct .luoi+.luoi{border-top:1.5px solid var(--line2)}.ct .hg{grid-column:1/-1;display:grid;grid-template-columns:subgrid;gap:0 8px;align-items:center;position:relative;border-top:1px solid var(--line2);padding:7px 44px 7px 0;margin-right:-44px;cursor:pointer}.ct .hg:hover,.ct .hg:focus-visible{background:var(--cs)}\n.ct .hg::after{content:\"\";position:absolute;right:12px;top:20px;width:10px;height:10px;border:solid var(--c);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);opacity:.55}.ct .hg[aria-expanded=true]::after{transform:rotate(225deg)}.ct .luoi{padding-right:64px;gap:6px clamp(6px,.6vw,8px)}.vdhd+.ct{margin-top:8px}@media(min-width:701px){.ct .cotn{gap:6px 4px}.ct .cotn .cot{font-size:clamp(23px,1.95vw,32px);padding:5px 9px}.ct .cotn .cot.p{padding:0}.ct .cotn .t{font-size:clamp(22px,1.8vw,29px)}.ct .cotn .hg{gap:0 4px}}.ct .hg .t{text-align:center}.ct .hg .t.b{color:var(--ink)}.ct .hg .y{grid-column:1/-1;text-align:left;font-size:17px;color:var(--muted);white-space:normal;padding:2px 0 0 14px}.ct .hg .y[hidden]{display:none}\n.slide .grid:has(>.sentb .cau){display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:6px;border:1px solid var(--line2);border-radius:20px;background:var(--surface)}.slide .sentb:has(.cau){border:0;border-radius:15px;box-shadow:none;background:none;padding:10px 44px 10px 16px;margin:0}.slide .sentb+.sentb:has(.cau){box-shadow:0 -1px 0 var(--line2)}.sentb .cau{margin:0;font-size:clamp(23px,2vw,28px);line-height:1.5}.sentb .cau mark{background:none;padding:0;margin:0;color:var(--coral)}\n.ct .cot small{display:none}\n@media(max-width:700px){.ct .luoi{display:flex;flex-wrap:wrap;align-items:stretch;gap:7px 6px;padding:12px}.ct .luoi>.n{display:none}.ct .luoi .cot{flex:0 1 auto;display:flex;flex-direction:column;justify-content:center;gap:1px;min-width:44px;max-width:100%;padding:5px 11px;font-size:20px;line-height:1.3;white-space:normal;box-sizing:border-box}.ct .luoi .cot.p{min-width:0;padding:0 1px}.ct .cot small{display:block;font:500 13px/1.35 var(--vi);color:var(--muted)}.ct .luoi .hg{flex:0 0 100%;box-sizing:border-box;display:block;margin:0;padding:9px 30px 9px 6px}.ct .luoi .hg .t{display:inline;font-size:21px;line-height:1.5}.ct .hg .y{padding-left:0}.ct .hg::after{right:8px;top:18px;width:8px;height:8px}}";document.head.appendChild(st);const b=e=>{const y=e.querySelector(".y");y.hidden=!y.hidden;e.setAttribute("aria-expanded",String(!y.hidden))};
+(()=>{const st=document.createElement("style");st.textContent=".ct{background:var(--surface);border:1.5px solid color-mix(in srgb,var(--c) 30%,transparent);border-radius:20px;overflow:hidden}\n.ct .dau{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:9px 20px;background:var(--cs);color:var(--c);font-size:17px;font-weight:600}.ct .dau b{font-family:var(--hz);font-size:24px;font-weight:500}\n.ct .dau span{margin-left:auto;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;font-weight:500;color:var(--muted)}.ct .dau i{display:inline-block;width:16px;height:16px;border-radius:5px;margin-right:6px;vertical-align:-2px;box-sizing:border-box}\n.ct .cot.k{background:var(--coral-s)}.ct .cot.v{background:var(--sky-s)}.ct .cot.b{border:2px dashed var(--coral)}.ct .dau .k{background:var(--coral)}.ct .dau .v{background:var(--sky)}.ct .dau .b{background:var(--surface);border:2px dashed var(--coral)}\n.ct .luoi{display:grid;justify-content:start;gap:6px 8px;padding:16px 20px 18px;overflow-x:auto}\n.ct .luoi>*{text-align:center;justify-self:stretch;white-space:nowrap}\n.ct .cot{display:grid;place-items:center;border-radius:12px;padding:5px 16px;font:500 clamp(27px,2.7vw,38px)/1.35 var(--hz);box-sizing:border-box;min-height:58px}\n.ct .cot.k,.ct .cot.b{color:var(--coral)}.ct .cot.v{color:var(--sky)}.ct .cot.p{padding:0 2px}.ct sub{font:600 .55em/1 var(--vi);vertical-align:-.25em}.ct .cot>span{display:block}\n.ct .luoi>.n{font-size:13.5px;line-height:1.3;color:var(--muted);white-space:normal;max-width:9.5em;justify-self:center}\n.ct .luoi>.g{grid-column:1/-1;height:1px;background:var(--line2);margin:7px 0 1px}\n.ct .t{font:500 clamp(24px,2.2vw,31px)/1.4 var(--hz)}.ct .t.k,.ct .t.b{color:var(--coral)}\n.ct .luoi>.y{grid-column:1/-1;text-align:left;font-size:17px;color:var(--muted);white-space:normal}\n@media(max-width:700px){.ct .luoi{gap:5px 4px;padding:12px 10px 14px}.ct .luoi>*{white-space:normal}.ct .cot{padding:3px 5px;line-height:1.2;font-size:19px;min-height:42px;border-radius:9px}.ct .t{font-size:19px}.ct .luoi>.n{font-size:11px;max-width:5.2em}.ct .dau{padding:8px 14px}.ct .dau span{margin-left:0}}\n.ct .dau em{font-style:normal}.ct .luoi+.luoi{border-top:1.5px solid var(--line2)}.ct .hg{grid-column:1/-1;display:grid;grid-template-columns:subgrid;gap:0 8px;align-items:center;position:relative;border-top:1px solid var(--line2);padding:7px 44px 7px 0;margin-right:-44px;cursor:pointer}.ct .hg:hover,.ct .hg:focus-visible{background:var(--cs)}\n.ct .hg::after{content:\"\";position:absolute;right:12px;top:20px;width:10px;height:10px;border:solid var(--c);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);opacity:.55}.ct .hg[aria-expanded=true]::after{transform:rotate(225deg)}.ct .luoi{padding-right:64px;gap:6px clamp(6px,.6vw,8px)}.vdhd+.ct{margin-top:8px}@media(min-width:701px){.ct .cotn{gap:6px 4px}.ct .cotn .cot{font-size:clamp(23px,1.95vw,32px);padding:5px 9px}.ct .cotn .cot.p{padding:0}.ct .cotn .t{font-size:clamp(22px,1.8vw,29px)}.ct .cotn .hg{gap:0 4px}}.ct .hg .t{text-align:center}.ct .hg .t.b{color:var(--ink)}.ct .hg .y{grid-column:1/-1;text-align:left;font-size:17px;color:var(--muted);white-space:normal;padding:2px 0 0 14px}.ct .hg .y[hidden]{display:none}\n.slide .grid:has(>.sentb .cau){display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:6px;border:1px solid var(--line2);border-radius:20px;background:var(--surface)}.slide .sentb:has(.cau){border:0;border-radius:15px;box-shadow:none;background:none;padding:10px 44px 10px 16px;margin:0}.slide .sentb+.sentb:has(.cau){box-shadow:0 -1px 0 var(--line2)}.sentb .cau{margin:0;font-size:clamp(23px,2vw,28px);line-height:1.5}.sentb .cau mark{background:none;padding:0;margin:0;color:var(--coral)}\n.ct .cot small{display:none}.ct .dmc{grid-column:1/-1;flex:0 0 100%;box-sizing:border-box;display:flex;align-items:baseline;gap:12px;margin:4px 0 8px;font:500 clamp(18px,1.55vw,22px)/1.45 var(--vi);color:var(--ink);white-space:normal}.ct .dmc i{flex:none;font:600 14px/1.4 var(--vi);color:var(--muted)}.ct .dmc b{font-weight:600;color:var(--coral)}@media(max-width:700px){.ct .dmc{gap:9px;margin:2px 0 4px;padding:0 6px;font-size:17px}}\n@media(max-width:700px){.ct .luoi{display:flex;flex-wrap:wrap;align-items:stretch;gap:7px 6px;padding:12px}.ct .luoi>.n{display:none}.ct .luoi .cot{flex:0 1 auto;display:flex;flex-direction:column;justify-content:center;gap:1px;min-width:44px;max-width:100%;padding:5px 11px;font-size:20px;line-height:1.3;white-space:normal;box-sizing:border-box}.ct .luoi .cot.p{min-width:0;padding:0 1px}.ct .cot small{display:block;font:500 13px/1.35 var(--vi);color:var(--muted)}.ct .luoi .hg{flex:0 0 100%;box-sizing:border-box;display:block;margin:0;padding:9px 30px 9px 6px}.ct .luoi .hg .t{display:inline;font-size:21px;line-height:1.5}.ct .hg .y{padding-left:0}.ct .hg::after{right:8px;top:18px;width:8px;height:8px}}";document.head.appendChild(st);const b=e=>{const y=e.querySelector(".y");y.hidden=!y.hidden;e.setAttribute("aria-expanded",String(!y.hidden))};
 addEventListener("load",()=>{const h=document.querySelector(".vdhd"),c=h&&h.closest(".inner").querySelector(".ct");if(c)c.before(h)});document.addEventListener("click",e=>{const h=e.target.closest(".ct .hg");if(h&&!String(getSelection()))b(h)});document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".ct .hg")){e.preventDefault();e.stopPropagation();b(e.target)}},true)})();
 const NHAN=["之所以", "是因为", "原谅", "至于", "晚会"];
 goalsSlide=o=>{const cat=x=>{x=x.replace(/　/g," · ");const m=x.match(/^(.*?):\s*(<span.*|[\u4e00-\u9fff].*)$/s)||x.match(/^(.*) \(([\u4e00-\u9fff][^)]*)\)$/);return m?[m[1],m[2]]:[x,""]},
@@ -4651,28 +4652,28 @@ read(0,6,16,"课文 第2～3段",[
 add(LS(0),"注释 Chú thích",notesSlide([
  ["1","爱上","ài shàng","<b>上</b> đặt sau động từ: hành động <b>bắt đầu và tiếp diễn</b>, nhấn mạnh sự bắt đầu. "+z("医生让你休息，你怎么又看上书了？／他们两个人聊上天儿了。")]]));
 add(SEC(0,"语言点","Ngữ pháp"),"明明 Rõ ràng là …",`<div class="inner" id="g-mingming">${lab("语言点 1","明明","blue")}
- ${khungct([[[["S", "v", ""], ["明明", "k", ""], ["事实", "v", "điều rõ ràng"], ["，", "p", ""], ["相反的情况", "v", "hay có 可是 / 却 / 怎么"]], [[["你", "明明", "知道这道题怎么做", "，", "为什么不告诉我呢"], "Cậu rõ ràng biết làm bài này, sao không nói tớ?"], [["她", "明明", "知道自己错了", "，", "却还说自己对"], "Cô ấy rõ ràng biết mình sai, vậy mà còn bảo mình đúng."]]]])}
+ ${khungct([[[["S", "v", ""], ["明明", "k", ""], ["事实", "v", "điều rõ ràng"], ["，", "p", ""], ["相反的情况", "v", "hay có 可是 / 却 / 怎么"]], [[["你", "明明", "知道这道题怎么做", "，", "为什么不告诉我呢"], "Cậu biết thừa cách làm bài này, sao không bảo tớ?"], [["她", "明明", "知道自己错了", "，", "却还说自己对"], "Cô ấy biết rõ là mình sai mà vẫn cứ bảo mình đúng."]]]])}
  <div class="rule"><b>明明</b> là phó từ, nói về điều <b>rõ ràng là như vậy</b>. Trong câu ghép, vế có <b>明明</b> hoặc vế bên cạnh thường nêu một tình huống <b>trái ngược / khó hiểu</b>. <b>明明</b> cũng dùng được trong câu đơn.</div>
  ${glinks([[SITE+"ngu-phap/m6-12/","语法盒 · 语气副词：恰好、倒是、干脆、明明、总算","【新6.12】"]])}
  ${dm(0,"例句","Câu ví dụ")}
- <div class="grid g1"><div class="sentb"><p class="zh cau">这根本不是开会，<mark class="r">明明</mark>是聊天儿嘛！</p><div class="vi">Cái này đâu phải họp, rõ ràng là tán gẫu.</div></div><div class="sentb"><p class="zh cau">她<mark class="r">明明</mark>知道自己错了，可是却还说自己对，太气人了！</p><div class="vi">Cô ấy rõ ràng biết mình sai, vậy mà còn bảo mình đúng, tức thật.</div></div><div class="sentb"><p class="zh cau">他<mark class="r">明明</mark>是在欺骗你啊！</p><div class="vi">Anh ta rõ ràng là đang lừa cậu mà!</div></div></div>
+ <div class="grid g1"><div class="sentb"><p class="zh cau">这根本不是开会，<mark class="r">明明</mark>是聊天儿嘛！</p><div class="vi">Đây mà là họp gì, rõ ràng là đang buôn chuyện!</div></div><div class="sentb"><p class="zh cau">她<mark class="r">明明</mark>知道自己错了，可是却还说自己对，太气人了！</p><div class="vi">Cô ấy biết rõ là mình sai mà vẫn cứ bảo mình đúng, tức chết đi được!</div></div><div class="sentb"><p class="zh cau">他<mark class="r">明明</mark>是在欺骗你啊！</p><div class="vi">Rõ ràng là anh ta đang lừa cậu mà!</div></div></div>
  ${sub("试一试 · 根据示例，选择合适的提示，用“明明”将左右两部分连成一句话（theo sách）")}
  <p class="zh" style="font-size:21px;line-height:2">左：留学生　不喜欢那件衣服　把书包放在教室里了　是奶茶　知道五点钟见面<br>右：七点钟才来　是咖啡　找不到了　还要买　中国人<br>例：这明明是奶茶啊，你怎么说是咖啡呢？</p>
  ${Q([BQ("","他明明是留学生，你怎么说他是中国人呢？",["他明明是留学生，怎么说他是中国人？"],"（留学生 … 中国人）"),BQ("","你明明不喜欢那件衣服，为什么还要买呢？",["你明明不喜欢那件衣服，怎么还要买？"],"（不喜欢那件衣服 … 还要买）"),BQ("","我明明把书包放在教室里了，怎么找不到了呢？",["我明明把书包放在教室里了，怎么会找不到？"],"（把书包放在教室里了 … 找不到了）"),BQ("","他明明知道五点钟见面，怎么七点钟才来呢？",["他明明知道五点钟见面，为什么七点钟才来？"],"（知道五点钟见面 … 七点钟才来）")])}</div>`);
 
 add(SEC(0,"语言点","Ngữ pháp"),"出于 Xuất phát từ, vì",`<div class="inner" id="g-chuyu">${lab("语言点 2","出于……，……","blue")}
- ${khungct([[[["S", "b", "có thể bỏ"], ["出于", "k", ""], ["N", "v", "lý do"], ["，", "p", ""], ["做某事", "v", "việc làm"]], [[["", "出于", "种种原因", "，", "许多职员离开了这家公司"], "Vì nhiều lý do, rất nhiều nhân viên đã rời công ty này."], [["大家", "出于", "同情", "，", "纷纷捐钱给那个可怜的孩子"], "Mọi người vì thương cảm nên đua nhau quyên tiền cho đứa trẻ đáng thương ấy."]]]])}
+ ${khungct([[[["S", "b", "có thể bỏ"], ["出于", "k", ""], ["N", "v", "lý do"], ["，", "p", ""], ["做某事", "v", "việc làm"]], [[["", "出于", "种种原因", "，", "许多职员离开了这家公司"], "Vì nhiều lý do khác nhau, không ít nhân viên đã rời công ty này."], [["大家", "出于", "同情", "，", "纷纷捐钱给那个可怜的孩子"], "Vì thương đứa trẻ tội nghiệp ấy, mọi người thi nhau quyên góp tiền giúp em."]]]])}
  <div class="rule"><b>出于……，……</b> nghĩa là <b>vì một lý do nào đó mà làm việc gì</b>; thường dùng trong <b>văn viết</b>. Sau 出于 là danh từ chỉ lý do (<b>对…的 + 尊重 / 关心 / 同情</b>, <b>…考虑</b>, <b>好奇 / 礼貌</b>).</div>
  ${dm(0,"例句","Câu ví dụ")}
- <div class="grid g1"><div class="sentb"><p class="zh cau"><mark class="r">出于</mark>对他们的尊重，记者没有和他们讨论那个话题。</p><div class="vi">Vì tôn trọng họ, phóng viên không bàn về đề tài ấy.</div></div></div>
+ <div class="grid g1"><div class="sentb"><p class="zh cau"><mark class="r">出于</mark>对他们的尊重，记者没有和他们讨论那个话题。</p><div class="vi">Vì tôn trọng họ, phóng viên đã không nói đến đề tài đó.</div></div></div>
  ${sub("试一试 · 根据语境，用所给词语完成下面的句子（theo sách）")}
  ${Q([z("出于")+BQ("","对那个女人的好奇",["好奇"],"（那个女人　好奇）")+z("，他拨通了那个电话号码。"),z("出于")+BQ("","工作的需要",["工作需要"],"（工作　需要）")+z("，他必须每天都穿西装上班。"),z("出于健康的考虑，")+BQ("","他决定提前退休",["他想提前退休"],"（提前退休）")+z("。"),z("出于对他的关心，")+BQ("","我去医院看望了他",["我去医院看望他"],"（医院　看望）")+z("。")])}</div>`);
 
 add(SEC(0,"语言点","Ngữ pháp"),"之所以……，是因为…… Sở dĩ … là vì …",`<div class="inner" id="g-zhisuoyi">${lab("语言点 3","之所以……，是因为……","blue")}
- ${khungct([[[["S", "v", ""], ["之所以", "k", ""], ["结果", "v", "kết quả"], ["，", "p", ""], ["是因为", "k", ""], ["原因", "v", "nguyên nhân"]], [[["他", "之所以", "烦恼", "，", "是因为", "梦想总是实现不了"], "Sở dĩ anh ấy phiền não là vì ước mơ mãi không thành."], [["你", "之所以", "能成功", "，", "是因为", "有很多朋友帮助了你"], "Sở dĩ bạn thành công là vì có nhiều bạn bè giúp đỡ."]]]])}
+ ${khungct([[[["S", "v", ""], ["之所以", "k", ""], ["结果", "v", "kết quả"], ["，", "p", ""], ["是因为", "k", ""], ["原因", "v", "nguyên nhân"]], [[["他", "之所以", "烦恼", "，", "是因为", "梦想总是实现不了"], "Sở dĩ anh ấy buồn phiền là vì mãi không thực hiện được ước mơ."], [["你", "之所以", "能成功", "，", "是因为", "有很多朋友帮助了你"], "Sở dĩ bạn thành công là vì có nhiều bạn bè giúp đỡ."]]]])}
  <div class="rule">Nối hai vế có quan hệ <b>nhân quả</b>: <b>之所以</b> dẫn <b>kết quả</b>, <b>是因为</b> dẫn <b>nguyên nhân</b>. Cấu trúc này <b>nhấn mạnh nguyên nhân</b>.</div>
  ${dm(0,"例句","Câu ví dụ")}
- <div class="grid g1"><div class="sentb"><p class="zh cau">我<mark class="r">之所以</mark>伤心，<mark class="r">是因为</mark>我深深地爱上了她，她却不喜欢我。</p><div class="vi">Sở dĩ tôi đau lòng là vì tôi yêu cô ấy sâu đậm mà cô ấy lại không thích tôi.</div></div></div>
+ <div class="grid g1"><div class="sentb"><p class="zh cau">我<mark class="r">之所以</mark>伤心，<mark class="r">是因为</mark>我深深地爱上了她，她却不喜欢我。</p><div class="vi">Sở dĩ tôi đau lòng là vì tôi yêu cô ấy tha thiết, mà cô ấy lại không thích tôi.</div></div></div>
  ${sub("试一试 · 用“之所以……，是因为……”改写下面的句子（theo sách）")}
  ${Q([BQ("因为受了中国朋友的影响，所以我越来越在乎“面子”了。","我之所以越来越在乎“面子”，是因为受了中国朋友的影响。",["我之所以越来越在乎面子，是因为受到了中国朋友的影响。"]),BQ("火车票太难买了，我只好多花钱坐飞机回家。","我之所以多花钱坐飞机回家，是因为火车票太难买了。",["我之所以要多花钱坐飞机回家，是因为火车票太难买了。"]),BQ("因为他工作好，又有责任心，大家都选他当经理。","大家之所以都选他当经理，是因为他工作好，又有责任心。",["大家之所以选他当经理，是因为他工作好，又有责任心。"]),BQ("因为早上6点到7点人的记忆力最强，所以这是最适合学习的时间段。","早上6点到7点之所以是最适合学习的时间段，是因为这时人的记忆力最强。",["早上6点到7点之所以最适合学习，是因为这时人的记忆力最强。"])])}</div>`);
 
@@ -4683,7 +4684,7 @@ open(1,[["什么样的人让你觉得可以一起过一辈子？", "Người th�
 vocab(1);
 listen(1,"第一遍：这一部分主要说什么？","听一听 2 大意",pick(["两人频繁约会，结婚后幸福地过了四十多年", "两人频繁约会，可是结婚以后常常吵架", "“她”带“他”回到自己远方的故乡结了婚"],0),["听录音，选择正确答案","Nghe rồi chọn đáp án đúng","Gấp sách khi nghe."]);
 listen(1,"第二遍：判断对错","听一听 2 判断",tf([["这是“她”第一次听到男人在她面前说想家。", 1, ""], ["“她”认为想家的男人一定没有责任心。", 0, "她认为爱家的男人一定有责任心"], ["两个人一直聊到了咖啡馆关门的时间。", 1, ""], ["“她”后悔接受了“他”的邀请。", 0, "她觉得幸亏没拒绝，要不然就错过了"], ["结婚以后，两个人的爱慢慢变了。", 0, "他们之间的爱从来没有变过"]]),["听录音，判断对错","Nghe rồi chọn đúng (对) hay sai (错)","Vẫn chưa mở sách."]);
-listen(1,"按先后顺序排列","听一听 2 排序",`<div class="box"><div class="q">${qa([["A.",`每次去咖啡馆，“她”都替他要盐　${Bo("4")}`],["B.",`两个人开始频繁地约会　${Bo("3")}`],["C.",`“他”提出送“她”回家，她没有拒绝　${Bo("2")}`],["D.",`“她”觉得两个人的距离一下子拉近了　${Bo("1")}`],["E.",`“他”得病去世了　${Bo("6")}`],["F.",`两个人结了婚，幸福地过了四十多年　${Bo("5")}`]])}</div></div>`,["听录音，排列顺序","Nghe rồi sắp xếp theo thứ tự xảy ra","Viết số 1–6 vào ô."]);
+listen(1,"按先后顺序排列","听一听 2 排序",`<div class="box"><div class="q">${qa([["A.",`每次去咖啡馆，“她”都替他要盐　${Bo("4")}`],["B.",`两个人开始频繁地约会　${Bo("3")}`],["C.",`“他”提出送“她”回家，她没有拒绝　${Bo("2")}`],["D.",`“她”觉得两个人的距离一下子拉近了　${Bo("1")}`],["E.",`“他”得病去世了　${Bo("6")}`],["F.",`两个人结了婚，幸福地过了四十多年　${Bo("5")}`]])}</div></div>`,["听录音，排列顺序","Nghe rồi sắp xếp theo thứ tự xảy ra","Bấm vào câu theo thứ tự nghe được, bấm lại để bỏ."]);
 listen(1,"再听一遍：听词填空","听一听 2 填词",`<div class="box"><div class="q">${qa([["1.",`她${Bo("忽然")}觉得两个人的${Bo("距离")}一下子拉近了。于是她也跟他${Bo("说起")}了自己远方的${Bo("故乡")}。`],["2.",`当他提出${Bo("送")}她回家时，她${Bo("竟然")}没有${Bo("拒绝")}。`],["3.",`从那以后，两个人${Bo("频繁")}地约会，她${Bo("完全")}被他给${Bo("征服")}了。`],["4.",`${Bo("幸亏")}当时自己没拒绝他的邀请，${Bo("要不然")}就和他${Bo("错过")}了。`],["5.",`尽管四十多年中发生了很多变化，但是他们之间的爱${Bo("从来")}没有变过，${Bo("不管")}是富有还是${Bo("贫穷")}，始终相爱。`]])}</div></div>`,["听录音，填写词语","Nghe rồi điền từ nghe được","Gõ chữ Hán vào ô."]);
 read(1,16,22,"课文 第4段",[
  [8,"“她”为什么被感动？","Vì sao cô cảm động?",z("第一次听到男人在她面前说想家；她认为想家的男人爱家、有责任心。")],
@@ -4696,11 +4697,11 @@ read(1,22,30,"课文 第5～7段",[
  [14,"这段爱情的结果怎么样？","Mối tình này kết thúc ra sao?",z("幸福地过了四十多年，始终相爱，一直到他得病去世。")],
  [15,"故事没有结束的原因是什么？","Vì sao câu chuyện chưa kết thúc?",z("因为有那封信（遗言）。")]]);
 add(SEC(1,"语言点","Ngữ pháp"),"被／让／叫……给+VP Thêm 给 cho khẩu ngữ",`<div class="inner" id="g-gei">${lab("语言点 4","被／让／叫……给+VP","blue")}
- ${khungct([[[["N1", "v", "người, vật chịu"], ["被 / 让 / 叫", "k", ""], ["N2", "v", "ai, cái gì làm"], ["给", "k", "bỏ đi nghĩa không đổi"], ["V + 其他", "v", "kết quả"]], [[["我的自行车", "让", "同学", "给", "借走了"], "Xe đạp của tôi bị bạn mượn mất rồi."], [["他不小心", "叫", "狗", "给", "咬了一口"], "Anh ấy không cẩn thận bị chó cắn một cái."]]]])}
+ ${khungct([[[["N1", "v", "người, vật chịu"], ["被 / 让 / 叫", "k", ""], ["N2", "v", "ai, cái gì làm"], ["给", "k", "bỏ đi nghĩa không đổi"], ["V + 其他", "v", "kết quả"]], [[["我的自行车", "让", "同学", "给", "借走了"], "Xe đạp của tôi bị bạn mượn mất rồi."], [["他不小心", "叫", "狗", "给", "咬了一口"], "Anh ấy sơ ý nên bị chó cắn cho một cái."]]]])}
  <div class="rule">Thêm trợ từ <b>给</b> trước động từ của câu bị động để <b>khẩu ngữ hơn</b>, giọng mạnh hơn. <b>给</b> chỉ thêm sắc thái, nên đọc <b>nhẹ</b>; bỏ đi nghĩa câu <b>không đổi</b>.</div>
  ${glinks([[SITE+"ngu-phap/m5-33/","语法盒 · 被动句3：被／叫／让……给＋动词","【新5.33】"]])}
  ${dm(0,"例句","Câu ví dụ")}
- <div class="grid g1"><div class="sentb"><p class="zh cau">等老板赶到时，他已经被大雨<mark class="r">给</mark>淋透了。</p><div class="vi">Khi ông chủ đến nơi, anh ấy đã bị mưa lớn làm ướt sũng.</div></div></div>
+ <div class="grid g1"><div class="sentb"><p class="zh cau">等老板赶到时，他已经被大雨<mark class="r">给</mark>淋透了。</p><div class="vi">Lúc ông chủ chạy đến nơi thì anh ấy đã bị mưa xối ướt sũng.</div></div></div>
  ${sub("试一试 · 根据示例，用“被／让／叫……给+VP”造句（theo sách）　例：饺子　他们　吃 → 饺子让他们给吃光了。")}
  ${Q([BQ("窗户　大风　吹","窗户被大风给吹开了。",["窗户让大风给吹坏了。"],"（窗户 大风 吹）"),BQ("房间　我们　收拾","房间让我们给收拾干净了。",["房间被我们给收拾好了。"],"（房间 我们 收拾）"),BQ("我的邀请　她　拒绝","我的邀请被她给拒绝了。",["我的邀请让她给拒绝了。"],"（我的邀请 她 拒绝）"),BQ("杯子　弟弟　打","杯子叫弟弟给打碎了。",["杯子被弟弟给打碎了。"],"（杯子 弟弟 打）")])}</div>`);
 
@@ -4724,11 +4725,11 @@ add(LS(2),"注释 Chú thích",notesSlide([
  ["2","这一来","zhè yì lái","Nối hai câu hay hai đoạn: do tình huống phía trước mà có kết quả phía sau. Cũng nói "+z("这么／样一来、这（一）下")+". "+z("丈夫不在家，她又累病了，这（样／么）一来，孩子没人照顾了。／所有的考试都结束了，这（一）下，我可要好好儿放松放松了。")],
  ["★","《青年博览》","《Qīngnián Bólǎn》","Bài đọc trích từ tạp chí 《青年博览》, tác giả khuyết danh (佚名)."]]));
 add(SEC(2,"语言点","Ngữ pháp"),"至于 Còn về …",`<div class="inner" id="g-zhiyu">${lab("语言点 5","至于","blue")}
- ${khungct([[[["A", "v", "điều đã nói"], ["，", "p", ""], ["至于", "k", ""], ["B", "v", "việc liên quan"], ["，", "p", ""], ["说明", "v", "nói về B"]], [[["我要去广州工作了", "，", "至于", "什么时候去", "，", "还没决定"], "Tôi sẽ đến Quảng Châu làm việc, còn khi nào đi thì chưa quyết định."], [["这个字就该这样写", "，", "至于", "为什么", "，", "我也不知道"], "Chữ này cứ viết như thế, còn vì sao thì tôi cũng không biết."]]]])}
+ ${khungct([[[["A", "v", "điều đã nói"], ["，", "p", ""], ["至于", "k", ""], ["B", "v", "việc liên quan"], ["，", "p", ""], ["说明", "v", "nói về B"]], [[["我要去广州工作了", "，", "至于", "什么时候去", "，", "还没决定"], "Tôi sắp đến Quảng Châu làm việc, còn bao giờ đi thì chưa quyết định."], [["这个字就该这样写", "，", "至于", "为什么", "，", "我也不知道"], "Chữ này cứ viết như thế, còn vì sao thì tôi cũng không biết."]]]])}
  <div class="rule"><b>至于</b> là giới từ, dùng <b>sau khi đã nói xong một nội dung</b> để <b>dẫn sang một vấn đề liên quan khác</b>; hay đứng <b>đầu vế câu</b>.</div>
  ${glinks([[SITE+"ngu-phap/m6-14/","语法盒 · 介词：至于（引出对象）","【新6.14】"]])}
  ${dm(0,"例句","Câu ví dụ")}
- <div class="grid g1"><div class="sentb"><p class="zh cau">今天我们只讨论这个问题，<mark class="r">至于</mark>其他问题，以后再说。</p><div class="vi">Hôm nay chỉ bàn vấn đề này, còn các vấn đề khác để sau.</div></div></div>
+ <div class="grid g1"><div class="sentb"><p class="zh cau">今天我们只讨论这个问题，<mark class="r">至于</mark>其他问题，以后再说。</p><div class="vi">Hôm nay chúng ta chỉ bàn chuyện này thôi, còn những chuyện khác để sau hẵng nói.</div></div></div>
  ${sub("试一试 · 根据语境和变色词语提示，完成句子或对话（theo sách）")}
  ${Q([z("比赛的地点已经决定了，至于")+BQ("","比赛的时间",["比赛什么时候开始"])+z("，还没有决定。"),z("他说了今天一定回来，至于")+BQ("","几点回来",["什么时候回来"])+z("，他没说。"),z("新年晚会我们一定要表演节目，至于")+BQ("","表演什么节目",["演什么节目"])+z("，以后再商量。"),z("A：今天开会她来吗？B：我已经通知她开会了，至于")+BQ("","她来不来",["她会不会来"])+z("，我就不清楚了。")])}</div>`);
 
@@ -5814,7 +5815,66 @@ addEventListener("click",v=>{if(!nut(v))return;giu();cancelAnimationFrame(hen);c
 for(const n of ["wheel","touchmove"])addEventListener(n,tha,{passive:true});
 addEventListener("pointerdown",v=>{if(!nut(v))tha()},true);
 addEventListener("keydown",v=>{if(!"+=-_".includes(v.key))tha()},true);
-})()</script><!-- /giu cho co chu --><!-- co chu bai doc --><style>.slide p.zh[style*="font-size:18px"],.slide p.zh[style*="font-size:19px"],.slide p.zh[style*="font-size:20px"],.slide p.zh[style*="font-size:21px"],.slide p.zh[style*="font-size:22px"],.slide p.zh[style*="font-size:23px"]{font-size:clamp(21px,1.95vw,28px)!important}.slide p.zh[style*="font-size:19px;line-height:1.95"]{font-size:clamp(23px,2.1vw,30px)!important;line-height:1.85!important}</style><!-- /co chu bai doc --><!-- Học tiếp: ghi nhớ bài này trên máy học viên, do tools/build_site.py gắn khi ghép -->
+})()</script><!-- /giu cho co chu --><!-- co chu bai doc --><style>.slide p.zh[style*="font-size:18px"],.slide p.zh[style*="font-size:19px"],.slide p.zh[style*="font-size:20px"],.slide p.zh[style*="font-size:21px"],.slide p.zh[style*="font-size:22px"],.slide p.zh[style*="font-size:23px"]{font-size:clamp(21px,1.95vw,28px)!important}.slide p.zh[style*="font-size:19px;line-height:1.95"]{font-size:clamp(23px,2.1vw,30px)!important;line-height:1.85!important}</style><!-- /co chu bai doc --><!-- xep thu tu --><style>
+.slide .xtt{display:grid;gap:8px;margin:0}
+.slide .xtt .qi{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr) 46px;align-items:center;gap:0 14px;margin:0;padding:7px 12px 7px 18px;border:1.5px solid var(--line);border-radius:16px;background:var(--surface);cursor:pointer;user-select:none;-webkit-user-select:none;transition:background .15s,border-color .15s}
+.slide .xtt .qi .no{margin:0;padding:0;width:auto;min-width:0;font:600 17px/1 var(--vi);color:var(--muted)}
+.slide .xtt .qi .zh{margin:0;padding:0;font-size:clamp(21px,2.1vw,30px);line-height:1.4;min-width:0;max-width:none}
+.slide .xtt .o1,.slide .xtt .blank,.slide .xtt .dan{display:none!important}
+.xtt .so{width:42px;height:42px;box-sizing:border-box;justify-self:end;display:grid;place-items:center;border-radius:50%;border:2px dashed var(--line);color:var(--c);font:700 20px/1 var(--vi)}
+.xtt .qi.co{border-color:var(--c);background:var(--cs)}.xtt .qi.co .so{border:0;background:var(--c);color:var(--surface)}
+.xtt .qi.dung,.xtt .qi.goiy{border-color:var(--green);background:var(--green-s);cursor:default}.xtt .qi.dung .so{background:var(--green);color:var(--surface)}
+.xtt .qi.goiy .so{background:none;border:2px solid var(--green);color:var(--green)}
+.xtt .qi.sai{border-color:var(--coral);background:var(--coral-s)}.xtt .qi.sai .so{background:var(--coral);color:var(--surface)}
+.xtt .qi:focus-visible,.xttn button:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+@media(hover:hover){.xtt .qi:not(.dung,.goiy,.sai):hover{border-color:var(--c)}}
+.xttn{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.xttn button{min-height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--cs);color:var(--c);font:600 16px/1.2 var(--vi);cursor:pointer}
+.xttn .kt{background:var(--c);color:var(--surface)}.xttn button:disabled{opacity:.45;cursor:default}
+.xttn span{order:-1;margin-left:auto;margin-right:8px;font:600 16px/1.4 var(--vi);color:var(--muted)}.xttn span.ok{color:var(--green)}
+@media(max-width:600px){.slide .xtt .qi{grid-template-columns:20px minmax(0,1fr) 40px;gap:0 8px;padding:9px 10px 9px 12px}.xtt .so{width:38px;height:38px}.xttn button{padding:0 16px}.xttn span{flex:1 0 100%;margin:0}}
+</style><script>(()=>{let lan=0;
+document.querySelectorAll(".slide .q").forEach(q=>{
+ const R=[...q.querySelectorAll(":scope>.qi")],n=R.length;if(n<3)return;
+ const D=R.map(r=>{const f=r.querySelectorAll("input.fill");return f.length===1?+f[0].dataset.a:0});
+ if([...D].sort((a,b)=>a-b).some((v,i)=>v!==i+1)||!/排列顺序/.test(q.closest(".slide").textContent))return;
+ // trộn cố định; tránh xuôi, ngược và các cặp liền nhau
+ let h=7;for(const c of q.textContent)h=(h*31+c.charCodeAt(0))>>>0;
+ const rnd=()=>(h=(Math.imul(h,1664525)+1013904223)>>>0)/4294967296;
+ let P=R.map((_,i)=>i),tot=null,it=99;for(let k=0;k<300&&it;k++){const T=P.slice();for(let i=n-1;i;i--){const j=Math.floor(rnd()*(i+1));[T[i],T[j]]=[T[j],T[i]]}
+  const v=T.map(i=>D[i]),x=v.filter((a,i)=>a===i+1||(i&&Math.abs(a-v[i-1])===1)).length;if(x<it){it=x;tot=T}}
+ const L=tot.map(i=>({r:R[i],d:D[i],f:R[i].querySelector("input.fill"),v:0,gy:false}));
+ q.classList.add("xtt");
+ const bar=document.createElement("div");bar.className="xttn";
+ bar.innerHTML='<button type="button" class="kt">Kiểm tra</button><button type="button" class="gy">Gợi ý câu tiếp</button><button type="button" class="ll">Làm lại</button><span role="status"></span>';q.after(bar);
+ const [kt,gy,ll,bao]=bar.children;let cham=false;
+ L.forEach((o,i)=>{const no=o.r.querySelector(".no");if(no)no.textContent="ABCDEFGHIJ"[i];
+  const z=o.r.querySelector(".zh");z.childNodes.forEach(t=>{if(t.nodeType===3)t.data=t.data.replace(/[\s\u200b\u3000]+$/,"")});
+  o.so=document.createElement("b");o.so.className="so";o.r.append(o.so);o.r.setAttribute("role","button");o.r.tabIndex=0;q.append(o.r)});
+ const trong=()=>{for(let k=1;k<=n;k++)if(!L.some(o=>o.v===k))return k;return 0};
+ const xong=o=>o.gy||o.f.classList.contains("f-ok");
+ const xep=M=>{const y=new Map(L.map(o=>[o,o.r.getBoundingClientRect().top]));M.forEach(o=>q.append(o.r));
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  L.forEach(o=>{const d=y.get(o)-o.r.getBoundingClientRect().top;if(d)o.r.animate([{transform:`translateY(${d}px)`},{transform:"none"}],{duration:550,easing:"ease-in-out"})})};
+ const ve=()=>{L.forEach(o=>{const s=o.f.classList.contains("f-no");o.so.textContent=o.v||"";
+   for(const [c,b] of [["co",o.v],["dung",o.f.classList.contains("f-ok")],["goiy",o.gy],["sai",s]])o.r.classList.toggle(c,!!b);
+   o.r.setAttribute("aria-pressed",String(!!o.v))});
+  const con=L.filter(o=>!o.v).length,sai=L.filter(o=>o.f.classList.contains("f-no")).length,het=L.every(xong),g=L.filter(o=>o.gy).length;
+  kt.textContent=sai?"Sửa câu sai":"Kiểm tra";kt.disabled=het||(!sai&&con>0);gy.disabled=het;ll.disabled=con===n;
+  bao.classList.toggle("ok",het);bao.textContent=het?(g?`Đã xếp đúng, có ${g} câu gợi ý`:"Đúng hết"):sai?`Đúng ${L.filter(xong).length}/${n} câu`:con&&con<n?`Còn ${con} câu`:""};
+ const dat=(o,v)=>{o.v=v;o.f.value=v||"";o.f.classList.remove("f-ok","f-no")};
+ const cuoi=()=>{if(L.every(xong))xep([...L].sort((a,b)=>a.d-b.d))};
+ const bam=o=>{if(xong(o))return;dat(o,o.v?0:trong());ve()};
+ L.forEach(o=>{o.r.addEventListener("click",()=>bam(o));o.r.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();bam(o)}})});
+ kt.onclick=()=>{const S=L.filter(o=>o.f.classList.contains("f-no"));
+  if(S.length)S.forEach(o=>dat(o,0));else L.forEach(o=>{if(!o.gy)o.f.classList.add(o.v===o.d?"f-ok":"f-no")});ve();cuoi()};
+ gy.onclick=()=>{L.forEach(o=>{if(o.f.classList.contains("f-no"))dat(o,0)});
+  const o=L.filter(o=>!xong(o)&&o.v!==o.d).sort((a,b)=>a.d-b.d)[0];if(!o){L.forEach(o=>{if(!o.gy)o.f.classList.add("f-ok")});ve();cuoi();return}
+  const c=L.find(x=>x.v===o.d);if(c)dat(c,0);dat(o,o.d);o.gy=true;ve();cuoi()};
+ ll.onclick=()=>{L.forEach(o=>{dat(o,0);o.gy=false});ve();xep(L)};
+ ve();
+ if(lan++)q.closest(".slide").querySelectorAll("*").forEach(e=>{if(!e.children.length&&e.textContent.trim()==="Bấm vào câu theo thứ tự nghe được, bấm lại để bỏ.")e.remove()});
+});})()</script><!-- /xep thu tu --><!-- Học tiếp: ghi nhớ bài này trên máy học viên, do tools/build_site.py gắn khi ghép -->
 <script>(function(){var m=location.pathname.match(/^\/([^\/]+)\/(bai-\d+)\/$/);if(!m)return;try{var k='llTiep',s=JSON.parse(localStorage.getItem(k)||'{}');s[m[1]]=s._cuoi=m[1]+'/'+m[2]+'/';localStorage.setItem(k,JSON.stringify(s))}catch(e){}})();</script>
 <!-- 语法盒: mở điểm ngữ pháp theo #np-…, do tools/build_site.py gắn khi ghép -->
 <style>.lls-np{outline:3px solid #16949E!important;outline-offset:4px;border-radius:14px;transition:outline-color 1.2s}.lls-np.off{outline-color:transparent!important}</style>
@@ -5826,39 +5886,6 @@ function go(){var h=decodeURIComponent(location.hash);if(h.indexOf('#np-')!==0)r
  setTimeout(function(){var r=box.getBoundingClientRect(),y=scrollY+r.top-(r.height<innerHeight*.8?(innerHeight-r.height)/2:90);scrollTo({top:Math.max(0,y),behavior:'instant'});box.classList.add('lls-np');
   setTimeout(function(){box.classList.add('off')},2200);setTimeout(function(){box.classList.remove('lls-np','off')},3600)},700);}
 setTimeout(go,200);addEventListener('load',function(){setTimeout(go,100)});addEventListener('hashchange',go);})();</script>
-<!-- Nút về mục lục giáo trình, do tools/build_site.py gắn khi ghép -->
-<a class="lls-ve mo" href="../../giao-trinh/#fazhan-tc1" title="Về mục lục 发展汉语 中级 I" aria-label="Về mục lục 发展汉语 中级 I"><img src="/img/logo-hallo-128.png" alt="" width="26" height="26"><span>Về giáo trình</span></a>
-<style>.lls-ve{position:fixed;left:14px;bottom:14px;z-index:2147483000;display:flex;align-items:center;padding:3px;border-radius:999px;background:#fff;color:#2B2E45!important;
-border:1.5px solid #E3DFEE;text-decoration:none!important;font:700 13px/1 "Be Vietnam Pro",system-ui,-apple-system,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.1);opacity:.92;transition:opacity .2s,padding .3s}
-.lls-ve img{width:26px;height:26px;border-radius:50%;object-fit:contain;flex:none;background:#F7F5FB}
-.lls-ve span{max-width:0;overflow:hidden;white-space:nowrap;opacity:0;transition:max-width .3s,opacity .2s,margin .3s}
-.lls-ve.mo{opacity:1;padding-right:12px}.lls-ve.mo span{max-width:220px;opacity:1;margin-left:7px}
-@media (hover:hover){.lls-ve:hover{opacity:1;padding-right:12px}.lls-ve:hover span{max-width:220px;opacity:1;margin-left:7px}}
-.lls-ve:focus-visible{opacity:1;padding-right:12px}.lls-ve:focus-visible span{max-width:220px;opacity:1;margin-left:7px}
-/* điện thoại: cuộn xuống đọc thì nút lui đi cho khỏi che chữ, cuộn lên hoặc tới cuối bài thì hiện lại (28/12/2026) */
-@media (max-width:760px){.lls-ve{transition:opacity .2s,padding .3s,translate .2s}.lls-ve.an:not(:focus-visible){opacity:0;translate:0 14px;pointer-events:none}}
-/* bìa 中级综合: nút "Bắt đầu học" nằm góc trái thì nút này sang phải */
-@media (max-width:760px){.lls-ve.phai{left:auto!important;right:14px}}
-@media (prefers-reduced-motion:reduce){.lls-ve,.lls-ve span{transition:none}}
-@media print{.lls-ve{display:none}}</style>
-<script>(function(){const b=document.querySelector('.lls-ve');if(!b)return;
-const cu=new WeakMap();document.addEventListener('scroll',e=>{const t=e.target===document?document.scrollingElement:e.target;
- if(!t||!t.clientHeight||t.clientHeight<innerHeight*.5||t.clientWidth<innerWidth*.5)return;
- const y=t.scrollTop,c=cu.get(t)||0;if(Math.abs(y-c)<8)return;cu.set(t,y);
- b.classList.toggle('an',y>c&&y>60&&y+t.clientHeight<t.scrollHeight-40)},{passive:true,capture:true});
-setTimeout(()=>b.classList.remove('mo'),4000);
-function fit(){b.style.left=b.style.bottom='';
- ['prev','pg-chip'].forEach(id=>{const t=document.getElementById(id);if(!t||!t.getClientRects().length||getComputedStyle(t).visibility==='hidden')return;
-  const q=t.getBoundingClientRect(),m=b.getBoundingClientRect();
-  if(q.top<m.bottom&&q.bottom>m.top&&q.left<m.right&&q.right>m.left)b.style.bottom=(innerHeight-q.top+8)+'px'});
- const r=b.getBoundingClientRect();let x=14;
- document.elementsFromPoint(r.left+4,r.top+r.height/2).forEach(e=>{if(e===b||b.contains(e)||e===document.body||e===document.documentElement)return;
-  for(let p=e;p&&p!==document.body;p=p.parentElement){const c=getComputedStyle(p).position;if(c==='fixed'||c==='sticky'){const q=p.getBoundingClientRect();if(q.width<innerWidth*.6)x=Math.max(x,q.right+14);break}}});
- b.style.left=x+'px'}
-addEventListener('load',fit);addEventListener('resize',fit);setTimeout(fit,1500);
-const vao=document.querySelector('button.vao');if(vao&&window.IntersectionObserver)new IntersectionObserver(e=>{b.classList.toggle('phai',e[e.length-1].isIntersecting);setTimeout(fit,350)}).observe(vao);
-new MutationObserver(()=>setTimeout(fit,350)).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
-new MutationObserver(()=>setTimeout(fit,100)).observe(document.body,{childList:true})})();</script>
 <!-- Thanh tiến độ sang phải, do tools/build_site.py gắn khi ghép -->
 <style>#pg-chip,#pg-pan{left:auto!important;right:14px!important}#pg-pan{width:min(360px,calc(100vw - 28px))}
 body:has(#pg-chip) .nv-giao.nv-noi{bottom:calc(66px + env(safe-area-inset-bottom,0px))}
@@ -5870,5 +5897,30 @@ body:has(#pg-chip) .nv-giao.nv-noi{bottom:calc(66px + env(safe-area-inset-bottom
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>
 <!-- Thống kê lượt xem GoatCounter, do tools/build_site.py gắn khi ghép -->
 <script>window.goatcounter={path:function(){return location.pathname}}</script><script data-goatcounter="https://lyulaoshi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script>addEventListener('load',function(){try{if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone)||sessionStorage.getItem('gcApp'))return;sessionStorage.setItem('gcApp','1');var n=0,t=setInterval(function(){if(window.goatcounter&&goatcounter.count){clearInterval(t);goatcounter.count({path:'mo-bang-app',title:'Mở bằng app',event:true})}else if(++n>20)clearInterval(t)},500)}catch(e){}})</script>
-</body>
+<!-- quay ve --><style>
+.ve-ke{position:relative;flex:none;display:grid;place-items:center;width:40px;height:40px;margin:0 -6px 0 -8px;border-radius:50%;color:var(--ink);text-decoration:none;transition:background .15s,color .15s}
+.ve-ke::before{content:"";position:absolute;inset:-3px 0}
+@media(hover:hover){.ve-ke:hover{background:var(--coral-s);color:var(--coral)}}
+.ve-ke:active{background:var(--coral-s);color:var(--coral)}.ve-ke:focus-visible{outline:2px solid var(--sky,#4A84CF);outline-offset:-2px}
+.lls-ve{display:none!important}
+html #cotml .dau{cursor:pointer}#cotml .dau .len{display:flex;flex:1;align-items:baseline;gap:8px;min-width:0;border-radius:8px}
+#cotml .dau .len svg{flex:none;margin-left:auto;align-self:center;color:var(--muted);transition:color .15s,transform .15s}
+#cotml .dau .len:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+@media(hover:hover){#cotml .dau:hover .len svg{color:var(--coral);transform:translateY(-2px)}}
+@media(max-width:600px){.ve-ke{width:36px;margin:0 -4px 0 -6px}}
+@media print{.ve-ke{display:none}}
+</style><script>(()=>{
+const S=(d,w)=>`<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const a=document.createElement("a");a.className="ve-ke";a.href="https://lyulaoshi.com/giao-trinh/#fazhan-tc1";a.title="Về giáo trình";a.setAttribute("aria-label","Về giáo trình 发展汉语 中级综合 I");a.innerHTML=S("M19 12H5M11 6l-6 6 6 6",22);
+const bar=document.querySelector(".bar");bar.prepend(a);
+addEventListener("load",()=>setTimeout(()=>{
+ if(bar.firstElementChild!==a)bar.prepend(a);
+ const dau=document.querySelector("#cotml .dau"),l=document.createElement("div");
+ l.className="len";l.setAttribute("role","button");l.tabIndex=0;l.title="Lên đầu bài";l.setAttribute("aria-label","Mục lục bài học: lên đầu bài");
+ l.append(dau.querySelector("b"),dau.querySelector("span"));l.insertAdjacentHTML("beforeend",S("M12 19V5M6 11l6-6 6 6",18));dau.prepend(l);
+ const len=()=>{document.getElementById("toc").hidden=true;go(0,false);
+  if(SCROLL)[0,60,500].forEach(t=>setTimeout(()=>{if(cur===0||scrollY<innerHeight)scrollTo({top:0,behavior:"instant"})},t))};
+ dau.addEventListener("click",e=>{if(!e.target.closest(".dong"))len()});
+ l.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();len()}});
+},50))})()</script><!-- /quay ve --></body>
 </html>

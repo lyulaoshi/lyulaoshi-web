@@ -55,3 +55,9 @@
   ::view-transition-group(ll-menu){animation:none}
   ::view-transition-old(ll-menu),::view-transition-new(ll-menu){animation:none;mix-blend-mode:normal}
 }
+/* Trong app: thanh dính đầu trang dùng nền đặc thay lớp kính mờ, vì iPhone phải làm mờ lại từng khung hình khi cuộn (29/12/2026) */
+@media (display-mode:standalone) and (max-width:760px){
+  .top,.secnav,.tb,#bar.bar{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .top,.secnav{background:var(--ground)!important}
+  .tb,#bar.bar{background:var(--card)!important}
+}
