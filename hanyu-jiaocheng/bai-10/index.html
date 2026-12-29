@@ -1930,6 +1930,14 @@ setMode(pref!=="slide");
 </script>
 <!-- Học tiếp: ghi nhớ bài này trên máy học viên, do tools/build_site.py gắn khi ghép -->
 <script>(function(){var m=location.pathname.match(/^\/([^\/]+)\/(bai-\d+)\/$/);if(!m)return;try{var k='llTiep',s=JSON.parse(localStorage.getItem(k)||'{}');s[m[1]]=s._cuoi=m[1]+'/'+m[2]+'/';localStorage.setItem(k,JSON.stringify(s))}catch(e){}})();</script>
+<!-- Vuốt từ mép trái để quay lại, do tools/build_site.py gắn khi ghép -->
+<script id="ve-vuot">(function(){if(top!==self)return;const MEP=30,VE="../../giao-trinh/#hanyu-jiaocheng";let x=null,y=0;
+const lui=()=>window.navigation&&'canGoBack' in navigation?navigation.canGoBack:history.length>1;
+document.addEventListener('touchstart',e=>{const t=e.touches[0];x=null;if(e.touches.length!==1||t.clientX>MEP)return;x=t.clientX;y=t.clientY;
+ if(!document.documentElement.classList.contains('scroll')&&e.target.closest&&e.target.closest('#deck'))e.stopPropagation()},{passive:true,capture:true});
+document.addEventListener('touchcancel',()=>{x=null},{passive:true,capture:true});
+document.addEventListener('touchend',e=>{if(x===null)return;const t=e.changedTouches[0],dx=t.clientX-x,dy=Math.abs(t.clientY-y);x=null;
+ if(dx>70&&dy<dx*.6&&!lui())location.href=VE},{passive:true,capture:true})})();</script>
 <script>(function(){var s=document.getElementById('dSel');if(!s)return;var h=document.createElement('div');h.className='dchips';h.setAttribute('role','group');h.setAttribute('aria-label','Chọn phần nghe');[].forEach.call(s.options,function(o){var m=o.text.match(/^(.*?)\s*\((\d+)\)$/),b=document.createElement('button'),n=document.createElement('b');b.type='button';b.className='dchip';b.textContent=m?m[1]:o.text;if(m){n.textContent=m[2];b.appendChild(n);}b.setAttribute('aria-pressed',o.value===s.value);b.onclick=function(){s.value=o.value;s.dispatchEvent(new Event('change'));[].forEach.call(h.children,function(x){x.setAttribute('aria-pressed',x===b);});};h.appendChild(b);});var t=s.closest('.dtop');t.insertBefore(h,t.firstChild);})();</script>
 <script>(function(){const $=i=>document.getElementById(i),tv=$('tvBtn'),cuon=()=>document.documentElement.classList.contains('scroll');
 const ve=()=>{const c=!cuon(),t=c?'Tắt trình chiếu, về cuộn trang':'Trình chiếu';tv.setAttribute('aria-pressed',c);tv.setAttribute('aria-label',t);tv.title=t+' (phím F)'};
