@@ -977,6 +977,12 @@
 .quiz-opts, .blank-choices{flex-wrap:wrap !important;}
 .quiz-opts .opt-btn, .blank-choices .opt-btn{white-space:nowrap; flex:1 0 auto; width:auto;}
 </style>
+<style id="ve-mt-css">.ve-mt{position:relative;flex:none;display:grid!important;place-items:center;box-sizing:border-box;width:40px!important;height:40px!important;margin:0 -2px 0 -8px!important;padding:0!important;border:0;border-radius:50%;background:none;color:inherit!important;text-decoration:none!important;transition:background .15s}
+.ve-mt svg{display:block;width:22px!important;height:22px!important;margin:0}.ve-mt::before{content:"";position:absolute;inset:-3px 0}
+@media (hover:hover){.ve-mt:hover{background:color-mix(in srgb,currentColor 13%,transparent)}}.ve-mt:active{background:color-mix(in srgb,currentColor 18%,transparent)}
+.ve-mt:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+@media (max-width:600px){.ve-mt{width:36px!important;margin:0 -4px 0 -6px!important}}
+@media print{.ve-mt{display:none!important}}.ve-mt{margin:0!important;color:#F6EFDF!important}</style>
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" href="/img/favicon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="吕老师汉语盒"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -987,7 +993,7 @@
 <body>
 <div class="toolbar"><button id="btnZoomOut" title="Thu nhỏ chữ">A−</button><span class="zoomlabel" id="zoomLabel">100%</span><button id="btnZoomIn" title="Phóng to chữ">A+</button></div>
 <div class="shell" id="shell">
-<nav class="spine"><div class="spine-title">总复习<span class="vi">Ôn tập</span></div><div class="spine-rule"></div>
+<nav class="spine"><a class="ve-mt" href="../../giao-trinh/#yuedu" title="Về giáo trình" aria-label="Về giáo trình"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><div class="spine-title">总复习<span class="vi">Ôn tập</span></div><div class="spine-rule"></div>
 <button class="tab active" data-panel="tu-vung"><span class="num">00</span><span class="labelwrap"><span class="cn">词语</span><span class="vi">Từ vựng</span></span></button>
 <button class="tab" data-panel="mau-cau"><span class="num">01</span><span class="labelwrap"><span class="cn">语法</span><span class="vi">Ngữ pháp</span></span></button>
 <button class="tab" data-panel="trac-nghiem"><span class="num">02</span><span class="labelwrap"><span class="cn">选择题</span><span class="vi">Trắc nghiệm</span></span></button>

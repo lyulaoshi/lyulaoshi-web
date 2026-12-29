@@ -8,16 +8,6 @@ X-WR-TIMEZONE:Asia/Ho_Chi_Minh
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:cau-20261129@lyulaoshi.com
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20261129
-DTEND;VALUE=DATE:20261130
-SUMMARY:一方有难，八方支援。
-DESCRIPTION:Yì fāng yǒu nàn\, bā fāng zhīyuán.\nMột nơi gặp n
- ạn\, tám phương giúp sức.\n\nhttps://lyulaoshi.com/#hom-nay
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:cau-20261130@lyulaoshi.com
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20261130
@@ -7910,6 +7900,16 @@ DTEND;VALUE=DATE:20281229
 SUMMARY:一路顺风！
 DESCRIPTION:Yílù shùnfēng!\nChúc đi đường thuận buồm xuôi g
  ió!\n\nhttps://lyulaoshi.com/#hom-nay
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cau-20281229@lyulaoshi.com
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20281229
+DTEND;VALUE=DATE:20281230
+SUMMARY:身体健康，天天开心。
+DESCRIPTION:Shēntǐ jiànkāng\, tiāntiān kāixīn.\nChúc mạnh kho
+ ẻ\, ngày nào cũng vui.\n\nhttps://lyulaoshi.com/#hom-nay
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR
