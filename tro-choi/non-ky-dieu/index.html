@@ -137,6 +137,7 @@ main.big{max-width:none}
 @media (prefers-reduced-motion:reduce){.wh .rot{transition:none}.st::before,.st::after,.bd::before,.bu{animation:none!important}}
 .confetti{position:fixed;top:-14px;width:9px;height:14px;border-radius:2px;pointer-events:none;z-index:30}
 </style>
+<link rel="stylesheet" href="../khoi-dau.css?v=1">
 <link rel="stylesheet" href="/chung/dau-trang.css?v=8f80d16d">
 <script src="/chung/ban-day-du.js?v=ad69273e"></script>
 <link rel="stylesheet" href="/chung/mua-le.css?v=644e5fe9">
@@ -208,6 +209,7 @@ main.big{max-width:none}
 
 <footer class="wrap">Câu lấy từ đề ôn theo bài của trò Vượt ải · © 吕老师汉语盒 · Lyu Laoshi Chinese Box</footer>
 
+<script src="../tien-do.js?v=1"></script>
 <script src="../vuot-ai/de-tttc.js?v=3"></script>
 <script src="../vuot-ai/de-301.js?v=2"></script>
 <script src="../vuot-ai/de-301b.js?v=2"></script>
@@ -330,7 +332,7 @@ function endSent(gain){const s=G.list[G.i],t=TEAM[G.team][0];G.dist.forEach(c=>G
   AM.play('clear');confetti(60);say(gain?t+' giải đúng, được <b>'+gain+'</b> điểm!':'Đã mở hết chữ!');
   const b=mk('div','endb');b.append(mk('span','p',s.py));$('tray').append(b);TTS.say(s.z.replace(/[。？！]/g,''));paintCtrl()}
 function nextSent(){if(G.phase!=='done')return;G.i++;if(G.i>=G.list.length){finish();return}G.team=(G.team+1)%T;newSent()}
-function finish(){$('play').hidden=true;$('over').hidden=false;$('main').classList.remove('big');chrome(true);scrollTo(0,0);AM.play('win');confetti(120);
+function finish(){window.TCX&&TCX.xong();$('play').hidden=true;$('over').hidden=false;$('main').classList.remove('big');chrome(true);scrollTo(0,0);AM.play('win');confetti(120);
   const rank=G.score.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]),top=rank[0][0],win=rank.filter(r=>r[0]===top);
   $('overZh').textContent=win.length>1?'平局！':'胜利！';$('overT').textContent=win.length>1?win.map(r=>TEAM[r[1]][0]).join(' và ')+' hoà nhau':TEAM[win[0][1]][0]+' thắng';
   const P=$('podium');P.innerHTML='';[1,0,2,3].forEach(n=>{const r=rank[n];if(!r)return;const li=mk('li');li.style.setProperty('--tc',TEAM[r[1]][1]);li.style.setProperty('--h',['150px','105px','70px','44px'][n]);
@@ -351,6 +353,7 @@ addEventListener('keydown',e=>{if(!G||$('play').hidden||e.repeat||e.metaKey||e.c
 refresh();
 })();
 </script>
+<script src="../khoi-dau.js?v=1"></script>
 <script src="/chung/ve-gv.js?v=ef0825a9" defer></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>
 <!-- Thống kê lượt xem GoatCounter, do tools/build_site.py gắn khi ghép -->

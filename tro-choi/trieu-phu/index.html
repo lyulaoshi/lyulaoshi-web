@@ -110,6 +110,7 @@ h1{font-size:clamp(30px,4.6vw,46px);font-weight:800;line-height:1.1;margin:2px 0
 .confetti{position:fixed;top:-14px;width:9px;height:14px;border-radius:2px;pointer-events:none;z-index:30}
 @media (prefers-reduced-motion:reduce){.op.dung{animation:none}.confetti{display:none}}
 </style>
+<link rel="stylesheet" href="../khoi-dau.css?v=1">
 <link rel="stylesheet" href="/chung/dau-trang.css?v=8f80d16d">
 <script src="/chung/ban-day-du.js?v=ad69273e"></script>
 <link rel="stylesheet" href="/chung/mua-le.css?v=644e5fe9">
@@ -164,6 +165,7 @@ h1{font-size:clamp(30px,4.6vw,46px);font-weight:800;line-height:1.1;margin:2px 0
 
 <footer class="wrap">Câu hỏi lấy từ đề ôn theo bài của trò Vượt ải hoặc từ vựng đề cương HSK 2025 · © 吕老师汉语盒 · Lyu Laoshi Chinese Box</footer>
 
+<script src="../tien-do.js?v=1"></script>
 <script src="../hsk-words.js"></script>
 <script src="../vuot-ai/de-tttc.js?v=3"></script>
 <script src="../vuot-ai/de-301.js?v=2"></script>
@@ -266,7 +268,7 @@ function lock(){if(G.phase!=='q'||G.pick<0)return;G.phase='wait';paint();paintOp
     ctrl();paint()},FX?1800:300)}
 function nextQ(){if(G.phase!=='next')return;if(G.i+1>=G.set.length){over(lad()[G.i],'top');return}G.i++;ask()}
 function walk(){if(G.phase!=='q'||!G.i)return;over(lad()[G.i-1],'dung')}
-function over(v,why){G.phase='end';paint();ctrl();S.board.push({n:G.name,v,i:why==='top'?G.i+1:G.i});if(why==='top'){AM.play('win');confetti(150)}else if(v>0)AM.play('clear');
+function over(v,why){window.TCX&&TCX.xong();G.phase='end';paint();ctrl();S.board.push({n:G.name,v,i:why==='top'?G.i+1:G.i});if(why==='top'){AM.play('win');confetti(150)}else if(v>0)AM.play('clear');
   dlg(d=>{d.append(mk('div','big',why==='top'?'百万富翁！':why==='dung'?'见好就收':'可惜','zh'),mk('h2',null,why==='top'?G.name+' là triệu phú!':why==='dung'?G.name+' dừng cuộc chơi':G.name+' trả lời sai'),mk('div','tien',fmt(v)+' điểm'),
     mk('p',null,why==='sai'?(v>0?'Rơi về mốc an toàn.':'Chưa qua mốc an toàn nào, lần sau cố lên!'):'Leo được '+(why==='top'?G.set.length:G.i)+' câu.'),mk('h2',null,'Bảng vàng'),boardEl(G.name));
     const a=mk('button','btn gd','Mời người tiếp theo');a.type='button';a.onclick=()=>{close();askPlayer()};const b=mk('button','sbb','Kết thúc buổi chơi');b.type='button';b.onclick=finish;d.append(a,b)})}
@@ -296,6 +298,7 @@ addEventListener('keydown',e=>{if(!G||$('play').hidden||!$('dlg').hidden||e.repe
 paintSetup();
 })();
 </script>
+<script src="../khoi-dau.js?v=1"></script>
 <script src="/chung/ve-gv.js?v=ef0825a9" defer></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>
 <!-- Thống kê lượt xem GoatCounter, do tools/build_site.py gắn khi ghép -->

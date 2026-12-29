@@ -182,6 +182,7 @@ h1{font-size:clamp(30px,4.6vw,46px);font-weight:800;line-height:1.1;margin:2px 0
 
 <footer class="wrap">Câu hỏi lấy từ đề ôn theo bài của trò Vượt ải · © 吕老师汉语盒 · Lyu Laoshi Chinese Box</footer>
 
+<script src="../tien-do.js?v=1"></script>
 <script src="../vuot-ai/de-tttc.js?v=3"></script>
 <script src="../vuot-ai/de-301.js?v=2"></script>
 <script src="../vuot-ai/de-301b.js?v=2"></script>
@@ -313,7 +314,7 @@ function stuScreen(rm){chrome(false);show('stu');const carEl=$('carS');carEl.inn
     P.innerHTML='';const hud=mk('div','hud'),qc=mk('div','qc'),ops=mk('div','ops');P.append(hud,qc,ops);
     const secs=()=>Math.floor((Date.now()-t0)/1000);
     function drawHud(){const l=Math.max(0,rm.t-secs());hud.innerHTML='';hud.append(mk('span',null,'Câu '));hud.lastChild.append(mk('b',null,Math.min(i+1,exam.length)),document.createTextNode('/'+exam.length));if(streak>=3)hud.append(mk('span','combo','连击 ×'+streak,'zh'));const c=mk('span','sp'+(l<=10?' low':''));c.innerHTML=IC('dong-ho')+' <b>'+fmt(l)+'</b>';hud.append(c);if(l<=0)finish()}
-    function finish(){if(lock==='end')return;lock='end';clearInterval(timer);st.res[r]={c:good,t:Math.min(secs(),rm.t),ans};save();done(r,true)}
+    function finish(){if(lock==='end')return;window.TCX&&TCX.xong();lock='end';clearInterval(timer);st.res[r]={c:good,t:Math.min(secs(),rm.t),ans};save();done(r,true)}
     function ask(){if(i>=exam.length){finish();return}const q=exam[i],opts=seeded([q.ok,...q.bad],hash(q.id+'/'+sid(st.ten)));lock=false;qc.innerHTML='';qc.append(mk('small',null,q.k),mk('div','z',q.q,'zh'));ops.innerHTML='';
       opts.forEach(o=>{const b=mk('button','op',o,'zh');b.type='button';b.onclick=()=>{if(lock)return;lock=true;const ok=o===q.ok;b.classList.add(ok?'ok':'no');ans.push({i:q.id,pick:o});
           if(ok){good++;streak++;if(navigator.vibrate)navigator.vibrate(12)}else{streak=0;[...ops.children].find(x=>x.textContent===q.ok).classList.add('ok');if(navigator.vibrate)navigator.vibrate(60)}

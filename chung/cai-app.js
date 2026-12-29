@@ -119,6 +119,8 @@
       +T(x,y+39,t,(ds.length>4?'be':'nho')+(c||n==='sach-mo'?' dam':''))}).join('');
   const MN=[['nha','Trang chủ'],['sach','Giáo trình'],['the-bai','Luyện tập'],['xuc-xac','Trò chơi']];
   const nutHinh=(x,y,w,n,t)=>ic(n,x+9,y+5,18,'x')+T(x+33,y+19,t,'dam nho','start');
+  const nutBai=(x,y,w,t,c)=>R(x,y,w,24,8,c?'hv-nen':'hv-mo')+T(x+w/2,y+16,t,'nho dam'+(c?' trang':''));
+  const oBai=(y,n,t)=>'<circle class="hv-nen" cx="30" cy="'+(y+13)+'" r="9"/><path d="M26 '+(y+13)+'l3 3 5-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'+R(48,y,26,26,7,'hv-nen')+T(61,y+18,n,'dam trang')+T(84,y+18,t,'dam','start');
   function cachDung(){
     const buoc=[];
     if(!trongMay||matchMedia('(max-width:760px)').matches)buoc.push(
@@ -130,6 +132,14 @@
        x:'Vào '+K('Giáo trình')+', chọn cuốn đang học rồi bấm '+I('ghim-giay',' Ghim')+'.',
        p:'Lần sau bấm ô ở giữa menu là vào thẳng cuốn đó. Bấm Học tiếp để mở lại bài gần nhất.'});
     buoc.push(
+      {h:khung(R(12,10,256,130,14)+R(24,20,26,26,7,'hv-nen')+T(37,38,'1','dam trang')+T(60,38,'第一天','dam','start')
+         +nutBai(24,60,232,'Học bài',1)+nutBai(24,96,72,'Thẻ từ')+nutBai(104,96,72,'Chơi từ')+nutBai(184,96,72,'Hán tự')+sangR(20,56,240,32)),
+       x:'Ở mục lục của sách, bấm '+K('Học bài')+' để vào bài.',
+       p:'Thẻ từ để học từ mới, Chơi từ và Chơi Hán tự để ôn lại. Muốn về mục lục, em cuộn bài lên một chút rồi bấm nút logo ở góc dưới màn hình.'},
+      {h:khung(oBai(14,'1','第一天')+oBai(48,'2','入乡随俗')+sang(30,27,13)+sang(30,61,13)
+         +R(12,90,256,50,14)+nutBai(22,103,74,'Thẻ từ',1)+nutBai(103,103,74,'Chơi từ')+nutBai(184,103,74,'Hán tự')),
+       x:'Ôn nhiều bài một lúc: tích ô tròn ở đầu mỗi bài.',
+       p:'Thanh ôn gộp hiện ra ở dưới, em chọn Thẻ từ hoặc trò chơi. Ôn xong thì bấm Bỏ chọn.'},
       {h:khung('<image href="'+A+'" x="106" y="22" width="68" height="68"/>'+sang(186,84,17)+ic('lai',175,73,22,'x')+T(140,126,'Bài mới tự có trong app','dam')),
        x:'Cô thêm bài mới thì app tự cập nhật, em không phải cài lại.',
        p:'Chưa thấy bài mới hoặc thấy gì lạ? Em đóng hẳn app rồi mở lại nhé.'});

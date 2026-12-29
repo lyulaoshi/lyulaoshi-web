@@ -101,6 +101,7 @@ h1{font-size:clamp(30px,4.6vw,46px);font-weight:800;line-height:1.1;margin:2px 0
 .confetti{position:fixed;top:-14px;width:9px;height:14px;border-radius:2px;pointer-events:none;z-index:30}
 @media (prefers-reduced-motion:reduce){.hx.can polygon,.hx.moi polygon{animation:none}.hx{transition:none}.confetti{display:none}}
 </style>
+<link rel="stylesheet" href="../khoi-dau.css?v=1">
 <link rel="stylesheet" href="/chung/dau-trang.css?v=8f80d16d">
 <script src="/chung/ban-day-du.js?v=ad69273e"></script>
 <link rel="stylesheet" href="/chung/mua-le.css?v=644e5fe9">
@@ -154,6 +155,7 @@ h1{font-size:clamp(30px,4.6vw,46px);font-weight:800;line-height:1.1;margin:2px 0
 
 <footer class="wrap">Câu hỏi lấy từ đề ôn theo bài của trò Vượt ải hoặc từ vựng đề cương HSK 2025 · © 吕老师汉语盒 · Lyu Laoshi Chinese Box</footer>
 
+<script src="../tien-do.js?v=1"></script>
 <script src="../hsk-words.js"></script>
 <script src="../vuot-ai/de-tttc.js?v=3"></script>
 <script src="../vuot-ai/de-301.js?v=2"></script>
@@ -274,7 +276,7 @@ function noOne(){if(G.phase!=='q')return;showAns();AM.play('no');$('msg').textCo
 function next(){clearTimeout(timer);G.n++;G.turn=(G.turn+1)%T;if(G.n>=N){finish();return}ask()}
 function undo(){if(!G.last||G.phase==='end')return;clearTimeout(timer);const L=G.last;G.own[L.i]=L.prev;G.turn=L.turn;G.n=L.n;G.last=null;AM.play('unpick');
   G.phase='pick';const can=legal(G.win);paintMap(can);paintTeams();ctrl();$('msg').textContent='Đã hoàn tác, chọn lại ô khác.'}
-function finish(){clearTimeout(timer);G.phase='end';paintMap();paintTeams();ctrl();$('msg').textContent='Hết câu!';
+function finish(){window.TCX&&TCX.xong();clearTimeout(timer);G.phase='end';paintMap();paintTeams();ctrl();$('msg').textContent='Hết câu!';
   const rk=[...Array(T).keys()].map(t=>[t,score(t)]).sort((a,b)=>b[1]-a[1]),top=rk[0][1],win=rk.filter(r=>r[1]===top);AM.play('win');confetti(120);
   const d=$('dbox');d.innerHTML='';d.append(mk('div','big',win.length>1?'平局！':'胜利！','zh'),mk('h2',null,win.length>1?win.map(r=>TEAM[r[0]][0]).join(' và ')+' hoà nhau':TEAM[win[0][0]][0]+' làm chủ bản đồ'));
   const ul=mk('ol','rk');rk.forEach(([t,s],i)=>{const li=mk('li');li.style.setProperty('--tc',TEAM[t][1]);if(i===0)li.innerHTML=IC('cup');li.append(document.createTextNode(' '+TEAM[t][0]),mk('b',null,s+' điểm'));ul.append(li)});d.append(ul);
@@ -287,6 +289,7 @@ addEventListener('keydown',e=>{if(!G||$('play').hidden||!$('dlg').hidden||e.repe
 paintSetup();
 })();
 </script>
+<script src="../khoi-dau.js?v=1"></script>
 <script src="/chung/ve-gv.js?v=ef0825a9" defer></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>
 <!-- Thống kê lượt xem GoatCounter, do tools/build_site.py gắn khi ghép -->

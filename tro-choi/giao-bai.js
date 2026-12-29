@@ -61,7 +61,7 @@ const phut=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 const ra={GAME,KHO,maBai,link,linkBG,khoaKy,maHoa,doc,phut,b64,tuyChon:null,hs:null,xong:function(){}};
 
 /* ---------- Phần chạy trong game khi mở bằng link giao bài ---------- */
-const u=new URLSearchParams(location.search),laBG=/\/(fazhan-(sc2|tc1)|hanyu-jiaocheng)\/bai-\d+\//.test(location.pathname),
+const u=new URLSearchParams(location.search),laBG=/\/(fazhan-(sc2|tc1|tc2)|hanyu-jiaocheng)\/bai-\d+\//.test(location.pathname),
   g=laBG?'bai-giang':(location.pathname.match(/tro-choi\/([^/]+)\//)||[])[1];
 let bai=null,goi=[];try{if(u.get('giao')&&GAME[g]){goi=un64(u.get('giao'));bai=String(goi[0]||'').slice(0,60)||'Bài giao'}}catch(e){}
 if(!bai)return ra;

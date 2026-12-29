@@ -8,17 +8,6 @@ X-WR-TIMEZONE:Asia/Ho_Chi_Minh
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:cau-20261128@lyulaoshi.com
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20261128
-DTEND;VALUE=DATE:20261129
-SUMMARY:饭后百步走，活到九十九。
-DESCRIPTION:Fàn hòu bǎi bù zǒu\, huó dào jiǔshíjiǔ.\nĂn xong đ
- i trăm bước\, sống tới chín mươi chín.\n\nhttps://lyulaoshi.c
- om/#hom-nay
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:cau-20261129@lyulaoshi.com
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20261129
@@ -7911,6 +7900,16 @@ DTEND;VALUE=DATE:20281228
 SUMMARY:饮水思源。
 DESCRIPTION:Yǐn shuǐ sī yuán.\nUống nước nhớ nguồn.\n\nhttps:
  //lyulaoshi.com/#hom-nay
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cau-20281228@lyulaoshi.com
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20281228
+DTEND;VALUE=DATE:20281229
+SUMMARY:一路顺风！
+DESCRIPTION:Yílù shùnfēng!\nChúc đi đường thuận buồm xuôi g
+ ió!\n\nhttps://lyulaoshi.com/#hom-nay
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

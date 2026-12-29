@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thám tử chữ Hán 汉字侦探 – Trò chơi 吕老师汉语盒</title>
+<meta name="description" content="Trò chơi Thám tử chữ Hán: đọc lời khai ngắn, so với manh mối, tìm ra người nói dối. 6 vụ án luyện đọc hiểu tiếng Trung HSK 2–3.">
+<script>/*nen-sang*/(function(){var t='light';try{if(localStorage.getItem('cb-theme')==='dark')t='dark'}catch(e){}document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=ZCOOL+KuaiLe&display=swap">
+<link rel="stylesheet" href="../game.css?v=4">
+<script>try{const t=localStorage.getItem('cb-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+[hidden]{display:none!important}
+.screen{padding:26px 0}
+.eyebrow{font-family:var(--hz);color:var(--nhan);font-size:22px}
+h1{font-size:clamp(30px,4.6vw,46px);font-weight:800;line-height:1.1;margin-top:4px}
+.lead{color:var(--muted);max-width:40em;margin:10px 0 0}
+.dau{display:flex;gap:24px;align-items:center;justify-content:space-between}.dau svg.demo{width:210px;height:auto;flex:none}
+.panel{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:20px;margin-top:20px;display:grid;gap:14px}
+.panel h2{font-size:16px;font-weight:800}
+.how{margin:0;padding-left:20px;color:var(--muted);font-size:14.5px}.how b{color:var(--ink)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--muted);font-size:14px}
+[lang=zh]{font-family:var(--kai)}
+#play,#over{padding:14px 0}
+.tb{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-weight:800}
+.tb .day{margin-left:auto;display:flex;gap:6px}
+.tb button{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:14px;background:var(--card);color:var(--ink);box-shadow:var(--shadow);cursor:pointer}
+.mat{display:block;width:100%;height:auto}
+.rung{animation:rung .35s}@keyframes rung{25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+.sao{display:flex;gap:4px;justify-content:center;color:#E0A800}.sao .lli{width:40px;height:40px}.sao .co{fill:#FFC93C}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root{--nhan:#B4582A}:root[data-theme=dark]{--nhan:#F0A26B}
+.ho-so{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.ho-so .chip{display:grid;gap:2px;text-align:left;font:inherit;padding:16px;border:2px solid var(--line);border-radius:16px;background:var(--ground);color:var(--ink);cursor:pointer}
+.ho-so .chip[aria-pressed=true]{border-color:var(--nhan);background:var(--peach-s)}
+.ho-so b{font-family:var(--kai);font-size:25px;font-weight:400;line-height:1.35}.ho-so small{color:var(--muted);font-size:14px}
+.gach,.tu{text-decoration:underline dotted;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:#C0672F}
+.tu{display:inline;border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;cursor:help}
+.bang{--g:#FFFBF0;color:#33283A;padding:22px;border-radius:24px;border:8px solid #7E5733;background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.13) 0 2px,transparent 3px) 0 0/22px 22px,radial-gradient(circle at 70% 70%,rgba(70,35,10,.14) 0 2px,transparent 3px) 0 0/17px 17px,#BE9060;display:grid;gap:18px}
+.bang h2{font-size:15px;margin:0 0 9px;color:#2E1B0C;font-weight:800}
+.vu{background:var(--g);border-radius:6px;padding:14px 18px;box-shadow:0 4px 10px rgba(50,25,5,.28);border-top:5px solid #C0282E}
+.vu b{display:block;font-family:var(--kai);font-weight:400;font-size:29px;line-height:1.3;color:#A8232A}.vu p{margin:2px 0 0;font-size:23px;line-height:1.55}
+.nguoi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.manh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.the{position:relative;background:var(--g);border-radius:6px;padding:14px;box-shadow:0 4px 10px rgba(50,25,5,.28);cursor:pointer;outline:4px solid transparent;outline-offset:-1px;transition:outline-color .15s,transform .15s}
+.the:before{content:"";position:absolute;left:50%;top:-6px;width:13px;height:13px;margin-left:-6px;border-radius:50%;background:#D13B45;box-shadow:0 2px 3px rgba(0,0,0,.35)}
+.the.chon{outline-color:#C0282E;transform:translateY(-3px)}
+.the p{margin:0;font-size:21px;line-height:1.6}.the .dich,.vu .dich{font:400 14px/1.5 var(--vi);color:#6B5A48;margin-top:5px}
+.the .o{display:flex;align-items:center;gap:10px;margin-bottom:6px}.the .o .mat{width:58px;flex:none;border-radius:50%;background:#E9DCC4}.the .o b{font-family:var(--kai);font-weight:400;font-size:24px}
+.nutc{display:flex;align-items:center;gap:8px;min-height:44px;margin:10px 0 0;padding:0 14px 0 10px;border:2px solid #CDB995;border-radius:12px;background:#fff;color:#33283A;font:700 14px var(--vi);cursor:pointer}
+.nutc i{width:20px;height:20px;border:2px solid #A48C66;border-radius:50%;flex:none}.manh .nutc i{border-radius:6px}
+.nutc[aria-pressed=true]{background:#C0282E;border-color:#C0282E;color:#fff}.nutc[aria-pressed=true] i{border-color:#fff;background:#fff;box-shadow:inset 0 0 0 4px #C0282E}
+.manh .the{background:#F2F7FA}.manh .nh{font:800 13px var(--vi);color:#39657D;display:block;margin-bottom:4px}
+.k-lich{border-top:14px solid #D13B45}.k-bien{background:#24604B!important;color:#fff}.k-bien .nh{color:#C6EBDA!important}.k-bien .dich{color:#D6EFE4!important}.k-bien .tu{text-decoration-color:#FFD36B}
+.k-may{border:solid #33283A;border-width:12px 5px}.k-ve{background:#FFE9B8!important;border-left:6px dashed #BE9060}.k-hd{background:#fff!important;border-bottom:6px dotted #BE9060}
+.dich{display:none}.xong .dich{display:block}.xong .the{cursor:default}.xong .nutc{display:none}
+.the.doi{outline-color:#C0282E}.the.that{opacity:.82}
+.dau-moc{position:absolute;right:10px;top:12px;padding:3px 9px;border:3px solid #C0282E;border-radius:8px;color:#C0282E;font:400 22px var(--hz);transform:rotate(9deg);background:rgba(255,251,240,.9)}
+.the.that .dau-moc{border-color:#24795A;color:#24795A;font-size:16px;border-width:2px}
+.chot{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;gap:14px;margin-top:14px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--card);border-radius:18px 18px 0 0;box-shadow:0 -8px 24px rgba(43,46,69,.15)}
+.chot p{flex:1;margin:0;font-weight:700;font-size:15px;line-height:1.45}.chot .btn{min-height:48px;flex:none}.chot .btn:disabled{opacity:.45;cursor:default}
+.kl{background:var(--g);border-radius:10px;padding:18px;text-align:center;box-shadow:0 4px 10px rgba(50,25,5,.28)}.kl h2{font-size:24px;color:#A8232A;margin:6px 0}.kl p{margin:4px auto;max-width:40em}.kl [lang=zh]{font-size:23px;line-height:1.55}
+.kl .hang{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}.kl .btn{min-height:48px}.kl .btn.sec{background:#fff;color:#33283A;border:2px solid #CDB995;box-shadow:none}.kl .btn.pri{background:#33283A;color:#fff}
+.tim{display:flex;align-items:center;gap:3px;color:var(--coral)}.tim .mat-luot{color:var(--faint)}
+.tra{position:fixed;z-index:30;max-width:calc(100vw - 24px);padding:9px 14px;border-radius:12px;background:#33283A;color:#fff;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.35);pointer-events:none}.tra b{color:#FFD36B;margin-right:6px}
+@media (max-width:900px){.nguoi{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.bang{padding:14px 11px;border-width:5px;border-radius:18px;gap:16px}.nguoi,.manh{grid-template-columns:1fr;gap:13px}.the{padding:12px 13px}.the .o{margin-bottom:2px}.the .o .mat{width:46px}.nguoi .the .nutc{position:absolute;right:10px;top:12px;margin:0}.manh .the{display:grid;grid-template-columns:1fr auto;column-gap:10px;align-items:center}.manh .nh,.manh .dich{grid-column:1/-1}.manh .nutc{margin:0}.vu b{font-size:25px}.vu p{font-size:21px}#play{padding-bottom:0}.chot{margin:12px -16px 0;gap:10px}.chot p{font-size:13.5px}footer{margin-top:0}}
+.lien{white-space:nowrap}
+</style>
+<link rel="stylesheet" href="../khoi-dau.css?v=1">
+<link rel="stylesheet" href="/chung/dau-trang.css?v=8f80d16d">
+<script src="/chung/ban-day-du.js?v=ad69273e"></script>
+<link rel="stylesheet" href="/chung/mua-le.css?v=644e5fe9">
+<script src="/chung/mua-le.js?v=937c0d59" defer></script>
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" href="/img/favicon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="吕老师汉语盒"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<link rel="canonical" href="https://lyulaoshi.com/tro-choi/tham-tu/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="吕老师汉语盒 · Lyu Laoshi Chinese Box"><meta property="og:locale" content="vi_VN"><meta property="og:title" content="Thám tử chữ Hán 汉字侦探 – Trò chơi 吕老师汉语盒"><meta property="og:description" content="Trò chơi Thám tử chữ Hán: đọc lời khai ngắn, so với manh mối, tìm ra người nói dối. 6 vụ án luyện đọc hiểu tiếng Trung HSK 2–3."><meta property="og:url" content="https://lyulaoshi.com/tro-choi/tham-tu/"><meta property="og:image" content="https://lyulaoshi.com/img/og-chia-se.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand lld" href="../../" aria-label="Về trang chủ Lyu Laoshi Chinese Box"><span class="lld-logo logo" aria-hidden="true"><span class="lld-hop"><i class="lld-than"></i><i class="lld-nap"></i><i class="lld-bb"></i></span></span><span class="lld-ten"><span class="lld-zh" lang="zh">吕老师<span>汉语盒</span></span><span class="lld-en"><em>Lyu Laoshi</em> Chinese Box</span></span></a>
+  <nav class="crumb"><a href="../../" class="hide-s">Trang chủ</a><a href="../">游戏盒 Trò chơi</a><button class="themebtn" id="themeBtn" type="button" aria-label="Chuyển giao diện sáng / tối"></button></nav>
+</div></header>
+
+<main class="wrap">
+  <section class="screen" id="setup">
+    <div class="dau"><div>
+      <div class="eyebrow">汉字侦探</div><h1>Thám tử chữ Hán</h1>
+      <p class="lead">Bốn người, chỉ một người nói dối, và đó là thủ phạm. Đọc lời khai, soi manh mối rồi chỉ ra người đó.</p></div>
+      <svg class="demo" viewBox="0 0 210 150" aria-hidden="true"><rect width="210" height="150" rx="22" fill="#B98A57"/><path d="M52 44 158 38M52 44l52 62 54-68" stroke="#D13B45" stroke-width="3" fill="none"/><g><rect x="24" y="24" width="58" height="66" rx="4" fill="#FFFBF0" transform="rotate(-5 52 56)"/><circle cx="52" cy="50" r="13" fill="#F3CDA8"/><path d="M38 48c0-18 28-18 28 0-10-6-18-6-28 0z" fill="#2B2430"/><path d="M34 80c2-16 34-16 36 0z" fill="#2E9E73"/><rect x="130" y="20" width="58" height="58" rx="4" fill="#FFFBF0" transform="rotate(6 158 48)"/><path d="M142 40h32M142 50h32M142 60h20" stroke="#A9977C" stroke-width="4" stroke-linecap="round"/></g><circle cx="104" cy="98" r="27" fill="#DDF0F7" stroke="#33283A" stroke-width="7"/><path d="m124 118 20 20" stroke="#33283A" stroke-width="11" stroke-linecap="round"/><text x="104" y="109" text-anchor="middle" font-size="30" font-family="STKaiti,KaiTi,serif" fill="#C0282E">谁</text><g fill="#D13B45"><circle cx="52" cy="26" r="5"/><circle cx="160" cy="22" r="5"/></g></svg>
+    </div>
+    <div class="panel">
+      <h2>Chọn vụ án</h2>
+      <div class="ho-so" id="dsVu"></div>
+      <ul class="how"><li>Chạm vào từ có <u class="gach">gạch chấm</u> để xem pinyin và nghĩa.</li><li>Chọn <b>một người</b> và <b>đủ manh mối</b> chứng minh người đó nói dối.</li><li>Có 3 lượt buộc tội.</li></ul>
+      <div class="acts"><button class="btn hot" id="startBtn" type="button">Bắt đầu điều tra <svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=5ed4bfb2#kinh-lup"></use></svg></button></div>
+    </div>
+  </section>
+  <section id="play" hidden>
+    <div class="tb"><span id="luot"></span><span class="day"><button type="button" id="soundBtn" aria-label="Bật / tắt âm thanh"></button><button type="button" id="quitBtn" aria-label="Thoát vụ án"><svg class="lli" aria-hidden="true"><use href="/chung/ic.svg?v=5ed4bfb2#sai"></use></svg></button></span></div>
+    <div class="bang" id="bang"></div>
+    <div class="chot" id="chot"><p id="loiNhan" aria-live="polite"></p><button type="button" class="btn hot" id="toBtn">Buộc tội</button></div>
+  </section>
+</main>
+<div class="tra" id="tra" role="status" hidden></div>
+
+<footer><div class="wrap">© 吕老师汉语盒 · Lyu Laoshi Chinese Box</div></footer>
+<script src="../tien-do.js?v=1"></script>
+<script src="../vuot-ai/am.js"></script>
+<script src="../mat-nguoi.js?v=3"></script>
+<script src="vu-an.js?v=1"></script>
+<script>
+(function(){
+const $=i=>document.getElementById(i),IC=(n,c)=>'<svg class="lli '+(c||'')+'" aria-hidden="true"><use href="/chung/ic.svg?v=5ed4bfb2#'+n+'"></use></svg>',V=VU_AN;
+const chu=t=>t.replace(/\[([^|\]]+)\|([^|]+)\|([^\]]+)\]((?:<\/b>)?)([。，、：]?)/g,'<span class="lien"><button type="button" class="tu" data-p="$2" data-v="$3">$1</button>$5</span>$4');   // dấu câu đi liền với từ, không rớt xuống dòng riêng
+let vu=0,ai=-1,ms=new Set,mang=3,xong=false,G=0;
+function dsVu(){$('dsVu').innerHTML=V.map((v,i)=>'<button type="button" class="chip" aria-pressed="'+(i===vu)+'" data-i="'+i+'"><small>Vụ '+(i+1)+' · '+v.muc+'</small><b lang="zh">'+v.ten+'</b><small>'+v.vi+'</small></button>').join('')}
+$('dsVu').onclick=e=>{const b=e.target.closest('.chip');if(b){vu=+b.dataset.i;dsVu()}};
+const loa=()=>$('soundBtn').innerHTML=IC(AM.on?'loa':'loa-tat');
+function dem(){$('luot').innerHTML='<span class="tim" aria-label="Còn '+mang+' lượt buộc tội">'+[0,1,2].map(i=>IC(i<mang?'tim':'tim-vo',i<mang?'co':'mat-luot')).join('')+'</span>'}
+function nhan(t){const n=V[vu].dung;$('loiNhan').textContent=t||(ai<0?'Ai đang nói dối?':ms.size<n?'Chọn manh mối chứng minh ('+ms.size+'/'+n+')':'Đủ chứng cứ rồi, buộc tội '+V[vu].nguoi[ai].ten+'?');$('toBtn').disabled=ai<0||ms.size!==n}
+function mo(){const v=V[vu];ai=-1;ms=new Set;mang=3;xong=false;$('setup').hidden=true;$('play').hidden=false;$('chot').hidden=false;$('bang').classList.remove('xong');
+  $('bang').innerHTML='<div class="vu"><b lang="zh">'+v.ten+'</b><p lang="zh">'+chu(v.chuyen)+'</p><p class="dich">'+v.chuyenVi+'</p></div>'
+   +'<div><h2>Lời khai</h2><div class="nguoi">'+v.nguoi.map((n,i)=>'<div class="the" data-n="'+i+'"><div class="o">'+MAT(n.ve)+'<b lang="zh">'+n.ten+'</b></div><p lang="zh">'+chu(n.loi)+'</p><p class="dich">'+n.vi+'</p><button type="button" class="nutc" aria-pressed="false"><i></i>Nghi ngờ</button></div>').join('')+'</div></div>'
+   +'<div><h2>Manh mối (cần '+v.dung+')</h2><div class="manh">'+v.manh.map((m,i)=>'<div class="the k-'+m.k+'" data-m="'+i+'"><span class="nh">'+m.t+'</span><p lang="zh">'+chu(m.z)+'</p><p class="dich">'+m.vi+'</p><button type="button" class="nutc" aria-pressed="false"><i></i>Dùng</button></div>').join('')+'</div></div>';
+  dem();loa();nhan();scrollTo(0,0)}
+function to(){document.querySelectorAll('.the').forEach(t=>{const c=t.dataset.n!=null?+t.dataset.n===ai:ms.has(+t.dataset.m);t.classList.toggle('chon',c);t.querySelector('.nutc').setAttribute('aria-pressed',c)})}
+$('bang').onclick=e=>{if(e.target.closest('.tu')||xong)return;const t=e.target.closest('.the');if(!t)return;
+  if(t.dataset.n!=null)ai=ai===+t.dataset.n?-1:+t.dataset.n;
+  else{const m=+t.dataset.m;if(ms.has(m))ms.delete(m);else{if(ms.size>=V[vu].dung)ms.delete([...ms][0]);ms.add(m)}}
+  AM.play('choose');to();nhan()};
+$('toBtn').onclick=()=>{const v=V[vu],dungNguoi=ai===PH(v),dungM=v.can.every(c=>ms.has(c));
+  if(dungNguoi&&dungM){AM.play('ok');ket(true);return}
+  mang--;dem();AM.play('no');const b=$('bang');b.classList.remove('rung');void b.offsetWidth;b.classList.add('rung');
+  if(!mang){ket(false);return}
+  nhan(dungNguoi?'Đúng là người đáng ngờ, nhưng manh mối này chưa chứng minh được. Còn '+mang+' lượt.':v.nguoi[ai].ten+' nói thật. Đọc lại lời khai và so với manh mối. Còn '+mang+' lượt.')};
+function PH(v){return v.nguoi.findIndex(n=>n.ten===v.pham)}
+function ket(thang){const v=V[vu],p=PH(v),b=$('bang');xong=true;b.classList.add('xong');$('chot').hidden=true;window.TCX&&TCX.xong();
+  document.querySelectorAll('.the').forEach(t=>{t.classList.remove('chon');if(t.dataset.n!=null){const d=+t.dataset.n===p;t.classList.add(d?'doi':'that');t.insertAdjacentHTML('beforeend','<span class="dau-moc">'+(d?'假话':'真话')+'</span>')}else if(v.can.includes(+t.dataset.m))t.classList.add('doi')});
+  const d=document.createElement('div');d.className='kl';d.tabIndex=-1;
+  d.innerHTML=(thang?'<div class="sao" aria-label="'+mang+' trên 3 sao">'+[0,1,2].map(i=>IC(i<mang?'sao':'sao-rong',i<mang?'co':'')).join('')+'</div>':'')+'<h2>'+(thang?'Phá án thành công!':'Hết lượt, thủ phạm là '+v.nguoi[p].ten)+'</h2><p lang="zh">'+v.giai+'</p><p>'+v.giaiVi+'</p><p class="nho">'+v.kia+'</p><div class="hang">'
+   +(vu+1<V.length?'<button type="button" class="btn hot" data-a="tiep">Vụ tiếp theo '+IC('sau')+'</button>':'')+'<button type="button" class="btn '+(vu+1<V.length?'sec':'hot')+'" data-a="lai">Chơi lại vụ này</button><button type="button" class="btn sec" data-a="ds">Chọn vụ khác</button></div>';
+  b.prepend(d);d.onclick=e=>{const a=(e.target.closest('[data-a]')||{dataset:{}}).dataset.a;if(!a)return;if(a==='tiep')vu++;if(a==='ds')ve();else mo()};scrollTo({top:0,behavior:'instant'});d.focus({preventScroll:true})}
+function ve(){dsVu();$('play').hidden=true;$('setup').hidden=false;scrollTo(0,0)}
+$('startBtn').onclick=()=>{AM.unlock&&AM.unlock();mo()};$('quitBtn').onclick=ve;$('soundBtn').onclick=()=>{AM.toggle();loa()};
+/* tra từ */
+document.addEventListener('click',e=>{const t=$('tra'),b=e.target.closest('.tu');clearTimeout(G);if(!b){t.hidden=true;return}
+  t.innerHTML='<b>'+b.dataset.p+'</b>'+b.dataset.v;t.hidden=false;const r=b.getBoundingClientRect(),w=t.offsetWidth;t.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w/2))+'px';t.style.top=(r.top>110?r.top-t.offsetHeight-8:r.bottom+8)+'px';G=setTimeout(()=>t.hidden=true,3500)});
+addEventListener('scroll',()=>$('tra').hidden=true,{passive:true});
+dsVu();
+})();
+</script>
+<script src="../khoi-dau.js?v=1"></script>
+<script src="/chung/ve-gv.js?v=ef0825a9" defer></script>
+<script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>
+<!-- Thống kê lượt xem GoatCounter, do tools/build_site.py gắn khi ghép -->
+<script>window.goatcounter={path:function(){return location.pathname}}</script><script data-goatcounter="https://lyulaoshi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script>addEventListener('load',function(){try{if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone)||sessionStorage.getItem('gcApp'))return;sessionStorage.setItem('gcApp','1');var n=0,t=setInterval(function(){if(window.goatcounter&&goatcounter.count){clearInterval(t);goatcounter.count({path:'mo-bang-app',title:'Mở bằng app',event:true})}else if(++n>20)clearInterval(t)},500)}catch(e){}})</script>
+</body>
+</html>

@@ -103,7 +103,8 @@ function ghi(id,r){if(!S)return;const o=S.it[id]||(S.it[id]={x:0,d:null,t:''});
 const daDoc=i=>!!S.doc[i], daLam=id=>!!(S.it[id]&&S.it[id].x);
 function ve(){if(!dock)return;
   const nd=CFG.sections.filter((s,i)=>daDoc(i)).length,nl=CFG.items.filter(it=>daLam(it.id)).length;
-  CFG.sections.forEach((s,i)=>s.el.classList.toggle('nv-read',daDoc(i)));CFG.items.forEach(it=>it.el.classList.toggle('nv-done',daLam(it.id)));
+  CFG.sections.forEach((s,i)=>s.el.classList.toggle('nv-read',daDoc(i)));
+  const khoi=new Map();CFG.items.forEach(it=>khoi.set(it.el,(khoi.has(it.el)?khoi.get(it.el):true)&&daLam(it.id)));khoi.forEach((x,el)=>el.classList.toggle('nv-done',x));   // một khối nhiều câu: xong hết mới đánh dấu
   const du=nd===CFG.sections.length&&nl===CFG.items.length;
   dock.querySelector('#nvD').textContent=nd+'/'+CFG.sections.length;dock.querySelector('#nvL').textContent=nl+'/'+CFG.items.length;
   dock.querySelector('.nv-thanh i').style.width=((nd+nl)/(CFG.sections.length+CFG.items.length)*100)+'%';
@@ -130,7 +131,7 @@ function conThieu(){
   return true;
 }
 function nop(){
-  if(conThieu())return;
+  if(!S.ma&&conThieu())return;   // đã có mã thì luôn xem lại được, kể cả khi bài được thêm câu sau này
   if(!S.ma){
     const cham=CFG.items.filter(it=>S.it[it.id].d!==null),dung=cham.filter(it=>S.it[it.id].d===1).length;
     const xem=CFG.items.filter(it=>S.it[it.id].d!==1&&S.it[it.id].t).slice(0,15).map(it=>[CFG.items.indexOf(it)+1,S.it[it.id].t,S.it[it.id].d===0?0:1]);   // 0 = sai / chưa khớp, 1 = câu tự viết
@@ -206,12 +207,41 @@ function khungSlide(){
   if(NHIEM.v==='am'){const s=document.createElement('script');s.src='/chung/nhiem-vu-am.js?v=c515be29';document.head.append(s);return}   // giao riêng ngữ âm & từ mới
   if(NHIEM.v==='nghe'||NHIEM.v==='dich'){const s=document.createElement('script');s.src='/chung/nhiem-vu-nghe.js?v=6f5422f3';document.head.append(s);return}   // giao riêng nghe viết / dịch Việt – Trung
   const cuon=document.getElementById('mScroll');if(cuon&&cuon.getAttribute('aria-pressed')!=='true')cuon.click();   // nhiệm vụ: đọc kiểu cuộn
-  const ten=s=>{const h=s.querySelector('h1,h2');return (h?h.textContent:'').trim().slice(0,40)||'Trang '+(slides.indexOf(s)+1)};
+  const HN=/\/hanyu-jiaocheng\//.test(location.pathname),lay=f=>{try{return f()}catch(e){return undefined}};   // 汉语教程: trang bài tập không có h2, lấy tên trang ở SL
+  const ten=s=>{const h=s.querySelector('h1,h2'),i=slides.indexOf(s),t=HN&&!h&&(lay(()=>SL)||[])[i];return (h?h.textContent:t?String(t.title).replace(/<[^>]+>/g,''):'').trim().slice(0,40)||'Trang '+(i+1)};
   // nhiều trang không tự tô đáp án đã bấm: tô viền để học viên biết mình đã chọn (không báo đúng / sai)
   const kieu=document.createElement('style');kieu.textContent='.opt.nv-chon-r,.slot.nv-chon-r{outline:3px solid #3B87D6;outline-offset:1px}';document.head.append(kieu);
   const items=[];let n=0;
   const them=(el,s,loai)=>{const it={id:'k'+(++n),el,label:ten(s)+' · câu '+(items.filter(x=>x.s===s).length+1),s,loai};items.push(it);return it};
+  /* 汉语教程 (29/12/2026): nối từ với ảnh, ghép cụm từ / hỏi đáp, xếp thành câu cũng là câu phải làm. Mã riêng 'a…' để mã 'k…' của bài làm dở không lệch.
+     Chỉ chấm lần đầu; nối nhầm thì ghi là sai rồi vẫn phải nối đúng mới xong. Nhận kết quả qua lớp .chon / .dung / .sai của khung bài. */
+  const laiHN=[];let na=0;
+  const themHN=(el,s,nhan)=>{const it={id:'a'+(++na),el,label:ten(s)+' · '+nhan,s,loai:'ghep'};items.push(it);return it};
+  function ghepHN(s){
+    s.querySelectorAll('.noia').forEach(g=>{const m={};g.querySelectorAll('.noia-o').forEach(o=>{m[o.dataset.w]=themHN(g,s,o.dataset.w)});
+      g.addEventListener('click',e=>{const b=e.target.closest('.noia-the,.noia-o'),c=g.querySelector('.chon');if(!b||!c||b.classList.contains('dung'))return;
+        const la=b.classList.contains('noia-the');if(c===b||c.classList.contains('noia-the')===la)return;
+        const w=(la?b:c).dataset.w,o=(la?c:b).dataset.w,it=m[w];if(it)ghi(it.id,w===o?{xong:true,dung:true,v:1}:{dung:false,tl:w+' → ảnh '+o})},true);
+      laiHN.push(()=>Object.keys(m).forEach(w=>{if(!daLam(m[w].id))return;const tim=k=>[...g.querySelectorAll(k)].find(x=>x.dataset.w===w&&!x.classList.contains('dung')),t=tim('.noia-the'),o=tim('.noia-o');if(t&&o){t.click();o.click()}}))});
+    // nghe rồi chọn ảnh: chỉ biết từ đang hỏi khi đã chọn đúng (.dung), lúc đó xem trước đấy có chọn nhầm (.sai) không; mở lại trang thì trò bắt đầu lượt mới, câu đã xong vẫn tính
+    s.querySelectorAll('.ngh').forEach(g=>{const m={};(lay(()=>Object.keys(ANH).filter(w=>VAUD[w]))||[]).forEach(w=>{m[w]=themHN(g,s,w)});
+      document.addEventListener('click',e=>{const b=e.target.closest('.ngh-o');if(!b||!g.contains(b))return;const d=g.querySelector('.ngh-luoi .dung'),it=d&&m[d.dataset.w];if(!it||daLam(it.id))return;
+        const x=g.querySelector('.ngh-luoi .sai');if(x)ghi(it.id,{dung:false,tl:'nghe '+d.dataset.w+' → ảnh '+x.dataset.w});ghi(it.id,{xong:true,dung:true,v:1})})});
+    const T=s.querySelector('#ccT'),P_=s.querySelector('#ccP'),cap=T&&P_&&(lay(()=>CC_GHEP)||{}).cap;
+    if(cap){const g=T.parentNode,ds=cap.map(x=>themHN(g,s,x[0]));let c=null;
+      g.addEventListener('click',e=>{const b=e.target.closest('.cc-o');c=b&&!b.classList.contains('dung')?g.querySelector('.chon'):null},true);   // bấm vào ô đã ghép xong thì không tính
+      g.addEventListener('click',e=>{const b=e.target.closest('.cc-o');if(!b||!c||b===c||b.parentNode===c.parentNode||(b.parentNode!==T&&b.parentNode!==P_))return;
+        const t=b.parentNode===T?b:c,p=t===b?c:b,it=ds[[...T.children].indexOf(t)];if(!it||p.classList.contains('chon'))return;
+        ghi(it.id,t.classList.contains('dung')?{xong:true,dung:true,v:1}:{dung:false,tl:t.textContent+' → '+p.textContent})});
+      laiHN.push(()=>ds.forEach((it,i)=>{if(!daLam(it.id))return;const t=T.children[i],p=[...P_.children].find(x=>x.textContent===cap[i][2]&&!x.classList.contains('dung'));if(t&&p&&!t.classList.contains('dung')){t.click();p.click()}}))}
+    const C=s.querySelector('#ccC'),cau=C&&lay(()=>CC_CAU);
+    if(cau&&cau.length){const ds=cau.map((x,i)=>themHN(C,s,'câu '+(i+1)));
+      C.addEventListener('click',e=>{const d=e.target.closest('.cc-dong'),it=d&&ds[[...C.children].indexOf(d)];if(!it||!e.target.closest('.cc-o')||!/ (dung|sai)$/.test(' '+d.className))return;
+        const v=[...d.querySelectorAll('.cc-xep .cc-o')].map(x=>x.textContent);ghi(it.id,{xong:true,dung:d.classList.contains('dung'),tl:v.join(''),v})});
+      laiHN.push(()=>ds.forEach((it,i)=>{const v=daLam(it.id)&&S.it[it.id].v,d=C.children[i];if(!Array.isArray(v)||!d)return;v.forEach(t=>{const x=[...d.querySelectorAll('.cc-roi .cc-o')].find(y=>y.textContent===t);if(x)x.click()})}))}
+  }
   slides.forEach(s=>{
+    if(HN)ghepHN(s);
     s.querySelectorAll('.opts,.pos').forEach(g=>{const it=them(g.closest('.qi,.q')||g,s,'chon');it.g=g;
       g.addEventListener('click',e=>{const o=e.target.closest('.opt,.slot');if(o){g.querySelectorAll('.opt,.slot').forEach(x=>x.classList.toggle('nv-chon-r',x===o));ghi(it.id,{xong:true,dung:o.hasAttribute('data-ok'),tl:o.textContent.trim(),v:[...g.querySelectorAll('.opt,.slot')].indexOf(o)})}})});
     s.querySelectorAll('input.fill').forEach(f=>{const it=them(f.closest('.blank')||f,s,'dien');it.f=f;const a=f.dataset.a||'';
@@ -241,7 +271,9 @@ function khungSlide(){
     const s=document.createElement('span');s.className='nv-bao';s.setAttribute('role','status');s.textContent=loi;b.parentNode.appendChild(s);setTimeout(()=>s.remove(),3000);return}},true);
   bat({title:tenBai,sections:slides.map(s=>({el:s,name:ten(s)})),items});
   // mở lại trang: hiện lại câu đã chọn, đã điền (bài làm trước 16/12/2026 chưa lưu v thì dò theo t)
-  if(S)items.forEach(it=>{const r=S.it[it.id];if(!r)return;
+  if(S&&laiHN.length)setTimeout(()=>{const A=HTMLMediaElement.prototype,cu=A.play,H=lay(()=>AM),hu=H&&H.play;A.play=()=>Promise.resolve();if(H)H.play=()=>{};   // bày lại ô đã ghép, không phát tiếng
+    try{laiHN.forEach(f=>f())}finally{lay(()=>BT.dung());A.play=cu;if(H)H.play=hu}},60);
+  if(S)items.forEach(it=>{const r=S.it[it.id];if(!r||it.loai==='ghep')return;
     if(it.g){const ds=[...it.g.querySelectorAll('.opt,.slot')];let o=ds[r.v];
       if(!o){const k=r.d===1?ds.filter(x=>x.hasAttribute('data-ok')):ds.filter(x=>r.t&&x.textContent.trim().slice(0,60)===r.t);if(k.length===1)o=k[0]}
       if(o)o.click()}

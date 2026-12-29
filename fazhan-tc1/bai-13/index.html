@@ -6074,7 +6074,7 @@ add(PS,"七、二十年前后 Bảng so sánh",`<div class="inner">${EXL("七")}
  <div class="box"><h3>${z("20年后")}</h3>${["母亲的饺子","好友的存折","妻子的字条"].map((t,i)=>`<p class="zh" style="font-size:21px">（${i+1}）${t}<br>原因：${Bo(["母亲坐12个小时火车送来，是母爱","在最困难的时候给了他信任","在手术前给了他勇气"][i],"wide",[])}</p>`).join("")}</div></div>
  <p class="tip">${z("讨论：你的三件事是什么？为什么？你同意“人生最重要的是真情”这句话吗？")} Lý do viết khác đáp án mẫu vẫn được.</p></div>`);
 add(PS,"八、阅读理解 Đọc hiểu：佛在哪儿",`<div class="inner">${EXL("八")}${H("八",z("阅读短文，并按要求完成练习"))}
- <div class="box"><p class="zh" style="font-size:19px;line-height:1.95"><b>佛在哪儿</b><br>有一个年轻人和母亲在一起生活。母亲总是努力地工作，而年轻人什么都不干，他觉得那是浪费时间。他很信佛（fó），听说远方有一个老和尚（héshang）对佛学很有研究，他决定去向他学习佛学。他走了很远很远的路，终于找到了那位老和尚。他问：“请您告诉我佛在哪里？”老和尚告诉他：“那个夜里为你光脚开门的人，就是你想找的佛。”<br>于是，年轻人开始寻找为自己光脚开门的佛。他找了许多年，可是没有一个人为他光脚开门，有的人根本不给他开门。他又失望又难过，开始想家，他决定回家看母亲。<br>一天深夜，年轻人终于回到了家，他刚一敲门，门就开了，母亲一下子抱住了儿子：“我的儿子，你可回来了，妈妈好想你啊！”冬天的夜晚，天气很冷，母亲却光着脚。年轻人一下子抱着头发全变白了的母亲哭了。他知道自己找到了真正的佛。<br>经历了许多事以后，人的想法会变：原来觉得重要的，可能变得不重要了；而原来被自己忽视了的，却可能是最宝贵的。</p></div>
+ <div class="box"><p class="zh" style="font-size:19px;line-height:1.95"><b>佛在哪儿</b><br>　　有一个年轻人和母亲在一起生活。母亲总是努力地工作，而年轻人什么都不干，他觉得那是浪费时间。他很信佛（fó），听说远方有一个老和尚（héshang）对佛学很有研究，他决定去向他学习佛学。他走了很远很远的路，终于找到了那位老和尚。他问：“请您告诉我佛在哪里？”老和尚告诉他：“那个夜里为你光脚开门的人，就是你想找的佛。”<br>　　于是，年轻人开始寻找为自己光脚开门的佛。他找了许多年，可是没有一个人为他光脚开门，有的人根本不给他开门。他又失望又难过，开始想家，他决定回家看母亲。<br>　　一天深夜，年轻人终于回到了家，他刚一敲门，门就开了，母亲一下子抱住了儿子：“我的儿子，你可回来了，妈妈好想你啊！”冬天的夜晚，天气很冷，母亲却光着脚。年轻人一下子抱着头发全变白了的母亲哭了。他知道自己找到了真正的佛。<br>　　经历了许多事以后，人的想法会变：原来觉得重要的，可能变得不重要了；而原来被自己忽视了的，却可能是最宝贵的。</p></div>
  ${sub("1. 快速阅读短文，判断下面的句子是否符合短文的意思（○ / ×）")}
  <div class="box"><div class="q">${[["年轻人不工作，是因为他怕累。",false],["年轻人想学习佛学。",true],["老和尚没有告诉年轻人佛在哪里。",false],["因为没有找到佛，年轻人开始想家了。",true],["年轻人的母亲一听到敲门声，马上给他开了门。",true],["年轻人明白了母亲就是他要找的“佛”。",true],["生活会改变人们的想法。",true]].map((r,i)=>qi(`(${i+1})`,`${z(r[0])} <span class="opts">${yn(r[1])}</span>`)).join("")}</div></div>
  ${sub("2. 认真阅读短文，并回答问题")}
@@ -7088,7 +7088,22 @@ document.addEventListener("click",ev=>{const o=ev.target.closest&&ev.target.clos
 </script>
 <script>(()=>{const r=document.documentElement,b=document.getElementById("tNen"),ve=()=>{b.title=r.dataset.theme==="dark"?"Bật nền sáng":"Bật nền tối";b.setAttribute("aria-label",b.title)};ve();
 b.onclick=()=>{const t=r.dataset.theme==="dark"?"light":"dark";r.dataset.theme=t;try{localStorage.setItem("bai-nen",t)}catch(e){}ve()};b.addEventListener("keydown",e=>{if(e.key===" ")e.stopPropagation()})})()</script>
-<!-- dien thoai 2 --><style>@media(max-width:600px){.slide .lab{flex-wrap:nowrap;border-radius:22px;max-width:100%;box-sizing:border-box;padding-right:14px}.slide .lab>*{flex:none}.slide .lab>.vn{flex:0 1 auto;min-width:0;font-size:16px;line-height:1.35;text-wrap:balance}.slide .lab>.pg-cnt:not(.giao){display:none}html.nutbia #pg-chip{opacity:0;pointer-events:none;transform:translateY(80px)}}</style><script>addEventListener("load",()=>{const b=document.querySelector(".cover-slide button");if(b&&window.IntersectionObserver)new IntersectionObserver(e=>document.documentElement.classList.toggle("nutbia",e[e.length-1].isIntersecting)).observe(b)})</script><!-- /dien thoai 2 --><!-- Học tiếp: ghi nhớ bài này trên máy học viên, do tools/build_site.py gắn khi ghép -->
+<!-- dien thoai 2 --><style>@media(max-width:600px){.slide .lab{flex-wrap:nowrap;border-radius:22px;max-width:100%;box-sizing:border-box;padding-right:14px}.slide .lab>*{flex:none}.slide .lab>.vn{flex:0 1 auto;min-width:0;font-size:16px;line-height:1.35;text-wrap:balance}.slide .lab>.pg-cnt:not(.giao){display:none}html.nutbia #pg-chip{opacity:0;pointer-events:none;transform:translateY(80px)}}</style><script>addEventListener("load",()=>{const b=document.querySelector(".cover-slide button");if(b&&window.IntersectionObserver)new IntersectionObserver(e=>document.documentElement.classList.toggle("nutbia",e[e.length-1].isIntersecting)).observe(b)})</script><!-- /dien thoai 2 --><!-- giu cho co chu --><script>(()=>{let e=null,y=0,luc=0,hen=0;
+const khung=()=>document.documentElement.classList.contains("scroll")?document.scrollingElement:document.querySelector(".slide.on");
+const nut=t=>t.target.closest&&t.target.closest("#zIn,#zOut");
+const chon=()=>{const h=document.querySelector("header"),t=(h?h.getBoundingClientRect().bottom:0)+8,b=innerHeight*.8,i=innerHeight*.35;let g=null,d=1e9;const dinh=x=>{for(;x&&!x.matches(".slide");x=x.parentElement)if(/sticky|fixed/.test(getComputedStyle(x).position))return true};
+ for(const s of document.querySelectorAll(".slide")){const r=s.getBoundingClientRect();if(!r.height||r.bottom<t||r.top>b)continue;
+  for(const x of s.querySelectorAll("*")){if(x.closest("svg"))continue;const q=x.getBoundingClientRect();if(!q.height||q.height>160||q.top<t||q.top>b)continue;const k=Math.abs(q.top-i);if(k<d&&!dinh(x)){d=k;g=x}}
+  if(!g)g=s}
+ return g};
+const giu=()=>{const k=khung();if(!e||!k||!e.isConnected)return;const d=e.getBoundingClientRect().top-y;if(Math.abs(d)>1)k.scrollTo({top:k.scrollTop+d,behavior:"instant"})};
+const tha=()=>{e=null};
+addEventListener("click",v=>{if(!nut(v))return;if(!e||performance.now()-luc>1500){e=chon();if(e)y=e.getBoundingClientRect().top}luc=performance.now()},true);
+addEventListener("click",v=>{if(!nut(v))return;giu();cancelAnimationFrame(hen);const f=()=>{if(!e||performance.now()-luc>500)return;giu();hen=requestAnimationFrame(f)};hen=requestAnimationFrame(f)});
+for(const n of ["wheel","touchmove"])addEventListener(n,tha,{passive:true});
+addEventListener("pointerdown",v=>{if(!nut(v))tha()},true);
+addEventListener("keydown",v=>{if(!"+=-_".includes(v.key))tha()},true);
+})()</script><!-- /giu cho co chu --><!-- co chu bai doc --><style>.slide p.zh[style*="font-size:18px"],.slide p.zh[style*="font-size:19px"],.slide p.zh[style*="font-size:20px"],.slide p.zh[style*="font-size:21px"],.slide p.zh[style*="font-size:22px"],.slide p.zh[style*="font-size:23px"]{font-size:clamp(21px,1.95vw,28px)!important}.slide p.zh[style*="font-size:19px;line-height:1.95"]{font-size:clamp(23px,2.1vw,30px)!important;line-height:1.85!important}</style><!-- /co chu bai doc --><!-- Học tiếp: ghi nhớ bài này trên máy học viên, do tools/build_site.py gắn khi ghép -->
 <script>(function(){var m=location.pathname.match(/^\/([^\/]+)\/(bai-\d+)\/$/);if(!m)return;try{var k='llTiep',s=JSON.parse(localStorage.getItem(k)||'{}');s[m[1]]=s._cuoi=m[1]+'/'+m[2]+'/';localStorage.setItem(k,JSON.stringify(s))}catch(e){}})();</script>
 <!-- 语法盒: mở điểm ngữ pháp theo #np-…, do tools/build_site.py gắn khi ghép -->
 <style>.lls-np{outline:3px solid #16949E!important;outline-offset:4px;border-radius:14px;transition:outline-color 1.2s}.lls-np.off{outline-color:transparent!important}</style>
@@ -7138,7 +7153,7 @@ new MutationObserver(()=>setTimeout(fit,100)).observe(document.body,{childList:t
 body:has(#pg-chip) .nv-giao.nv-noi{bottom:calc(66px + env(safe-area-inset-bottom,0px))}
 @media (max-width:600px){#pg-chip{max-width:calc(100vw - 76px)!important}body:has(#pg-chip) .lls-ve.mo{padding-right:3px}body:has(#pg-chip) .lls-ve.mo span{max-width:0;opacity:0;margin-left:0}}</style>
 <!-- Nhiệm vụ học tập, do tools/build_site.py gắn khi ghép -->
-<link rel="stylesheet" href="/chung/ic.css?v=0fb5dc3e"><link rel="stylesheet" href="/chung/nhiem-vu.css?v=cda760a6"><script src="/chung/nhiem-vu.js?v=0249c888"></script>
+<link rel="stylesheet" href="/chung/ic.css?v=0fb5dc3e"><link rel="stylesheet" href="/chung/nhiem-vu.css?v=cda760a6"><script src="/chung/nhiem-vu.js?v=935f0492"></script>
 <script src="/chung/giao-chan.js?v=e727f6e9"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>
 <!-- Thống kê lượt xem GoatCounter, do tools/build_site.py gắn khi ghép -->

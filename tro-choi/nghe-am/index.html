@@ -54,6 +54,7 @@ h1{font-size:clamp(30px,4.6vw,44px);font-weight:800;line-height:1.1;margin-top:4
 .review li{background:var(--ground);border-radius:14px;padding:8px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .review li small{color:var(--muted);flex-basis:100%}
 </style>
+<link rel="stylesheet" href="../khoi-dau.css?v=1">
 <link rel="stylesheet" href="/chung/dau-trang.css?v=8f80d16d">
 <script src="/chung/ban-day-du.js?v=ad69273e"></script>
 <link rel="stylesheet" href="/chung/mua-le.css?v=644e5fe9">
@@ -218,6 +219,7 @@ $('quitBtn').onclick=()=>{clearTimeout(hen);may.pause();$('play').hidden=true;$(
 $('loa').onclick=()=>cur&&phat(cur.f,$('loa'));
 })();
 </script>
+<script src="../khoi-dau.js?v=1"></script>
 <script src="/chung/ve-gv.js?v=ef0825a9" defer></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>
 <!-- Thống kê lượt xem GoatCounter, do tools/build_site.py gắn khi ghép -->
