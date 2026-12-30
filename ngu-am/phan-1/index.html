@@ -619,7 +619,7 @@ main :is(#consonantCards,#vowelCards,#thanh-mau)>.consonantCard .vocabChip .py{f
 main :is(#consonantCards,#vowelCards,#thanh-mau)>.consonantCard .vocabChip .mn{font-size:15.5px}
 }
 </style>
-<link rel="stylesheet" href="/chung/ngu-am-chieu.css?v=3a112a0f">
+<link rel="stylesheet" href="/chung/ngu-am-chieu.css?v=a9d69567">
 <link rel="stylesheet" href="/chung/ngu-am-moi.css?v=2c23f57f">
 <link rel="stylesheet" href="/chung/nhiem-vu.css?v=cda760a6">
 <style id="ve-mt-css">.ve-mt{position:relative;flex:none;display:grid!important;place-items:center;box-sizing:border-box;width:40px!important;height:40px!important;margin:0 -2px 0 -8px!important;padding:0!important;border:0;border-radius:50%;background:none;color:inherit!important;text-decoration:none!important;transition:background .15s}
@@ -650,7 +650,6 @@ main :is(#consonantCards,#vowelCards,#thanh-mau)>.consonantCard .vocabChip .mn{f
   <span class="pageZoomLabel" id="pageZoomLabel">100%</span>
   <button class="iconBtn" id="pageZoomIn" title="Phóng to">+</button>
   <button class="iconBtn" id="pageZoomReset" title="Cỡ gốc">↺</button>
-  <button class="iconBtn iconBtn-accent" id="pageFullscreen" title="Toàn màn hình">⛶</button>
 </div>
 
 <div id="zoomRoot">
@@ -1402,7 +1401,6 @@ renderPart1();
   const btnIn = document.getElementById("pageZoomIn");
   const btnOut = document.getElementById("pageZoomOut");
   const btnReset = document.getElementById("pageZoomReset");
-  const btnFull = document.getElementById("pageFullscreen");
   let zoom = 1;
   const MIN_ZOOM = 0.7, MAX_ZOOM = 2.2, STEP = 0.1;
   function applyZoom(){
@@ -1420,16 +1418,6 @@ renderPart1();
   btnReset.addEventListener("click", ()=>{
     zoom = 1;
     applyZoom();
-  });
-  btnFull.addEventListener("click", ()=>{
-    if(!document.fullscreenElement){
-      (document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen || function(){}).call(document.documentElement);
-    } else {
-      (document.exitFullscreen || document.webkitExitFullscreen || function(){}).call(document);
-    }
-  });
-  document.addEventListener("fullscreenchange", ()=>{
-    btnFull.title = document.fullscreenElement ? "Thoát toàn màn hình" : "Toàn màn hình";
   });
 })();
 
@@ -1818,7 +1806,7 @@ function ve(){var m=document.documentElement.scrollHeight-innerHeight;v.style.wi
 addEventListener('scroll',ve,{passive:true});addEventListener('resize',ve);ve();
 })();
 </script>
-<script src="/chung/nhiem-vu.js?v=935f0492"></script>
+<script src="/chung/nhiem-vu.js?v=0f400ced"></script>
 <script src="/chung/ngu-am-giao.js?v=57c6faa0"></script>
 <script src="/chung/ngu-am-ghi-am.js?v=677db101"></script>
 <script src="/chung/ngu-am-tieng-map.js?v=f9b389bd"></script>

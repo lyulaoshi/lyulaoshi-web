@@ -253,8 +253,8 @@ html.na-chieu{scroll-padding-top:12px}
 .nac-nut .lli{width:18px;height:18px}
 .nac-nut:hover{background:var(--ps,#EEF)!important;border-color:var(--pc,#7C6BD6)!important;color:var(--pd,#5B4FB8)!important}
 
-/* 10/12: thanh nổi gọn — thường chỉ một nút chiếu; khi chiếu: ‹ mục › · toàn màn hình · thoát */
-.globalToolbar #pageZoomOut,.globalToolbar #pageZoomLabel,.globalToolbar #pageZoomIn,.globalToolbar #pageZoomReset,html:not(.na-chieu) .globalToolbar #pageFullscreen{display:none!important}
+/* 10/12: thanh nổi gọn — thường chỉ một nút chiếu; khi chiếu: ‹ mục › · thoát */
+.globalToolbar #pageZoomOut,.globalToolbar #pageZoomLabel,.globalToolbar #pageZoomIn,.globalToolbar #pageZoomReset{display:none!important}
 html .globalToolbar{padding:4px!important;gap:4px!important}
 html .globalToolbar .nac-chieu-nut{display:inline-flex;align-items:center;justify-content:center;width:42px!important;min-width:42px!important;height:42px;padding:0!important;border:0!important}
 .nac-chieu-nut .lli{width:20px;height:20px}

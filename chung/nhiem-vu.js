@@ -108,8 +108,8 @@ function ve(){if(!dock)return;
   const du=nd===CFG.sections.length&&nl===CFG.items.length;
   dock.querySelector('#nvD').textContent=nd+'/'+CFG.sections.length;dock.querySelector('#nvL').textContent=nl+'/'+CFG.items.length;
   dock.querySelector('.nv-thanh i').style.width=((nd+nl)/(CFG.sections.length+CFG.items.length)*100)+'%';
-  const b=dock.querySelector('#nvNop');b.classList.toggle('san',du);const thieu=[CFG.items.length-nl?`${CFG.items.length-nl} câu`:'',CFG.sections.length-nd?`${CFG.sections.length-nd} phần`:''].filter(Boolean).join(', ');
-  b.innerHTML=ic(du?'gui':'khoa')+(S.ma?' Xem mã':du?' Nộp bài':' Còn '+thieu)}
+  const b=dock.querySelector('#nvNop');b.classList.toggle('san',du);const thieu=[CFG.items.length-nl?`${CFG.items.length-nl} ${CFG.chep?'từ':'câu'}`:'',CFG.sections.length-nd?`${CFG.sections.length-nd} phần`:''].filter(Boolean).join(', ');
+  b.innerHTML=ic(du?(CFG.chep?'tick':'gui'):'khoa')+(S.ma?' Xem mã':du?(CFG.chep?' Hoàn thành':' Nộp bài'):' Còn '+thieu)}
 // đọc: một phần được tính khi đã nhìn thấy tới cuối phần VÀ dừng ở đó đủ lâu (theo độ dài chữ)
 function nhip(){
   if(!S||document.hidden||document.querySelector('.nv-nen'))return;
@@ -124,13 +124,16 @@ function nhip(){
 function conThieu(){
   const d=CFG.sections.map((s,i)=>({s,i})).filter(x=>!daDoc(x.i)),l=CFG.items.filter(it=>!daLam(it.id));
   if(!d.length&&!l.length)return false;
-  const h=hop(`<h2>Chưa xong đâu</h2><p>Em còn ${[d.length?`<b>${d.length} phần chưa đọc</b>`:'',l.length?`<b>${l.length} câu chưa làm</b>`:''].filter(Boolean).join(' và ')}.</p>
-    <ul class="nv-ds">${d.slice(0,4).map(x=>`<li>Đọc: ${esc(x.s.name)}</li>`).join('')}${l.slice(0,4).map(x=>`<li>Làm: ${esc(x.label)}</li>`).join('')}${d.length+l.length>8?'<li>…</li>':''}</ul>
+  const h=hop(`<h2>Chưa xong đâu</h2><p>Em còn ${[d.length?`<b>${d.length} phần chưa đọc</b>`:'',l.length?`<b>${l.length} ${CFG.chep?'từ chưa viết':'câu chưa làm'}</b>`:''].filter(Boolean).join(' và ')}.</p>
+    <ul class="nv-ds">${d.slice(0,4).map(x=>`<li>Đọc: ${esc(x.s.name)}</li>`).join('')}${l.slice(0,4).map(x=>`<li>${CFG.chep?'Viết':'Làm'}: ${esc(x.label)}</li>`).join('')}${d.length+l.length>8?'<li>…</li>':''}</ul>
     <div class="nv-nut"><button type="button" class="nv-btn chinh" data-di>Đến chỗ còn thiếu</button><button type="button" class="nv-btn" data-x>Đóng</button></div>`);
-  h.addEventListener('click',e=>{if(e.target.closest('[data-di]')){h.remove();const el=d.length?d[0].s.el:l[0].el;el.scrollIntoView({behavior:'smooth',block:'start'})}else if(e.target===h||e.target.closest('[data-x]'))h.remove()});
+  h.addEventListener('click',e=>{if(e.target.closest('[data-di]')){h.remove();const el=d.length?d[0].s.el:CFG.chep?l[0].el.closest('.slide'):l[0].el;el.scrollIntoView({behavior:'smooth',block:'start'})}else if(e.target===h||e.target.closest('[data-x]'))h.remove()});
   return true;
 }
 function nop(){
+  if(CFG.chep){if(conThieu())return;   // chép từ vựng: học viên nộp vở tập viết, không cần mã hay ảnh (cô dặn 30/12/2026)
+    const h=hop(`<div class="nv-xong">${ic('cup')}</div><h2>Em chép xong rồi!</h2><p>${esc(S.ten)} · đã viết ${CFG.items.length} từ</p><p><b>Em nhớ nộp vở tập viết cho cô nhé.</b></p><div class="nv-nut"><button type="button" class="nv-btn chinh" data-x>Đóng</button></div>`);
+    h.addEventListener('click',e=>{if(e.target===h||e.target.closest('[data-x]'))h.remove()});return}
   if(!S.ma&&conThieu())return;   // đã có mã thì luôn xem lại được, kể cả khi bài được thêm câu sau này
   if(!S.ma){
     const cham=CFG.items.filter(it=>S.it[it.id].d!==null),dung=cham.filter(it=>S.it[it.id].d===1).length;
@@ -153,7 +156,7 @@ function chay(){mau();new MutationObserver(mau).observe(document.documentElement
   document.body.classList.add('nv-on');
   CFG.sections.forEach(s=>{const n=(s.el.innerText||s.el.textContent||'').length;s.can=Math.max(3,Math.min(20,Math.round(n/35)));s.el.classList.add('nv-sec');s.el.dataset.nv='Chưa đọc'});
   dock=document.createElement('div');dock.className='nv-dock';
-  dock.innerHTML=`<div class="nv-thanh"><i></i></div><div class="nv-dong"><span class="nv-ten">${esc(S.ten)}</span><span>Đã đọc <b id="nvD"></b></span><span>Bài tập <b id="nvL"></b></span><button type="button" class="nv-btn" id="nvNop"></button></div>`;
+  dock.innerHTML=`<div class="nv-thanh"><i></i></div><div class="nv-dong"><span class="nv-ten">${esc(S.ten)}</span><span${CFG.chep?' hidden':''}>Đã đọc <b id="nvD"></b></span><span>${CFG.chep?'Đã viết':'Bài tập'} <b id="nvL"></b></span><button type="button" class="nv-btn" id="nvNop"></button></div>`;
   document.body.appendChild(dock);
   const cao=()=>document.documentElement.style.setProperty('--nv-cao',dock.offsetHeight+'px');new ResizeObserver(cao).observe(dock);cao();dock.querySelector('#nvNop').addEventListener('click',()=>S.ma?nop():nop());
   ve();setInterval(nhip,1000);
@@ -165,7 +168,7 @@ function bat(cfg){
   S=null;
   const h=hop(`<div class="nv-xong">${ic('sach')}</div><h2>Nhiệm vụ học tập <span>学习任务</span></h2><p class="nv-bai">${esc(cfg.title)}</p>
     ${NHIEM.l||NHIEM.h?`<p>${NHIEM.l?`<b>${esc(NHIEM.l)}</b>`:''}${NHIEM.l&&NHIEM.h?' · ':''}${NHIEM.h?`Hạn nộp <b>${ngay(NHIEM.h)}</b>`:''}</p>`:''}
-    <ol class="nv-ds"><li>Đọc hết <b>${cfg.sections.length} phần</b> của bài (đọc lướt sẽ chưa được tính).</li><li>Làm hết <b>${cfg.items.length} câu</b> bài tập.</li><li>Bấm <b>Nộp bài</b>, chép mã gửi thầy cô qua Zalo.</li></ol>
+    <ol class="nv-ds">${cfg.chep?`<li>Xem từng từ mới (<b>${cfg.items.length} từ</b>), bấm vào chữ để xem nét viết.</li><li>Viết từ đó vào vở tập viết rồi bấm <b>Em viết xong</b>.</li><li>Chép hết các từ, <b>nộp vở tập viết cho cô</b>.</li>`:`<li>Đọc hết <b>${cfg.sections.length} phần</b> của bài (đọc lướt sẽ chưa được tính).</li><li>Làm hết <b>${cfg.items.length} câu</b> bài tập.</li><li>Bấm <b>Nộp bài</b>, chép mã gửi thầy cô qua Zalo.</li>`}</ol>
     <label class="nv-lb" for="nvTen">Họ và tên của em</label><input id="nvTen" class="nv-in" maxlength="40" autocomplete="name" placeholder="Nguyễn Văn A">
     <div class="nv-nut"><button type="button" class="nv-btn chinh" data-bd>Bắt đầu</button></div><p class="nv-nho" id="nvBao" hidden>Em gõ họ tên (ít nhất 2 chữ cái) rồi bấm Bắt đầu nhé.</p>`,'cong');
   const vao=()=>{const t=h.querySelector('#nvTen').value.trim().replace(/\s+/g,' ');if(t.length<2){h.querySelector('#nvBao').hidden=false;h.querySelector('#nvTen').focus();return}
@@ -198,15 +201,44 @@ function nguonAm(){let k=[];try{k=Object.keys(VAUD)}catch(e){}
   const p=k.filter(x=>x.startsWith('p:')).map(x=>x.slice(2));if(!p.length||!k.some(x=>x.startsWith('1:')))return null;
   return {cap:p.some(s=>s.endsWith('n')&&p.includes(s+'g'))?'-n / -ng':'b/p · d/t · g/k'}}
 
+// ---------- CHÉP TỪ VỰNG (汉语教程): từ mới của bài có đủ nét viết ----------
+function nguonChep(){
+  if(!/\/hanyu-jiaocheng\//.test(location.pathname))return null;
+  let W=[],V={},T={};try{W=W1;T=STROKES;V=VAUD}catch(e){}
+  const da=new Set(),ra=[];W.forEach(x=>{const chu=String(x.w).match(/[\u3400-\u9fff]/g)||[];
+    if(!chu.length||da.has(x.w)||!chu.every(c=>T[c]))return;da.add(x.w);
+    ra.push({w:x.w,py:x.py,vi:String(x.vi||'').replace(/<[^>]+>/g,''),src:V[x.w]&&V[x.w]!=='tts'?V[x.w]:'',chu,net:chu.reduce((a,c)=>a+T[c].s.length,0)})});
+  return ra.length?ra:null}
+
+/* Link v:'chep' (30/12/2026, cô chọn "giao thẳng phần từ trong bài"): chỉ để lại các trang từ mới (.wc) của chính bài, mở sẵn tab chữ có nét viết.
+   Viết xong từ nào thì bấm nút dưới từ đó; đủ hết thì hiện lời dặn nộp vở tập viết (không mã, không ảnh). Không chấm điểm, KHÔNG ghi số lần chép. */
+function chepTu(slides,tenBai){
+  const co=new Set((nguonChep()||[]).map(x=>x.w)),ds=slides.map(s=>({s,w:s.querySelector('.wc')&&(s.querySelector('.wc .w')||{}).textContent})).filter(x=>x.w&&co.has(x.w=x.w.trim()));
+  if(!ds.length)return false;
+  const st=document.createElement('style');st.textContent='body.nv-chep #deck>.slide:not(.nv-tu){display:none!important}body.nv-chep #tToc,body.nv-chep #tvBtn{display:none!important}'
+    +'.nv-viet{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-top:18px;font:600 15px/1.4 "Be Vietnam Pro",system-ui,sans-serif}.nv-viet .nv-btn{min-height:48px}.nv-viet.nv-done{box-shadow:none}.nv-viet.nv-done .nv-btn{background:var(--nv-xong);border-color:var(--nv-xong);color:#fff}';
+  document.head.append(st);document.body.classList.add('nv-chep');
+  const items=ds.map((x,i)=>{x.s.classList.add('nv-tu');try{initSlide(x.s)}catch(e){}
+    const t=[...x.s.querySelectorAll('.ctab')].find(b=>!b.classList.contains('tab-anh'));if(t)t.click();
+    const d=document.createElement('div');d.className='nv-viet';d.innerHTML='<span>Xem nét chữ, viết từ này vào vở tập viết</span><button type="button" class="nv-btn chinh">'+ic('but')+' Em viết xong</button>';
+    (x.s.querySelector('.inner')||x.s).append(d);
+    const it={id:'v'+(i+1),el:d,label:x.w},b=d.querySelector('button'),xong=()=>{b.innerHTML=ic('tick')+' Đã viết xong'};
+    b.addEventListener('click',()=>{const cu=daLam(it.id);ghi(it.id,{xong:true});xong();const n=ds[i+1];if(!cu&&n)setTimeout(()=>n.s.scrollIntoView({behavior:'smooth',block:'start'}),350)});
+    it.xong=xong;return it});
+  bat({title:'Chép từ vựng · '+tenBai,sections:[],items,chep:true});
+  if(S)items.forEach(it=>{if(daLam(it.id))it.xong()});
+  return true}
+
 // ---------- BÀI GIÁO TRÌNH KHUNG SLIDE (shared/kit) ----------
 function khungSlide(){
   const deck=document.getElementById('deck');if(!deck)return;
   const slides=[...deck.querySelectorAll(':scope > section.slide')];if(!slides.length)return;
   const tenBai=document.title.split(/\s[–|]\s/)[0].trim();
   if(!NHIEM)return;
-  if(NHIEM.v==='am'){const s=document.createElement('script');s.src='/chung/nhiem-vu-am.js?v=c515be29';document.head.append(s);return}   // giao riêng ngữ âm & từ mới
+  if(NHIEM.v==='am'){const s=document.createElement('script');s.src='/chung/nhiem-vu-am.js?v=3e07ec49';document.head.append(s);return}   // giao riêng ngữ âm & từ mới
   if(NHIEM.v==='nghe'||NHIEM.v==='dich'){const s=document.createElement('script');s.src='/chung/nhiem-vu-nghe.js?v=6f5422f3';document.head.append(s);return}   // giao riêng nghe viết / dịch Việt – Trung
   const cuon=document.getElementById('mScroll');if(cuon&&cuon.getAttribute('aria-pressed')!=='true')cuon.click();   // nhiệm vụ: đọc kiểu cuộn
+  if(NHIEM.v==='chep'&&chepTu(slides,tenBai))return;   // giao phần từ mới: xem từng từ, viết theo vào vở
   const HN=/\/hanyu-jiaocheng\//.test(location.pathname),lay=f=>{try{return f()}catch(e){return undefined}};   // 汉语教程: trang bài tập không có h2, lấy tên trang ở SL
   const ten=s=>{const h=s.querySelector('h1,h2'),i=slides.indexOf(s),t=HN&&!h&&(lay(()=>SL)||[])[i];return (h?h.textContent:t?String(t.title).replace(/<[^>]+>/g,''):'').trim().slice(0,40)||'Trang '+(i+1)};
   // nhiều trang không tự tô đáp án đã bấm: tô viền để học viên biết mình đã chọn (không báo đúng / sai)
@@ -280,5 +312,5 @@ function khungSlide(){
     else{const o=it.f||it.o;if(o)o.value=r.v!==undefined?r.v:r.t||''}});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',khungSlide);else setTimeout(khungSlide,0);
-return {loiMic,trongApp,buocMo,dangLam:!!NHIEM,laCo,bat,ghi,daLam:id=>!!S&&daLam(id),chep,loiRieng,_:{hop,esc,ic,ngay,iso,b64,un64,nenMa,bam,mau,nguonNghe,nguonAm,nhiem:()=>NHIEM}};
+return {loiMic,trongApp,buocMo,dangLam:!!NHIEM,laCo,bat,ghi,daLam:id=>!!S&&daLam(id),chep,loiRieng,_:{hop,esc,ic,ngay,iso,b64,un64,nenMa,bam,mau,nguonNghe,nguonAm,nguonChep,nhiem:()=>NHIEM}};
 })();

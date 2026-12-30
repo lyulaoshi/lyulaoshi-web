@@ -716,36 +716,128 @@ window.VA_VI=Object.assign(window.VA_VI||{},{
 'fazhan-tc1-bai-15.h5':'Sao bạn muốn đi Trung Quốc?|Một mặt muốn học giỏi tiếng Trung, mặt khác muốn ngắm Vạn Lý Trường Thành.',
 'fazhan-tc1-bai-15.h6':'Rau này có phun thuốc sâu không?|Không, chắc chắn là thực phẩm sạch.'
 });
-;/* Từ và câu của giáo trình chưa mở cho học viên (tools/khoa_trang.py bai_rieng, 25/12/2026). Gắn cuối bốn file dữ liệu công khai.
-   Máy đã nhập mật khẩu: giải mã gói /chung/bai-rieng.khoa.json một lần, giữ trên máy, tải lại trang; các lần sau có ngay. Máy khác: không có gì. */
-(function(){
-var V='5ae18812',K='ll-bai-rieng',W=window,ks=['localStorage','sessionStorage'];
-function lay(n,k){try{return W[n].getItem(k)}catch(e){return null}}
-function xoa(k){ks.forEach(function(n){try{W[n].removeItem(k)}catch(e){}})}
-function noi(){return ks.filter(function(n){return lay(n,'ll-khoa')})[0]}
-function doc(){var n=noi(),t=n&&(lay(n,K)||'');if(!t||t.slice(0,V.length+1)!==V+'|')return null;try{return JSON.parse(t.slice(V.length+1))}catch(e){return null}}
-var d=W.LL_BR===undefined?(W.LL_BR=doc()):W.LL_BR,da=W.LL_BRX=W.LL_BRX||{};
-if(d){
-  if(W.BAI&&!da.b){da.b=1;d.tu.forEach(function(b){var i=-1;W.BAI.forEach(function(x,j){if(x.id==='fazhan-tc1')i=j});W.BAI.splice(i<0?W.BAI.length:i+1,0,b)})}
-  if(W.VA_CO&&!da.c){da.c=1;d.cau.bai.forEach(function(b){(W.VA_CO[b.mon]=W.VA_CO[b.mon]||[]).push(b.n)})}
-  if('vi'==='de'&&W.VA_BAI&&!da.d){da.d=1;W.VA_SACH=(W.VA_SACH||[]).concat(d.cau.sach);W.VA_BAI=W.VA_BAI.concat(d.cau.bai)}
-  if(W.VA_VI&&!da.v){da.v=1;Object.assign(W.VA_VI,d.cau.vi)}
-}
-if(W.LL_BRN)return;W.LL_BRN=1;
-var dang=0;
-async function mo(){
-  var n=noi();if(!n){xoa(K);if(W.LL_BR)location.reload();return}
-  if(W.LL_BR||doc()){if(!W.LL_BR)location.reload();return}
-  if(dang)return;dang=1;
-  try{
-    if(!W.LLKhoa)await new Promise(function(ok,loi){var s=document.createElement('script');s.src='/chung/khoa.js';s.onload=ok;s.onerror=loi;document.head.append(s)});
-    if(LLKhoa.duoc){var r=await fetch('/chung/bai-rieng.khoa.json?v='+V);
-      if(r.ok){var t=await LLKhoa.thuNho(await r.json());
-        if(t){JSON.parse(t);xoa(K);W[n].setItem(K,V+'|'+t);if(doc())location.reload()}else xoa(K)}}
-  }catch(e){}
-  dang=0;
-}
-if(noi()||lay('localStorage',K)||lay('sessionStorage',K))mo();
-addEventListener('ll-khoa',mo);
-addEventListener('pageshow',function(e){if(e.persisted)mo()});
-})();
+
+// ---- 中级综合 II (fazhan-tc2), chuyển từ tools/bai-rieng/cau.json 30/12/2026
+window.VA_VI=Object.assign(window.VA_VI||{},{
+"fazhan-tc2-bai-2.h1":"Tàu tám giờ sáng mai, mấy giờ chúng ta đi?|Đi sớm một chút kẻo muộn.",
+"fazhan-tc2-bai-2.h2":"Chúng ta ở đây đợi anh ấy đến giúp à?|Thay vì đợi anh ấy, chi bằng tự nghĩ cách.",
+"fazhan-tc2-bai-2.h3":"Khi nào bạn về quê?|Chỉ khi nghỉ hè tôi mới có thời gian về.",
+"fazhan-tc2-bai-2.h4":"Ra sân bay phải đi trước bao lâu?|Phải đến trước một tiếng, không thì không kịp gửi hành lý.",
+"fazhan-tc2-bai-2.h5":"Nhiều người biết việc này không?|Không, việc này ít người biết.",
+"fazhan-tc2-bai-2.d1":"Nói nhỏ thôi, kẻo đánh thức em bé.",
+"fazhan-tc2-bai-2.d2":"Thay vì nói khoác, chi bằng làm nhiều việc thiết thực.",
+"fazhan-tc2-bai-2.d3":"Chỉ khi bạn đi cùng thì tôi mới đi.",
+"fazhan-tc2-bai-2.d4":"Bạn phải học chăm, không thì không đỗ.",
+"fazhan-tc2-bai-2.d5":"71% bề mặt Trái Đất được đại dương bao phủ.",
+"fazhan-tc2-bai-2.d6":"Anh ấy chẳng chuẩn bị gì cho kỳ thi này, kết quả là trượt.",
+"fazhan-tc2-bai-3.h1":"Quan hệ của nhân dân hai nước thế nào?|Họ có tình hữu nghị như anh em.",
+"fazhan-tc2-bai-3.h2":"Cô ấy nhận quà có vui không?|Cô ấy vui không tả nổi.",
+"fazhan-tc2-bai-3.h3":"Sao anh ấy lại bị tai nạn?|Anh ấy lái quá nhanh, đến nỗi xảy ra tai nạn.",
+"fazhan-tc2-bai-3.h4":"Mẹ ơi, con xem tivi được không?|Chưa làm xong bài tập thì đừng xem tivi.",
+"fazhan-tc2-bai-3.h5":"Sao hai bạn thân nhau thế?|Chúng tôi có rất nhiều sở thích chung.",
+"fazhan-tc2-bai-3.d1":"Chiếc điện thoại mất ba tháng lại tìm về được như một phép màu.",
+"fazhan-tc2-bai-3.d2":"Cứ nhớ đến chuyện đó là anh ấy hối hận vô cùng.",
+"fazhan-tc2-bai-3.d3":"Anh ấy ốm nặng, không có thời gian ôn, đến nỗi trượt hai môn.",
+"fazhan-tc2-bai-3.d4":"Anh ấy mê bóng đá, chưa xem hết trận thì chưa ngủ.",
+"fazhan-tc2-bai-3.d5":"Nhà giáo sư có hàng vạn cuốn sách.",
+"fazhan-tc2-bai-3.d6":"Cô giáo vừa vào cửa, bọn trẻ đã chạy lại chào cô.",
+"fazhan-tc2-bai-4.h1":"Anh ấy làm sai, sao lại nói là bạn?|Anh ấy lúc nào cũng đổ lên đầu tôi.",
+"fazhan-tc2-bai-4.h2":"Anh đau răng, ăn được không?|Không, ăn cũng không được, ngủ cũng không xong.",
+"fazhan-tc2-bai-4.h3":"Đĩa thức ăn thừa này còn ăn được không?|Để mấy hôm rồi, không ăn được nữa.",
+"fazhan-tc2-bai-4.h4":"Sao bạn không thích anh ấy?|Anh ấy cứ gây khó dễ cho tôi.",
+"fazhan-tc2-bai-4.h5":"Sao bác sĩ Lý lại đến trường bạn?|Ông ấy nhận lời mời của nhà trường đến giảng bài.|Ông ấy nhận lời mời đến giảng bài.",
+"fazhan-tc2-bai-4.d1":"Ai anh cũng bắt nạt, bây giờ lại bắt nạt đến cả cậu ấy.",
+"fazhan-tc2-bai-4.d2":"Nghe anh ấy nói, mọi người dở khóc dở cười.",
+"fazhan-tc2-bai-4.d3":"Nước này uống không được, chưa đun sôi.",
+"fazhan-tc2-bai-4.d4":"Sao anh cứ làm khó tôi vậy?",
+"fazhan-tc2-bai-4.d5":"Giáo sư Vương nhận lời mời của một trường đại học miền Nam đến giảng.",
+"fazhan-tc2-bai-4.d6":"Sau khi bị thương, anh ấy chỉ có thể ngồi xe lăn.",
+"fazhan-tc2-bai-5.h1":"Bài tập khó thế, bạn còn làm không?|Bài tập có khó đến mấy tôi cũng phải làm xong.",
+"fazhan-tc2-bai-5.h2":"Sao bạn không muốn ra ngoài?|Tôi mệt rồi, vả lại bên ngoài còn đang mưa.",
+"fazhan-tc2-bai-5.h3":"Bạn uống cà phê được không?|Không uống thì còn được, hễ uống là không ngủ được.",
+"fazhan-tc2-bai-5.h4":"Cô ấy mua được quần áo chưa?|Chưa, cô ấy thấy cái này không đẹp, cái kia cũng không đẹp.",
+"fazhan-tc2-bai-5.h5":"Ai giúp bạn nhiều nhất?|Thầy giáo tôi. Không có thầy thì không có tôi hôm nay.",
+"fazhan-tc2-bai-5.d1":"Bạn có bận đến mấy cũng phải gọi cho bố mẹ một cuộc điện thoại.",
+"fazhan-tc2-bai-5.d2":"Cậu ấy vừa thông minh vừa chăm chỉ, huống hồ còn rất lễ phép, ai mà không quý?",
+"fazhan-tc2-bai-5.d3":"Không so thì không biết, so rồi mới giật mình.",
+"fazhan-tc2-bai-5.d4":"Con đừng cái này không ăn, cái kia cũng không ăn.",
+"fazhan-tc2-bai-5.d5":"Không có trí tưởng tượng thì cũng không có sáng tạo.",
+"fazhan-tc2-bai-5.d6":"Bạn bè đứng ở bến xe, bịn rịn chia tay.",
+"fazhan-tc2-bai-6.h1":"Sao trường lại mở thêm lớp buổi tối?|Trường mở thêm lớp buổi tối để đáp ứng nhu cầu của sinh viên.",
+"fazhan-tc2-bai-6.h2":"Thời tiết ở đó thế nào?|Thời tiết ở đó thiên biến vạn hóa.",
+"fazhan-tc2-bai-6.h3":"Đôi giày này bao nhiêu tiền?|Chừng nghìn tệ.",
+"fazhan-tc2-bai-6.h4":"Con không muốn uống thuốc, được không ạ?|Không được, con muốn hay không cũng phải uống.",
+"fazhan-tc2-bai-6.h5":"Chọn sách cho trẻ cần chú ý gì?|Phải căn cứ vào đặc điểm của trẻ để chọn sách.",
+"fazhan-tc2-bai-6.d1":"Chúng ta phải không ngừng nỗ lực để nâng cao sức cạnh tranh của doanh nghiệp.",
+"fazhan-tc2-bai-6.d2":"Một bức ảnh hơn vạn lời nói.",
+"fazhan-tc2-bai-6.d3":"Anh ấy vay khắp nơi cũng chỉ được chừng chục nghìn tệ.",
+"fazhan-tc2-bai-6.d4":"Việc sai là do anh làm, anh nhận hay không cũng phải nhận.",
+"fazhan-tc2-bai-6.d5":"Các đoàn thể này đều căn cứ vào pháp luật mà hoạt động độc lập.",
+"fazhan-tc2-bai-6.d6":"Siêu thị này hàng hóa đủ chủng loại, thứ gì cũng có.",
+"fazhan-tc2-bai-7.h1":"Sao bạn không đi leo núi?|Nếu không mưa thì tôi đã đi rồi.",
+"fazhan-tc2-bai-7.h2":"Năm nay nhiều bệnh nhân không?|Theo thống kê của bệnh viện, bệnh nhân năm nay nhiều hơn năm ngoái.",
+"fazhan-tc2-bai-7.h3":"Bài hát này hay không?|Càng nghe càng hay.",
+"fazhan-tc2-bai-7.h4":"Đứa bé sao thế?|Nó khóc mãi không thôi.",
+"fazhan-tc2-bai-7.h5":"Nó bảo tôi uống hết nên tôi uống hết rồi.|Nó đùa thôi, bảo bạn uống hết là bạn uống hết thật à?",
+"fazhan-tc2-bai-7.d1":"Nếu không tắc đường thì tôi đã đến trường từ lâu rồi.",
+"fazhan-tc2-bai-7.d2":"Theo thống kê của Bộ Giáo dục, số người đăng ký thi năm nay tăng 13%.",
+"fazhan-tc2-bai-7.d3":"Uống thuốc càng lâu, hiệu quả càng rõ.",
+"fazhan-tc2-bai-7.d4":"Đi đến đâu cô ấy cũng cầm máy ảnh chụp mãi không thôi.",
+"fazhan-tc2-bai-7.d5":"Mới bốn giờ chiều, nó bảo ngủ là bạn ngủ thật à?",
+"fazhan-tc2-bai-7.d6":"Anh ấy mua xổ số trúng giải lớn, chỉ một đêm thành triệu phú.",
+"fazhan-tc2-bai-8.h1":"Ngoài kia lạnh quá!|Xem bạn lạnh chưa kìa, mặt đỏ hết cả lên rồi.",
+"fazhan-tc2-bai-8.h2":"Bố mẹ không đồng ý, các bạn vẫn kết hôn à?|Dù bố mẹ không đồng ý, chúng tôi cũng sẽ kết hôn.",
+"fazhan-tc2-bai-8.h3":"Soạn bài thế nào mới tốt?|Phải xuất phát từ trình độ của học sinh.",
+"fazhan-tc2-bai-8.h4":"Mẹ, con không muốn mặc áo khoác.|Bảo con mặc thì cứ mặc đi, ngoài kia lạnh lắm.",
+"fazhan-tc2-bai-8.h5":"Sửa điện thoại mất tám trăm tệ đấy!|Đắt quá, hay là mua cái mới?",
+"fazhan-tc2-bai-8.d1":"Xem anh ta mừng chưa kìa, quên luôn cả mình họ gì rồi!",
+"fazhan-tc2-bai-8.d2":"Bạn bắt buộc phải viết, dù thức trắng đêm cũng phải viết cho xong.",
+"fazhan-tc2-bai-8.d3":"Giải quyết vấn đề phải xuất phát từ thực tế.",
+"fazhan-tc2-bai-8.d4":"Đừng hỏi nữa, bảo làm gì thì cứ làm nấy.",
+"fazhan-tc2-bai-8.d5":"Đừng đợi anh ấy nữa, hay là mình bắt đầu trước đi.",
+"fazhan-tc2-bai-8.d6":"Siêu thị đang khuyến mãi, nhiều thứ đều giảm giá.",
+"fazhan-tc2-bai-9.h1":"Anh ấy lái xe thế nào?|Nguy hiểm quá, làm gì có ai lái xe như anh ấy?",
+"fazhan-tc2-bai-9.h2":"Sao nhà bạn tối thế?|Mất điện, trong phòng tối đen như mực.",
+"fazhan-tc2-bai-9.h3":"Anh ấy chẳng nói gì, thế là đồng ý à?|Im lặng chưa chắc có nghĩa là đồng ý.",
+"fazhan-tc2-bai-9.h4":"Triển lãm này đông người xem không?|Rất đông, đã đón ba vạn lượt người.",
+"fazhan-tc2-bai-9.h5":"Sau này chúng ta liên lạc thế nào?|Chúng ta liên lạc qua email nhé.",
+"fazhan-tc2-bai-9.d1":"Mở miệng ra là mắng người, làm gì có ai nói năng như bạn?",
+"fazhan-tc2-bai-9.d2":"Cô ấy đứng thẳng tắp không nhúc nhích.",
+"fazhan-tc2-bai-9.d3":"Thi xong, điều đó có nghĩa là giai đoạn học căng thẳng nhất đã qua.",
+"fazhan-tc2-bai-9.d4":"Sân bay này mỗi ngày có năm trăm lượt máy bay cất và hạ cánh.",
+"fazhan-tc2-bai-9.d5":"Chúng ta phải phân tích điều kiện khí hậu ở đây một cách khoa học.",
+"fazhan-tc2-bai-9.d6":"Anh ấy lấy ra một nửa số tiền làm từ thiện.",
+"fazhan-tc2-bai-10.h1":"Tối qua anh ấy về nhà lúc mấy giờ?|Tối qua anh ấy một mình về nhà rất muộn.",
+"fazhan-tc2-bai-10.h2":"Đó là sách gì?|Đó là một cuốn sách tiếng Trung rất hay.",
+"fazhan-tc2-bai-10.h3":"Bạn có kịp xe buýt không?|Không, tôi đành trơ mắt nhìn nó chạy mất.",
+"fazhan-tc2-bai-10.h4":"Anh ấy đến muộn, bạn giận à?|Tôi không giận anh ấy đến muộn, giận là anh ấy không xin lỗi.",
+"fazhan-tc2-bai-10.h5":"Lúc anh ấy nổi nóng thì thế nào?|Nói không được, hỏi cũng không xong, mọi người đều im thít.",
+"fazhan-tc2-bai-10.d1":"Bọn trẻ yên lặng đọc sách trong lớp.",
+"fazhan-tc2-bai-10.d2":"Anh ấy có một cô con gái rất thông minh.",
+"fazhan-tc2-bai-10.d3":"Trời sắp mưa đến nơi rồi, mình đi nhanh thôi.",
+"fazhan-tc2-bai-10.d4":"Thua không quan trọng, quan trọng là đối mặt với thất bại ra sao.",
+"fazhan-tc2-bai-10.d5":"Gặp chuyện thế này đúng là dở khóc dở cười.",
+"fazhan-tc2-bai-10.d6":"Đường tắc, mất không ít thời gian.",
+"fazhan-tc2-bai-11.h1":"Trên cửa viết gì thế?|Đang nghỉ, xin đừng làm phiền.",
+"fazhan-tc2-bai-11.h2":"Căn nhà này thế nào?|Nhỏ, lại xa công ty, nói chung là tôi không ưng lắm.",
+"fazhan-tc2-bai-11.h3":"Nhiều từ mới quá, tôi không nhớ nổi!|Đừng sốt ruột, nhớ được từ nào hay từ ấy.",
+"fazhan-tc2-bai-11.h4":"Sao các bạn lại là bạn thân?|Vì chúng tôi có sở thích chung.",
+"fazhan-tc2-bai-11.h5":"Cư xử với người khác thế nào cho tốt?|Bạn quan tâm người khác thì người khác cũng quan tâm bạn.",
+"fazhan-tc2-bai-11.d1":"Vì sức khỏe của bạn và mọi người, xin đừng hút thuốc.",
+"fazhan-tc2-bai-11.d2":"Anh ấy thông minh ham học, chăm chỉ cố gắng, tóm lại là ai cũng quý.",
+"fazhan-tc2-bai-11.d3":"Không có thời gian học ngoại ngữ thì tranh thủ mà học, được câu nào hay câu ấy.",
+"fazhan-tc2-bai-11.d4":"Đây là đồ nội thất kiểu mới, chúng tôi vừa mua.",
+"fazhan-tc2-bai-11.d5":"Họ không ai nói gì, người này nhìn người kia.",
+"fazhan-tc2-bai-11.d6":"Giữa hai thế hệ có khoảng cách, phải thông cảm cho nhau nhiều hơn.",
+"fazhan-tc2-bai-1.d1":"Việc làm được tôi đã làm hết, còn lại trông cả vào bạn.",
+"fazhan-tc2-bai-1.d2":"Chữ này tôi viết rồi lại tẩy, tẩy rồi lại viết.",
+"fazhan-tc2-bai-1.d3":"Bạn nói việc bạn, anh ấy làm việc anh ấy.",
+"fazhan-tc2-bai-1.d4":"Đắt thì đắt thôi, chất lượng tốt là được.",
+"fazhan-tc2-bai-1.d5":"Cậu bé cười rạng rỡ.",
+"fazhan-tc2-bai-1.d6":"Cơ hội này hiếm có, bạn phải trân trọng.",
+"fazhan-tc2-bai-1.h1":"Trận này chúng ta thắng được không?|Thắng hay không là trông vào bạn đấy!",
+"fazhan-tc2-bai-1.h2":"Bạn mua chiếc áo đó chưa?|Chưa. Tôi mặc thử rồi cởi, cởi rồi lại thử, cuối cùng vẫn không mua.",
+"fazhan-tc2-bai-1.h3":"Bạn nói với nó nhiều thế, nó có nghe không?|Không, mẹ nói việc mẹ, nó chơi việc nó.",
+"fazhan-tc2-bai-1.h4":"Nếu anh ấy không đồng ý thì sao?|Không đồng ý thì thôi, chúng ta tự làm.",
+"fazhan-tc2-bai-1.h5":"Cuối tuần con muốn ngủ đến trưa được không?|Con muốn ngủ đến mấy giờ thì ngủ."
+});

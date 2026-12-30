@@ -1,5 +1,5 @@
 // NHIỆM VỤ "NGỮ ÂM & TỪ MỚI" (08/12/2026) — giai đoạn đầu: nghe và bấm chọn, chưa gõ chữ Hán. chung/nhiem-vu.js nạp khi link có v:'am'.
-// Link ?nv= có v:'am', n:[thanh điệu, phân biệt âm, nghe từ, nhận mặt chữ] = số câu mỗi phần (0 = không giao), w:1 dặn viết chữ, r:1 dặn ghi âm.
+// Link ?nv= có v:'am', n:[thanh điệu, phân biệt âm, nghe từ, nhận mặt chữ] = số câu mỗi phần (0 = không giao), w:1 dặn chép từ vựng, r:1 dặn ghi âm.
 // Đề lấy từ dữ liệu của chính bài đang mở (VAUD, W1), xáo theo mã bài giao nên cả lớp giống nhau. Chấm LẦN CHỌN ĐẦU, chọn xong mới hiện đáp án.
 // Mã nộp cùng dạng NV1 nên trang Thu bài đọc được. Khung màn hình dùng lại .nvn.gd-don của nhiem-vu.css.
 (function(){
@@ -126,7 +126,7 @@ function xong(){
   const tre=NHIEM.h&&iso(new Date(S.nopLuc))>NHIEM.h;
   const bang=PHAN.map((t,p)=>{const c=DE.map((it,i)=>[it,i]).filter(([it])=>it.p===p);return c.length?[t+(p===1?' ('+TEN_CAP+')':''),c.filter(([,i])=>S.kq[i].d).length,c.length]:null}).filter(Boolean);
   const tin=`${S.ten} đã làm xong: Ngữ âm & từ mới · ${ten}\nĐúng ngay lần đầu: ${d}/${DE.length}\n${bang.map(x=>x[0]+' '+x[1]+'/'+x[2]).join(' · ')}${tre?'\n(nộp trễ hạn)':''}\nMã nộp bài:\n${S.ma}`;
-  const dan=[+NHIEM.w?'<li>Viết chữ vào <b>vở ô chữ điền</b>, chụp ảnh gửi thầy cô.</li>':'',+NHIEM.r?'<li><b>Ghi âm</b> đọc to bài khoá, gửi thầy cô.</li>':''].join('');
+  const dan=[+NHIEM.w?'<li><b>Chép từ mới</b> của bài vào vở tập viết, nộp vở cho cô.</li>':'',+NHIEM.r?'<li><b>Ghi âm</b> đọc to bài khoá, gửi thầy cô.</li>':''].join('');
   manMoi('het',`${dau('Xong rồi! <span lang="zh">完成</span>')}
    <p class="nvn-diem"><span><b>${d}</b> / ${DE.length}</span><small>đúng ngay lần đầu${tre?' · trễ hạn':''}</small></p>
    <table class="nva-bang">${bang.map(x=>`<tr><td>${esc(x[0])}</td><td>${x[1]} / ${x[2]}</td></tr>`).join('')}</table>

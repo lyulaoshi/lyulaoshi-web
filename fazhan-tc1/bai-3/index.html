@@ -747,6 +747,33 @@ html[data-theme=dark] .slide.cover-slide,html[data-theme=dark] .kbau,html[data-t
 <meta name="description" content="第三课 我和父亲的“战争” · 发展汉语中级综合 I · “Cuộc chiến” giữa tôi và bố · 发展汉语中级综合 I — bài giảng tiếng Trung tương tác của ThS. Lã Thị Thuỳ Phương (Lyu Laoshi): từ mới, ngữ pháp, bài khoá có audio, bài tập có đáp án.">
 <link rel="canonical" href="https://lyulaoshi.com/fazhan-tc1/bai-3/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="吕老师汉语盒 · Lyu Laoshi Chinese Box"><meta property="og:locale" content="vi_VN"><meta property="og:title" content="第三课 我和父亲的“战争” · 发展汉语中级综合 I · “Cuộc chiến” giữa tôi và bố"><meta property="og:description" content="第三课 我和父亲的“战争” · 发展汉语中级综合 I · “Cuộc chiến” giữa tôi và bố · 发展汉语中级综合 I — bài giảng tiếng Trung tương tác của ThS. Lã Thị Thuỳ Phương (Lyu Laoshi): từ mới, ngữ pháp, bài khoá có audio, bài tập có đáp án."><meta property="og:url" content="https://lyulaoshi.com/fazhan-tc1/bai-3/"><meta property="og:image" content="https://lyulaoshi.com/img/og-chia-se.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<!-- Mở bài nhanh, do tools/mo_nhanh.py gắn khi ghép -->
+<style id="mo-nhanh">.ll-dan #deck>.slide:nth-child(n+4):not(.ll-ra),.ll-dan main.wrap>section.blk:nth-of-type(n+5):not(.ll-ra){content-visibility:auto;contain-intrinsic-size:auto 1200px}</style>
+<script>(function(){
+var H=document.documentElement,nv=(performance.getEntriesByType('navigation')[0]||{}).type;
+if(!(window.CSS&&CSS.supports('content-visibility','auto'))||!matchMedia('(max-width:1100px)').matches||location.hash||/[?&](nv|giao)=/.test(location.search)||nv==='reload'||nv==='back_forward')return;
+H.classList.add('ll-dan');
+var ds=null,xong=false,luc=0,cham=false;
+function giu(f){   /* dàn trang nằm phía trên chỗ đang đọc thì giữ nguyên chỗ đang đọc */
+  var a=null,y=0;if(scrollY>10)for(var i=0;i<ds.length;i++){var r=ds[i].getBoundingClientRect();if(r.bottom>80){a=ds[i];y=r.top;break}}
+  f();if(a){var d=a.getBoundingClientRect().top-y;if(Math.abs(d)>1)scrollBy({top:d,behavior:'instant'})}}
+function lay(){if(!ds)ds=[].slice.call(document.querySelectorAll('#deck>.slide,main.wrap>section'));return ds}
+function het(){if(xong)return;xong=true;lay();giu(function(){ds.forEach(function(s){s.classList.add('ll-ra')})})}
+function buoc(){
+  if(xong)return;
+  if(cham||performance.now()-luc<200)return setTimeout(buoc,120);
+  var t=performance.now(),con=lay().filter(function(s){return!s.classList.contains('ll-ra')});
+  if(!con.length)return het();
+  giu(function(){for(var i=0;i<con.length&&performance.now()-t<16;i++){con[i].classList.add('ll-ra');con[i].offsetHeight}});
+  setTimeout(buoc,24)}
+addEventListener('scroll',function(){luc=performance.now()},{passive:true});
+addEventListener('touchstart',function(){cham=true},{passive:true,capture:true});
+['touchend','touchcancel'].forEach(function(k){addEventListener(k,function(){cham=false;luc=performance.now()},{passive:true,capture:true})});
+addEventListener('click',function(e){if(e.isTrusted&&e.target.closest&&e.target.closest('a,button,[role=button],summary,[onclick],#prog,#toc,#cotml'))het()},true);
+['hashchange','beforeprint','keydown'].forEach(function(k){addEventListener(k,het,true)});
+function chay(){(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){setTimeout(buoc,300)})}
+document.readyState==='complete'?chay():addEventListener('load',chay);
+})()</script>
 </head>
 <body>
 <header class="bar">
@@ -7299,7 +7326,7 @@ document.addEventListener('touchend',e=>{if(x===null)return;const t=e.changedTou
 body:has(#pg-chip) .nv-giao.nv-noi{bottom:calc(66px + env(safe-area-inset-bottom,0px))}
 @media (max-width:600px){#pg-chip{max-width:calc(100vw - 76px)!important}body:has(#pg-chip) .lls-ve.mo{padding-right:3px}body:has(#pg-chip) .lls-ve.mo span{max-width:0;opacity:0;margin-left:0}}</style>
 <!-- Nhiệm vụ học tập, do tools/build_site.py gắn khi ghép -->
-<link rel="stylesheet" href="/chung/ic.css?v=0fb5dc3e"><link rel="stylesheet" href="/chung/nhiem-vu.css?v=cda760a6"><script src="/chung/nhiem-vu.js?v=935f0492"></script>
+<link rel="stylesheet" href="/chung/ic.css?v=0fb5dc3e"><link rel="stylesheet" href="/chung/nhiem-vu.css?v=cda760a6"><script src="/chung/nhiem-vu.js?v=0f400ced"></script>
 <script src="/chung/giao-chan.js?v=e727f6e9"></script>
 <script src="/chung/ngu-am-trong-bai.js?v=e867de0a"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>

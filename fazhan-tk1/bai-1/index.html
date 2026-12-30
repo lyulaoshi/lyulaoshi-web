@@ -7,7 +7,7 @@
 <meta name="description" content="Bài 1 giáo trình 发展汉语 中级口语 I: nghe và đóng vai hội thoại tìm chỗ ăn, hỏi giá, đề nghị, nói về dự định — kèm câu mẫu, câu tủ, ghi âm và hoạt động trên lớp.">
 <script>/*nen-sang*/(function(){var t='light';try{if(localStorage.getItem('cb-theme')==='dark')t='dark'}catch(e){}document.documentElement.dataset.theme=t})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=ZCOOL+KuaiLe&family=Quicksand:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&amp;family=ZCOOL+KuaiLe&amp;family=Quicksand:wght@600;700&amp;display=swap" media="print" onload="this.onload=null;this.media='all'">
 <link rel="stylesheet" href="../../tro-choi/game.css?v=4">
 <link rel="stylesheet" href="/chung/ic.css?v=0fb5dc3e">
 <link rel="stylesheet" href="/chung/hero.css?v=98ef19eb">
@@ -980,7 +980,7 @@ main .blk .hd h3.tt1.zh,main .blk .hd h3.tt1.zh *{font-family:var(--kai);font-we
 .ve-mt:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
 @media (max-width:600px){.ve-mt{width:36px!important;margin:0 -4px 0 -6px!important}}
 @media print{.ve-mt{display:none!important}}</style>
-<link rel="stylesheet" href="/chung/dau-trang.css?v=8f80d16d">
+<link rel="stylesheet" href="/chung/dau-trang-bai.css?v=1a8bb579"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@700&amp;text=LYUAOSHICNEBX%20&amp;display=swap" media="print" onload="this.onload=null;this.media='all'">
 <script src="/chung/ban-day-du.js?v=ad69273e"></script>
 <link rel="stylesheet" href="/chung/mua-le.css?v=644e5fe9">
 <script src="/chung/mua-le.js?v=937c0d59" defer></script>
@@ -989,6 +989,33 @@ main .blk .hd h3.tt1.zh,main .blk .hd h3.tt1.zh *{font-family:var(--kai);font-we
 <meta name="apple-mobile-web-app-title" content="吕老师汉语盒"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <link rel="canonical" href="https://lyulaoshi.com/fazhan-tk1/bai-1/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="吕老师汉语盒 · Lyu Laoshi Chinese Box"><meta property="og:locale" content="vi_VN"><meta property="og:title" content="第一课 第一天 · Bài 1 Ngày đầu tiên"><meta property="og:description" content="Bài 1 giáo trình 发展汉语 中级口语 I: nghe và đóng vai hội thoại tìm chỗ ăn, hỏi giá, đề nghị, nói về dự định — kèm câu mẫu, câu tủ, ghi âm và hoạt động trên lớp."><meta property="og:url" content="https://lyulaoshi.com/fazhan-tk1/bai-1/"><meta property="og:image" content="https://lyulaoshi.com/img/og-chia-se.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<!-- Mở bài nhanh, do tools/mo_nhanh.py gắn khi ghép -->
+<style id="mo-nhanh">.ll-dan #deck>.slide:nth-child(n+4):not(.ll-ra),.ll-dan main.wrap>section.blk:nth-of-type(n+5):not(.ll-ra){content-visibility:auto;contain-intrinsic-size:auto 1200px}</style>
+<script>(function(){
+var H=document.documentElement,nv=(performance.getEntriesByType('navigation')[0]||{}).type;
+if(!(window.CSS&&CSS.supports('content-visibility','auto'))||!matchMedia('(max-width:1100px)').matches||location.hash||/[?&](nv|giao)=/.test(location.search)||nv==='reload'||nv==='back_forward')return;
+H.classList.add('ll-dan');
+var ds=null,xong=false,luc=0,cham=false;
+function giu(f){   /* dàn trang nằm phía trên chỗ đang đọc thì giữ nguyên chỗ đang đọc */
+  var a=null,y=0;if(scrollY>10)for(var i=0;i<ds.length;i++){var r=ds[i].getBoundingClientRect();if(r.bottom>80){a=ds[i];y=r.top;break}}
+  f();if(a){var d=a.getBoundingClientRect().top-y;if(Math.abs(d)>1)scrollBy({top:d,behavior:'instant'})}}
+function lay(){if(!ds)ds=[].slice.call(document.querySelectorAll('#deck>.slide,main.wrap>section'));return ds}
+function het(){if(xong)return;xong=true;lay();giu(function(){ds.forEach(function(s){s.classList.add('ll-ra')})})}
+function buoc(){
+  if(xong)return;
+  if(cham||performance.now()-luc<200)return setTimeout(buoc,120);
+  var t=performance.now(),con=lay().filter(function(s){return!s.classList.contains('ll-ra')});
+  if(!con.length)return het();
+  giu(function(){for(var i=0;i<con.length&&performance.now()-t<16;i++){con[i].classList.add('ll-ra');con[i].offsetHeight}});
+  setTimeout(buoc,24)}
+addEventListener('scroll',function(){luc=performance.now()},{passive:true});
+addEventListener('touchstart',function(){cham=true},{passive:true,capture:true});
+['touchend','touchcancel'].forEach(function(k){addEventListener(k,function(){cham=false;luc=performance.now()},{passive:true,capture:true})});
+addEventListener('click',function(e){if(e.isTrusted&&e.target.closest&&e.target.closest('a,button,[role=button],summary,[onclick],#prog,#toc,#cotml'))het()},true);
+['hashchange','beforeprint','keydown'].forEach(function(k){addEventListener(k,het,true)});
+function chay(){(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){setTimeout(buoc,300)})}
+document.readyState==='complete'?chay():addEventListener('load',chay);
+})()</script>
 </head>
 <body data-nv-khau="1">
 <header class="top"><div class="wrap"><a class="ve-mt" href="../../giao-trinh/#fazhan-tk1" title="Về giáo trình" aria-label="Về giáo trình"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
@@ -1194,7 +1221,7 @@ const WORDS=[{w:"新生",py:"xīnshēng",vi:"sinh viên mới",ex:[{zh:"你是�
 {w:"此外",py:"cǐwài",vi:"ngoài ra",ex:[{zh:"我想去上海、香港和西安旅游。此外，还想学中国画。",py:"wǒ xiǎng qù Shànghǎi, Xiānggǎng hé Xī'ān lǚyóu. cǐwài, hái xiǎng xué Zhōngguóhuà.",vi:"Mình muốn đi du lịch Thượng Hải, Hồng Kông và Tây An. Ngoài ra, còn muốn học vẽ tranh Trung Quốc."}]}];
 </script>
 
-<script src="/chung/nhiem-vu.js?v=935f0492"></script>
+<script src="/chung/nhiem-vu.js?v=0f400ced"></script>
 <script>
 (function(){
 "use strict";
