@@ -4202,6 +4202,9 @@ html.pg-loc .slide:not(.pg-co){display:none!important}.pg-an{display:none!import
 .pg-gvh{display:flex;flex-wrap:wrap;align-items:center;gap:12px 10px}.pg-gvh b{margin-right:4px;font-size:15px}
 @media(max-width:700px){.mophan .nhan .pg-gv.pg-gt{right:44px}}
 .pg-gvh+.pg-gvh{margin-top:14px}
+.pg-gv.pg-gl{flex:none;padding:8px}.pg-gv.pg-gl::after{inset:-6px}.pg-gv.pg-gl svg{width:14px;height:14px}.pg-gv.pg-gl span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#cotml .kh.pg-cogl{position:relative}#cotml .kh.pg-cogl>.to{padding-right:44px}#cotml .kh>.pg-gl{position:absolute;right:8px;top:7px;z-index:1}#cotml .kh.nay>.pg-gl:not(:hover):not(:focus-visible){color:var(--c);background:var(--surface)}
+#tocPan summary .pg-gl{margin-left:auto;background:var(--surface)}#tocPan summary .pg-gl:hover,#tocPan summary .pg-gl:focus-visible{background:#3A4685}#tocPan summary:has(.pg-gl)::after{margin-left:0}#tocPan summary:has(.pg-gl) .zh{flex:none;white-space:nowrap}
 @media print{#pg-chip,#pg-pan,.pg-gv{display:none}}`;
 
 function init(){
@@ -4384,6 +4387,9 @@ function init(){
    const nutTC=(i,t)=>nut(i,t).replace('/giao-bai-giang/','/giao-bai/').replace('class="pg-gv"','class="pg-gv pg-gt"').replace(/title="[^"]*"/,'title="Giao trò chơi luyện từ mới: mở trang tạo link, đã chọn sẵn"').replace(/<svg.*?<\/svg>/,'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="5"/><path d="M7 10v4M5 12h4M15.500 13h.01M18 11h.01"/></svg>');
    parts.forEach(p=>(S[p.mo].querySelector(".mophan .nhan")||S[p.mo].querySelector(".inner")||S[p.mo]).insertAdjacentHTML("beforeend",nut(p.i,"Giao bài")+nutTC(p.i,"Giao trò chơi từ mới")));
    {const bd=[...S[0].querySelectorAll("button")].find(x=>/Bắt đầu học/.test(x.textContent));if(bd){bd.insertAdjacentHTML("afterend",nut("ca","Giao cả bài"));bd.nextElementSibling.classList.add("pg-gvb");}}
+   parts.forEach(p=>{const h=nut(p.i,"Giao bài Phần "+p.i).replace('class="pg-gv"','class="pg-gv pg-gl"').replace('title="Giao bài:','title="Giao bài Phần '+p.i+':'),c=[...document.querySelectorAll("#cotml .kh")].find(k=>k.querySelector('.con [data-i="'+p.mo+'"]')),d=document.querySelector('#tocPan .ti[data-i="'+p.mo+'"]');
+    if(c){c.classList.add("pg-cogl");c.querySelector(".to").insertAdjacentHTML("afterend",h);}
+    if(d)d.closest("details").querySelector("summary").insertAdjacentHTML("beforeend",h);});
    const b=document.createElement("div");b.className="box pg-giaobox";b.innerHTML='<div class="pg-gvh"><b>Giao bài</b>'+nut("ca","Cả bài")+parts.map(p=>nut(p.i,"Phần "+p.i)).join("")+nut(0,"Bài tập cuối bài")+'</div><div class="pg-gvh"><b>Giao trò chơi từ mới</b>'+nutTC(0,"Cả bài")+parts.map(p=>nutTC(p.i,"Phần "+p.i)).join("")+"</div>";
    inner.insertBefore(b,bye||null);render();scan();return;}
   const box=document.createElement("div");
