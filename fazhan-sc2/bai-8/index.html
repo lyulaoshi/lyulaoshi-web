@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><link rel="preload" as="font" type="font/woff" crossorigin href="kuaile.woff?v=9aa45828"><link rel="preload" as="font" type="font/woff" crossorigin href="kaisub300.woff?v=6417cdd7"><link rel="preload" as="font" type="font/woff" crossorigin href="/chung/phong/f6ae7d86.woff"><link rel="preload" as="font" type="font/woff" crossorigin href="/chung/phong/22012f51.woff">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>第八课 旧梦 · 发展汉语初级综合 II · Giấc mơ xưa</title>
 <style>
@@ -11,9 +11,9 @@
 @font-face{font-family:"Be Vietnam Pro";font-style:normal;font-weight:600;font-display:swap;src:url(/chung/phong/51144c06.woff) format("woff")}
 @font-face{font-family:"Be Vietnam Pro";font-style:normal;font-weight:700;font-display:swap;src:url(/chung/phong/22012f51.woff) format("woff")}
 @font-face{font-family:"Be Vietnam Pro";font-style:italic;font-weight:400;font-display:swap;src:url(/chung/phong/7a268869.woff) format("woff")}
-@font-face{font-family:"KuaiLe";font-display:swap;src:url(kuaile.woff?v=9aa45828) format("woff")}
-@font-face{font-family:"KaiSub";font-weight:300 450;font-display:swap;src:url(kaisub300.woff?v=6417cdd7) format("woff")}
-@font-face{font-family:"KaiSub";font-weight:451 900;font-display:swap;src:url(kaisub451.woff?v=361b2db1) format("woff")}
+@font-face{font-family:"KuaiLe";font-display:block;src:url(kuaile.woff?v=9aa45828) format("woff")}
+@font-face{font-family:"KaiSub";font-weight:300 450;font-display:block;src:url(kaisub300.woff?v=6417cdd7) format("woff")}
+@font-face{font-family:"KaiSub";font-weight:451 900;font-display:block;src:url(kaisub451.woff?v=361b2db1) format("woff")}
 :root{
   --paper:#F6F8FD; --surface:#FFFFFF; --surface2:#F3F5FB; --line:#E6E9F2; --line2:#EFF1F7;
   --ink:#30344C; --muted:#6F7490; --faint:#BFC4D6;
@@ -764,6 +764,7 @@ addEventListener('click',function(e){if(e.isTrusted&&e.target.closest&&e.target.
 function chay(){(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){setTimeout(buoc,300)})}
 document.readyState==='complete'?chay():addEventListener('load',chay);
 })()</script>
+<style id="ll-cho-css">html.ll-cho header.bar>*{visibility:hidden}html.ll-cho header.bar{flex-wrap:wrap!important}html.ll-cho header.bar::after{content:"";flex:0 0 100%;height:44px}</style><script>document.documentElement.classList.add('ll-cho');setTimeout(function(){document.documentElement.classList.remove('ll-cho')},5000)</script><style id="ll-nhay"></style>
 </head>
 <body>
 <header class="bar"><a class="ve-mt" href="../../giao-trinh/#fazhan-sc2" title="Về giáo trình" aria-label="Về giáo trình"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
@@ -3985,7 +3986,7 @@ addEventListener("load",()=>{document.querySelectorAll(".slide .sbitem").forEach
 /* nghe: hai lượt trên một slide, chung thanh nghe */
 const nghe2=(p,g,d,t)=>add(LS(p),`听一听 Nghe ${PART[p].vn}`,card("听一听",`Nghe · ${PART[p].vn}`,`${player(p)}<div class="cot ng"><div>${dm(1,"第一遍","Ý chính là gì?")}${pick(g,d)}</div><div>${dm(2,"第二遍","Đúng (对) hay sai (错)?")}${tf(t)}</div></div>`));
 /* thanh chặng ở đầu trang */
-addEventListener("load",()=>{const N=[],K="sc-chang:"+BOOK;let xem;try{xem=new Set(JSON.parse(localStorage.getItem(K)||"[]"))}catch(e){xem=new Set()}
+addEventListener("ll-som",()=>{const N=[],K="sc-chang:"+BOOK;let xem;try{xem=new Set(JSON.parse(localStorage.getItem(K)||"[]"))}catch(e){xem=new Set()}
  SL.forEach((s,i)=>{const m=s.sec.match(/Phần (\d)/),z=s.sec.slice(0,2);let g,c=null;
   if(m){g=PART[m[1]-1].vn;c=z==="生词"?["生词","Từ mới"]:z==="课文"?(/^听/.test(s.title)?["听","Nghe"]:["读","Đọc"]):z==="语言"?["语法","Ngữ pháp"]:["说写","Nói, viết"]}
   else g=z==="开篇"?"Mở đầu":/^课文/.test(s.sec)?"Cả bài":z==="练习"?"Luyện tập":"Về đích";
@@ -4443,6 +4444,7 @@ html.pg-loc .slide:not(.pg-co){display:none!important}.pg-an{display:none!import
 .pg-gv:hover,.pg-gv:focus-visible{background:#3A4685;color:#fff}
 @media(max-width:700px){.mophan .nhan:has(.pg-gv){position:static}.mophan .nhan .pg-gv{position:absolute;right:0;top:0;padding:9px}.mophan .nhan .pg-gv span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.mophan .nhan .pg-gv svg{width:15px;height:15px}}
 .pg-gvb{margin-left:14px;vertical-align:middle;align-self:center}
+.bia.toi .pg-gvb,.bia.toi .pg-gvc{color:#fff;background:rgba(255,255,255,.2)}.bia.toi .pg-gvb:hover,.bia.toi .pg-gvb:focus-visible{color:#0B5A54;background:#fff}
 .pg-gvh{display:flex;flex-wrap:wrap;align-items:center;gap:12px 10px}.pg-gvh b{margin-right:4px;font-size:15px}
 @media(max-width:700px){.mophan .nhan .pg-gv.pg-gt{right:44px}}
 .pg-gvh+.pg-gvh{margin-top:14px}
@@ -4632,7 +4634,7 @@ function init(){
    inner.insertBefore(b,bye||null);render();scan();return;}
   const box=document.createElement("div");
   const trangGB="../../goc-giao-vien/giao-bai-giang/"+(bk.length===2?"?sach="+bk[0]+"&bai="+soBai:"");
-  box.innerHTML=`<div class="box pg-giaobox"><span class="stag">Chỉ bản đầy đủ của cô</span><h3>Giao bài · tạo link cho học viên</h3><p class="tip">Chọn phần cần làm, bấm “Tạo link” rồi gửi cho học viên. Học viên gõ họ tên, làm xong bấm <b>Nộp bài</b> và gửi mã; thầy cô dán mã vào trang <a href="../../chung/bai-nop.html?v=f1b0c451" target="_blank" rel="noopener">Thu bài</a> để xem kết quả.</p>
+  box.innerHTML=`<div class="box pg-giaobox"><span class="stag">Chỉ bản đầy đủ của cô</span><h3>Giao bài · tạo link cho học viên</h3><p class="tip">Chọn phần cần làm, bấm “Tạo link” rồi gửi cho học viên. Học viên gõ họ tên, làm xong bấm <b>Nộp bài</b> và gửi mã; thầy cô dán mã vào trang <a href="../../chung/bai-nop.html?v=deac4881" target="_blank" rel="noopener">Thu bài</a> để xem kết quả.</p>
    <div>${order.map(sc=>`<label><input type="checkbox" value="${sc.k}"> ${sc.n.split(" · ")[0]} <small>(${sc.cnt})</small></label>`).join("")}</div>
    <p class="pg-sel" style="margin:6px 0 0;font-weight:700"></p>
    <button class="pg-btn" data-act="mk">Tạo link</button><button class="pg-btn alt" data-act="all">Chọn tất cả</button><a class="pg-btn alt" href="${trangGB}" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Mở trang Giao bài (tin nhắn Zalo, mã QR)</a>
@@ -5236,6 +5238,7 @@ const gan=()=>VE.forEach((v,p)=>{const i=SL.findIndex(s=>s.title.startsWith("课
 if(document.readyState==="complete")setTimeout(gan);else addEventListener("load",()=>setTimeout(gan));}
 </script>
 <!--/GAN PHIM-->
+<script id="ll-som">try{dispatchEvent(new Event('ll-som'))}catch(e){}(function(){var a=document.querySelector('header.bar>.ve-ke,header.bar>.ve-mt');if(a&&a.parentNode.firstElementChild!==a)a.parentNode.prepend(a);document.documentElement.classList.remove('ll-cho')})()</script>
 <!-- Học tiếp: ghi nhớ bài này trên máy học viên, do tools/build_site.py gắn khi ghép -->
 <script>(function(){var m=location.pathname.match(/^\/([^\/]+)\/(bai-\d+)\/$/);if(!m)return;try{var k='llTiep',s=JSON.parse(localStorage.getItem(k)||'{}');s[m[1]]=s._cuoi=m[1]+'/'+m[2]+'/';localStorage.setItem(k,JSON.stringify(s))}catch(e){}})();</script>
 <!-- 语法盒: mở điểm ngữ pháp theo #np-…, do tools/build_site.py gắn khi ghép -->
@@ -5268,6 +5271,6 @@ body:has(#pg-chip) .nv-giao.nv-noi{bottom:calc(66px + env(safe-area-inset-bottom
 <script src="/chung/ngu-am-trong-bai.js?v=e867de0a"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>
 <!-- Thống kê lượt xem GoatCounter, do tools/build_site.py gắn khi ghép -->
-<script>window.goatcounter={path:function(){return location.pathname}}</script><script data-goatcounter="https://lyulaoshi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script>addEventListener('load',function(){try{if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone)||sessionStorage.getItem('gcApp'))return;sessionStorage.setItem('gcApp','1');var n=0,t=setInterval(function(){if(window.goatcounter&&goatcounter.count){clearInterval(t);goatcounter.count({path:'mo-bang-app',title:'Mở bằng app',event:true})}else if(++n>20)clearInterval(t)},500)}catch(e){}})</script>
+<script>window.goatcounter={path:function(){return location.pathname}}</script><script>addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.setAttribute('data-goatcounter','https://lyulaoshi.goatcounter.com/count');s.src='//gc.zgo.at/count.js';document.body.appendChild(s)})</script><script>addEventListener('load',function(){try{if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone)||sessionStorage.getItem('gcApp'))return;sessionStorage.setItem('gcApp','1');var n=0,t=setInterval(function(){if(window.goatcounter&&goatcounter.count){clearInterval(t);goatcounter.count({path:'mo-bang-app',title:'Mở bằng app',event:true})}else if(++n>20)clearInterval(t)},500)}catch(e){}})</script>
 </body>
 </html>

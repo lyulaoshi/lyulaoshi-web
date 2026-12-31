@@ -93,12 +93,12 @@
 <footer class="wrap">© 吕老师汉语盒 · Lyu Laoshi Chinese Box</footer>
 
 <script src="../gv.js?v=12"></script>
-<script src="../cong-cu.js?v=8f36f5c9"></script>
+<script src="../cong-cu.js?v=29b03cc8"></script>
 <script>
 (function(){
 const {$,esc,G}=GV;
 const TEN=['Chuẩn bị','Mở đầu, ôn bài cũ','Từ mới','Ngữ pháp','Bài khoá','Luyện nói','Trò chơi','Củng cố','Sau giờ học'];
-/* danh sách lấy thẳng từ cong-cu.js?v=8f36f5c9: chỉ công cụ ai cũng dùng được */
+/* danh sách lấy thẳng từ cong-cu.js?v=29b03cc8: chỉ công cụ ai cũng dùng được */
 const cc=(window.GV_CC||[]).filter(x=>!x.rieng&&!x.soon&&!x.chang&&x.url&&x.buoc);
 const duong=u=>/^(\/|https?:)/.test(u)?u:'../'+u;
 $('buoc').innerHTML=TEN.map((t,i)=>{const ds=cc.filter(x=>x.buoc===i+1).map(x=>[x.n,duong(x.url),x.p]);
@@ -108,6 +108,6 @@ $('buoc').innerHTML=TEN.map((t,i)=>{const ds=cc.filter(x=>x.buoc===i+1).map(x=>[
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>
 <!-- Thống kê lượt xem GoatCounter, do tools/build_site.py gắn khi ghép -->
-<script>window.goatcounter={path:function(){return location.pathname}}</script><script data-goatcounter="https://lyulaoshi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script>addEventListener('load',function(){try{if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone)||sessionStorage.getItem('gcApp'))return;sessionStorage.setItem('gcApp','1');var n=0,t=setInterval(function(){if(window.goatcounter&&goatcounter.count){clearInterval(t);goatcounter.count({path:'mo-bang-app',title:'Mở bằng app',event:true})}else if(++n>20)clearInterval(t)},500)}catch(e){}})</script>
+<script>window.goatcounter={path:function(){return location.pathname}}</script><script>addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.setAttribute('data-goatcounter','https://lyulaoshi.goatcounter.com/count');s.src='//gc.zgo.at/count.js';document.body.appendChild(s)})</script><script>addEventListener('load',function(){try{if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone)||sessionStorage.getItem('gcApp'))return;sessionStorage.setItem('gcApp','1');var n=0,t=setInterval(function(){if(window.goatcounter&&goatcounter.count){clearInterval(t);goatcounter.count({path:'mo-bang-app',title:'Mở bằng app',event:true})}else if(++n>20)clearInterval(t)},500)}catch(e){}})</script>
 </body>
 </html>

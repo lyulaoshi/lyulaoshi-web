@@ -99,7 +99,7 @@ body.playing .wrap{max-width:900px}
       <div class="chips" id="spChips">
         <button class="chip" type="button" data-sp="0.75" aria-pressed="false"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=5ed4bfb2#cham></use></svg> Chậm</button>
         <button class="chip" type="button" data-sp="1" aria-pressed="true"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=5ed4bfb2#tho></use></svg> Vừa</button>
-        <button class="chip" type="button" data-sp="1.4" aria-pressed="false"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=5ed4bfb2#ten-lua></use></svg> Nhanh</button>
+        <button class="chip" type="button" data-sp="1.45" aria-pressed="false"><svg class=lli aria-hidden=true><use href=/chung/ic.svg?v=5ed4bfb2#ten-lua></use></svg> Nhanh</button>
       </div>
       <ul class="how">
         <li>Gõ pinyin <b>không cần dấu</b>: 你好 → <b>nihao</b>. Chữ ü gõ <b>v</b> hoặc <b>u</b> (女 → nv / nu). Chỉ gõ chữ cái, không gõ chữ Hán. Gõ xong bấm <b>Enter</b> để bắn.</li>
@@ -230,9 +230,10 @@ function loop(now){
   if(!alive)return;
   const dt=Math.min(.05,(now-last)/1000);last=now;
   if(!paused){playT+=dt;
-    const H=field.clientHeight,v=(38+wave*4)*speed*(H/420);
+    const H=field.clientHeight,v=(26+Math.min(wave,10)*2)*speed*(H/420); // 31/12/2026 cô bảo chậm lại: Vừa ≈ 16 giây chạm đất, Nhanh ≈ mức Vừa cũ
     spawnIn-=dt;
-    if(spawnIn<=0){spawn();spawnIn=Math.max(.9,2.6-wave*.12)/speed}
+    if(spawnIn<=0){spawn();spawnIn=Math.max(1.6,3.6-wave*.12)/speed}
+    else if(!drops.length)spawnIn=Math.min(spawnIn,.6); // bắn hết chữ thì không phải chờ lâu
     for(const d of [...drops]){
       d.y+=v*dt;d.el.style.transform='translate(-50%,'+d.y+'px)';
       d.el.classList.toggle('near',d.y>H*.72);
@@ -310,6 +311,6 @@ addEventListener('resize',()=>{if(alive)fit()});
 <script src="/chung/ve-gv.js?v=ef0825a9" defer></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>
 <!-- Thống kê lượt xem GoatCounter, do tools/build_site.py gắn khi ghép -->
-<script>window.goatcounter={path:function(){return location.pathname}}</script><script data-goatcounter="https://lyulaoshi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script>addEventListener('load',function(){try{if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone)||sessionStorage.getItem('gcApp'))return;sessionStorage.setItem('gcApp','1');var n=0,t=setInterval(function(){if(window.goatcounter&&goatcounter.count){clearInterval(t);goatcounter.count({path:'mo-bang-app',title:'Mở bằng app',event:true})}else if(++n>20)clearInterval(t)},500)}catch(e){}})</script>
+<script>window.goatcounter={path:function(){return location.pathname}}</script><script>addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.setAttribute('data-goatcounter','https://lyulaoshi.goatcounter.com/count');s.src='//gc.zgo.at/count.js';document.body.appendChild(s)})</script><script>addEventListener('load',function(){try{if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone)||sessionStorage.getItem('gcApp'))return;sessionStorage.setItem('gcApp','1');var n=0,t=setInterval(function(){if(window.goatcounter&&goatcounter.count){clearInterval(t);goatcounter.count({path:'mo-bang-app',title:'Mở bằng app',event:true})}else if(++n>20)clearInterval(t)},500)}catch(e){}})</script>
 </body>
 </html>
