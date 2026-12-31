@@ -14,12 +14,17 @@ function tu(d){
   if(d&&d.k==='cot'){try{const o=dec(d.bo.slice(4));return{ten:o.n,w:o.w.map(([z,p,vi])=>({z,p,vi:vi||'',vd:null}))}}catch(e){}}
   return null}
 
-/* Thanh chọn nguồn từ: giáo trình + bài (hoặc bộ từ riêng đang dùng) + bỏ bớt từ. onChange(danh sách đã chọn, tên) */
-function nguon(el,onChange){
+/* Thanh chọn nguồn từ: giáo trình + bài (hoặc bộ từ riêng đang dùng) + bỏ bớt từ. onChange(danh sách đã chọn, tên, phần)
+   tuy.phan = true: bài có chia phần (ph trong bai-data.js) thì thêm hàng Cả bài / Phần 1 / Phần 2… (31/12/2026, trang Giao trò chơi); nhớ ở khoá gv-phan */
+function nguon(el,onChange,tuy){
   let d=dung();if(!tu(d))d=baiObj(BAI[0].id,BAI[0].bai[0].id);
-  let bo=new Set(),cur=tu(d);
+  let bo=new Set(),cur=tu(d),ph=0;
+  const dsPhan=()=>{const c=tuy&&tuy.phan&&d.k==='bai'&&tim(d.sach,d.bai);return(c&&c.l.ph)||[]};
+  const layPhan=()=>{cur=tu(d);const p=dsPhan()[ph-1];if(p)cur={ten:cur.ten+' · Phần '+ph,w:p[2].map(i=>cur.w[i])}};
+  {const n=store.get('gv-phan');if(n&&n.sach===d.sach&&n.bai===d.bai&&dsPhan()[n.ph-1]){ph=n.ph;layPhan()}}
   el.innerHTML='<div class="pn nguon"><label>Giáo trình<select id="ngS"></select></label><label id="ngBL">Bài<select id="ngB"></select></label>'
    +'<a class="ng-lk" href="../">Bộ từ riêng: chọn ở trang chính</a>'
+   +'<div class="ng-ph" id="ngP" hidden><b>Luyện từ mới của</b><div class="seg" id="ngPs" role="group" aria-label="Phần của bài"></div><small id="ngPt" aria-live="polite"></small></div>'
    +'<details class="ng-tu"><summary id="ngSum"></summary><div class="row" style="margin-top:8px"><button class="btn gh" type="button" id="ngAll">Chọn hết</button><button class="btn gh" type="button" id="ngNone">Bỏ hết</button></div><div class="chips" id="ngC"></div></details></div>';
   const S=$('ngS'),B=$('ngB');
   BAI.forEach(b=>S.add(new Option(b.vi+' · '+b.zh,b.id)));
@@ -27,9 +32,12 @@ function nguon(el,onChange){
   function fillB(keep){const b=BAI.find(x=>x.id===S.value);$('ngBL').hidden=!b;B.innerHTML='';if(!b)return;
     b.bai.forEach(l=>B.add(new Option('Bài '+l.n+' · '+l.w.length+' từ',l.id)));if(keep&&b.bai.some(l=>l.id===keep))B.value=keep}
   const chon=()=>cur.w.filter((_,i)=>!bo.has(i));
-  function dem(){$('ngSum').textContent='Chọn từ: '+chon().length+' / '+cur.w.length;onChange(chon(),cur.ten)}
+  function dem(){$('ngSum').textContent='Chọn từ: '+chon().length+' / '+cur.w.length;onChange(chon(),cur.ten,ph)}
+  function tenPhan(){const p=dsPhan()[ph-1];$('ngPt').innerHTML=p?'<span lang="zh">'+esc(p[0])+'</span> · '+esc(p[1]):''}
+  function vePhan(){const ds=dsPhan();$('ngP').hidden=!ds.length;if(!ds.length)return;const c=tim(d.sach,d.bai);
+    seg($('ngPs'),[[0,'Cả bài · '+c.l.w.length+' từ'],...ds.map((p,i)=>[i+1,'Phần '+(i+1)+' · '+p[2].length+' từ'])],ph,v=>{ph=v;layPhan();bo=new Set();store.set('gv-phan',{sach:d.sach,bai:d.bai,ph});tenPhan();chips();dem()});tenPhan()}
   function chips(){$('ngC').innerHTML=cur.w.map((x,i)=>'<button type="button" data-i="'+i+'" aria-pressed="'+!bo.has(i)+'" title="'+esc(x.p+' · '+x.vi)+'" lang="zh">'+esc(x.z)+'</button>').join('')}
-  function doi(nd){if(!nd)return;d=nd;cur=tu(d);bo=new Set();store.set('gv-dung',d);chips();dem()}
+  function doi(nd){if(!nd)return;d=nd;ph=0;cur=tu(d);bo=new Set();store.set('gv-dung',d);vePhan();chips();dem()}
   S.onchange=()=>{if(S.value==='__cot'){$('ngBL').hidden=true;doi(cot);return}fillB();doi(baiObj(S.value,B.value))};
   B.onchange=()=>doi(baiObj(S.value,B.value));
   $('ngC').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;bo.has(i)?bo.delete(i):bo.add(i);b.setAttribute('aria-pressed',!bo.has(i));dem()};
@@ -37,7 +45,7 @@ function nguon(el,onChange){
   $('ngNone').onclick=()=>{bo=new Set(cur.w.map((_,i)=>i));chips();dem()};
   if(cot){S.value='__cot';$('ngBL').hidden=true}else{S.value=d.sach;fillB(d.bai)}
   GV.hop(S);GV.hop(B);
-  chips();dem();
+  vePhan();chips();dem();
 }
 
 /* Nhóm nút chọn một: seg(el,[[giá trị,nhãn]…],đang chọn,khi đổi) */
@@ -80,5 +88,5 @@ function giay(el,wrap,onChange){let k=store.get('gv-giay');if(!GIAY[k])k='hop';
   el.onclick=e=>{const b=e.target.closest('button');if(!b)return;k=b.dataset.g;store.set('gv-giay',k);ve();if(onChange)onChange(gt())};
   ve();return gt()}
 
-return{tu,nguon,seg,tron,toan,vuaTrang,net,coNet,VT,giay};
+return{tu,baiObj,nguon,seg,tron,toan,vuaTrang,net,coNet,VT,giay};
 })();

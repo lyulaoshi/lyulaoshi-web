@@ -6298,6 +6298,8 @@ html.pg-loc .slide:not(.pg-co){display:none!important}.pg-an{display:none!import
 @media(max-width:700px){.mophan .nhan:has(.pg-gv){position:static}.mophan .nhan .pg-gv{position:absolute;right:0;top:0;padding:9px}.mophan .nhan .pg-gv span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.mophan .nhan .pg-gv svg{width:15px;height:15px}}
 .pg-gvb{margin-left:14px;vertical-align:middle;align-self:center}
 .pg-gvh{display:flex;flex-wrap:wrap;align-items:center;gap:12px 10px}.pg-gvh b{margin-right:4px;font-size:15px}
+@media(max-width:700px){.mophan .nhan .pg-gv.pg-gt{right:44px}}
+.pg-gvh+.pg-gvh{margin-top:14px}
 @media print{#pg-chip,#pg-pan,.pg-gv{display:none}}`;
 
 function init(){
@@ -6470,9 +6472,10 @@ function init(){
  if(sum&&laGV&&!qs.get("giao")){const inner=sum.querySelector(".inner")||sum;const bye=inner.querySelector(".sect.bye");
   if(parts.length){const url=i=>(/lyulaoshi\.com$|^127\.|^localhost/.test(location.hostname)?location.origin:"https://lyulaoshi.com")+"/goc-giao-vien/giao-bai-giang/?sach="+bk[0]+"&bai="+soBai+(i?"&phan="+i:"");
    const nut=(i,t)=>`<a class="pg-gv" href="${url(i)}" target="_blank" rel="noopener" title="Giao bài: mở trang tạo link, đã chọn sẵn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg><span>${t}</span></a>`;
-   parts.forEach(p=>(S[p.mo].querySelector(".mophan .nhan")||S[p.mo].querySelector(".inner")||S[p.mo]).insertAdjacentHTML("beforeend",nut(p.i,"Giao bài")));
+   const nutTC=(i,t)=>nut(i,t).replace('/giao-bai-giang/','/giao-bai/').replace('class="pg-gv"','class="pg-gv pg-gt"').replace(/title="[^"]*"/,'title="Giao trò chơi luyện từ mới: mở trang tạo link, đã chọn sẵn"').replace(/<svg.*?<\/svg>/,'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="5"/><path d="M7 10v4M5 12h4M15.500 13h.01M18 11h.01"/></svg>');
+   parts.forEach(p=>(S[p.mo].querySelector(".mophan .nhan")||S[p.mo].querySelector(".inner")||S[p.mo]).insertAdjacentHTML("beforeend",nut(p.i,"Giao bài")+nutTC(p.i,"Giao trò chơi từ mới")));
    {const bd=[...S[0].querySelectorAll("button")].find(x=>/Bắt đầu học/.test(x.textContent));if(bd){bd.insertAdjacentHTML("afterend",nut("ca","Giao cả bài"));bd.nextElementSibling.classList.add("pg-gvb");}}
-   const b=document.createElement("div");b.className="box pg-giaobox";b.innerHTML='<div class="pg-gvh"><b>Giao bài</b>'+nut("ca","Cả bài")+parts.map(p=>nut(p.i,"Phần "+p.i)).join("")+nut(0,"Bài tập cuối bài")+"</div>";
+   const b=document.createElement("div");b.className="box pg-giaobox";b.innerHTML='<div class="pg-gvh"><b>Giao bài</b>'+nut("ca","Cả bài")+parts.map(p=>nut(p.i,"Phần "+p.i)).join("")+nut(0,"Bài tập cuối bài")+'</div><div class="pg-gvh"><b>Giao trò chơi từ mới</b>'+nutTC(0,"Cả bài")+parts.map(p=>nutTC(p.i,"Phần "+p.i)).join("")+"</div>";
    inner.insertBefore(b,bye||null);render();scan();return;}
   const box=document.createElement("div");
   const trangGB="../../goc-giao-vien/giao-bai-giang/"+(bk.length===2?"?sach="+bk[0]+"&bai="+soBai:"");

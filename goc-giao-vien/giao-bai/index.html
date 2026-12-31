@@ -17,6 +17,7 @@
 .khoi h2 i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font-style:normal;font-size:15px}
 .khoi label.o{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--muted)}
 .khoi textarea{font-family:var(--kai),var(--vi);font-size:18px}
+.ng-ph{flex:1 1 100%;display:grid;gap:6px;min-width:0}.ng-ph[hidden]{display:none}.ng-ph b{font-size:13px;color:var(--muted)}.ng-ph .seg{justify-self:start;flex-wrap:wrap;max-width:100%}.ng-ph small{font-size:13.5px;color:var(--muted)}.ng-ph small:empty{display:none}.ng-ph small span{font-size:16px;color:var(--ink)}
 .games{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .games h3{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:6px 0 0;font-size:15px;font-weight:800}.games h3 small{font-weight:600;font-size:12.5px;color:var(--muted)}
 .games button{position:relative;display:grid;gap:4px;align-content:start;text-align:left;padding:13px 15px;border:2px solid color-mix(in srgb,var(--c) 24%,transparent);border-radius:18px;background:var(--s);color:var(--ink);font:inherit;cursor:pointer;transition:transform .12s,border-color .12s}
@@ -118,19 +119,22 @@
 <script src="../../tro-choi/tach-tu.js?v=2"></script>
 <script src="../../tro-choi/bo-tu.js?v=9"></script>
 <script src="../gv.js?v=12"></script>
-<script src="../gv-tu.js?v=9"></script>
+<script src="../gv-tu.js?v=10"></script>
 <script>
 (function(){
 const {$,esc,store,toast,enc}=GV,{seg}=GVT,B=GIAOBAI,G=B.GAME;
 const o=Object.assign({nguon:'bai',game:'lat-the',tuT:'',ten:'',han:'',kho:1,guiKy:true,phan:1},store.get('gv-giao-nhap')||{});
 const luu=()=>store.set('gv-giao-nhap',o);
+/* mở từ trang Giao bài giáo trình (nút "Luyện bộ từ" của từng phần): ?sach=fazhan-tc1&bai=5&phan=2 → chọn sẵn, rồi bỏ tham số để lúc quay về không ghi đè lựa chọn mới */
+{const q=new URLSearchParams(location.search),s=q.get('sach'),b='bai-'+q.get('bai'),m=s&&GVT.baiObj(s,b);
+  if(m){store.set('gv-dung',m);store.set('gv-phan',{sach:s,bai:b,ph:+q.get('phan')||0});o.nguon='bai';o.ten='';if(G[o.game]&&G[o.game].cau)o.game='lat-the';luu();history.replaceState(null,'',location.pathname+location.hash)}}
 const GOC=/lyulaoshi\.com$/.test(location.hostname)?location.origin:'https://lyulaoshi.com';
 let tu=[],tenBo='',tenTuDat=!!o.ten;
 /* ---------- 1. Bộ từ ---------- */
 function tra(z){const H=window.HSK||{},N=window.NGHIA||{};for(const l in H){const f=H[l].find(([v])=>v===z);if(f)return{p:f[1],vi:N[z+'|'+f[1]]||N[z]||''}}return null}
 function tachTu(chu){const ok=[],thieu=[],co=new Set();chu.split('\n').map(x=>x.trim()).filter(Boolean).forEach(d=>{const [z,p,vi]=TACH_TU(d);if(!z||co.has(z))return;co.add(z);
   const L=tra(z),pp=p||(L&&L.p)||'';if(!pp){thieu.push(z);return}ok.push({z,p:pp,vi:vi||(L&&L.vi)||''})});return{ok,thieu}}
-let tuBai=[],tenBai='';
+let tuBai=[],tenBai='',phanBai=0;
 function capNhat(){if(o.nguon==='nhap'){const r=tachTu(o.tuT);tu=r.ok;tenBo='Bộ từ '+tu.length+' từ';
     $('tuSt').textContent=tu.length+' từ dùng được.'+(r.thieu.length?' Thiếu pinyin: '+r.thieu.join('、')+' (gõ thêm | pinyin).':'')}
   else{tu=tuBai;tenBo=tenBai}ve()}
@@ -156,7 +160,7 @@ function baiDangChon(){if(o.nguon!=='bai')return null;const s=$('ngS'),b=$('ngB'
 const deBai=()=>{const c=baiDangChon();return c&&(window.VA_BAI||[]).find(x=>x.id===c.sach+'-'+c.bai)};
 function tinhTrang(k){const g=G[k];
   if(g.cau){if(o.nguon!=='bai'||!baiDangChon())return{du:false,ghi:'Chỉ dùng với bài giáo trình'};const d=deBai(),co=d&&g.cau.some(t=>(d[t]||[]).length);
-    return{du:!!co,ghi:co?'Câu của bài đang chọn':'Bài này chưa có đề'}}
+    return{du:!!co,ghi:co?(phanBai?'Câu của cả bài, không chia phần':'Câu của bài đang chọn'):'Bài này chưa có đề'}}
   const n=dungDuoc(k),du=n>=g.it,don=g.loc==='bo'?' chữ ghép được':' từ';
   const dieu=g.dai?' (tối đa '+g.dai+' chữ)':g.loc==='tu23'?' (loại 2–3 chữ)':g.loc==='nana'?' có chữ dễ nhầm':g.loc==='vi'?' có nghĩa':'';
   return{du,so:n,ghi:du?(n<tu.length&&g.loc!=='bo'?'Dùng '+n+' / '+tu.length+' từ'+dieu:'Dùng '+n+don):'Cần ít nhất '+g.it+don+dieu+', đang có '+n}}
@@ -185,7 +189,7 @@ function boHienTai(){
   /* trọn một bài giáo trình thì dùng link ngắn bai:…, còn lại gói cả bộ từ vào link */
   if(o.nguon==='bai')for(const b of window.BAI)for(const l of b.bai)if(b.vi+' · Bài '+l.n===tenBo&&l.w.length===tu.length)return'bai:'+b.id+':'+l.id;
   return 'cot:'+enc({n:tenTen(),w:tu.map(x=>[x.z,x.p,x.vi])})}
-const tenTen=()=>o.ten.trim()||(o.nguon==='am'?'Ngữ âm · Phần '+o.phan:o.nguon==='bai'?tenBo:'Ôn từ vựng');
+const tenTen=()=>o.ten.trim()||(o.nguon==='am'?'Ngữ âm · Phần '+o.phan:o.nguon==='bai'?(G[o.game]&&G[o.game].cau?tenBo.replace(/ · Phần \d+$/,''):tenBo):'Ôn từ vựng');
 let hien=null,qrTai=null;
 const NEN=new Map();   // bộ từ tự nhập: link dùng bản nén (bo-tu.js), nén xong thì vẽ lại
 function ve(){veGame();const am=o.nguon==='am',du=am||!!(tu.length&&G[o.game]&&tinhTrang(o.game).du);
@@ -219,7 +223,7 @@ if(location.hash==='#ket-qua')location.replace('/chung/bai-nop.html?v=f1b0c451')
 if(location.hash==='#gui')setTimeout(()=>{if(!$('gui').hidden)$('gui').scrollIntoView({block:'start'})},600);
 /* quay về sau khi chơi thử: đọc lại kỷ lục vừa lập */
 addEventListener('pageshow',e=>{if(e.persisted)ve()});
-GVT.nguon($('nguon'),(list,t)=>{tuBai=list;tenBai=t;capNhat()});
+GVT.nguon($('nguon'),(list,t,p)=>{tuBai=list;tenBai=t;phanBai=p;capNhat()},{phan:true});
 capNhat();
 })();
 </script>
