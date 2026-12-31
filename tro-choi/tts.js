@@ -30,6 +30,16 @@ window.TTS=(function(){
   let AM=null;
   function bang(){if(AM&&AM.size)return AM;AM=new Set();const s=window.GIONG_AM||'';for(let i=0;i+8<=s.length;i+=8)AM.add(s.slice(i,i+8));return AM}
   const coFile=w=>{const h=ma(w);return bang().has(h)?h:''};
+  // ---- âm gốc của bài giảng (31/12/2026, cô yêu cầu): trò mở theo bài tự nạp bảng của bài đó; từ nào có thì phát trước giọng Gemini.
+  // Bảng /chung/am-bai/<môn>.json do tools/am_goc_tu.py sinh khi ghép. Chưa có bảng (xem từ nguồn, giáo trình khoá) thì đọc như cũ.
+  const GOC=new Map();
+  function napGoc(id){
+    const m=/^bai:([a-z0-9-]+):(.+)$/.exec(id||'');if(!m)return;
+    fetch('/chung/am-bai/'+m[1]+'.json').then(r=>r.ok?r.json():{}).then(d=>{
+      for(const b of m[2].split(/[+ ]/))for(const w in d[b]||{})if(!GOC.has(w))GOC.set(w,d[b][w]);
+    }).catch(()=>{});
+  }
+  if(window.BO_TU)napGoc(BO_TU.id);   // mọi trò có đọc từ, mở theo bài (bo-tu.js nạp trước tts.js) đều tự dùng âm gốc
   let au=null;
   function dungAm(){if(au){try{au.pause()}catch(e){}}}
   if(ok){   // trang nào gọi speechSynthesis.cancel() để dừng đọc thì cũng dừng luôn file giọng Gemini
@@ -44,20 +54,23 @@ window.TTS=(function(){
   }
   return{
     ready:()=>(ok&&!!voice)||bang().size>0,
-    file:w=>{const h=w&&coFile(w);return h?'/chung/am/'+h+'.mp3':''},
+    goc:w=>GOC.get(w)||'',
+    file:w=>{if(GOC.has(w))return GOC.get(w);const h=w&&coFile(w);return h?'/chung/am/'+h+'.mp3':''},
     co:w=>!!w&&!!coFile(w),          // câu này đã có file giọng Gemini chưa
-    can:w=>!!w&&!(w.length===1&&POLY.includes(w))&&(!!coFile(w)||(ok&&!!voice)),
+    can:w=>!!w&&GOC.has(w)||!!w&&!(w.length===1&&POLY.includes(w))&&(!!coFile(w)||(ok&&!!voice)),
     say(w,rate){
       if(!this.can(w))return;
-      const h=coFile(w);
-      if(!h){may(w,rate);return}
+      const h=coFile(w),g=GOC.get(w);
+      if(!h&&!g){may(w,rate);return}
       if(ok)speechSynthesis.cancel();
       if(!au){au=new Audio();au.preload='auto'}
       dungAm();
-      au.src='/chung/am/'+h+'.mp3';
+      au.src=g||'/chung/am/'+h+'.mp3';
       au.playbackRate=rate&&rate<.85?Math.max(.6,rate/.85):1;   // nút "đọc chậm" của một số trò
-      au.onerror=()=>may(w,rate);
-      const p=au.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name!=='AbortError')may(w,rate)});
+      // file âm gốc hỏng thì bỏ khỏi bảng, đọc lại bằng giọng Gemini / giọng máy
+      const hong=()=>{if(g){if(GOC.delete(w))this.say(w,rate)}else may(w,rate)};
+      au.onerror=hong;
+      const p=au.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name!=='AbortError')hong()});
     },
     stop(){dungAm();if(ok)speechSynthesis.cancel()},
     // nút loa nhỏ: <button class="spk" data-say="你好">(icon loa)</button>

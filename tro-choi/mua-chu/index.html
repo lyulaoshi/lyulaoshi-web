@@ -150,7 +150,7 @@ body.playing .wrap{max-width:900px}
 <script src="../../tu-vung/chu-de.js"></script>
 <script src="../bo-tu.js?v=9"></script>
 <script src="../giao-bai.js?v=7"></script>
-<script src="../tts.js?v=5"></script>
+<script src="../tts.js?v=7"></script>
 <script src="../vui.js?v=20261004"></script>
 <script>
 (function(){const r=document.documentElement,b=document.getElementById('themeBtn');
@@ -215,6 +215,7 @@ function spawn(){
   const d={el,w,key:w.k,y:-60,x,hint:false};
   el.addEventListener('pointerdown',e=>{e.preventDefault();if(!d.hint){d.hint=true;el.classList.add('hint')}ans.focus()});
   drops.push(d);
+  if(sound&&TTS.goc(w[0]))fetch(TTS.goc(w[0])).catch(()=>{}); // lấy sẵn âm gốc để bắn trúng là đọc ngay
 }
 function start(){
   wake();

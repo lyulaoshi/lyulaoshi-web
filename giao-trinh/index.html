@@ -397,16 +397,19 @@ footer{padding:18px 0 32px;margin-top:32px;color:var(--muted);font-size:13px;bor
 <script src="../tro-choi/vuot-ai/co-de.js?v=7860ceb3"></script>
 <script src="../tu-vung/bai-data.js?v=f73edbde"></script>
 <script src="../ngu-phap/bai-data.js?v=23c484f4"></script>
+<script src="../ngu-phap/co-bai.js?v=7018f693"></script><!-- NP_READY: điểm ngữ pháp nào đã có bài trong 语法盒 -->
 <script>
 const SITE="../";
 const BOOKS=window.GT_SACH||[],CO=window.GT_CO||{},DIRS=window.GT_DIR||{},KHOA=window.GT_KHOA||[],CHUAMO=window.GT_CHUAMO||[];
-const LV={"一":1,"二":2,"三":3,"四":4},HAS_NP={1:1,2:1,3:1};   // 语法盒 hiện có bài HSK 1–3
+const NP_CO=window.NP_READY||{};
+// cấp HSK của mã điểm: "三77" -> 3, "新7.36" -> 7 (7 = cấp 7–9); "x" / rỗng -> 0
+const lvOf=c=>{c=c||"";return {"一":1,"二":2,"三":3,"四":4}[c[0]]||(/^新\d/.test(c)?+c[1]:0)};
 BOOKS.forEach(B=>{
   // bài đã có: theo bai-co.js; chưa có file đó (xem bản gốc chưa ghép) thì coi bài có tên Việt là đã có
   const ns=CO[B.id]||Object.keys(B.t).filter(n=>B.t[n][1]).map(Number);
   B.ls={};ns.forEach(n=>B.ls[n]=B.t[n]||["",""]);B.gram={};
 });
-(window.NP_BAI||[]).forEach(x=>{const B=BOOKS.find(b=>b.id===x.b);if(B)(B.gram[x.l]=B.gram[x.l]||[]).push([x.n.split(" — ")[0],x.h[0]||""])});
+(window.NP_BAI||[]).forEach(x=>{const B=BOOKS.find(b=>b.id===x.b);if(B)(B.gram[x.l]=B.gram[x.l]||[]).push([x.n.split(" — ")[0],x.h[0]||"",`${x.b}/bai-${x.l}/#np-${x.t}`])});
 const W={};(window.BAI||[]).forEach(b=>{W[b.id]={};b.bai.forEach(l=>W[b.id][l.n]=l.w.length)});
 const wc=(B,n)=>(W[B.id]||{})[n]||0;
 
@@ -428,9 +431,10 @@ function last(){const r=store.get("gt-last");if(!r)return null;const [b,n]=r.spl
 
 function range(B){const n=nums(B);return !n.length?"Chưa có bài":n.length===1?`Bài ${n[0]}`:(n[n.length-1]-n[0]+1===n.length?`Bài ${n[0]}–${n[n.length-1]}`:`${n.length} bài`)}
 function title(B,n){const t=B.ls[n]||B.t[n]||[];return {zh:t[0]||`第${cn(n)}课`,vi:t[1]||""}}
-function gpLink([n,code]){
-  const lv=LV[code[0]];
-  return HAS_NP[lv]?`<a href="${SITE}ngu-phap/${lv}-${code.slice(1)}/" title="Mở bài ngữ pháp 【${esc(code)}】"><b>HSK${lv}</b>${esc(n)}</a>`:`<span>${esc(n)}</span>`;
+// có bài trong 语法盒 -> mở bài đó (nhãn HSK); chưa có -> mở đúng mục ngữ pháp trong bài giảng (31/12/2026)
+function gpLink([n,code,to]){
+  const lv=lvOf(code),d=NP_CO[code];
+  return d?`<a href="${SITE}ngu-phap/${d}/" title="Mở bài ngữ pháp trong 语法盒"><b>HSK${lv===7?"7–9":lv}</b>${esc(n)}</a>`:`<a href="${SITE}${esc(to)}" title="Mở mục ngữ pháp này trong bài">${esc(n)}</a>`;
 }
 // chia bài thành các đợt: mỗi đợt kết thúc ở bài ôn tập (B.on); sách không có bài ôn là một đợt duy nhất
 function units(B){
@@ -478,12 +482,12 @@ function choose(id,scroll){
 /* ---- cuốn đang xem ---- */
 function facts(B){
   const ns=nums(B),words=ns.reduce((s,n)=>s+wc(B,n),0),g=ns.flatMap(n=>B.gram[n]||[]);
-  const lv=[...new Set(g.map(x=>LV[(x[1]||"")[0]]).filter(Boolean))].sort();
+  const lv=[...new Set(g.map(x=>lvOf(x[1])).filter(Boolean))].sort();
   let li=`<li><b>${ns.length}</b>bài trên web</li>`;
   if(B.total)li+=`<li><b>${B.total-(B.from||1)+1}</b>bài cả học phần</li>`;
   if(words)li+=`<li><b>${words}</b>từ mới</li>`;
   if(g.length)li+=`<li><b>${g.length}</b>điểm ngữ pháp</li>`;
-  if(lv.length)li+=`<li>ngữ pháp <b>HSK ${lv[0]}${lv.length>1?"–"+lv[lv.length-1]:""}</b></li>`;
+  if(lv.length)li+=`<li>ngữ pháp <b>HSK ${lv[0]}${lv.length>1||lv[0]===7?"–"+(lv[lv.length-1]===7?9:lv[lv.length-1]):""}</b></li>`;
   return `<ul class="facts">${li}</ul>`;
 }
 const bia=B=>`<span class="bi" aria-hidden="true"><span class="mat">${tranh(B)}<span class="ten" lang="zh">${(CAT[B.id]||B.spine).split("|").map(x=>`<span>${esc(x)}</span>`).join("")}</span></span></span>`;

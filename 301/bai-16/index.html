@@ -1412,9 +1412,14 @@ setMode(pref!=="slide");
 function go(){var h=decodeURIComponent(location.hash);if(h.indexOf('#np-')!==0)return;var t=h.slice(4),el,box;
  if(t.indexOf('k-')===0){var g=document.querySelector('.gtab[data-k="'+t.slice(2)+'"]');if(!g)return;show(g);g.click();el=g;box=document.getElementById('grammarPanels')||g;}
  else{el=document.getElementById(t);if(!el)return;show(el);box=el.closest('.grammar-card,.gram-card')||el;}
- setTimeout(function(){var r=box.getBoundingClientRect(),y=scrollY+r.top-(r.height<innerHeight*.8?(innerHeight-r.height)/2:90);scrollTo({top:Math.max(0,y),behavior:'instant'});box.classList.add('lls-np');
-  setTimeout(function(){box.classList.add('off')},2200);setTimeout(function(){box.classList.remove('lls-np','off')},3600)},700);}
-setTimeout(go,200);addEventListener('load',function(){setTimeout(go,100)});addEventListener('hashchange',go);})();</script>
+ var ma=++lan;function toi(){var r=box.getBoundingClientRect(),y=Math.max(0,scrollY+r.top-(r.height<innerHeight*.8?(innerHeight-r.height)/2:90));if(Math.abs(y-scrollY)>30)scrollTo({top:y,behavior:'instant'})}
+ setTimeout(function(){if(ma!==lan)return;if(!cham)toi();box.classList.add('lls-np');
+  /* 31/12/2026: trình duyệt vẽ khung hình đầu thì trả vị trí cuộn về 0, máy chậm vẽ muộn nên cú cuộn đầu bị mất -> chờ vẽ xong, soát lại tới khi đứng đúng chỗ; người học chạm vào là thôi */
+  var k=0,ve=0;requestAnimationFrame(function(){requestAnimationFrame(function(){ve=1;if(ma===lan&&!cham)toi();
+   setTimeout(function(){box.classList.add('off')},3000);setTimeout(function(){box.classList.remove('lls-np','off')},4400)})});
+  var t=setInterval(function(){if(ma!==lan||cham||(ve&&++k>8))return clearInterval(t);toi()},350)},700);}
+var lan=0,cham=false;['touchstart','wheel','mousedown','keydown'].forEach(function(k){addEventListener(k,function(){cham=true},{passive:true,capture:true})});
+setTimeout(go,200);addEventListener('load',function(){setTimeout(go,100)});addEventListener('hashchange',function(){cham=false;go()});})();</script>
 <!-- Vuốt từ mép trái để quay lại, do tools/build_site.py gắn khi ghép -->
 <script id="ve-vuot">(function(){if(top!==self)return;const MEP=30,VE="../../giao-trinh/#301";let x=null,y=0;
 const lui=()=>window.navigation&&'canGoBack' in navigation?navigation.canGoBack:history.length>1;
